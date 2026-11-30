@@ -333,7 +333,7 @@ except cf.exceptions.SchemaError as e:
 
 ## Pavise
 
-**Pavise** starts from Python's type system. A schema is a plain `typing.Protocol` class, with no base class to inherit from and no special syntax beyond `typing.Annotated`. Wrapping a DataFrame as `DataFrame[UserSchema]` validates it at runtime, and the same annotation lets mypy or pyright check that each function receives the right kind of DataFrame:
+**Pavise** starts from Python's type system. A schema is a plain `typing.Protocol` class, written without any base class or special syntax beyond `typing.Annotated`. Wrapping a DataFrame as `DataFrame[UserSchema]` validates it at runtime, and the same annotation lets mypy or pyright check that each function receives the right kind of DataFrame:
 
 ```{python}
 from typing import Annotated, Protocol
@@ -357,7 +357,7 @@ except ValidationError as e:
 
 ## polspec
 
-**polspec** is the newest library here, created in September 2026, and it requires Polars 2. It starts from a familiar problem. The schema that validates production data and the fixtures used in tests are usually written separately, and over time they drift apart. A **polspec** schema does both jobs. Each column gets a type and its constraints, and the resulting class can both validate a DataFrame and generate one:
+**polspec** is the newest library here, created in September 2026, and it requires Polars 2. It tries to solve a common problem: the schema that validates production data and the fixtures used in tests are usually written separately, and over time they drift apart. A **polspec** schema does both jobs. Each column gets a type and its constraints, and the resulting class can both validate a DataFrame and generate one:
 
 ```{python}
 from polspec import ColSpec, FrameSpec
