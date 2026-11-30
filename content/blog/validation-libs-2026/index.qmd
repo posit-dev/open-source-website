@@ -8,7 +8,7 @@ description: >
   Narwhals means for the field.
 people:
   - Rich Iannone
-date: '2026-12-03'
+date: '2026-11-30'
 software:
   - pointblank
 languages:
