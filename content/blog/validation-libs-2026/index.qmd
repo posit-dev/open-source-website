@@ -9,6 +9,11 @@ description: >
 people:
   - Rich Iannone
 date: '2026-11-30'
+image: assets/validation-libs-2026.png
+image-alt: >
+  A small table of user data with two invalid cells highlighted in red (an age
+  of 95 and an email address reading 'invalid-email'), above the title 'Data
+  Validation Libraries for Polars, 2026 Edition'
 software:
   - pointblank
 languages:
