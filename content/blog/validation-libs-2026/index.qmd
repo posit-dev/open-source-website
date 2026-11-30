@@ -243,7 +243,7 @@ The failing `age` check was marked `"medium"` and is logged as an error, while t
 
 ## Dataframely
 
-**Dataframely**, from QuantCo, is a Polars-native library that has been through two major versions since the last survey. Version 2 (October 2025) made columns non-nullable by default and introduced lazy validation, where *lazy* is meant in the Polars sense: the checks become part of a `LazyFrame` query and only run when it's collected. Version 3 (July 2026) went further with a "lazy in, lazy out" design in which a `LazyFrame` passed to `validate()` returns a `LazyFrame`. It also replaced group rules (rules evaluated separately for each group of rows) with Polars window expressions using `over()`, and trimmed its I/O layer to focus on validation itself. The example from 2025 needed only small changes, and this time we can actually run it (last time it had to be shown without output):
+**Dataframely**, from QuantCo, is a Polars-native library that has been through two major versions since the last survey. Version 2 (October 2025) made columns non-nullable by default and introduced lazy validation, where *lazy* is meant in the Polars sense: the checks become part of a `LazyFrame` query and only run when it's collected. Version 3 (July 2026) went further with a "lazy in, lazy out" design in which a `LazyFrame` passed to `validate()` returns a `LazyFrame`. It also replaced group rules (rules evaluated separately for each group of rows) with Polars window expressions using `over()`, and trimmed its I/O layer to focus on validation itself. Here's the schema for our test table:
 
 ```{python}
 import dataframely as dy
