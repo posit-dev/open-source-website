@@ -1,5 +1,5 @@
 ---
-title: "Help shape Positron: take our 5-minute survey"
+title: "Help shape Positron: take our survey"
 date: 2026-12-01
 people:
   - Jeroen Janssens
