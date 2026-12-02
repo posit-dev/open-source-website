@@ -43,11 +43,11 @@ It works with MCP-compatible clients such as Codex, Claude Code, and Pi, as well
 "Finding the question is often more important than finding the answer," [wrote John Tukey in 1980](https://doi.org/10.1080/00031305.1980.10482706).
 An analyst rarely knows at the outset every step an analysis will involve: what they discover along the way informs what they do next.
 
-This is why so many of the tools analysts prefer, like REPLs and notebooks, are built around a stateful session.
+This is why so many of the tools that analysts prefer, like REPLs and notebooks, are built around a stateful session.
 With data and intermediate results still in memory, asking another question is often trivial.
 
-In contrast, for an agent working through a shell tool, asking another question can be much more involved.
-Each time the agent wants to run a snippet of R or Python code, it typically starts a fresh process.
+In contrast, asking another question in be much more involved for an agent working through a shell tool .
+Each time the agent wants to run a snippet of R or Python code, it has to start a fresh process.
 Even a simple follow-up can mean editing a script or resubmitting code from previous turns, reloading the data, and repeating preprocessing steps --- wasting time, compute, tokens, and context redoing work every turn.
 
 When asking questions is expensive, fewer questions get asked.
