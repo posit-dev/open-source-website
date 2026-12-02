@@ -64,7 +64,7 @@ In apps deployed to Posit Connect, users can share conversations, plots, tables 
 
 ### Great Docs since v0.10: new features, faster builds, and a firmer foundation
 
-Great Docs v0.11.0 through v0.17.0 extend the Python documentation site generator beyond Python APIs. It now generates reference pages for Click, Go and Rust CLIs, and for MCP servers. Pages gain a lightbox for images, a `{{< compare >}}` image slider, embedded marimo notebooks, and Termshow terminal recordings, which can be scripted and checked for drift. Builds are faster thanks to reused work, Quarto freeze on by default, and parallel tasks.
+Great Docs v0.11.0 through v0.17.0 extend the Python documentation site generator beyond Python APIs. It now generates reference pages for Click, Go and Rust CLIs, and for MCP servers. Pages gain a lightbox for images, a `{{</* compare */>}}` image slider, embedded marimo notebooks, and Termshow terminal recordings, which can be scripted and checked for drift. Builds are faster thanks to reused work, Quarto freeze on by default, and parallel tasks.
 
 * Read more: [Great Docs Since v0.10: New Features, Faster Builds, and a Firmer Foundation](https://opensource.posit.co/blog/2026-11-12_great-docs-general-update/){target="_blank"}
 
