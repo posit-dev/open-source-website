@@ -40,6 +40,15 @@ The Positron team wants to hear from everyone who works with data in code, wheth
 
 * [Take the survey](https://survey.positron.posit.co/?src=glimpse){target="_blank"}.
 
+Check out some of what is in the November release of Positron:
+
+- Our new Object Explorer is like the [Data Explorer](https://positron.posit.co/data-explorer), but for data that is not rectangular, such as R lists, model fits, Python dicts, and JSON files. You can search across names and values, open a nested data frame in the Data Explorer, and copy the code that gets to any item, such as `fit$coefficients[["wt"]]`. To open the Object Explorer, run `%view` in Python or `View()` in R, or click the view button in the Variables pane. In the editor, you can also use the **Open in Object Explorer** code action on a variable.
+ 
+- [Posit Assistant](https://assistant.posit.co/) and other coding agents that use the Positron MCP server can now do more with Positron. Agents can read help pages and vignettes from your installed R and Python packages, can read the output of data apps that Positron runs, read Viewer output such as Plotly charts, and trace Snowflake data lineage.
+
+- Speaking of the [Positron MCP server](https://opensource.posit.co/blog/2026-11-04_positron-mcp/), it now starts through a launcher at a stable path, so your agent configuration keeps working after Positron upgrades. _Positron MCP: Add to Coding Agent_ can now also set up OpenCode, Copilot CLI, and Kiro CLI. **Fix** and **Explain** on errors can send the error to a coding agent such as Claude Code, with the [`ai.errorActions.agent`](positron://settings/ai.errorActions.agent) setting.
+
+- Positron is now smaller and faster, about 224 MB smaller on each platform! We have also reduced file counts by many thousands, helping most when you install Positron on a network file system, where startup, upgrades, and antivirus scans can slow down with each file. Positron also does less work in the background now for interpreter discovery.
 ## Data validation libraries for Polars (2026 edition)
 
 This follow-up to the 2025 survey runs nine Python libraries through the same checks on a shared Polars 2.2 table. Pandera, Patito, Pointblank, Validoopsie and Dataframely return, joined by newcomers Daffy, checkedframe, Pavise and polspec.
