@@ -30,15 +30,15 @@ The table of contents on the right can help you navigate through all the updates
 
 ### Posit's 2026 Open Source Pledge update
 
-For the third year running, Posit has gone past the [Open Source Pledge](https://opensourcepledge.com/){target="_blank"} minimum of $2,000 per developer. This year, we gave more than $580,000 across 130 developers, about $4,500 each.
+For the third year running, Posit has gone past the [Open Source Pledge](https://opensourcepledge.com/) minimum of $2,000 per developer. This year, we gave more than $580,000 across 130 developers, about $4,500 each.
 
-* Learn more: [Posit's 2026 Open Source Pledge update](https://posit.co/blog/posit-open-source-pledge-2026){target="_blank"}
+* Learn more: [Posit's 2026 Open Source Pledge update](https://posit.co/blog/posit-open-source-pledge-2026)
 
 ## Help shape Positron: take our survey
 
 The Positron team wants to hear from everyone who works with data in code, whether they use Positron, tried it and stopped, or have never opened it. The team reads every response and uses the answers to decide what to work on next.
 
-* [Take the survey](https://survey.positron.posit.co/?src=glimpse){target="_blank"}.
+* [Take the survey](https://survey.positron.posit.co/?src=glimpse).
 
 Check out some of what is in the November release of Positron:
 
@@ -53,7 +53,7 @@ Check out some of what is in the November release of Positron:
 
 This follow-up to the 2025 survey runs nine Python libraries through the same checks on a shared Polars 2.2 table. Pandera, Patito, Pointblank, Validoopsie and Dataframely return, joined by newcomers Daffy, checkedframe, Pavise and polspec.
 
-* Read more: [Data validation libraries for Polars (2026 edition)](https://opensource.posit.co/blog/2026-11-30_validation-libs-2026/){target="_blank"}
+* Read more: [Data validation libraries for Polars (2026 edition)](https://opensource.posit.co/blog/2026-11-30_validation-libs-2026/)
 
 ## Key product updates and new releases
 
@@ -61,7 +61,7 @@ This follow-up to the 2025 survey runs nine Python libraries through the same ch
 
 censored 0.4.0 adds "ranger" and "randomForestSRC" engines for survival random forests with `rand_forest()`, plus a "censored regression" mode for `null_model()` that fits a Kaplan-Meier baseline. For mboost, `learn_rate` is now tunable, and a new `multi_predict()` method speeds up `tune_grid()` about 3×.
 
-* Read more: [censored 0.4.0](https://opensource.posit.co/blog/2026-11-20_censored-0-4-0/){target="_blank"}
+* Read more: [censored 0.4.0](https://opensource.posit.co/blog/2026-11-20_censored-0-4-0/)
 
 ### commons 0.2.0
 
@@ -69,38 +69,38 @@ commons 0.2.0 for R splits `commons()` in two:` commons()` now only builds the d
 
 In apps deployed to Posit Connect, users can share conversations, plots, tables and documents as static content, and agents can write self-contained Quarto reports that fetch data through `commons()` methods. A matching Python release is expected in a few weeks.
 
-* Read more: [commons 0.2.0](https://opensource.posit.co/blog/2026-11-19_commons-0-2-0/){target="_blank"}
+* Read more: [commons 0.2.0](https://opensource.posit.co/blog/2026-11-19_commons-0-2-0/)
 
 ### Great Docs since v0.10: new features, faster builds, and a firmer foundation
 
 Great Docs v0.11.0 through v0.17.0 extend the Python documentation site generator beyond Python APIs. It now generates reference pages for Click, Go and Rust CLIs, and for MCP servers. Pages gain a lightbox for images, a `{{</* compare */>}}` image slider, embedded marimo notebooks, and Termshow terminal recordings, which can be scripted and checked for drift. Builds are faster thanks to reused work, Quarto freeze on by default, and parallel tasks.
 
-* Read more: [Great Docs Since v0.10: New Features, Faster Builds, and a Firmer Foundation](https://opensource.posit.co/blog/2026-11-12_great-docs-general-update/){target="_blank"}
+* Read more: [Great Docs Since v0.10: New Features, Faster Builds, and a Firmer Foundation](https://opensource.posit.co/blog/2026-11-12_great-docs-general-update/)
 
 ### mizu: thread-speed parallel R and Python over shared memory
 
 mizu (R) and pymizu (Python) 0.1.0 are bindings to libmizu, a brand new C library for lock-free, shared-memory parallelism. A task round trip takes under 1 µs, about 100× faster than mirai or `ProcessPoolExecutor`. The two bindings share a wire format, so R and Python can drive each other's workers, and data frames and Arrow tables pass between them as zero-copy views. They also support async that works with promises, Shiny and asyncio.
 
-* Read more: [mizu: thread-speed parallel R and Python over shared memory](https://opensource.posit.co/blog/2026-11-05_mizu-0-1-0/){target="_blank"}
+* Read more: [mizu: thread-speed parallel R and Python over shared memory](https://opensource.posit.co/blog/2026-11-05_mizu-0-1-0/)
 
 ### rray
 
 rray is back on CRAN! Inspired by NumPy, this array-focused R package offers broadcasting throughout and supports all kinds of array manipulation, including combining, splitting and permuting.
 
-  * Learn more: [rray](https://rray.r-lib.org/){target="_blank"}
+  * Learn more: [rray](https://rray.r-lib.org/)
 
 ### Shiny for R 1.15
 
 Shiny for R 1.15 bundles a version-matched Agent Skill that steers coding agents toward bslib layouts, ExtendedTask and good debugging practices. btw finds it automatically, or you can install it with `btw::btw_skill_install_package("shiny")`. Autoreload now uses OS file events through watcher (now a required dependency). Session handling is fixed too: reactives stay readable after a session closes, and reconnecting no longer causes errors. The release also includes `dateInput()` and `testServer()` improvements.
 
-* Read more: [Shiny for R 1.15](https://opensource.posit.co/blog/2026-11-23_shiny-r-1-15/){target="_blank"}
+* Read more: [Shiny for R 1.15](https://opensource.posit.co/blog/2026-11-23_shiny-r-1-15/)
 
 ## AI updates
 
 Catch up on the latest from Posit’s AI newsletter:
 
-* [Auto mode is now the default in Posit Assistant](https://opensource.posit.co/blog/2026-11-12_ai-newsletter/){target="_blank"}: Auto mode makes Posit Assistant safer by reducing approval fatigue from Normal mode, the earlier default, which required users to approve most of the agent’s actions.
-* [How to monitor costs with Posit Assistant](https://opensource.posit.co/blog/2026-11-06_ai-newsletter/){target="_blank"}: Monitor costs with Posit Assistant’s estimated cost tracker to see what you’re spending as you work.
+* [Auto mode is now the default in Posit Assistant](https://opensource.posit.co/blog/2026-11-12_ai-newsletter/): Auto mode makes Posit Assistant safer by reducing approval fatigue from Normal mode, the earlier default, which required users to approve most of the agent’s actions.
+* [How to monitor costs with Posit Assistant](https://opensource.posit.co/blog/2026-11-06_ai-newsletter/): Monitor costs with Posit Assistant’s estimated cost tracker to see what you’re spending as you work.
 
 ## Recent Data Science Lab episodes
 
@@ -111,9 +111,9 @@ The Data Science Lab is an engaging, relaxed weekly webinar where we share data 
 - resources/videos/2026-11-04_how-do-you-build-a-shiny-app-in-2027-dan-chen-data-science-lab/
 {{< /insert-items>}}
 
-* Find all the recordings: [DS Lab YouTube Playlist](https://www.youtube.com/playlist?list=PL9HYL-VRX0oSeWeMEGQt0id7adYQXebhT){target="_blank"}
-* Register for the Data Science Lab here: [pos.it/dslab](https://pos.it/dslab){target="_blank"}
-* If you've watched an episode (live or on demand), please consider taking our DS Lab End-of-Year survey: [Take the survey](https://pos.it/dslab-survey){target="_blank"}
+* Find all the recordings: [DS Lab YouTube Playlist](https://www.youtube.com/playlist?list=PL9HYL-VRX0oSeWeMEGQt0id7adYQXebhT)
+* Register for the Data Science Lab here: [pos.it/dslab](https://pos.it/dslab)
+* If you've watched an episode (live or on demand), please consider taking our DS Lab End-of-Year survey: [Take the survey](https://pos.it/dslab-survey)
 
 ## Showcases from the community
 
@@ -121,7 +121,7 @@ Enjoyed Lucas' Data Science Lab above? See more of the amazing work Suffolk Cons
 
 <script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/uc74eevf5o.js" async type="module"></script><style>wistia-player[media-id='uc74eevf5o']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/uc74eevf5o/swatch'); display: block; filter: blur(5px); padding-top:125.0%; }</style> <wistia-player media-id="uc74eevf5o" aspect="0.8"></wistia-player>
 
-USDA_ERS' new interactive Food Dollar tool, built in [Shiny for Python](https://shiny.posit.co/py/){target="_blank"}! Thank you for sharing, Quinton Baker.
+Check out USDA_ERS' new interactive Food Dollar tool, built in [Shiny for Python](https://shiny.posit.co/py/)! Thank you for sharing, Quinton Baker.
 
 <center><iframe src="https://www.linkedin.com/embed/feed/update/urn:li:share:7528489493365178368?collapsed=1" height="551" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe></center>
 
