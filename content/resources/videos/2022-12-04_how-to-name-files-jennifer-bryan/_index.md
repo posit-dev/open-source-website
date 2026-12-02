@@ -46,8 +46,8 @@ external:  # updated automatically, do not edit
     https://normconf.com/'
   duration: 301
   has_captions: false
-  language: ''
-  last_updated: '2026-09-18T13:58:20.753468+00:00'
+  language: en
+  last_updated: '2026-12-02T05:12:47.704049+00:00'
   like_count: 0
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   tags: []

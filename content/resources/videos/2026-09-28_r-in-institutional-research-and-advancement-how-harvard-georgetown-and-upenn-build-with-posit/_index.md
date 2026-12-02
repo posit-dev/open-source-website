@@ -76,8 +76,8 @@ external:  # updated automatically, do not edit
     #RStats #InstitutionalResearch #HigherEd #DataScience #Shiny #Quarto'
   duration: 3233
   has_captions: false
-  language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  language: en
+  last_updated: '2026-12-02T05:12:47.704049+00:00'
   like_count: 20
   playlist: ''
   software:
