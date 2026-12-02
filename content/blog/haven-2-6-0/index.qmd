@@ -1,6 +1,6 @@
 ---
 title: "haven 2.6.0"
-date: 2026-12-03
+date: 2026-12-02
 people:
   - Hadley Wickham
 description: >
