@@ -4,7 +4,7 @@ date: 2026-12-02
 people:
   - Tomasz Kalinowski
 description: An interactive data workbench for AI agents
-image: mcp-console-hero.png
+image: mcp-console-hero.gif
 image-alt: >-
   MCP Console analyzing penguin data with R, SQL, and Python, alongside a
   scatterplot of body mass and flipper length.
