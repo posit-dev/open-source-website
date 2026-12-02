@@ -35,17 +35,17 @@ a pile of preprocessing that imputes here, scales there,
 one-hot encodes a hand-typed list of columns,
 and quietly breaks the day someone adds a column to the source table.
 
-We precent [mlfeatures](https://tidymodels.github.io/mlfeatures/),
+We present [mlfeatures](https://tidymodels.github.io/mlfeatures/),
 a Python library for data preprocessing and feature engineering.
 You specify what you want to happen as a **recipe**,
 which is a declared sequence of **steps** that you fit once and apply anywhere.
-there is a lot to cover,
-this will be the first of 3 blog posts, the second and third one will cover how mlfeatures work with [scikit-learn](https://scikit-learn.org/) and with [polars](https://pola.rs/).
+There is a lot to cover, so this is the first of three blog posts.
+The second and third will cover how mlfeatures works with [scikit-learn](https://scikit-learn.org/) and with [polars](https://pola.rs/).
 This one covers the recipe itself and the two ideas
 that make it different from a scikit-learn pipeline:
 **selectors** and **roles**.
 
-You can install is with:
+You can install it with:
 
 ``` bash
 pip install mlfeatures
@@ -54,7 +54,7 @@ pip install mlfeatures
 ## The problem mlfeatures solves
 
 Feature engineering is often the most impactful part of a machine learning pipeline,
-and it can often get quite complicated as we add more and more opperations.
+and it can often get quite complicated as we add more and more operations.
 Additionally we have to be careful that we do everything correctly to avoid things like data leakage.
 
 Traditionally in scikit-learn, you would use a `ColumnTransformer()`,
@@ -73,9 +73,8 @@ pre = ColumnTransformer([
 ])
 ```
 
-Having to spell out all the columns is fine when we don't have that many columns isn't that bad,
-but can be a chore to keep up to date.
-Especially if our data set has a lot of columns.
+Spelling out all the columns isn't that bad when we don't have many of them,
+but it is a chore to keep up to date, especially if our data set has a lot of columns.
 
 Three literal lists, each a copy of the schema that nothing checks.
 If someone adds `garage_sqft` to the table,
@@ -83,8 +82,8 @@ it is silently not imputed and not scaled.
 And because `ColumnTransformer` branches run in parallel,
 you cannot scale the PCA output together with the plain numerics without nesting yet another pipeline.
 
-In mlfeatures we takes a different approach.
-You declare a recipes as a sequence of steps,
+In mlfeatures we take a different approach.
+You declare a recipe as a sequence of steps,
 and each step says *what kind of columns* it applies to
 rather than *which columns* it applies to today.
 
@@ -160,20 +159,20 @@ and it prints each step's selector exactly as written, tagged `[untrained]`.
 The `data=` argument is optional and only used to check column names and show you what's there;
 nothing is estimated from it.
 
-We can read what this recipe does in almost plain english.
+We can read what this recipe does in almost plain English.
 We specify a recipe on the `credit_train` with the target being `"Status"`, everything else being features.
-Then we impute missing values of the numeric features with Medians,
+Then we impute missing values of the numeric features with medians,
 impute missing values of the nominal features by their modes,
 create dummy variables from the nominal features,
 and finally normalize all the numeric features.
 
-there are a couple of things to take note of here.
-the only time we specified something as a string was when we specified the outcome,
-everything else uses selectors. Which we will get back to later in the post.
-Next we create the recipe as a linear sequence of steps,
-not some graph of interconnected processes.
-this is not because we couldn't create a graph,
-we just believe that it isn't needed and is baking it into the design of mlfeatures.
+There are a couple of things to take note of here.
+The only time we specified something as a string was when we specified the target,
+everything else uses selectors, which we will get back to later in the post.
+Also, a recipe is a linear sequence of steps,
+not a graph of interconnected processes.
+This is not because we couldn't support a graph.
+We just believe it isn't needed, and it would complicate the design of mlfeatures.
 
 Calling `.fit()` on the training data does the estimating.
 It hands back a *new* object, a `FittedRecipe`,
@@ -198,8 +197,8 @@ Notice the last step.
 We wrote `s.numeric_features()` twice,
 but the normalize step operates on more columns than the imputation step did,
 because the dummy step in between created a bunch of new indicator columns and the selector picked them up.
-the selectors are evaluated at on the data the step sees in the sequence,
-not the data that the recipes sees in the beginning.
+Selectors are evaluated on the data the step sees in the sequence,
+not the data the recipe sees at the beginning.
 
 Finally, `.transform()` applies the stored estimates to any data frame.
 It never re-estimates anything,
@@ -245,7 +244,7 @@ and it is the part that keeps test data from leaking into your preprocessing.
 ## A chain of transformers that keep their names
 
 If you have used a scikit-learn `Pipeline`, a recipe will look familiar.
-it is a chain, and each step is applied to the output of the one before it.
+It is a chain, and each step is applied to the output of the one before it.
 The step that fits the median imputation produces a data frame,
 the mode imputation is fitted on *that*,
 the dummy step on the result of *that*, and so on.
@@ -254,7 +253,7 @@ the dummy step on the result of *that*, and so on.
 The difference is what travels along the chain.
 By default a scikit-learn transformer hands the next one a NumPy array (you can ask for data frames with `set_output`),
 so by the second step the column names and dtypes are at best a convention.
-And you are forced to keep features of different types seperate as you cant combine numeric and non-numeric data in an array.
+And you have to keep features of different types separate, since a NumPy array can't mix numeric and non-numeric data.
 In a recipe, what passes from step to step is always a named, typed data frame,
 along with the roles and the record of which step produced each column.
 That is what lets a step's `columns` be a *description* resolved against the previous step's output.
@@ -336,24 +335,11 @@ chained.fit(ames_mini).transform(ames_mini)
 
 The normalize step lists the indicators (`Bldg_Type_OneFam`, `Street_Pave`, and so on) next to the original numeric columns,
 even though none of them existed when we wrote the recipe.
-Put the same step *before* the dummy step and it would have seen only the original numerics.
-Order is part of the meaning of a recipe,
-which is also why the order of steps matters so much in practice (more on that at the end).
 
 ## Selectors: say what, not which
 
-Selectors are the idea doing the most work here,
-and they are why that last step found the dummy columns without anyone typing their names.
-
-A selector is a *description* of columns,
-resolved against the data frame as it exists at that point in the recipe.
-Each step is fitted on the output of the step before it,
-so each selector sees the columns the earlier steps left behind.
-That is what lets the final step pick up columns
-that did not exist when you wrote the recipe,
-and it is why the same recipe keeps working when a resample happens to produce a different set of dummy columns.
-
-The selectors live in the `Selectors` namespace,
+Selectors are *descriptions* of columns,
+and they live in the `Selectors` namespace,
 which the mlfeatures docs import as `s`.
 You can select by name, by type, by role (more on that next),
 or by which step created a column:
@@ -377,7 +363,7 @@ That is deliberate and it brings us to roles.
 
 In scikit-learn, "which column is the target" is something you track yourself,
 by splitting `X` and `y` before anything else happens.
-In a recipe, it is a property of the column, called a **role**.
+In a recipe, it is a property of the column in the data frame, called a **role**.
 
 The two roles you will use constantly are `"feature"` (a column used as model input) and `"target"` (the column being predicted).
 When we wrote `Recipe(data=credit_train, target="Status")`,
@@ -387,7 +373,7 @@ This is why `s.numeric_features()` exists.
 It is `s.numeric()` restricted to the feature role,
 so it leaves out a numeric target.
 A plain type selector knows nothing about roles,
-so it would happily normalize the thing you're trying to predict:
+so it would happily normalize the thing you're trying to predict, which is almost never what you want.
 
 ``` python
 recipe = (
@@ -404,11 +390,10 @@ recipe.fit(ames_mini)
         step_normalize(Gr_Liv_Area, Year_Built, Garage_Cars, Garage_Area, Latitude, Longitude)              [trained]
         step_normalize(Gr_Liv_Area, Year_Built, Garage_Cars, Garage_Area, Latitude, Longitude, Sale_Price)  [trained]
 
-You can name the features yourself with `features=`,
-and a column declared with `case_weights=` is never a feature.
+You can name the features yourself with `features=`.
 A role is just a string, though, so you can invent your own.
 Here we tag the coordinates `geo`,
-and then normalize every numeric feature *except* those:
+and then normalize every numeric feature *except* those.
 
 ``` python
 import polars as pl
@@ -419,29 +404,13 @@ recipe = (
     .add(StepNormalize(s.numeric_features() - s.has_role("geo")))
 )
 fitted = recipe.fit(ames_mini)
-fitted.summary().filter(pl.col("roles").str.contains("geo"))
+fitted
 ```
 
-<div><style>
-.dataframe > thead > tr,
-.dataframe > tbody > tr {
-  text-align: right;
-  white-space: pre-wrap;
-}
-</style>
-<small>shape: (2, 5)</small>
-
-| name          | dtype     | roles            | source       | sparse |
-|---------------|-----------|------------------|--------------|--------|
-| str           | str       | str              | str          | bool   |
-| \"Latitude\"  | \"float\" | \"feature, geo\" | \"original\" | false  |
-| \"Longitude\" | \"float\" | \"feature, geo\" | \"original\" | false  |
-
-</div>
-
-`summary()` lists every column with its dtype, roles,
-and the step that produced it,
-which is a handy way to check that roles landed where you meant.
+    Recipe (trained)
+      Inputs: 11 columns (10 features, 2 geos, 1 target)
+      Steps:
+        step_normalize(Gr_Liv_Area, Year_Built, Garage_Cars, Garage_Area)  [trained]
 
 Roles can also change part way through a recipe.
 `add_role()`, `update_role()`,
@@ -483,7 +452,7 @@ fitted.summary().filter(pl.col("roles").str.contains("indicator")).head()
 
 </div>
 
-That `has_source()` selector is the last kind worth knowing.
+That `has_source()` selector is the last one worth a closer look.
 
 ## Selecting by where a column came from
 
@@ -491,8 +460,7 @@ A fitted recipe tracks the *lineage* of every column:
 which step produced it and which columns it was derived from.
 A selector can ask for it.
 
-`s.has_source(step_type=StepDummy)` means "the columns
-that `StepDummy` produced".
+`s.has_source(step_type=StepDummy)` means "the columns that `StepDummy` produced".
 Every step also has an `id` (it defaults to the step's short name, like `"dummy"`, and a second step of the same type becomes `"dummy_2"`),
 so you can be more specific with `s.has_source("dummy_2")`,
 or name steps yourself with `id=`.
@@ -587,25 +555,6 @@ If you want to know what each step did,
 `fitted.summary()` gives you the column-by-column accounting,
 and the recipe prints as a readable record of the whole pipeline.
 
-## What order should steps go in?
-
-One practical question remains: in what order should the steps go?
-mlfeatures docs organize the built-in steps into [four stages, eight steps](https://tidymodels.github.io/mlfeatures/user-guide/basics/four-stages-eight-steps.html),
-and the order is not arbitrary.
-Roughly:
-
-1.  **Handle missing values**:
-    impute numeric gaps, and give missing or rare category levels an explicit value,
-    before anything freezes a vocabulary.
-2.  **Wrangle**: transformations, date features, dummy variables.
-3.  **Model prep**: interactions, splines,
-    and normalization, so the new columns from stage 2 get scaled.
-4.  **Multivariate transforms**:
-    PCA and friends, last, because they want the finished, scaled matrix.
-
-Filters like `StepDropZeroVariance` and `StepDropCorr` sit beside the stages
-instead of in them, typically right after stage 1 and again after dummy encoding.
-
 ## What's next
 
 A recipe is a specification you fit once and apply anywhere,
@@ -616,10 +565,10 @@ first with [scikit-learn](https://scikit-learn.org/) pipelines, cross-validation
 and tuning, then with polars and the `df.mlf` accessor.
 In the meantime, the [mlfeatures documentation](https://tidymodels.github.io/mlfeatures/) has the full list of steps and six worked examples ported from *Tidy Modeling with R*.
 
-*A note on where this comes from:
+A note on where this comes from:
 mlfeatures is a Python port of the R package [recipes](../../software/recipes/), part of tidymodels.
 If you have used recipes, most of this will feel familiar.
 Two differences are deliberate:
 mlfeatures follows scikit-learn's vocabulary ("feature" and "target" rather than "predictor" and "outcome"),
 and role changes such as `add_role()` take effect at the point you write them,
-whereas in R they are applied up front no matter where they appear.*
+whereas in R they are applied up front no matter where they appear.
