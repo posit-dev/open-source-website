@@ -1,6 +1,6 @@
 ---
 title: haven 2.6.0
-date: 2026-12-01T00:00:00.000Z
+date: 2026-12-03T00:00:00.000Z
 people:
   - Hadley Wickham
 description: >
@@ -65,7 +65,8 @@ write_sas(df, path)
 SAS, SPSS, and Stata files carry a lot of metadata beyond the data itself: display formats, column widths, measurement levels, file timestamps, and more. Previously haven stored a handful of these as ad hoc attributes like `format.sas`, `width`, and `display_width`, ignoring the rest. haven 2.6.0 replaces these slapdash attributes with a single `meta()` accessor backed by [S7](https://rconsortium.github.io/S7/) classes, one per format, for both data frames and variables.
 
 ``` r
-iris_sas <- read_sas(system.file("examples", "iris.sas7bdat", package = "haven"))
+iris_sas_path <- system.file("examples", "iris.sas7bdat", package = "haven")
+iris_sas <- read_sas(iris_sas_path)
 meta(iris_sas)
 ```
 
@@ -102,7 +103,8 @@ SAS users opening this file will now see `15JAN2026` for `visit` and two decimal
 The same approach works for SPSS, where you might want to change a variable's measure type:
 
 ``` r
-iris_sav <- read_sav(system.file("examples", "iris.sav", package = "haven"))
+iris_sav_path <- system.file("examples", "iris.sav", package = "haven")
+iris_sav <- read_sav(iris_sav_path)
 meta(iris_sav$Species)@measure <- "ordinal"
 meta(iris_sav$Species)
 ```
@@ -118,7 +120,7 @@ If you want to strip metadata, use the new `zap_meta()`, which supersedes `zap_f
 If you only need the metadata from a file (or just the column names and types), use `n_max = 0`. haven now stops parsing right after the file header, so this is fast even for very large files:
 
 ``` r
-read_sav(system.file("examples", "iris.sav", package = "haven"), n_max = 0)
+read_sav(iris_sav_path, n_max = 0)
 ```
 
     # A tibble: 0 × 5
@@ -133,7 +135,7 @@ All `read_*()` functions gain a `progress` argument. As in readr, a progress bar
 
 ``` r
 read_sas(
-  system.file("examples", "iris.sas7bdat", package = "haven"),
+  iris_sas_path,
   col_select = c(species = Species, starts_with("Petal"))
 )
 ```

@@ -1,6 +1,6 @@
 ---
 title: "haven 2.6.0"
-date: 2026-12-01
+date: 2026-12-03
 people:
   - Hadley Wickham
 description: >
@@ -64,7 +64,8 @@ SAS, SPSS, and Stata files carry a lot of metadata beyond the data itself: displ
 
 ```{r}
 #| label: meta-read
-iris_sas <- read_sas(system.file("examples", "iris.sas7bdat", package = "haven"))
+iris_sas_path <- system.file("examples", "iris.sas7bdat", package = "haven")
+iris_sas <- read_sas(iris_sas_path)
 meta(iris_sas)
 meta(iris_sas$Species)
 ```
@@ -90,7 +91,8 @@ The same approach works for SPSS, where you might want to change a variable's me
 
 ```{r}
 #| label: meta-spss
-iris_sav <- read_sav(system.file("examples", "iris.sav", package = "haven"))
+iris_sav_path <- system.file("examples", "iris.sav", package = "haven")
+iris_sav <- read_sav(iris_sav_path)
 meta(iris_sav$Species)@measure <- "ordinal"
 meta(iris_sav$Species)
 ```
@@ -101,7 +103,7 @@ If you only need the metadata from a file (or just the column names and types), 
 
 ```{r}
 #| label: n-max
-read_sav(system.file("examples", "iris.sav", package = "haven"), n_max = 0)
+read_sav(iris_sav_path, n_max = 0)
 ```
 
 ## Reading improvements
@@ -113,7 +115,7 @@ All `read_*()` functions gain a `progress` argument. As in readr, a progress bar
 ```{r}
 #| label: col-select
 read_sas(
-  system.file("examples", "iris.sas7bdat", package = "haven"),
+  iris_sas_path,
   col_select = c(species = Species, starts_with("Petal"))
 )
 ```
