@@ -70,7 +70,7 @@ Great Docs v0.11.0 through v0.17.0 extend the Python documentation site generato
 
 ### mizu: thread-speed parallel R and Python over shared memory
 
-mizu (R) and pymizu (Python) 0.1.0 are experimental bindings to libmizu, a C library for lock-free, shared-memory parallelism. A task round trip takes under 1 µs, about 100× faster than mirai or `ProcessPoolExecutor`. The two bindings share a wire format, so R and Python can drive each other's workers, and data frames and Arrow tables pass between them as zero-copy views. They also support async that works with promises, Shiny and asyncio.
+mizu (R) and pymizu (Python) 0.1.0 are bindings to libmizu, a brand new C library for lock-free, shared-memory parallelism. A task round trip takes under 1 µs, about 100× faster than mirai or `ProcessPoolExecutor`. The two bindings share a wire format, so R and Python can drive each other's workers, and data frames and Arrow tables pass between them as zero-copy views. They also support async that works with promises, Shiny and asyncio.
 
 * Read more: [mizu: thread-speed parallel R and Python over shared memory](https://opensource.posit.co/blog/2026-11-05_mizu-0-1-0/){target="_blank"}
 
