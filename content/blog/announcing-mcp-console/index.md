@@ -53,6 +53,35 @@ Even a simple follow-up can mean editing a script or resubmitting code from prev
 When asking questions is expensive, fewer questions get asked.
 Making it cheaper to ask questions doesn't just make the analysis faster; it can also lead to a different and better analysis.
 
+## Power and safety
+
+To give agents the freedom to explore data, Console gives them access to full R and Python runtimes and the large ecosystems of packages built around them.
+Without constraints, these tools would let agents execute arbitrary native code, run shell commands, access the filesystem, and make network requests.
+
+An agent might run code that overwrites source data, deletes files unrelated to the task, or exposes sensitive information.
+It might do so because the model misunderstood a request, was misled by something it read, or loaded a package containing malicious code.
+
+If we want to leave an agent working unattended, instructions about what it should or shouldn't do are not enough.
+We need firm limits on what its code can access and change outside the runtime.
+
+Console runs the agent's code in an operating-system sandbox.
+The boundaries it establishes are walls, not signposts for the model: the operating system enforces limits on file and network access independently of the agent's decisions.
+These restrictions apply equally to the code the agent writes, the packages it loads, and any subprocesses it starts.
+Within its session, the agent is free to explore and manipulate data; what it can access and change outside the session remains up to you.
+
+By default, Console uses a built-in sandbox policy named `read_only`.
+Under this policy, agents can read files accessible to your account and work in private temporary storage, but cannot create, modify, or delete files elsewhere or access the network.
+
+Console also ships with a built-in `workspace` policy designed for ordinary project work.
+It extends the `read_only` policy by allowing agents to create, edit, and delete files in the project directory, with exceptions for sensitive locations such as `.git` and agent configuration files.
+Filesystem modifications outside the project and private temporary storage remain restricted, and network access is configured separately.
+Project configurations created with `mcp-console config init` use the `workspace` policy by default.
+
+The built-in policies are starting points for a more extensive configuration system that supports layering global and project policies.
+You can grant write access to selected directories, deny reads from sensitive paths, configure temporary storage, and allow network access to selected domains through a proxy.
+
+[Sandbox and trust](https://posit-dev.github.io/mcp-console/sandbox/) · [Configuration](https://posit-dev.github.io/mcp-console/configuration/)
+
 ## An interface for agents
 
 R and Python already have a rich set of facilities for interactive sessions, built and refined over decades by and for people who work with data.
@@ -138,35 +167,6 @@ It prepares a starter set of packages, including NumPy, pandas, and Matplotlib f
 You can also point Console at an existing Python environment.
 
 [Packages and environments](https://posit-dev.github.io/mcp-console/requirements/)
-
-## Power and safety
-
-So far, we've described a workbench that gives agents full R and Python runtimes and access to the large ecosystems of packages built around them.
-Without constraints, these tools would let agents execute arbitrary native code, run shell commands, access the filesystem, and make network requests.
-
-An agent might run code that overwrites source data, deletes files unrelated to the task, or exposes sensitive information.
-It might do so because the model misunderstood a request, was misled by something it read, or loaded a package containing malicious code.
-
-If we want to leave an agent working unattended, instructions about what it should or shouldn't do are not enough.
-We need firm limits on what its code can access and change outside the runtime.
-
-Console runs the agent's code in an operating-system sandbox.
-The boundaries it establishes are walls, not signposts for the model: the operating system enforces limits on file and network access independently of the agent's decisions.
-These restrictions apply equally to the code the agent writes, the packages it loads, and any subprocesses it starts.
-Within its session, the agent is free to explore and manipulate data; what it can access and change outside the session remains up to you.
-
-By default, Console uses a built-in sandbox policy named `read_only`.
-Under this policy, agents can read files accessible to your account and work in private temporary storage, but cannot create, modify, or delete files elsewhere or access the network.
-
-Console also ships with a built-in `workspace` policy designed for ordinary project work.
-It extends the `read_only` policy by allowing agents to create, edit, and delete files in the project directory, with exceptions for sensitive locations such as `.git` and agent configuration files.
-Filesystem modifications outside the project and private temporary storage remain restricted, and network access is configured separately.
-Project configurations created with `mcp-console config init` use the `workspace` policy by default.
-
-The built-in policies are starting points for a more extensive configuration system that supports layering global and project policies.
-You can grant write access to selected directories, deny reads from sensitive paths, configure temporary storage, and allow network access to selected domains through a proxy.
-
-[Sandbox and trust](https://posit-dev.github.io/mcp-console/sandbox/) · [Configuration](https://posit-dev.github.io/mcp-console/configuration/)
 
 ## Keeping a journal
 
