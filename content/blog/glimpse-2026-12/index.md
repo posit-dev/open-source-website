@@ -107,8 +107,8 @@ Catch up on the latest from Posit’s AI newsletter:
 The Data Science Lab is an engaging, relaxed weekly webinar where we share data science workflows and tools. Missed a live session? Catch up on these recent episodes:
 
 {{< insert-items format="card" hide-badge=true cols=2 >}}
-- resources/videos/2026-11-11_how-can-you-add-ai-voice-agents-to-a-shiny-app-lucas-da-silva-ds-lab/
-- resources/videos/2026-11-04_how-do-you-build-a-shiny-app-in-2027-dan-chen-data-science-lab/
+- resources/videos/2026-11-11_how-can-you-add-ai-voice-agents-to-a-mobile-shiny-app-lucas-da-silva-ds-lab/
+- resources/videos/2026-11-16_how-do-you-use-nix-rix-for-data-science-eric-nantz-data-science-lab/
 {{< /insert-items>}}
 
 * Find all the recordings: [DS Lab YouTube Playlist](https://www.youtube.com/playlist?list=PL9HYL-VRX0oSeWeMEGQt0id7adYQXebhT)
