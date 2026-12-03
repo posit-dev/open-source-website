@@ -1,6 +1,6 @@
 ---
 title: 'mlfeatures: feature engineering with recipes'
-date: 2026-12-01T00:00:00.000Z
+date: 2026-12-03T00:00:00.000Z
 people:
   - Emil Hvitfeldt
 description: >
@@ -8,7 +8,11 @@ description: >
   feature engineering as a recipe: roles, selectors, and why steps can find
   columns that earlier steps created.
 image: featured.png
-image-alt: A Python recipe pipeline on the left with the StepDummy line highlighted, and on the right two penguin data tables: before, with island and sex columns, and after, with those columns split into island_Dream, island_Torgersen, sex_male and sex_unknown indicator columns.
+image-alt: >-
+  A Python recipe pipeline on the left with the StepDummy line highlighted, and
+  on the right two penguin data tables: before, with island and sex columns, and
+  after, with those columns split into island_Dream, island_Torgersen, sex_male
+  and sex_unknown indicator columns.
 topics:
   - Machine Learning
   - Data Wrangling
