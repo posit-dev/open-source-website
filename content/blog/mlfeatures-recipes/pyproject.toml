@@ -1,0 +1,13 @@
+[project]
+name = "mlfeatures-recipes"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "mlfeatures",
+    "jupyter",
+    "pyyaml",
+]
+
+[tool.uv.sources]
+# Swap for the PyPI release once mlfeatures is published.
+mlfeatures = { path = "/Users/emilhvitfeldt/Github/mlfeatures" }
