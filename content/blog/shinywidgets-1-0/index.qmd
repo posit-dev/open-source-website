@@ -7,7 +7,7 @@ description: >
   shinywidgets 1.0 brings dedicated support for 40+ interactive Python
   libraries to Shiny, plus a new website and a simpler way to react to clicks,
   selections, and other user interactions.
-image: featured.png
+image: featured.jpg
 image-alt: >
   The words "shinywidgets 1.0: Bring your Jupyter widgets to Shiny" beside a
   wall of widget screenshots, including a map of US counties, a protein

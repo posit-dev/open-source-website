@@ -1,6 +1,6 @@
 """Regenerate the post's featured image from feature.html.
 
-Writes featured.png (1920x1080) to the post directory (the parent of this
+Writes featured.jpg (1920x1080) to the post directory (the parent of this
 folder). The screenshot tiles in img/ come from the shinywidgets website's
 landing page and the gallery apps.
 
@@ -37,7 +37,7 @@ with sync_playwright() as p:
     if broken:
         raise SystemExit(f"images not loaded: {broken}")
     page.wait_for_timeout(300)
-    page.screenshot(path=str(POST_DIR / "featured.png"))
+    page.screenshot(path=str(POST_DIR / "featured.jpg"), type="jpeg", quality=85)
     browser.close()
 
-print("featured.png written (1920x1080)")
+print("featured.jpg written (1920x1080)")
