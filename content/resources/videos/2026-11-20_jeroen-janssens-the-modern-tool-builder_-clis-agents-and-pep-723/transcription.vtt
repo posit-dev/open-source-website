@@ -1,0 +1,2380 @@
+WEBVTT
+
+00:01:00.000 --> 00:01:02.000
+CLIs, Agents, and PEP 723, cli
+
+00:01:30.000 --> 00:01:32.000
+CLIs, Agents, and PEP 723, cli CLIs, Agents, and PEP 723, cli
+
+00:01:32.000 --> 00:01:34.000
+CLIs, Agents, and PEP 723, cli
+
+00:02:00.000 --> 00:02:02.160
+CLIs, Agents, and PEP 723, cli
+
+00:03:00.000 --> 00:03:03.000
+CLIs, Agents, and PEP 723, cli
+
+00:03:30.000 --> 00:03:32.000
+CLIs, Agents, and PEP 723, cli
+
+00:04:00.000 --> 00:04:02.000
+Hello everybody, welcome.
+
+00:04:02.000 --> 00:04:04.000
+Next up we have Jeroen Janssen.
+
+00:04:04.000 --> 00:04:06.000
+PhD.
+
+00:04:06.000 --> 00:04:08.000
+He is the Head Developer of Relations
+
+00:04:08.000 --> 00:04:10.000
+at POSET.
+
+00:04:10.000 --> 00:04:12.000
+And author of the Python Polars
+
+00:04:12.000 --> 00:04:14.000
+the definite guide
+
+00:04:14.000 --> 00:04:16.000
+and data science at the command line.
+
+00:04:16.000 --> 00:04:18.000
+His talks are
+
+00:04:18.000 --> 00:04:20.000
+about turning brittle scripts
+
+00:04:20.000 --> 00:04:22.000
+into robust tools, CLIs,
+
+00:04:22.000 --> 00:04:24.000
+that your future self
+
+00:04:24.000 --> 00:04:26.000
+coding agents
+
+00:04:26.000 --> 00:04:28.000
+will thank you for.
+
+00:04:28.000 --> 00:04:30.000
+Jeroen.
+
+00:04:36.000 --> 00:04:38.000
+Hands up.
+
+00:04:38.000 --> 00:04:40.000
+If you've ever written Python code
+
+00:04:40.000 --> 00:04:42.000
+that for example
+
+00:04:42.000 --> 00:04:44.000
+loads in some CSV,
+
+00:04:44.000 --> 00:04:46.000
+prints out its shape,
+
+00:04:46.000 --> 00:04:48.000
+first 10 rows,
+
+00:04:48.000 --> 00:04:50.000
+how many missing values there are.
+
+00:04:52.000 --> 00:04:54.000
+Let me see those hands.
+
+00:04:54.000 --> 00:04:56.000
+You know, something like this.
+
+00:04:58.000 --> 00:05:00.000
+Now,
+
+00:05:00.000 --> 00:05:02.000
+keep your hands up if you still know where that code
+
+00:05:02.000 --> 00:05:04.000
+actually is.
+
+00:05:04.000 --> 00:05:06.000
+You actually all
+
+00:05:06.000 --> 00:05:08.000
+got your hands down. And that is exactly
+
+00:05:08.000 --> 00:05:10.000
+what this talk is about.
+
+00:05:10.000 --> 00:05:12.000
+That's what we're going to tackle today.
+
+00:05:12.000 --> 00:05:14.000
+We all write this code,
+
+00:05:14.000 --> 00:05:16.000
+right? We write it constantly.
+
+00:05:16.000 --> 00:05:18.000
+Whether that's in a script or in a notebook.
+
+00:05:18.000 --> 00:05:20.000
+And then we throw it away.
+
+00:05:20.000 --> 00:05:22.000
+And then a couple of weeks later
+
+00:05:22.000 --> 00:05:24.000
+we write similar code,
+
+00:05:24.000 --> 00:05:26.000
+slightly different, slightly worse.
+
+00:05:26.000 --> 00:05:28.000
+Different script,
+
+00:05:28.000 --> 00:05:30.000
+different notebook.
+
+00:05:30.000 --> 00:05:32.000
+And so, I want to
+
+00:05:32.000 --> 00:05:34.000
+start by giving you two definitions.
+
+00:05:34.000 --> 00:05:36.000
+Two words, because that's
+
+00:05:36.000 --> 00:05:38.000
+the whole spine of this talk.
+
+00:05:38.000 --> 00:05:40.000
+On the one hand, we have
+
+00:05:40.000 --> 00:05:42.000
+scripts, and Python
+
+00:05:42.000 --> 00:05:44.000
+is great at that, right? You can use
+
+00:05:44.000 --> 00:05:46.000
+practically anything.
+
+00:05:46.000 --> 00:05:48.000
+You can let Python do
+
+00:05:48.000 --> 00:05:50.000
+practically anything.
+
+00:05:50.000 --> 00:05:52.000
+But the thing is,
+
+00:05:52.000 --> 00:05:54.000
+it's often single purpose,
+
+00:05:54.000 --> 00:05:56.000
+very context dependent,
+
+00:05:56.000 --> 00:05:58.000
+and, yeah,
+
+00:05:58.000 --> 00:06:00.000
+contrast
+
+00:06:00.000 --> 00:06:02.000
+this with a reusable
+
+00:06:02.000 --> 00:06:04.000
+tool, right? Which is
+
+00:06:04.000 --> 00:06:06.000
+often much more flexible.
+
+00:06:08.000 --> 00:06:10.000
+And so, my general advice
+
+00:06:10.000 --> 00:06:12.000
+today is that you
+
+00:06:12.000 --> 00:06:14.000
+should, you know, put in a little
+
+00:06:14.000 --> 00:06:16.000
+bit of extra effort
+
+00:06:16.000 --> 00:06:18.000
+to turn a throwaway script
+
+00:06:18.000 --> 00:06:20.000
+into a reusable tool.
+
+00:06:20.000 --> 00:06:22.000
+Hoi.
+
+00:06:22.000 --> 00:06:24.000
+My name is
+
+00:06:24.000 --> 00:06:26.000
+Jeroen, and yes, I
+
+00:06:26.000 --> 00:06:28.000
+love the command line.
+
+00:06:28.000 --> 00:06:30.000
+Because when I was talking about those tools,
+
+00:06:30.000 --> 00:06:32.000
+I was specifically
+
+00:06:32.000 --> 00:06:34.000
+talking about command line
+
+00:06:34.000 --> 00:06:36.000
+tools. Tools that you can run
+
+00:06:36.000 --> 00:06:38.000
+from the Unix command line.
+
+00:06:38.000 --> 00:06:40.000
+And many years ago,
+
+00:06:40.000 --> 00:06:42.000
+I wrote a book about this,
+
+00:06:42.000 --> 00:06:44.000
+which means that I've spent a lot of time
+
+00:06:44.000 --> 00:06:46.000
+thinking about this problem.
+
+00:06:46.000 --> 00:06:48.000
+Now, these days I do
+
+00:06:48.000 --> 00:06:50.000
+developer relations at Posit,
+
+00:06:50.000 --> 00:06:52.000
+which is the company behind tools
+
+00:06:52.000 --> 00:06:54.000
+such as Cordo,
+
+00:06:54.000 --> 00:06:56.000
+Shiny, GrayTables,
+
+00:06:56.000 --> 00:06:58.000
+Plotline, Positron.
+
+00:07:00.000 --> 00:07:02.000
+All right. I also wrote this
+
+00:07:02.000 --> 00:07:04.000
+other book together with
+
+00:07:04.000 --> 00:07:06.000
+Thijs Nieuwdorp. And
+
+00:07:06.000 --> 00:07:08.000
+tomorrow, during the lunch break,
+
+00:07:08.000 --> 00:07:10.000
+we're giving away a couple
+
+00:07:10.000 --> 00:07:12.000
+of signed hard copies.
+
+00:07:12.000 --> 00:07:14.000
+So if you're interested, come visit us.
+
+00:07:14.000 --> 00:07:16.000
+It's the Posit
+
+00:07:16.000 --> 00:07:18.000
+and Polar's Boots. They're next to each
+
+00:07:18.000 --> 00:07:20.000
+other.
+
+00:07:20.000 --> 00:07:22.000
+So now back to scripts and tools.
+
+00:07:22.000 --> 00:07:24.000
+Going from
+
+00:07:24.000 --> 00:07:26.000
+a throwaway script to a
+
+00:07:26.000 --> 00:07:28.000
+reusable tool
+
+00:07:28.000 --> 00:07:30.000
+has never been really
+
+00:07:30.000 --> 00:07:32.000
+difficult, but it's been quite
+
+00:07:32.000 --> 00:07:34.000
+annoying, right? And you weren't really
+
+00:07:34.000 --> 00:07:36.000
+sure whether it was worth it.
+
+00:07:36.000 --> 00:07:38.000
+So, but
+
+00:07:38.000 --> 00:07:40.000
+now, thanks to
+
+00:07:40.000 --> 00:07:42.000
+the rise of coding agents,
+
+00:07:42.000 --> 00:07:44.000
+this has completely
+
+00:07:44.000 --> 00:07:46.000
+changed.
+
+00:07:46.000 --> 00:07:48.000
+And at the same
+
+00:07:48.000 --> 00:07:50.000
+time, the value of
+
+00:07:50.000 --> 00:07:52.000
+creating a reusable tool
+
+00:07:52.000 --> 00:07:54.000
+has roughly doubled, because now
+
+00:07:54.000 --> 00:07:56.000
+you have a second type of
+
+00:07:56.000 --> 00:07:58.000
+user. Spoiler,
+
+00:07:58.000 --> 00:08:00.000
+it's that same agent.
+
+00:08:00.000 --> 00:08:02.000
+What?
+
+00:08:02.000 --> 00:08:04.000
+So, the command line
+
+00:08:04.000 --> 00:08:06.000
+is old.
+
+00:08:06.000 --> 00:08:08.000
+It's really old. It's even
+
+00:08:08.000 --> 00:08:10.000
+older than I am.
+
+00:08:10.000 --> 00:08:12.000
+Now,
+
+00:08:12.000 --> 00:08:14.000
+Unix came out in 1971.
+
+00:08:14.000 --> 00:08:16.000
+That's 55 years ago.
+
+00:08:16.000 --> 00:08:18.000
+Think about it.
+
+00:08:18.000 --> 00:08:20.000
+About 10 years ago, the command line
+
+00:08:20.000 --> 00:08:22.000
+became a little bit more popular again.
+
+00:08:22.000 --> 00:08:24.000
+On Hacker News,
+
+00:08:24.000 --> 00:08:26.000
+there was this period where every single day
+
+00:08:26.000 --> 00:08:28.000
+there was a new command line
+
+00:08:28.000 --> 00:08:30.000
+tool coming out that made the command
+
+00:08:30.000 --> 00:08:32.000
+line more ergonomic,
+
+00:08:32.000 --> 00:08:34.000
+faster.
+
+00:08:34.000 --> 00:08:36.000
+And then, more recently,
+
+00:08:36.000 --> 00:08:38.000
+about a year and a half
+
+00:08:38.000 --> 00:08:40.000
+ago, over the span of four
+
+00:08:40.000 --> 00:08:42.000
+months, three
+
+00:08:42.000 --> 00:08:44.000
+different vendors came out with different
+
+00:08:44.000 --> 00:08:46.000
+coding agents.
+
+00:08:46.000 --> 00:08:48.000
+And they all
+
+00:08:48.000 --> 00:08:50.000
+chose the command line
+
+00:08:50.000 --> 00:08:52.000
+as their interface.
+
+00:08:52.000 --> 00:08:54.000
+So, all of a sudden, the command line became
+
+00:08:54.000 --> 00:08:56.000
+the most important interface again.
+
+00:08:56.000 --> 00:08:58.000
+Now,
+
+00:08:58.000 --> 00:09:00.000
+I'm expecting my book, Data Science of the Command
+
+00:09:00.000 --> 00:09:02.000
+Line, to become a bestseller any day
+
+00:09:02.000 --> 00:09:04.000
+now.
+
+00:09:06.000 --> 00:09:08.000
+And there
+
+00:09:08.000 --> 00:09:10.000
+are actually three reasons
+
+00:09:10.000 --> 00:09:12.000
+why the command line
+
+00:09:12.000 --> 00:09:14.000
+and agents are such a match made
+
+00:09:14.000 --> 00:09:16.000
+in heaven. The first reason is
+
+00:09:16.000 --> 00:09:18.000
+that agents run CLI
+
+00:09:18.000 --> 00:09:20.000
+tools. If you look at what
+
+00:09:20.000 --> 00:09:22.000
+an agent actually does
+
+00:09:22.000 --> 00:09:24.000
+when it's working, it's calling all
+
+00:09:24.000 --> 00:09:26.000
+these command line tools.
+
+00:09:26.000 --> 00:09:28.000
+Grab, find, alas, cat.
+
+00:09:28.000 --> 00:09:30.000
+These tools
+
+00:09:30.000 --> 00:09:32.000
+are the hands of the agent.
+
+00:09:32.000 --> 00:09:34.000
+Your tool,
+
+00:09:34.000 --> 00:09:36.000
+your next tool, could be on that
+
+00:09:36.000 --> 00:09:38.000
+list. Every tool that you
+
+00:09:38.000 --> 00:09:40.000
+build can become a new
+
+00:09:40.000 --> 00:09:42.000
+capability for the
+
+00:09:42.000 --> 00:09:44.000
+agent. Not through integration,
+
+00:09:44.000 --> 00:09:46.000
+not through some plug-in system.
+
+00:09:46.000 --> 00:09:48.000
+You put an executable somewhere
+
+00:09:48.000 --> 00:09:50.000
+that the agent can
+
+00:09:50.000 --> 00:09:52.000
+reach, and all of a sudden,
+
+00:09:52.000 --> 00:09:54.000
+its toolbox just got
+
+00:09:54.000 --> 00:09:56.000
+bigger.
+
+00:09:56.000 --> 00:09:58.000
+Now, here's the second reason.
+
+00:09:58.000 --> 00:10:00.000
+Agents
+
+00:10:00.000 --> 00:10:02.000
+are actually well-behaved Unix
+
+00:10:02.000 --> 00:10:04.000
+tools themselves.
+
+00:10:04.000 --> 00:10:06.000
+Who's ever used
+
+00:10:06.000 --> 00:10:08.000
+CLAW like this? When you specify
+
+00:10:08.000 --> 00:10:10.000
+the dash p flag,
+
+00:10:10.000 --> 00:10:12.000
+it becomes a tool that
+
+00:10:12.000 --> 00:10:14.000
+you can pipe into.
+
+00:10:14.000 --> 00:10:16.000
+One person over here.
+
+00:10:16.000 --> 00:10:18.000
+Two, three.
+
+00:10:18.000 --> 00:10:20.000
+A few people
+
+00:10:20.000 --> 00:10:22.000
+here have tried it. Not everybody.
+
+00:10:22.000 --> 00:10:24.000
+It's great because now
+
+00:10:24.000 --> 00:10:26.000
+you can pipe into it.
+
+00:10:26.000 --> 00:10:28.000
+It produces text on standard out.
+
+00:10:28.000 --> 00:10:30.000
+It can even produce JSON
+
+00:10:30.000 --> 00:10:32.000
+data that you can further process.
+
+00:10:32.000 --> 00:10:34.000
+That means, because it's
+
+00:10:34.000 --> 00:10:36.000
+a well-behaved Unix tool, that you can
+
+00:10:36.000 --> 00:10:38.000
+also loop over
+
+00:10:38.000 --> 00:10:40.000
+a thousand files, for example,
+
+00:10:40.000 --> 00:10:42.000
+that you wanted to process, or you can
+
+00:10:42.000 --> 00:10:44.000
+put it into your own script
+
+00:10:44.000 --> 00:10:46.000
+or notebook or tool.
+
+00:10:46.000 --> 00:10:48.000
+The agent stops becoming a
+
+00:10:48.000 --> 00:10:50.000
+chat window, and all of a sudden
+
+00:10:50.000 --> 00:10:52.000
+becomes a component that you can
+
+00:10:52.000 --> 00:10:54.000
+compose with.
+
+00:10:58.000 --> 00:11:00.000
+The people
+
+00:11:00.000 --> 00:11:02.000
+building these agents
+
+00:11:02.000 --> 00:11:04.000
+didn't choose an interface from the 70s
+
+00:11:04.000 --> 00:11:06.000
+because it's charming.
+
+00:11:06.000 --> 00:11:08.000
+It's because it works.
+
+00:11:10.000 --> 00:11:12.000
+The third reason, and this is
+
+00:11:12.000 --> 00:11:14.000
+the reason that will really
+
+00:11:14.000 --> 00:11:16.000
+remove your last
+
+00:11:16.000 --> 00:11:18.000
+excuse to go from that throwaway script
+
+00:11:18.000 --> 00:11:20.000
+to a reusable tool.
+
+00:11:20.000 --> 00:11:22.000
+That's because
+
+00:11:22.000 --> 00:11:24.000
+agents are really good at building CLIs.
+
+00:11:24.000 --> 00:11:26.000
+There's a lot
+
+00:11:26.000 --> 00:11:28.000
+of boilerplate.
+
+00:11:28.000 --> 00:11:30.000
+There's a lot of well-documented,
+
+00:11:30.000 --> 00:11:32.000
+heavily patterned
+
+00:11:32.000 --> 00:11:34.000
+code, and this is exactly the thing
+
+00:11:34.000 --> 00:11:36.000
+that an agent is good at.
+
+00:11:36.000 --> 00:11:38.000
+The tax that you used
+
+00:11:38.000 --> 00:11:40.000
+to pay to productionalize
+
+00:11:40.000 --> 00:11:42.000
+a script,
+
+00:11:42.000 --> 00:11:44.000
+that boilerplate that made you think,
+
+00:11:44.000 --> 00:11:46.000
+it's not worth it,
+
+00:11:46.000 --> 00:11:48.000
+that has essentially gone to zero.
+
+00:11:50.000 --> 00:11:52.000
+Here's the plan for today.
+
+00:11:52.000 --> 00:11:54.000
+We'll use a
+
+00:11:54.000 --> 00:11:56.000
+tool called Peek, based on those
+
+00:11:56.000 --> 00:11:58.000
+five lines I showed at the very beginning,
+
+00:11:58.000 --> 00:12:00.000
+and we'll turn
+
+00:12:00.000 --> 00:12:02.000
+it into something that you actually
+
+00:12:02.000 --> 00:12:04.000
+want to keep, that you can reuse
+
+00:12:04.000 --> 00:12:06.000
+for other projects.
+
+00:12:06.000 --> 00:12:08.000
+Now, again,
+
+00:12:08.000 --> 00:12:10.000
+agents and the command line
+
+00:12:10.000 --> 00:12:12.000
+are a match made in heaven, so
+
+00:12:12.000 --> 00:12:14.000
+let's dive a little bit deeper into why that is.
+
+00:12:16.000 --> 00:12:18.000
+The Unix philosophy can be
+
+00:12:18.000 --> 00:12:20.000
+summarized into three lines.
+
+00:12:20.000 --> 00:12:22.000
+Do one thing well,
+
+00:12:22.000 --> 00:12:24.000
+make it work together with
+
+00:12:24.000 --> 00:12:26.000
+other tools, and text
+
+00:12:26.000 --> 00:12:28.000
+is the universal interface.
+
+00:12:28.000 --> 00:12:30.000
+I've been quoting this
+
+00:12:30.000 --> 00:12:32.000
+as advice for years.
+
+00:12:34.000 --> 00:12:36.000
+It's not just
+
+00:12:36.000 --> 00:12:38.000
+advice anymore, it now actually has
+
+00:12:38.000 --> 00:12:40.000
+become a spec, because each
+
+00:12:40.000 --> 00:12:42.000
+of those lines is now a requirement
+
+00:12:42.000 --> 00:12:44.000
+of whether an agent
+
+00:12:44.000 --> 00:12:46.000
+can use the tool that you're building.
+
+00:12:48.000 --> 00:12:50.000
+Let's have a look at each line here.
+
+00:12:50.000 --> 00:12:52.000
+First line.
+
+00:12:52.000 --> 00:12:54.000
+For a human,
+
+00:12:54.000 --> 00:12:56.000
+do one thing well is about
+
+00:12:56.000 --> 00:12:58.000
+comprehensibility, but
+
+00:12:58.000 --> 00:13:00.000
+for an agent, it's a matching problem.
+
+00:13:00.000 --> 00:13:02.000
+Here's my goal.
+
+00:13:02.000 --> 00:13:04.000
+What tools do I have available,
+
+00:13:04.000 --> 00:13:06.000
+and which one fits?
+
+00:13:06.000 --> 00:13:08.000
+A tool that does one
+
+00:13:08.000 --> 00:13:10.000
+thing clear
+
+00:13:10.000 --> 00:13:12.000
+is easy to match, but
+
+00:13:12.000 --> 00:13:14.000
+if you have, say, data
+
+00:13:14.000 --> 00:13:16.000
+underscore utils dot py with
+
+00:13:16.000 --> 00:13:18.000
+14 different subcommands and overlapping
+
+00:13:18.000 --> 00:13:20.000
+flags, now that's a tool
+
+00:13:20.000 --> 00:13:22.000
+that either the agent will use
+
+00:13:22.000 --> 00:13:24.000
+wrongly or avoid
+
+00:13:24.000 --> 00:13:26.000
+entirely.
+
+00:13:26.000 --> 00:13:28.000
+Now, composition.
+
+00:13:28.000 --> 00:13:30.000
+The second line.
+
+00:13:30.000 --> 00:13:32.000
+Your tool doesn't have to do everything.
+
+00:13:32.000 --> 00:13:34.000
+We have curl for downloading
+
+00:13:34.000 --> 00:13:36.000
+files, we have jq
+
+00:13:36.000 --> 00:13:38.000
+for processing JSON, we have
+
+00:13:38.000 --> 00:13:40.000
+xrs to parallelize jobs,
+
+00:13:40.000 --> 00:13:42.000
+and the agent already knows
+
+00:13:42.000 --> 00:13:44.000
+how to chain those together.
+
+00:13:44.000 --> 00:13:46.000
+As long as your tool will emit
+
+00:13:46.000 --> 00:13:48.000
+structured output,
+
+00:13:48.000 --> 00:13:50.000
+you inherit the entire ecosystem
+
+00:13:50.000 --> 00:13:52.000
+for free.
+
+00:13:52.000 --> 00:13:54.000
+And the third
+
+00:13:54.000 --> 00:13:56.000
+line has aged into
+
+00:13:56.000 --> 00:13:58.000
+something almost eerie.
+
+00:13:58.000 --> 00:14:00.000
+Text is
+
+00:14:00.000 --> 00:14:02.000
+the universal interface, and
+
+00:14:02.000 --> 00:14:04.000
+LLMs, large language
+
+00:14:04.000 --> 00:14:06.000
+models, are by definition
+
+00:14:06.000 --> 00:14:08.000
+things
+
+00:14:08.000 --> 00:14:10.000
+that consume and produce
+
+00:14:10.000 --> 00:14:12.000
+text.
+
+00:14:12.000 --> 00:14:14.000
+Unix and LLMs happen to speak the same
+
+00:14:14.000 --> 00:14:16.000
+medium, and there's no adapter
+
+00:14:16.000 --> 00:14:18.000
+layer, no SDK, no schema
+
+00:14:18.000 --> 00:14:20.000
+negotiation, no protocol
+
+00:14:20.000 --> 00:14:22.000
+version, a pipe just
+
+00:14:22.000 --> 00:14:24.000
+works.
+
+00:14:30.000 --> 00:14:32.000
+Back to our five lines.
+
+00:14:32.000 --> 00:14:34.000
+This works perfectly
+
+00:14:34.000 --> 00:14:36.000
+for exactly one file
+
+00:14:36.000 --> 00:14:38.000
+on exactly one machine,
+
+00:14:38.000 --> 00:14:40.000
+and it's about useful for about
+
+00:14:40.000 --> 00:14:42.000
+a couple of minutes. So let's fix
+
+00:14:42.000 --> 00:14:44.000
+the most obvious problem first.
+
+00:14:44.000 --> 00:14:46.000
+It only knows about one file.
+
+00:14:46.000 --> 00:14:48.000
+We can do that by
+
+00:14:48.000 --> 00:14:50.000
+adding arguments to our tools.
+
+00:14:50.000 --> 00:14:52.000
+There are three ways to do
+
+00:14:52.000 --> 00:14:54.000
+that, depending on whether
+
+00:14:54.000 --> 00:14:56.000
+you want to stay within the standard library
+
+00:14:56.000 --> 00:14:58.000
+or whether you're okay to use
+
+00:14:58.000 --> 00:15:00.000
+additional dependencies.
+
+00:15:00.000 --> 00:15:02.000
+My personal preference is
+
+00:15:02.000 --> 00:15:04.000
+Typer, a really thin
+
+00:15:04.000 --> 00:15:06.000
+skin over a
+
+00:15:06.000 --> 00:15:08.000
+callable, and
+
+00:15:08.000 --> 00:15:10.000
+it's very different from ArcParse,
+
+00:15:10.000 --> 00:15:12.000
+which is imperative, and it's
+
+00:15:12.000 --> 00:15:14.000
+kind of like this parser bolted
+
+00:15:14.000 --> 00:15:16.000
+on the top of your script, and
+
+00:15:16.000 --> 00:15:18.000
+that separation is worth a lot.
+
+00:15:18.000 --> 00:15:20.000
+Oh, and
+
+00:15:20.000 --> 00:15:22.000
+the output of Typer also looks prettier.
+
+00:15:24.000 --> 00:15:26.000
+So here's the
+
+00:15:26.000 --> 00:15:28.000
+more interesting design question,
+
+00:15:28.000 --> 00:15:30.000
+and the one that I didn't really
+
+00:15:30.000 --> 00:15:32.000
+know how to ask a year ago.
+
+00:15:32.000 --> 00:15:34.000
+Who is this tool actually for?
+
+00:15:34.000 --> 00:15:36.000
+Because now there are
+
+00:15:36.000 --> 00:15:38.000
+two types of users, and
+
+00:15:38.000 --> 00:15:40.000
+they want opposite things.
+
+00:15:40.000 --> 00:15:42.000
+Your
+
+00:15:42.000 --> 00:15:44.000
+human user, which could be yourself,
+
+00:15:44.000 --> 00:15:46.000
+wants a pretty table
+
+00:15:46.000 --> 00:15:48.000
+with aligned
+
+00:15:48.000 --> 00:15:50.000
+columns, the worst
+
+00:15:50.000 --> 00:15:52.000
+column at the front so that you can spot
+
+00:15:52.000 --> 00:15:54.000
+problems. You want color,
+
+00:15:54.000 --> 00:15:56.000
+thousand separators, but
+
+00:15:56.000 --> 00:15:58.000
+your agent wants none of that.
+
+00:15:58.000 --> 00:16:00.000
+Color codes are noise,
+
+00:16:00.000 --> 00:16:02.000
+and all that Unicode
+
+00:16:02.000 --> 00:16:04.000
+box drawing that has to be
+
+00:16:04.000 --> 00:16:06.000
+parsed with a regex that will
+
+00:16:06.000 --> 00:16:08.000
+often fail. It just
+
+00:16:08.000 --> 00:16:10.000
+wants the thing that actually
+
+00:16:10.000 --> 00:16:12.000
+matters, the
+
+00:16:12.000 --> 00:16:14.000
+tokens that actually matter.
+
+00:16:14.000 --> 00:16:16.000
+Now the wrong answer
+
+00:16:16.000 --> 00:16:18.000
+to this is to build two different tools.
+
+00:16:18.000 --> 00:16:20.000
+The right answer is to
+
+00:16:20.000 --> 00:16:22.000
+have one tool
+
+00:16:22.000 --> 00:16:24.000
+with one flag that
+
+00:16:24.000 --> 00:16:26.000
+can produce these two renderings.
+
+00:16:26.000 --> 00:16:28.000
+So your human output
+
+00:16:28.000 --> 00:16:30.000
+is the default,
+
+00:16:30.000 --> 00:16:32.000
+and by adding dash dash JSON,
+
+00:16:32.000 --> 00:16:34.000
+you get the machine version.
+
+00:16:34.000 --> 00:16:36.000
+Now this
+
+00:16:36.000 --> 00:16:38.000
+differs per tool still. It's an
+
+00:16:38.000 --> 00:16:40.000
+emerging convention to use
+
+00:16:40.000 --> 00:16:42.000
+dash dash JSON. Cloud itself
+
+00:16:42.000 --> 00:16:44.000
+uses dash dash
+
+00:16:44.000 --> 00:16:46.000
+output dash format equals JSON.
+
+00:16:46.000 --> 00:16:48.000
+But I
+
+00:16:48.000 --> 00:16:50.000
+guess it also depends on how many output
+
+00:16:50.000 --> 00:16:52.000
+formats you actually want to support.
+
+00:16:52.000 --> 00:16:54.000
+But I have seen
+
+00:16:54.000 --> 00:16:56.000
+dash dash JSON
+
+00:16:56.000 --> 00:16:58.000
+quite often.
+
+00:16:58.000 --> 00:17:00.000
+And it's
+
+00:17:00.000 --> 00:17:02.000
+just a couple
+
+00:17:02.000 --> 00:17:04.000
+of lines of change if you want
+
+00:17:04.000 --> 00:17:06.000
+to implement this.
+
+00:17:06.000 --> 00:17:08.000
+Now here's something
+
+00:17:08.000 --> 00:17:10.000
+to think about.
+
+00:17:10.000 --> 00:17:12.000
+And it really changed
+
+00:17:12.000 --> 00:17:14.000
+the way I'm writing CLIs.
+
+00:17:14.000 --> 00:17:16.000
+Command line tools.
+
+00:17:16.000 --> 00:17:18.000
+The first thing that
+
+00:17:18.000 --> 00:17:20.000
+an agent does in order to
+
+00:17:20.000 --> 00:17:22.000
+understand what a tool does
+
+00:17:22.000 --> 00:17:24.000
+is run dash dash help.
+
+00:17:24.000 --> 00:17:26.000
+And so the output
+
+00:17:26.000 --> 00:17:28.000
+of that command goes straight into
+
+00:17:28.000 --> 00:17:30.000
+the prompt of an agent.
+
+00:17:30.000 --> 00:17:32.000
+So
+
+00:17:32.000 --> 00:17:34.000
+dash dash help is not documentation.
+
+00:17:34.000 --> 00:17:36.000
+It's a prompt. You're actually prompt
+
+00:17:36.000 --> 00:17:38.000
+engineering without you even realizing it.
+
+00:17:38.000 --> 00:17:40.000
+And so your read me
+
+00:17:40.000 --> 00:17:42.000
+meanwhile will be
+
+00:17:42.000 --> 00:17:44.000
+exactly read
+
+00:17:44.000 --> 00:17:46.000
+never by no one.
+
+00:17:48.000 --> 00:17:50.000
+So let's just put some examples in it.
+
+00:17:50.000 --> 00:17:52.000
+Syntax tells you what's possible.
+
+00:17:52.000 --> 00:17:54.000
+Examples explain
+
+00:17:54.000 --> 00:17:56.000
+what the tool is for.
+
+00:17:56.000 --> 00:17:58.000
+And this is useful for both types of users.
+
+00:17:58.000 --> 00:18:00.000
+But an agent specifically
+
+00:18:00.000 --> 00:18:02.000
+will find out other ways
+
+00:18:02.000 --> 00:18:04.000
+to figure this out. And that can get
+
+00:18:04.000 --> 00:18:06.000
+costly as well.
+
+00:18:06.000 --> 00:18:08.000
+Error messages
+
+00:18:08.000 --> 00:18:10.000
+and exit codes are
+
+00:18:10.000 --> 00:18:12.000
+the same idea.
+
+00:18:12.000 --> 00:18:14.000
+If you provide a good error
+
+00:18:14.000 --> 00:18:16.000
+message, that is something that will
+
+00:18:16.000 --> 00:18:18.000
+allow the agent to recover from.
+
+00:18:18.000 --> 00:18:20.000
+Same with exit codes.
+
+00:18:20.000 --> 00:18:22.000
+It doesn't need to figure
+
+00:18:22.000 --> 00:18:24.000
+out from standard out whether
+
+00:18:24.000 --> 00:18:26.000
+it succeeded or not.
+
+00:18:26.000 --> 00:18:28.000
+This is a Unix convention
+
+00:18:28.000 --> 00:18:30.000
+that you definitely
+
+00:18:30.000 --> 00:18:32.000
+want to use.
+
+00:18:32.000 --> 00:18:34.000
+I used to give this advice.
+
+00:18:34.000 --> 00:18:36.000
+Dangerous operations
+
+00:18:36.000 --> 00:18:38.000
+require explicit confirmation.
+
+00:18:38.000 --> 00:18:40.000
+But when it
+
+00:18:40.000 --> 00:18:42.000
+comes to an agent,
+
+00:18:42.000 --> 00:18:44.000
+an agent is unable to confirm.
+
+00:18:44.000 --> 00:18:46.000
+So you have to flip it around.
+
+00:18:46.000 --> 00:18:48.000
+Best case, it hangs forever.
+
+00:18:48.000 --> 00:18:50.000
+Worst case, it figures out that it can pipe
+
+00:18:50.000 --> 00:18:52.000
+yes into your tool and
+
+00:18:52.000 --> 00:18:54.000
+turn it into something that can ruin
+
+00:18:54.000 --> 00:18:56.000
+your entire machine.
+
+00:18:56.000 --> 00:18:58.000
+So you make dry run the default
+
+00:18:58.000 --> 00:19:00.000
+behavior, and if something
+
+00:19:00.000 --> 00:19:02.000
+is potentially
+
+00:19:02.000 --> 00:19:04.000
+destructive, you require
+
+00:19:04.000 --> 00:19:06.000
+an explicit dash dash yes.
+
+00:19:08.000 --> 00:19:10.000
+Now we come to one of my favorite
+
+00:19:10.000 --> 00:19:12.000
+things that has happened to Python
+
+00:19:12.000 --> 00:19:14.000
+in recent times.
+
+00:19:14.000 --> 00:19:16.000
+We've all been here, right?
+
+00:19:16.000 --> 00:19:18.000
+You have a well-designed
+
+00:19:18.000 --> 00:19:20.000
+tool, and now you've hit a wall
+
+00:19:20.000 --> 00:19:22.000
+that has killed more Python tools
+
+00:19:22.000 --> 00:19:24.000
+than bad design ever did.
+
+00:19:24.000 --> 00:19:26.000
+Before you know it,
+
+00:19:26.000 --> 00:19:28.000
+you're explaining virtual environments,
+
+00:19:28.000 --> 00:19:30.000
+writing a readme, distributing
+
+00:19:30.000 --> 00:19:32.000
+or maintaining a requirements
+
+00:19:32.000 --> 00:19:34.000
+txt file.
+
+00:19:34.000 --> 00:19:36.000
+The whole distribution is growing out of
+
+00:19:36.000 --> 00:19:38.000
+proportion.
+
+00:19:38.000 --> 00:19:40.000
+It's even worse with
+
+00:19:40.000 --> 00:19:42.000
+an agent.
+
+00:19:42.000 --> 00:19:44.000
+Very often,
+
+00:19:44.000 --> 00:19:46.000
+it'll install things in your global
+
+00:19:46.000 --> 00:19:48.000
+system,
+
+00:19:48.000 --> 00:19:50.000
+not inside a virtual environment.
+
+00:19:50.000 --> 00:19:52.000
+So
+
+00:19:52.000 --> 00:19:54.000
+you want something that just
+
+00:19:54.000 --> 00:19:56.000
+runs.
+
+00:19:56.000 --> 00:19:58.000
+And pep
+
+00:19:58.000 --> 00:20:00.000
+7.23 fixes all of
+
+00:20:00.000 --> 00:20:02.000
+this with an idea so simple
+
+00:20:02.000 --> 00:20:04.000
+it's kind of annoying it took
+
+00:20:04.000 --> 00:20:06.000
+so long.
+
+00:20:06.000 --> 00:20:08.000
+We can now let the script declare
+
+00:20:08.000 --> 00:20:10.000
+its own dependencies inside
+
+00:20:10.000 --> 00:20:12.000
+itself. It's a comment, so
+
+00:20:12.000 --> 00:20:14.000
+Python ignores it
+
+00:20:14.000 --> 00:20:16.000
+entirely, but a compatible
+
+00:20:16.000 --> 00:20:18.000
+runner like uv
+
+00:20:18.000 --> 00:20:20.000
+reads it, resolves those dependencies
+
+00:20:20.000 --> 00:20:22.000
+into an isolated
+
+00:20:22.000 --> 00:20:24.000
+environment and then runs your code in it.
+
+00:20:24.000 --> 00:20:26.000
+That's it.
+
+00:20:30.000 --> 00:20:32.000
+So
+
+00:20:32.000 --> 00:20:34.000
+it goes even further.
+
+00:20:34.000 --> 00:20:36.000
+Excuse me.
+
+00:20:36.000 --> 00:20:38.000
+If you add this hashbang at the top,
+
+00:20:38.000 --> 00:20:40.000
+you can just run your tool
+
+00:20:40.000 --> 00:20:42.000
+like it is any other
+
+00:20:42.000 --> 00:20:44.000
+executable, especially if you then also
+
+00:20:44.000 --> 00:20:46.000
+put it on your global path
+
+00:20:46.000 --> 00:20:48.000
+and make it executable.
+
+00:20:48.000 --> 00:20:50.000
+But these steps really turn
+
+00:20:50.000 --> 00:20:52.000
+your Python script into
+
+00:20:52.000 --> 00:20:54.000
+something that feels like a proper tool.
+
+00:20:54.000 --> 00:20:56.000
+This is the Go
+
+00:20:56.000 --> 00:20:58.000
+binary or Rust binary experience.
+
+00:20:58.000 --> 00:21:00.000
+But then now
+
+00:21:00.000 --> 00:21:02.000
+possible in Python
+
+00:21:02.000 --> 00:21:04.000
+using a comment.
+
+00:21:06.000 --> 00:21:08.000
+Now, of course, you need to let the agent
+
+00:21:08.000 --> 00:21:10.000
+know that your tool
+
+00:21:10.000 --> 00:21:12.000
+exists. And this is all that's
+
+00:21:12.000 --> 00:21:14.000
+necessary for our tool.
+
+00:21:16.000 --> 00:21:18.000
+These couple of lines, you either
+
+00:21:18.000 --> 00:21:20.000
+put it in agents.md
+
+00:21:20.000 --> 00:21:22.000
+or claw.md
+
+00:21:22.000 --> 00:21:24.000
+and that's remarkably
+
+00:21:24.000 --> 00:21:26.000
+little effort to extend
+
+00:21:26.000 --> 00:21:28.000
+what the agent can do.
+
+00:21:28.000 --> 00:21:30.000
+This is the whole
+
+00:21:30.000 --> 00:21:32.000
+integration, right? There's no install
+
+00:21:32.000 --> 00:21:34.000
+step for the agent to get wrong.
+
+00:21:34.000 --> 00:21:36.000
+There's no environment to guess.
+
+00:21:36.000 --> 00:21:38.000
+It works.
+
+00:21:38.000 --> 00:21:40.000
+So,
+
+00:21:40.000 --> 00:21:42.000
+yes,
+
+00:21:42.000 --> 00:21:44.000
+I should have demoed this.
+
+00:21:44.000 --> 00:21:46.000
+I knew it.
+
+00:21:50.000 --> 00:21:52.000
+All right, so we're in
+
+00:21:52.000 --> 00:21:54.000
+Cloud Code
+
+00:21:54.000 --> 00:21:56.000
+and
+
+00:21:56.000 --> 00:21:58.000
+my
+
+00:21:58.000 --> 00:22:00.000
+screen size,
+
+00:22:00.000 --> 00:22:02.000
+let me get it out of this.
+
+00:22:02.000 --> 00:22:04.000
+My screen size is
+
+00:22:04.000 --> 00:22:06.000
+slightly
+
+00:22:06.000 --> 00:22:08.000
+slightly
+
+00:22:16.000 --> 00:22:18.000
+All right. I just
+
+00:22:18.000 --> 00:22:20.000
+got a new data set. Animals.csv
+
+00:22:22.000 --> 00:22:24.000
+And because of
+
+00:22:24.000 --> 00:22:26.000
+claw.md, it knows it can
+
+00:22:26.000 --> 00:22:28.000
+use peak, right? We're now
+
+00:22:28.000 --> 00:22:30.000
+a couple of iterations further with
+
+00:22:30.000 --> 00:22:32.000
+those arguments and all.
+
+00:22:32.000 --> 00:22:34.000
+But
+
+00:22:34.000 --> 00:22:36.000
+it's a bit fast, but you can rerun this
+
+00:22:36.000 --> 00:22:38.000
+if you go to the GitHub repo
+
+00:22:38.000 --> 00:22:40.000
+where the QR code will
+
+00:22:40.000 --> 00:22:42.000
+lead you.
+
+00:22:46.000 --> 00:22:48.000
+Okay, okay.
+
+00:22:48.000 --> 00:22:50.000
+You know what?
+
+00:22:50.000 --> 00:22:52.000
+There are all these best practices and things
+
+00:22:52.000 --> 00:22:54.000
+you can do to make it a
+
+00:22:54.000 --> 00:22:56.000
+really polished command line tool,
+
+00:22:56.000 --> 00:22:58.000
+right? Add dash dash version,
+
+00:22:58.000 --> 00:23:00.000
+make it
+
+00:23:00.000 --> 00:23:02.000
+honor the no caller
+
+00:23:02.000 --> 00:23:04.000
+setting,
+
+00:23:04.000 --> 00:23:06.000
+being able to handle broken pipes,
+
+00:23:06.000 --> 00:23:08.000
+all of this.
+
+00:23:08.000 --> 00:23:10.000
+And, you know,
+
+00:23:10.000 --> 00:23:12.000
+I was going to show you
+
+00:23:12.000 --> 00:23:14.000
+a demo of how the agent
+
+00:23:14.000 --> 00:23:16.000
+can add these things.
+
+00:23:16.000 --> 00:23:18.000
+But then I'm like,
+
+00:23:18.000 --> 00:23:20.000
+what if I just
+
+00:23:20.000 --> 00:23:22.000
+let the agent do everything?
+
+00:23:22.000 --> 00:23:24.000
+So in this demo,
+
+00:23:26.000 --> 00:23:28.000
+I'm giving the agent a prompt
+
+00:23:28.000 --> 00:23:30.000
+and that prompt is also in the repo.
+
+00:23:30.000 --> 00:23:32.000
+I'm giving the agent a prompt that will turn
+
+00:23:32.000 --> 00:23:34.000
+those very first few lines,
+
+00:23:34.000 --> 00:23:36.000
+those five lines,
+
+00:23:36.000 --> 00:23:38.000
+into a polished command line tool.
+
+00:23:38.000 --> 00:23:40.000
+It's not even, yeah,
+
+00:23:40.000 --> 00:23:42.000
+let me just show you.
+
+00:23:44.000 --> 00:23:46.000
+Right, so that's the prompt.
+
+00:23:46.000 --> 00:23:48.000
+UV arguments,
+
+00:23:48.000 --> 00:23:50.000
+dash dash JSON,
+
+00:23:50.000 --> 00:23:52.000
+right? No caller,
+
+00:23:52.000 --> 00:23:54.000
+sigpipe, useful examples.
+
+00:24:00.000 --> 00:24:02.000
+It's, yeah,
+
+00:24:02.000 --> 00:24:04.000
+no boilerplate
+
+00:24:04.000 --> 00:24:06.000
+for us anymore.
+
+00:24:06.000 --> 00:24:08.000
+It's, I don't really
+
+00:24:08.000 --> 00:24:10.000
+know how to feel about this,
+
+00:24:10.000 --> 00:24:12.000
+but I do have something I want to
+
+00:24:12.000 --> 00:24:14.000
+ask you, and that is,
+
+00:24:14.000 --> 00:24:16.000
+should we actually
+
+00:24:16.000 --> 00:24:18.000
+still use Python, right?
+
+00:24:18.000 --> 00:24:20.000
+If the agent takes care
+
+00:24:20.000 --> 00:24:22.000
+of so much,
+
+00:24:22.000 --> 00:24:24.000
+if I would have
+
+00:24:24.000 --> 00:24:26.000
+added, you know,
+
+00:24:26.000 --> 00:24:28.000
+if I would have added
+
+00:24:28.000 --> 00:24:30.000
+if I would have added
+
+00:24:30.000 --> 00:24:32.000
+like, oh, and build it in Rust
+
+00:24:32.000 --> 00:24:34.000
+or build it in Go, it would have just done that.
+
+00:24:34.000 --> 00:24:36.000
+Right, use all the best practices
+
+00:24:36.000 --> 00:24:38.000
+in one go,
+
+00:24:38.000 --> 00:24:40.000
+not even five minutes of work.
+
+00:24:40.000 --> 00:24:42.000
+So,
+
+00:24:42.000 --> 00:24:44.000
+because the command line, right,
+
+00:24:44.000 --> 00:24:46.000
+doesn't care in which language
+
+00:24:46.000 --> 00:24:48.000
+a tool has been written in.
+
+00:24:48.000 --> 00:24:50.000
+UV run still
+
+00:24:50.000 --> 00:24:52.000
+needs UV on the machine.
+
+00:24:52.000 --> 00:24:54.000
+It's something that Go
+
+00:24:54.000 --> 00:24:56.000
+shipped in 2012.
+
+00:24:56.000 --> 00:24:58.000
+One artifact,
+
+00:24:58.000 --> 00:25:00.000
+no install,
+
+00:25:00.000 --> 00:25:02.000
+but, you know,
+
+00:25:02.000 --> 00:25:04.000
+oh, wait, yeah, and another thing
+
+00:25:04.000 --> 00:25:06.000
+then to consider is that
+
+00:25:06.000 --> 00:25:08.000
+Rust and Go are compiled languages,
+
+00:25:08.000 --> 00:25:10.000
+right, so it's much
+
+00:25:10.000 --> 00:25:12.000
+better checked before
+
+00:25:12.000 --> 00:25:14.000
+it is run.
+
+00:25:14.000 --> 00:25:16.000
+Go and Rust provide good error messages
+
+00:25:16.000 --> 00:25:18.000
+that allow the agent
+
+00:25:18.000 --> 00:25:20.000
+to correct itself, and when it comes
+
+00:25:20.000 --> 00:25:22.000
+to Python, yeah,
+
+00:25:22.000 --> 00:25:24.000
+there's a whole class of errors that only
+
+00:25:24.000 --> 00:25:26.000
+appear when you're actually running
+
+00:25:26.000 --> 00:25:28.000
+the code.
+
+00:25:28.000 --> 00:25:30.000
+Now,
+
+00:25:30.000 --> 00:25:32.000
+so, to be honest here, because
+
+00:25:32.000 --> 00:25:34.000
+it's, the answer is not
+
+00:25:34.000 --> 00:25:36.000
+as simple.
+
+00:25:36.000 --> 00:25:38.000
+It's not really compiled
+
+00:25:38.000 --> 00:25:40.000
+versus interpreted, right, it's
+
+00:25:40.000 --> 00:25:42.000
+how much,
+
+00:25:42.000 --> 00:25:44.000
+you know, how much of your program
+
+00:25:44.000 --> 00:25:46.000
+an agent can check without
+
+00:25:46.000 --> 00:25:48.000
+running it, and if you use
+
+00:25:48.000 --> 00:25:50.000
+type checkers
+
+00:25:50.000 --> 00:25:52.000
+and unit
+
+00:25:52.000 --> 00:25:54.000
+tests, then most
+
+00:25:54.000 --> 00:25:56.000
+of that loop, that's actually
+
+00:25:56.000 --> 00:25:58.000
+in the ecosystem that you need, and
+
+00:25:58.000 --> 00:26:00.000
+it's that ecosystem that
+
+00:26:00.000 --> 00:26:02.000
+makes Python so valuable
+
+00:26:02.000 --> 00:26:04.000
+as well, right? Polars,
+
+00:26:04.000 --> 00:26:06.000
+PyTorch, Scikit-learn,
+
+00:26:06.000 --> 00:26:08.000
+that's,
+
+00:26:08.000 --> 00:26:10.000
+those are
+
+00:26:10.000 --> 00:26:12.000
+things that we shouldn't forget. That's
+
+00:26:12.000 --> 00:26:14.000
+the moat here of using
+
+00:26:14.000 --> 00:26:16.000
+Python, and of course you still have to read
+
+00:26:16.000 --> 00:26:18.000
+the code, right?
+
+00:26:18.000 --> 00:26:20.000
+I mean, for now.
+
+00:26:20.000 --> 00:26:22.000
+So, it's
+
+00:26:22.000 --> 00:26:24.000
+certainly something to think about.
+
+00:26:26.000 --> 00:26:28.000
+Right, and you could
+
+00:26:28.000 --> 00:26:30.000
+say, okay, the agent does
+
+00:26:30.000 --> 00:26:32.000
+all the boilerplate, all the boring stuff,
+
+00:26:32.000 --> 00:26:34.000
+and I,
+
+00:26:34.000 --> 00:26:36.000
+as a programmer, take care of the
+
+00:26:36.000 --> 00:26:38.000
+interface design and
+
+00:26:38.000 --> 00:26:40.000
+how it looks like, the things that require
+
+00:26:40.000 --> 00:26:42.000
+taste,
+
+00:26:42.000 --> 00:26:44.000
+but, you know, that's also,
+
+00:26:44.000 --> 00:26:46.000
+we'll see how things go
+
+00:26:46.000 --> 00:26:48.000
+in a couple of months.
+
+00:26:50.000 --> 00:26:52.000
+Hey, so, we started
+
+00:26:52.000 --> 00:26:54.000
+with five lines,
+
+00:26:54.000 --> 00:26:56.000
+you know,
+
+00:26:56.000 --> 00:26:58.000
+this throwaway script, and
+
+00:26:58.000 --> 00:27:00.000
+now we
+
+00:27:00.000 --> 00:27:02.000
+ended up with one executable
+
+00:27:02.000 --> 00:27:04.000
+that's a proper command
+
+00:27:04.000 --> 00:27:06.000
+line tool that you
+
+00:27:06.000 --> 00:27:08.000
+yourself want to use, and also
+
+00:27:08.000 --> 00:27:10.000
+agents. None of these
+
+00:27:10.000 --> 00:27:12.000
+steps were hard, but it's just that
+
+00:27:12.000 --> 00:27:14.000
+those were steps that we usually
+
+00:27:14.000 --> 00:27:16.000
+want to skip, because
+
+00:27:16.000 --> 00:27:18.000
+they take time, and they're not that exciting.
+
+00:27:20.000 --> 00:27:22.000
+So,
+
+00:27:22.000 --> 00:27:24.000
+where does this bring us?
+
+00:27:24.000 --> 00:27:26.000
+You, yourself,
+
+00:27:26.000 --> 00:27:28.000
+future you, you're a user, but now
+
+00:27:28.000 --> 00:27:30.000
+your agent is also a user.
+
+00:27:32.000 --> 00:27:34.000
+Yeah.
+
+00:27:34.000 --> 00:27:36.000
+Thank you very much for listening.
+
+00:27:42.000 --> 00:27:44.000
+Thank you for the...
+
+00:27:44.000 --> 00:27:46.000
+Whoops. Thank you
+
+00:27:46.000 --> 00:27:48.000
+for the talk. Really nice talk.
+
+00:27:48.000 --> 00:27:50.000
+Does anybody have any questions?
+
+00:27:50.000 --> 00:27:52.000
+Yes.
+
+00:27:52.000 --> 00:27:54.000
+Watch out for your hat, so I don't...
+
+00:27:56.000 --> 00:27:58.000
+I was wondering,
+
+00:27:58.000 --> 00:28:00.000
+what happens to the installed dependencies
+
+00:28:00.000 --> 00:28:02.000
+if I have ten tools
+
+00:28:02.000 --> 00:28:04.000
+and I need to install
+
+00:28:04.000 --> 00:28:06.000
+Polars in every one
+
+00:28:06.000 --> 00:28:08.000
+of those ten? Do I get
+
+00:28:08.000 --> 00:28:10.000
+somewhere ten installations
+
+00:28:10.000 --> 00:28:12.000
+of Polars, or...
+
+00:28:12.000 --> 00:28:14.000
+I believe UV has a global
+
+00:28:14.000 --> 00:28:16.000
+cache that,
+
+00:28:16.000 --> 00:28:18.000
+and then individual
+
+00:28:18.000 --> 00:28:20.000
+isolated environments will
+
+00:28:20.000 --> 00:28:22.000
+link to that.
+
+00:28:22.000 --> 00:28:24.000
+I see some nodding, so yeah.
+
+00:28:28.000 --> 00:28:30.000
+Thank you for a very inspiring talk.
+
+00:28:30.000 --> 00:28:32.000
+I was just wondering
+
+00:28:32.000 --> 00:28:34.000
+how to then
+
+00:28:34.000 --> 00:28:36.000
+now share those tools within your
+
+00:28:36.000 --> 00:28:38.000
+teammates.
+
+00:28:38.000 --> 00:28:40.000
+The tools are created,
+
+00:28:40.000 --> 00:28:42.000
+and then making
+
+00:28:42.000 --> 00:28:44.000
+them available for a broader audience
+
+00:28:44.000 --> 00:28:46.000
+inside of a team, or even maybe broader.
+
+00:28:46.000 --> 00:28:48.000
+Do you have any ideas of this, or
+
+00:28:48.000 --> 00:28:50.000
+those tools are only
+
+00:28:50.000 --> 00:28:52.000
+from your perspective, only for you
+
+00:28:52.000 --> 00:28:54.000
+and your agent created?
+
+00:28:54.000 --> 00:28:56.000
+Yeah, so your question is about
+
+00:28:56.000 --> 00:28:58.000
+how do I share my tool
+
+00:28:58.000 --> 00:29:00.000
+with others?
+
+00:29:00.000 --> 00:29:02.000
+My teammates,
+
+00:29:02.000 --> 00:29:04.000
+so a very
+
+00:29:04.000 --> 00:29:06.000
+valid solution is to put it
+
+00:29:06.000 --> 00:29:08.000
+in a GitHub repo.
+
+00:29:08.000 --> 00:29:10.000
+And if you think
+
+00:29:10.000 --> 00:29:12.000
+it is useful for even
+
+00:29:12.000 --> 00:29:14.000
+more people, then
+
+00:29:14.000 --> 00:29:16.000
+you can put it on PyPI.
+
+00:29:24.000 --> 00:29:26.000
+Thank you for the presentation.
+
+00:29:26.000 --> 00:29:28.000
+Very interesting concept,
+
+00:29:28.000 --> 00:29:30.000
+topic like extending our agents and
+
+00:29:30.000 --> 00:29:32.000
+making them better.
+
+00:29:32.000 --> 00:29:34.000
+You didn't touch on skills, and I was wondering
+
+00:29:34.000 --> 00:29:36.000
+do you
+
+00:29:36.000 --> 00:29:38.000
+see how this interacts, and
+
+00:29:38.000 --> 00:29:40.000
+how would you alter
+
+00:29:40.000 --> 00:29:42.000
+this if you wanted to work with skills?
+
+00:29:48.000 --> 00:29:50.000
+What I usually do is
+
+00:29:50.000 --> 00:29:52.000
+I put this either in a
+
+00:29:52.000 --> 00:29:54.000
+global Claw.md file
+
+00:29:54.000 --> 00:29:56.000
+so that every new project
+
+00:29:56.000 --> 00:29:58.000
+knows about the tool.
+
+00:29:58.000 --> 00:30:00.000
+There's also the option to building
+
+00:30:00.000 --> 00:30:02.000
+custom slash commands.
+
+00:30:06.000 --> 00:30:08.000
+Yeah.
+
+00:30:08.000 --> 00:30:10.000
+I just use Claw.md.
+
+00:30:10.000 --> 00:30:12.000
+But there are different approaches to
+
+00:30:12.000 --> 00:30:14.000
+this.
+
+00:30:14.000 --> 00:30:16.000
+It's a matter of preference, I would say.
+
+00:30:24.000 --> 00:30:26.000
+Thank you very much for this
+
+00:30:26.000 --> 00:30:28.000
+talk. Within the presentation
+
+00:30:28.000 --> 00:30:30.000
+I think twice you said that
+
+00:30:30.000 --> 00:30:32.000
+we are reading the code
+
+00:30:32.000 --> 00:30:34.000
+for now, and we are
+
+00:30:34.000 --> 00:30:36.000
+the user for now. So what is your
+
+00:30:36.000 --> 00:30:38.000
+expectation from the near future?
+
+00:30:38.000 --> 00:30:40.000
+What do you expect it to happen
+
+00:30:40.000 --> 00:30:42.000
+within the couple months
+
+00:30:42.000 --> 00:30:44.000
+that you hinted but didn't
+
+00:30:44.000 --> 00:30:46.000
+elaborate?
+
+00:30:46.000 --> 00:30:48.000
+What are my expectations
+
+00:30:48.000 --> 00:30:50.000
+for the coming months?
+
+00:30:48.741 --> 00:30:53.221
+within a couple months that you hinted but didn't elaborate.
+
+00:30:53.221 --> 00:30:54.221
+Yeah.
+
+00:30:54.221 --> 00:30:55.221
+Yeah.
+
+00:30:55.221 --> 00:30:57.701
+So what are my expectations for the coming months?
+
+00:30:57.701 --> 00:30:59.781
+I honestly have no idea.
+
+00:30:59.781 --> 00:31:06.821
+When I first proposed this talk, I had very different ideas of what I wanted to talk about.
+
+00:31:06.821 --> 00:31:08.661
+Things are changing so fast.
+
+00:31:08.661 --> 00:31:17.700
+Now, I still believe that having a reproducible artifact is what really matters, right?
+
+00:31:17.700 --> 00:31:22.340
+So that you can be held accountable, that you can inspect, okay, what has actually been
+
+00:31:22.340 --> 00:31:24.821
+going on.
+
+00:31:24.821 --> 00:31:34.141
+But on the other hand, I've been building a tool myself in Go for the past few weeks.
+
+00:31:34.141 --> 00:31:38.621
+It's on PyPI, but people don't even need to know it's in Go.
+
+00:31:38.621 --> 00:31:43.500
+And I haven't read a single line myself.
+
+00:31:43.500 --> 00:31:49.660
+Things are changing very fast, and I just don't dare to make any predictions of what
+
+00:31:49.660 --> 00:31:51.660
+is going to happen.
+
+00:31:51.660 --> 00:31:52.660
+Yeah.
+
+00:31:52.660 --> 00:32:02.781
+Thanks for the very nice talk.
+
+00:32:02.781 --> 00:32:09.181
+You just said, like, I don't look at the code anymore, and when building a tool, you say,
+
+00:32:09.181 --> 00:32:14.380
+yeah, you can make the tool for the agent and the tool for the human.
+
+00:32:14.380 --> 00:32:19.340
+No colors, not too much verbosity and boilerplate for your agent.
+
+00:32:19.340 --> 00:32:27.821
+But what I often encounter is when I make these kinds of tools, or the agent pipes it
+
+00:32:27.821 --> 00:32:33.821
+to a tool that just prints out the last 10 lines, which is not a problem, which is good
+
+00:32:33.821 --> 00:32:37.781
+to manage a bit the amount of tokens consumed.
+
+00:32:37.781 --> 00:32:42.620
+But when something goes wrong, yeah, it just printed out the last 10 lines.
+
+00:32:42.620 --> 00:32:51.061
+And lately, very often, I'm stopping the agent, rerunning the commands to actually see the
+
+00:32:51.061 --> 00:32:53.380
+full output, to see what's happening.
+
+00:32:53.380 --> 00:32:58.701
+Or when it runs tests, and it's a long test suite, and it prints out the last 20 lines,
+
+00:32:58.701 --> 00:33:03.621
+I'm getting anxious, because it's two minutes that I don't see what's happening, and I don't
+
+00:33:03.621 --> 00:33:04.621
+trust it.
+
+00:33:04.621 --> 00:33:05.621
+Yeah.
+
+00:33:05.940 --> 00:33:11.420
+So do you have the same thing, and do you have a possible solution to?
+
+00:33:11.420 --> 00:33:12.420
+Yeah.
+
+00:33:12.420 --> 00:33:13.420
+Yeah.
+
+00:33:13.420 --> 00:33:19.420
+So you're running into the issue that an agent likes to do too much, right?
+
+00:33:19.420 --> 00:33:21.981
+I think this is a quite common problem.
+
+00:33:21.981 --> 00:33:31.300
+And so you're saying, excuse me, you explicitly add the example of, OK, I have this tool,
+
+00:33:31.300 --> 00:33:42.420
+and then the agent pipes it into tail to just get the last 10 lines, or something.
+
+00:33:42.420 --> 00:33:48.901
+I wonder if you could specify in your Claw.md file that it shouldn't do that, but yeah,
+
+00:33:48.901 --> 00:33:59.940
+it's always this cat and mouse game of trying to tame the agent of not doing too much.
+
+00:33:59.940 --> 00:34:02.741
+I don't really have a good solution to this.
+
+00:34:02.741 --> 00:34:03.741
+Yes.
+
+00:34:03.741 --> 00:34:08.220
+Thank you all for coming.
+
+00:34:08.220 --> 00:34:15.860
+One more applause for our speaker, Jeroen.
+
+00:34:15.860 --> 00:34:17.981
+And enjoy the next sessions on the agenda.

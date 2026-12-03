@@ -1,0 +1,2284 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:14.920
+Alright, so we are learning about irid today. We are here with Kyle Husmann. He works at
+
+00:00:14.920 --> 00:00:20.120
+Posit with me, but irid is actually his personal project. Kyle, would you like to introduce
+
+00:00:20.120 --> 00:00:25.160
+yourself? Tell us a little bit about yourself, and then we'll talk a little bit about Shiny.
+
+00:00:25.559 --> 00:00:36.520
+Sure. Thanks for having me. So, as Libby said, my name is Kyle Husmann. I'm a software engineer
+
+00:00:36.520 --> 00:00:43.799
+here at Posit. I'm on the Workbench team, so I'm working on enterprise-facing stuff with
+
+00:00:44.279 --> 00:00:55.240
+like Workbench Pro, RStudio Pro, those kinds of things. Before that, I built a lot of Shiny apps,
+
+00:00:56.520 --> 00:01:06.440
+and I kept sort of, the more complex they got, the more I sort of started recognizing patterns
+
+00:01:06.440 --> 00:01:11.639
+over some of the limitations or some of the features that I wanted to see from Shiny,
+
+00:01:11.639 --> 00:01:17.639
+especially compared to other modern web frameworks like React or SolidJS. And so,
+
+00:01:17.639 --> 00:01:24.440
+with all of those ideas, I've developed irid, and I'm really excited to share what I've been
+
+00:01:24.440 --> 00:01:31.959
+working on with you all today. Amazing. Okay, so we put a poll out both on Zoom, if you cannot get
+
+00:01:31.959 --> 00:01:40.360
+to Discord, and on Discord, if you are there, that is asking you what your familiarity with Shiny for
+
+00:01:40.360 --> 00:01:46.199
+R is. This is something I've been really curious about. We have more episodes coming up about
+
+00:01:46.199 --> 00:01:53.480
+Shiny in the future, some of them more beginner-level fundamental, some of them more intermediate and
+
+00:01:53.480 --> 00:02:00.199
+advanced, like testing in Shiny, which to me is like a whole other level that I am not very good
+
+00:02:00.199 --> 00:02:06.279
+at myself. So, I'm really excited to see where everybody is at. So, what we are seeing so far,
+
+00:02:06.279 --> 00:02:11.960
+and Kyle, can you see that poll? I'm not sure if you can see it. You can, okay. Kyle is my
+
+00:02:11.960 --> 00:02:16.839
+co-host today, so I'm hoping he can see everything behind the scenes. We have about 2% of folks
+
+00:02:16.839 --> 00:02:20.440
+saying, I don't know what Shiny is. That's okay, you're going to find out. I'm so excited for you.
+
+00:02:20.440 --> 00:02:27.479
+I wish I could learn about Shiny for the first time again. About 35% on Zoom saying, I know what
+
+00:02:27.479 --> 00:02:33.559
+it is, but I've never used it. Again, so excited for you to learn more about it, and would love
+
+00:02:33.559 --> 00:02:38.199
+you to join us with Daniel Chen coming up in a future episode to learn about Shiny fundamentals.
+
+00:02:38.199 --> 00:02:44.839
+That's going to be fantastic. About 50% said, I have built Shiny apps, but I've never used Shiny
+
+00:02:44.839 --> 00:02:51.240
+modules. Shiny modules are kind of a modular way, as the name implies, to build Shiny apps,
+
+00:02:51.240 --> 00:02:57.559
+but they're just slightly an advanced topic, I think. And then we have about 13% of folks in
+
+00:02:57.559 --> 00:03:03.080
+Zoom saying, yep, I've built Shiny apps that do use modules, and I fall in that category as well.
+
+00:03:03.080 --> 00:03:12.839
+And then if we go over to our Discord over here, we see slightly similar results, but we have a few
+
+00:03:12.839 --> 00:03:17.800
+more people who know what it is, but have never used it. So about 43% know what it is, but have
+
+00:03:17.800 --> 00:03:26.600
+never used it. And about 21% saying, I have used Shiny modules. Okay, so here is what I am going
+
+00:03:26.600 --> 00:03:34.440
+to do. I am going to, just for anyone who is uninitiated, we're going to look at a Shiny app
+
+00:03:34.440 --> 00:03:40.600
+real quick, which means I'm going to move some stuff off of my screen. And I'm going to share
+
+00:03:40.600 --> 00:03:47.800
+my screen really quickly. And everyone can tell me if they recognize this dataset. This is the
+
+00:03:47.800 --> 00:03:55.880
+Iris dataset, our old standby. And thankfully, no live coding for me just yet, nor appreciate the
+
+00:03:55.880 --> 00:04:01.800
+candle. If you're new here, we like candles for live coding. And we flag questions with golf flags.
+
+00:04:01.800 --> 00:04:06.759
+So hey, if somebody asks a question, we don't have Isabella here today. Flag it for a golf flag with
+
+00:04:06.759 --> 00:04:13.240
+me if I miss it, okay? So we are going to be talking about interactivity and reactivity.
+
+00:04:13.240 --> 00:04:18.040
+This is a Shiny app. I'll make it bigger for you. This is the code that makes the Shiny app,
+
+00:04:18.040 --> 00:04:23.799
+and this is the Shiny app itself as it presents to the end user. Over here, we have a server.r
+
+00:04:23.799 --> 00:04:31.160
+and a ui.r. Ui meaning user interface. This is the front end. And server being the back end,
+
+00:04:31.160 --> 00:04:37.160
+just like you would have like server-side JavaScript. Okay. So our server-side stuff
+
+00:04:37.160 --> 00:04:44.040
+helps us calculate and do all the stuff under the hood, and the UI stuff helps determine what our
+
+00:04:44.040 --> 00:04:49.320
+end user is going to see. When we are talking about interactivity, we're saying, hey, the user
+
+00:04:49.320 --> 00:04:56.200
+can click stuff, and they can make changes in our app, right? Let's change our number of clusters.
+
+00:04:57.079 --> 00:05:04.119
+And then when we're talking about reactivity, what we are talking about is the rerunning,
+
+00:05:04.119 --> 00:05:10.119
+basically, of our server code when something changes. We want our app to listen for the
+
+00:05:10.119 --> 00:05:15.799
+changes that we are making. So this app is completely reactive. When I change this,
+
+00:05:16.519 --> 00:05:23.320
+this also changes. When I change this, this also changes. Shiny apps can get very, very complex
+
+00:05:23.320 --> 00:05:28.519
+very quickly, though, when you are adding a whole bunch of reactivity, and you're adding
+
+00:05:28.519 --> 00:05:32.839
+listening in different ways. For example, I could tell my Shiny app, hey, I want to change all these
+
+00:05:32.839 --> 00:05:38.519
+things, and then I want to press a button down here that says calculate. And I want you to hold
+
+00:05:38.519 --> 00:05:43.000
+all of your reactivity until I press that button to calculate, and then I want you to make all your
+
+00:05:43.000 --> 00:05:51.640
+changes. Today, we are going to learn about Erid. We are going to listen to Kyle briefly talk about
+
+00:05:52.200 --> 00:05:56.839
+the benefits of Erid. And then if we need more examples, we're going to have Kyle show us lots
+
+00:05:56.839 --> 00:06:01.320
+and lots of code today. So everybody be very nice to us with our possibilities of live coding.
+
+00:06:01.320 --> 00:06:05.559
+All right, Kyle, I would love it if you could take it away.
+
+00:06:05.799 --> 00:06:11.399
+And tell us a little bit about like, why? Why did you make Erid? And what does it look like?
+
+00:06:12.519 --> 00:06:17.640
+Can everyone see my screen here? I can see it. Can everybody see the size? Okay.
+
+00:06:18.519 --> 00:06:22.359
+Sound off in Discord if you cannot see the size. I can make it bigger as well.
+
+00:06:22.359 --> 00:06:26.359
+Dave, Rodriguez, Trey, Julie, everybody says that they can see.
+
+00:06:27.160 --> 00:06:32.359
+Okay, cool. So what I'm going to do is I'm going to do a lot of live coding here.
+
+00:06:32.760 --> 00:06:39.320
+So I need a lot of candles. I'll support your size, it could be like a skosh bigger,
+
+00:06:39.320 --> 00:06:45.720
+maybe like a command plus bigger. Yay. Okay, thanks.
+
+00:06:45.720 --> 00:06:51.239
+Okay. Yes, I want everyone to be able to see here. So what I'm going to do is I'm going to first start
+
+00:06:51.239 --> 00:06:59.160
+with a put together a really simple shiny app. So I'll import this.
+
+00:06:59.160 --> 00:07:09.399
+So I'll import shiny. And then every shiny app has a UI and it has a server.
+
+00:07:12.200 --> 00:07:22.200
+My server has an input and output and that session thing here and then I launch the shiny app.
+
+00:07:22.200 --> 00:07:30.519
+This is kind of move this down a bit. Watch the shiny app with shiny app. And then with my UI
+
+00:07:30.519 --> 00:07:36.359
+and my server here. Okay, so if I run this, it's not going to be very interesting.
+
+00:07:37.880 --> 00:07:44.040
+I've run all these pieces. And Oh, actually, I don't even have any UI in here. So let's see if
+
+00:07:44.040 --> 00:07:52.440
+I can just Hello World. See if it lets me do that. restart my shiny app.
+
+00:07:54.359 --> 00:08:00.760
+Okay, so here's my shiny app running. I don't have right now I just have a static UI that says
+
+00:08:00.760 --> 00:08:09.559
+Hello World. I have a server that's doing nothing. And then I have my shiny app launch it. Let's make
+
+00:08:09.559 --> 00:08:24.200
+this a little bit more complicated. I will add a let's let's add sorry my let's add vs lib.
+
+00:08:25.720 --> 00:08:34.119
+vs lib if you haven't used it is a library for using bootstrap in shiny. So bootstrap is a
+
+00:08:34.679 --> 00:08:42.840
+formatting library that allows you to use things like page fluid. This will just give me better
+
+00:08:42.840 --> 00:08:52.039
+page elements. And I'm still working just in the UI here. In my UI, I can also add say,
+
+00:08:53.000 --> 00:09:05.000
+HTML tags. So if I add a tags, h1, this is big, this will get me a big HTML tag. And I promise
+
+00:09:05.000 --> 00:09:11.080
+I'm getting to Eric, I just want to set up a nice base shiny app here so that we can have a
+
+00:09:11.080 --> 00:09:20.599
+comparison. So if I run this all again, this is big. Let's add a text box as well. So in shiny,
+
+00:09:20.599 --> 00:09:31.799
+that's a text input. And I I'd use a input ID. Hello, oops, every time someone joins it,
+
+00:09:31.799 --> 00:09:45.559
+I lose focus on my mouse here. So input my input and placeholder or label input.
+
+00:09:46.520 --> 00:09:48.520
+And let's run this again.
+
+00:09:54.200 --> 00:10:02.840
+Okay, and now I've got a text box over here, by which I can type text. Hello, world. And it's not
+
+00:10:02.840 --> 00:10:09.239
+doing anything because this is all going into the UI function. Now, let's say I want to add
+
+00:10:09.799 --> 00:10:16.039
+some reactivity here, I want to take whatever's in my text input, and then I want to display it
+
+00:10:16.039 --> 00:10:21.960
+under my text input here. So I will add that as well. I'll add a text output.
+
+00:10:23.880 --> 00:10:34.840
+And let's see output ID, I believe that's what it is. Yes, output ID, my output.
+
+00:10:39.239 --> 00:10:48.280
+And then so now I've got the output placeholder in my UI. And then I'm going to add the wiring
+
+00:10:48.280 --> 00:10:55.799
+in my server function to make the text output get rendered with the contents of my text input.
+
+00:10:56.520 --> 00:10:59.559
+So I'll say output my output.
+
+00:11:03.320 --> 00:11:13.000
+I'm going to render text. And the text that I want to render is input my input.
+
+00:11:14.840 --> 00:11:19.640
+Okay, let's all light a candle and hope this works.
+
+00:11:20.200 --> 00:11:27.000
+Okay, hello. Oh, what do I got here? Sorry, my
+
+00:11:32.200 --> 00:11:35.000
+output my output.
+
+00:11:37.400 --> 00:11:43.640
+This is where we all I didn't run the whole typo, or spot everything in discord like, ah,
+
+00:11:44.200 --> 00:11:50.280
+ah, press the button. Danny says a T is missing.
+
+00:11:52.679 --> 00:11:58.280
+A T is missing. My where's the team? Ah, here it is my output. Well,
+
+00:11:58.280 --> 00:12:01.719
+actually, this is a really good illustration of why you're gonna like it.
+
+00:12:03.960 --> 00:12:12.760
+So that mistake I made there was that my text ID, my output ID here was missing a text here,
+
+00:12:12.840 --> 00:12:17.960
+or a T here. And so then when I render that, let's just first verify it works. There we go.
+
+00:12:17.960 --> 00:12:24.359
+And it shows up on the bottom here. So a couple things you'll notice in shiny. So I've got this
+
+00:12:24.359 --> 00:12:30.520
+split between the UI that I'm building, and then the behavior that I'm wiring up, right.
+
+00:12:32.119 --> 00:12:42.119
+And then whenever in order to connect the dots on that split, I have to write these IDs. And
+
+00:12:42.119 --> 00:12:49.159
+there's no, there's no notification. If I like to have a typo, like I just did, serendipitously,
+
+00:12:49.880 --> 00:12:56.599
+there's no notification that any of that happened. It's just it just drops that in the app over here.
+
+00:12:57.320 --> 00:13:02.280
+So what I'm going to do is I'm going to switch over to a new window. And we'll do the same thing
+
+00:13:03.000 --> 00:13:10.039
+with the Erid library that I've put together. And we'll see how it's different. So in Erid
+
+00:13:10.840 --> 00:13:21.239
+library, let's, in Erid, we don't have a UI function and a server function,
+
+00:13:21.799 --> 00:13:25.239
+we just have a single function that describes the whole app.
+
+00:13:29.400 --> 00:13:37.719
+And then I have a similar to shiny app, I'm just going to say Erid app, and then pass in that
+
+00:13:38.520 --> 00:13:45.640
+function. Inside this function, I'm going to describe what my app looks like. So this is,
+
+00:13:46.520 --> 00:13:51.400
+so let's start out just by in the same way that we started with our UI function here,
+
+00:13:52.039 --> 00:13:59.799
+I put together a page that had some text. Let's do the same thing here. Let's also import
+
+00:14:00.919 --> 00:14:06.200
+Yes, lib. The BS lib works with Erid as well. And Erid is built on shiny,
+
+00:14:06.200 --> 00:14:11.159
+which Erid is built on shiny. Oh, sorry, go ahead. That stuff will work. No, I was gonna point out,
+
+00:14:11.159 --> 00:14:15.320
+we were gonna look at an Erid app in just a second that is fully functioning and fleshed
+
+00:14:15.320 --> 00:14:19.400
+out. So everybody can get an example of that probably should have done that earlier. But
+
+00:14:19.400 --> 00:14:24.359
+Erid is not only built on shiny, but it also plays nicely with shiny. So if you have a shiny
+
+00:14:24.359 --> 00:14:28.760
+app that's already built, you could use Erid components and plug and play them. So keep that
+
+00:14:28.760 --> 00:14:36.679
+in mind while we're watching Kyle. So here in my app function, if I just return a hello,
+
+00:14:36.679 --> 00:14:44.599
+like we did in the UI function here, we will get the simple shiny app that just has hello.
+
+00:14:45.960 --> 00:14:53.159
+Now let's add the page fluid. Page fluid.
+
+00:14:53.159 --> 00:15:03.479
+Let's add similar HTML tags. Oops.
+
+00:15:09.239 --> 00:15:10.520
+And let's run this again.
+
+00:15:17.479 --> 00:15:19.719
+Oh, syntax error. Forgot my comma.
+
+00:15:20.679 --> 00:15:31.320
+Okay. Now let's add a text box. So my text, so this is where Erid departs from shiny. Instead
+
+00:15:31.320 --> 00:15:38.760
+of using text inputs and these types of controls that are from shiny, what I'm gonna do instead
+
+00:15:38.760 --> 00:15:49.000
+is just use a regular text input tag here. So this is just regular HTML. I'm gonna say
+
+00:15:49.880 --> 00:16:02.119
+type equals text, and I'll put a placeholder here. Enter text here. Oops.
+
+00:16:07.479 --> 00:16:10.039
+So I'll go ahead and run this.
+
+00:16:13.479 --> 00:16:17.960
+While you are running this, are you open to a question? Uh-oh. Can't execute code due to syntax
+
+00:16:17.960 --> 00:16:24.599
+error. While we figure out the syntax error, Daniel had asked, is this like implementing
+
+00:16:24.599 --> 00:16:33.479
+shiny for Python's express mode, but in R? Not quite. This is something closer to,
+
+00:16:34.440 --> 00:16:40.919
+if you've ever used ReactJS or SolidJS, these web frameworks, this allows you to write
+
+00:16:41.880 --> 00:16:48.840
+component functions that handle the UI and server reactivity for you.
+
+00:16:50.520 --> 00:16:57.880
+So I'll show that in just one second here. So right now I've just put this
+
+00:16:59.320 --> 00:17:02.679
+text input on here, where now I also have a text box.
+
+00:17:05.000 --> 00:17:10.439
+Right now my text box is not doing anything, because I haven't hooked up to any reactivity
+
+00:17:10.520 --> 00:17:18.119
+yet. So let's look at how we hook up reactivity. So in shiny, remember, we had our UI and server
+
+00:17:18.119 --> 00:17:26.839
+function. In my server function here, I have my text input and my text output, and then I'm
+
+00:17:26.839 --> 00:17:33.239
+creating this render text that pushes my input to my output. What I'm gonna do in Irid instead is
+
+00:17:33.880 --> 00:17:46.040
+create a single reactive value. So here's my text value. And I'm going to create a reactive value,
+
+00:17:46.040 --> 00:17:57.719
+just like we create reactive values in shiny. And I'm going to bind it to the value of my input.
+
+00:17:57.880 --> 00:18:07.000
+And then what I'm going to do, instead of creating text outputs, in my app function here in Irid,
+
+00:18:07.000 --> 00:18:14.680
+we can just directly use this reactive value that we created. We can directly use it in our UI
+
+00:18:14.680 --> 00:18:27.640
+markup that we have here. So I'm going to put it here as text value. And then I'm going to
+
+00:18:28.119 --> 00:18:39.079
+go ahead and run this. Oops. Got an error here. Oh, oops. This should not be here. Let's try this
+
+00:18:39.079 --> 00:18:49.160
+again. So notice here I'm putting, instead of putting a text output here and then routing my
+
+00:18:50.920 --> 00:18:56.920
+input value into my text output value, I'm just directly putting this reactive value here,
+
+00:18:56.920 --> 00:19:06.599
+and that's giving me this setup. Hello, world. What am I missing here?
+
+00:19:08.760 --> 00:19:13.079
+Value is text value. Did I run the whole thing?
+
+00:19:13.079 --> 00:19:24.199
+Hmm. Text value.
+
+00:19:26.520 --> 00:19:28.520
+It looks like it's working to me. What's missing?
+
+00:19:30.599 --> 00:19:37.400
+Oh, there. I just didn't see. My Zoom window was covering up the text on the other side.
+
+00:19:37.400 --> 00:19:42.599
+So as you can see, when I put outputs here, this is automatically updating.
+
+00:19:44.599 --> 00:19:53.479
+So now you may be looking at this and you're like, okay, what's the point, right? Why do we
+
+00:19:53.479 --> 00:20:01.959
+take this whole other approach from Shiny in order to hook up our reactivity? The reason for this,
+
+00:20:01.959 --> 00:20:09.239
+the power behind IRID is that when we combine our UI and server functions,
+
+00:20:09.880 --> 00:20:21.880
+this gives us the ability to make any HTML tag reactive, or you can bind any reactive value
+
+00:20:21.880 --> 00:20:30.599
+inside any input inside any HTML tag. So let me just give you an example. Let's say in my input
+
+00:20:30.599 --> 00:20:40.040
+here, I want to add a style tag. This is just regular HTML. And let's assemble a style tag
+
+00:20:40.040 --> 00:20:54.359
+that gives me a color. And let's use the text value. And let's put that in a function. Okay.
+
+00:20:54.359 --> 00:21:00.520
+Let's see what this does. So what I'm going to do is I have a style tag that's being created
+
+00:21:00.520 --> 00:21:05.800
+based on the value that's going into my text box. I run this whole thing.
+
+00:21:05.800 --> 00:21:10.040
+I was going to say, does that mean we could just type red and it'll be red?
+
+00:21:10.040 --> 00:21:17.000
+Yep. So type yellow, it'll be yellow. The other thing we can do is because these reactive values
+
+00:21:20.040 --> 00:21:27.479
+are driving the inputs, if I wanted to add another input here that gets the same value,
+
+00:21:28.439 --> 00:21:39.479
+if I do type equals text, value is text value. So what I've done, I've just added another UI
+
+00:21:39.479 --> 00:21:46.280
+element where I've assigned the value of that UI element to be that same reactive value that I've
+
+00:21:46.280 --> 00:21:53.079
+put in there. Let's go ahead and run this. Oops. We have a question because someone wants to break
+
+00:21:53.079 --> 00:21:56.760
+it. What if you type something that isn't a color? Does it break or does it just ignore it?
+
+00:21:57.479 --> 00:22:04.520
+It just ignores it. So here's red. So you can see this text box is changing colors.
+
+00:22:05.560 --> 00:22:13.880
+This text box is not changing colors. So first of all, if I wanted to do this similar thing where
+
+00:22:13.880 --> 00:22:21.400
+I'm making this text box change color and shiny, that starts getting difficult. I'm not sure
+
+00:22:21.400 --> 00:22:26.359
+actually off the top of my head, maybe this is a good puzzle for the crowd. I'm not sure off the
+
+00:22:26.359 --> 00:22:31.959
+top of my head how we would make a text box in shiny change color. I think you would have to
+
+00:22:31.959 --> 00:22:39.400
+make a custom text box or potentially start using shiny JS and start sending JavaScript events in
+
+00:22:39.400 --> 00:22:46.520
+order to do that. But I might be wrong there. I feel like I always go straight to CSS as the
+
+00:22:46.520 --> 00:22:54.199
+answer of changing the color of almost anything except for text. Yeah. So you could change the
+
+00:22:54.199 --> 00:23:03.079
+color with, you could have a CSS class and then you could use shiny JS to, you could use an observe
+
+00:23:03.079 --> 00:23:11.880
+and then you could have shiny JS add that CSS class or yeah, you could use shiny JS to push
+
+00:23:11.880 --> 00:23:18.839
+that style basically to your text box whenever you were trying to do that. But that's a little bit of
+
+00:23:19.079 --> 00:23:26.280
+a roundabout way of doing it. It just allows you to create, to compose your style tag in such a way
+
+00:23:26.280 --> 00:23:33.400
+that that just automatically updates. Similar with having these two text inputs get the same value.
+
+00:23:34.520 --> 00:23:42.439
+This is in shiny, what we would have to do, we'd have a text input here with, well, I can just do
+
+00:23:42.439 --> 00:23:51.000
+that right here. If I say my input two, then what I would need to do is I'd need to have an observe
+
+00:23:52.599 --> 00:23:59.400
+here that will every time or that will update text input.
+
+00:23:59.400 --> 00:24:17.719
+Every time my input ID, I'd have to update my input one or my input with the value of
+
+00:24:19.079 --> 00:24:25.880
+input my input two. And then I would also, I'd need a similar observe for my other input in
+
+00:24:25.880 --> 00:24:30.839
+order to get those to talk to each other. It's not bad when you have just two inputs,
+
+00:24:30.839 --> 00:24:38.040
+but if you're putting together a big app that has like, you know, lots of tabs or that where
+
+00:24:38.040 --> 00:24:47.400
+you want to have multiple places for a user to input the same values, these update text inputs
+
+00:24:47.400 --> 00:24:54.359
+start getting pretty, pretty hairy because each of the, well, there's update text inputs,
+
+00:24:54.359 --> 00:24:59.000
+there's update slider inputs and stuff like that. It starts getting pretty hairy where all of these
+
+00:25:00.520 --> 00:25:07.319
+controls, because you can't drive them all from the same reactive value, all of these controls
+
+00:25:07.319 --> 00:25:14.040
+have to sort of chase each other. And you start getting these update circles where this, when you
+
+00:25:14.040 --> 00:25:17.719
+change this, it changes this other thing, which changes this other thing, which changes the first
+
+00:25:17.719 --> 00:25:22.280
+thing. And then you have to, it creates these cycles of updating where your app will sort of
+
+00:25:22.280 --> 00:25:28.280
+just be, get possessed and start working on its own. And you have to, and these can be really
+
+00:25:28.280 --> 00:25:34.680
+difficult to debug. They can be. Actually, we want to debug something for our brains really quickly
+
+00:25:34.680 --> 00:25:42.599
+because David asked, hey, I always forget what that backslash and then parentheses do. And so
+
+00:25:42.599 --> 00:25:49.560
+on line 18, where we have the backslash, backslash, parentheses, he says, is it an anonymous function
+
+00:25:49.560 --> 00:25:55.959
+or a reference to the reactive value? Yes. So this is, this is an anonymous function. And so
+
+00:25:56.520 --> 00:26:03.479
+what, what this is doing is this is creating an anonymous function that will paste together
+
+00:26:03.479 --> 00:26:10.680
+the color and then the text value that's in our reactive value. And it dereferences the,
+
+00:26:11.319 --> 00:26:17.160
+the value here. So this, this actually gets the value of the reactive, but then it's all
+
+00:26:17.160 --> 00:26:24.040
+wrapped in this anonymous function. If we, if we took out this anonymous function, then this style
+
+00:26:25.319 --> 00:26:33.400
+would no longer be reactive anymore. So in Irid, the way you express a reactive value is by way of
+
+00:26:33.400 --> 00:26:43.560
+these, by way of giving a function that then Irid can call that function at any time this text value
+
+00:26:43.560 --> 00:26:49.800
+changes to get a new style that updates, if that makes sense. Yes, it does. And the parentheses
+
+00:26:49.800 --> 00:26:57.000
+after text value on line 18 for everybody as well is that is the reactive part of that,
+
+00:26:57.000 --> 00:27:02.839
+that reactive variable, the way that, that Kyle's calling it. Okay. Anonymous functions break my
+
+00:27:02.839 --> 00:27:09.400
+brain. So Dave, thank you for asking for clarification. All right. So we have two
+
+00:27:09.400 --> 00:27:14.760
+different examples of trying to accomplish the same thing, right? Like one in Shiny and one in
+
+00:27:14.760 --> 00:27:21.959
+Irid. Do they work? Do, do, does do both of them work? I can't remember if we ran the Shiny app
+
+00:27:21.959 --> 00:27:27.079
+one. Oh yeah, we haven't, we haven't read the, we haven't ran the Shiny app. We can do that if we
+
+00:27:27.079 --> 00:27:37.880
+want. Let me, well, I'll just run it with the existing observe. So that is on there. So we,
+
+00:27:37.880 --> 00:27:45.400
+we don't have a way of changing the color like we have, but it looks, if I typed this correctly,
+
+00:27:45.400 --> 00:27:51.719
+then it looks like my input should be updated with the value of my input two. And it is.
+
+00:27:53.479 --> 00:27:58.040
+I didn't set up the other way around. And so it's not updating the other way around.
+
+00:27:59.000 --> 00:28:07.880
+But I want to show, so this is sort of the basic setting the scene. The, the Irid app include,
+
+00:28:07.880 --> 00:28:14.520
+or the, the Irid package has a bunch of examples that we can start looking at with our remaining
+
+00:28:14.520 --> 00:28:24.839
+time with sort of what, to, to see what's possible here. So let's look at Irid example.
+
+00:28:25.800 --> 00:28:31.479
+If you run Irid example, just without any arguments, here's a big list of examples that
+
+00:28:32.680 --> 00:28:39.880
+are found in Irid. Let's do a really simple one. So let's start with.
+
+00:28:39.880 --> 00:28:42.040
+Just put one in the chat, by the way.
+
+00:28:42.449 --> 00:28:45.209
+I just put one in the chat, by the way.
+
+00:28:45.209 --> 00:28:47.969
+I prompted you with the to-do list example.
+
+00:28:47.969 --> 00:28:49.049
+That's my favorite.
+
+00:28:49.049 --> 00:28:50.089
+Oh, OK.
+
+00:28:50.089 --> 00:28:51.689
+Let's look at a to-do list.
+
+00:28:51.689 --> 00:28:55.449
+So maybe not the least complex one, but my favorite.
+
+00:28:55.449 --> 00:29:00.209
+Because, and I will, yes, let's let Kyle bring it up here.
+
+00:29:00.209 --> 00:29:02.049
+This one's my favorite, because if you've ever
+
+00:29:02.049 --> 00:29:04.649
+had to build a Shiny app where you needed
+
+00:29:04.649 --> 00:29:09.529
+to add and subtract visual components that did something,
+
+00:29:09.529 --> 00:29:10.969
+like in this, this is a to-do app,
+
+00:29:10.969 --> 00:29:12.129
+so we all know what that does, right?
+
+00:29:12.129 --> 00:29:14.328
+We can check something off, we can add something
+
+00:29:14.328 --> 00:29:17.609
+that is a to-do, and we can remove it.
+
+00:29:17.609 --> 00:29:20.728
+In my example, I've worked on apps where you are like,
+
+00:29:20.728 --> 00:29:23.088
+I need to add another file to submit.
+
+00:29:23.088 --> 00:29:25.689
+Maybe I have, my users have one file,
+
+00:29:25.689 --> 00:29:27.009
+or they could have six or seven or eight,
+
+00:29:27.009 --> 00:29:28.489
+and I need, they need to be able to add
+
+00:29:28.489 --> 00:29:31.689
+these extra like file submission boxes,
+
+00:29:31.689 --> 00:29:34.368
+and each one of them has to do a certain thing.
+
+00:29:34.368 --> 00:29:35.849
+That is so hard in Shiny.
+
+00:29:35.849 --> 00:29:37.929
+It's really, really complex.
+
+00:29:37.929 --> 00:29:41.009
+It's worth doing because you need the ability
+
+00:29:41.009 --> 00:29:43.849
+for your app to do it, but the way that Kyle
+
+00:29:43.849 --> 00:29:46.529
+is able to do this so much more fluidly
+
+00:29:46.529 --> 00:29:48.328
+is extremely impressive to me.
+
+00:29:48.328 --> 00:29:52.408
+So I don't know if anybody out there has done this.
+
+00:29:52.408 --> 00:29:56.008
+Please let me know in Discord if you have built apps
+
+00:29:56.008 --> 00:29:57.889
+that need to add and subtract things
+
+00:29:57.889 --> 00:30:00.129
+like this, these visual components.
+
+00:30:00.129 --> 00:30:02.209
+Give us a tour of this app.
+
+00:30:03.249 --> 00:30:08.249
+So here, and with this app, I'll say something,
+
+00:30:08.769 --> 00:30:10.889
+and then I'll add it to my to-do list,
+
+00:30:11.769 --> 00:30:16.088
+and then you can see it populates this card below here.
+
+00:30:16.088 --> 00:30:19.968
+I can check a card and the thing will get crossed off.
+
+00:30:19.968 --> 00:30:21.209
+I can uncheck it.
+
+00:30:21.209 --> 00:30:23.648
+The thing will get uncrossed off.
+
+00:30:23.648 --> 00:30:25.328
+I think this is a good example.
+
+00:30:25.328 --> 00:30:27.809
+I was mentioning how it's really useful
+
+00:30:27.809 --> 00:30:32.688
+to have a single reactive value,
+
+00:30:32.688 --> 00:30:37.048
+like drive multiple views of the same value.
+
+00:30:37.048 --> 00:30:39.169
+So here you can see we have all,
+
+00:30:39.169 --> 00:30:41.648
+we have active, we have done.
+
+00:30:41.648 --> 00:30:45.088
+These are, you know, the hello world here
+
+00:30:45.088 --> 00:30:47.288
+is a checkbox that is unselected.
+
+00:30:47.288 --> 00:30:48.849
+So this is a still active thing.
+
+00:30:48.849 --> 00:30:50.689
+That's why it's showing up on this list.
+
+00:30:50.689 --> 00:30:53.769
+And we want that when we check this checkbox,
+
+00:30:53.769 --> 00:30:55.568
+well, it disappears from the active list,
+
+00:30:55.568 --> 00:30:58.609
+but now you can see it's on the done list.
+
+00:30:58.609 --> 00:31:01.728
+It's also still on the all list.
+
+00:31:01.728 --> 00:31:05.128
+These checkbox, if you can imagine doing this in Shiny,
+
+00:31:05.969 --> 00:31:08.889
+synchronizing all of these pieces
+
+00:31:08.889 --> 00:31:12.128
+ends up getting a little bit difficult.
+
+00:31:12.128 --> 00:31:15.128
+You have to use a bunch of render UIs.
+
+00:31:15.128 --> 00:31:20.128
+You have to potentially use Shiny modules in here
+
+00:31:20.368 --> 00:31:22.449
+in order to handle these different cards
+
+00:31:22.449 --> 00:31:27.449
+and these different interactive controls
+
+00:31:28.648 --> 00:31:32.488
+that are embedded within each card.
+
+00:31:32.488 --> 00:31:37.488
+So I have a little X button that will remove the card.
+
+00:31:37.728 --> 00:31:42.728
+And then let's see, if I select, if I look at all,
+
+00:31:43.088 --> 00:31:46.488
+if I select all of these things, say clear done,
+
+00:31:46.488 --> 00:31:50.809
+then it will show no to-dos yet, add one above.
+
+00:31:50.809 --> 00:31:52.848
+We can look at the code for this here.
+
+00:31:52.848 --> 00:31:55.728
+This is kind of hard to see on my screen.
+
+00:31:55.728 --> 00:31:58.689
+We might be, it might be challenging
+
+00:31:58.689 --> 00:31:59.609
+for us to look at the code
+
+00:31:59.609 --> 00:32:01.529
+and completely understand what it's doing,
+
+00:32:01.529 --> 00:32:05.088
+but I want everybody to just absorb
+
+00:32:05.088 --> 00:32:06.889
+what's possible right now,
+
+00:32:06.889 --> 00:32:08.848
+because there are other people in the chat
+
+00:32:08.848 --> 00:32:11.368
+who are like, oh yes, this is really challenging to do.
+
+00:32:11.368 --> 00:32:13.169
+I have tried to do this.
+
+00:32:13.169 --> 00:32:16.208
+I'm glad Adam's here, Adam Hickard,
+
+00:32:16.208 --> 00:32:19.488
+who is one of our fellow positors as well,
+
+00:32:19.488 --> 00:32:21.928
+because he is a software engineering person,
+
+00:32:21.928 --> 00:32:23.529
+not a data science person like me.
+
+00:32:23.529 --> 00:32:26.208
+So my perspective is, oh, this is really challenging.
+
+00:32:26.208 --> 00:32:30.049
+Adam says, this is challenging in general.
+
+00:32:30.049 --> 00:32:31.368
+We have a question from Jackie,
+
+00:32:31.368 --> 00:32:33.368
+if you're willing to take one right now.
+
+00:32:33.368 --> 00:32:35.889
+Yeah, here, wait, or yeah, go ahead.
+
+00:32:35.889 --> 00:32:37.848
+I'm just trying to work on copying this
+
+00:32:37.848 --> 00:32:39.609
+into this other window.
+
+00:32:39.609 --> 00:32:41.409
+Jackie's gonna be joining us soon
+
+00:32:41.409 --> 00:32:44.008
+on the data science lab as well
+
+00:32:44.008 --> 00:32:45.208
+to talk about testing in R,
+
+00:32:45.208 --> 00:32:47.288
+so I'm really excited about that.
+
+00:32:47.288 --> 00:32:50.449
+But Jackie asks, can we build our own shiny inputs
+
+00:32:50.449 --> 00:32:53.368
+using HTML widgets?
+
+00:32:53.368 --> 00:32:55.128
+So we have a widget question.
+
+00:32:55.128 --> 00:32:58.249
+Yes, so I have a whole system
+
+00:33:00.248 --> 00:33:02.609
+called IRID widgets that gives you,
+
+00:33:02.609 --> 00:33:04.209
+lets you hook into the whole,
+
+00:33:04.209 --> 00:33:07.008
+to the lifecycle of an IRID app.
+
+00:33:07.008 --> 00:33:12.008
+And so that, so you can put together custom,
+
+00:33:13.808 --> 00:33:16.169
+you can put together custom widgets,
+
+00:33:16.169 --> 00:33:17.489
+which then work in IRID.
+
+00:33:17.489 --> 00:33:19.528
+I have an example of this.
+
+00:33:19.528 --> 00:33:23.528
+Let me look at a IRID example.
+
+00:33:23.528 --> 00:33:25.128
+There's a CodeMirror widget.
+
+00:33:26.769 --> 00:33:28.008
+Which one is it called?
+
+00:33:28.929 --> 00:33:29.769
+CodeMirror.
+
+00:33:31.049 --> 00:33:36.049
+Okay, so this one embeds the CodeMirror editor in here.
+
+00:33:41.089 --> 00:33:43.408
+And so you can see,
+
+00:33:43.408 --> 00:33:46.568
+here I am writing JavaScript in the CodeMirror editor.
+
+00:33:46.568 --> 00:33:51.568
+These are all controls that are within the,
+
+00:33:55.449 --> 00:33:57.528
+that are on the IRID page
+
+00:33:57.568 --> 00:34:00.288
+that allow you to then control the CodeMirror editor.
+
+00:34:00.288 --> 00:34:03.728
+You can see it tracks your cursor inside here.
+
+00:34:04.968 --> 00:34:09.848
+This is much beyond the scope of our current conversation,
+
+00:34:09.848 --> 00:34:13.769
+but you can see in the same way that with HTML widgets,
+
+00:34:13.769 --> 00:34:17.649
+you can hook into the lifecycle of a shiny app.
+
+00:34:17.649 --> 00:34:20.568
+This is showing how you can hook into a lifecycle
+
+00:34:20.568 --> 00:34:21.929
+of an IRID app.
+
+00:34:21.929 --> 00:34:25.209
+And then in our actual app here,
+
+00:34:26.209 --> 00:34:29.128
+let's find the actual code editor.
+
+00:34:29.128 --> 00:34:30.369
+Here we go.
+
+00:34:30.369 --> 00:34:32.808
+So when we have the editor open,
+
+00:34:32.808 --> 00:34:34.528
+this launches the CodeMirror editor
+
+00:34:34.528 --> 00:34:37.169
+that we've wrapped with the IRID widget.
+
+00:34:38.169 --> 00:34:41.688
+And then here's the actual reactive controls
+
+00:34:41.688 --> 00:34:43.609
+that we have hooked up to that.
+
+00:34:43.609 --> 00:34:48.609
+Another good example of an IRID widget is the Plotly.
+
+00:34:50.929 --> 00:34:53.489
+The Plotly one, let's look at actual Plotly.
+
+00:34:55.209 --> 00:35:00.209
+Oh, I need to install Plotly.
+
+00:35:03.089 --> 00:35:08.089
+Okay, let's try that again.
+
+00:35:13.848 --> 00:35:16.528
+Okay, so here's a Plotly output.
+
+00:35:16.528 --> 00:35:19.288
+Let me try and, it's tough on this larger screen.
+
+00:35:20.128 --> 00:35:22.369
+So here I have a Plotly plot,
+
+00:35:22.688 --> 00:35:26.609
+and then I'm able to do things like select points.
+
+00:35:26.609 --> 00:35:30.449
+And down here, you can see the selection gets updated.
+
+00:35:30.449 --> 00:35:33.329
+And then I have buttons that can interact
+
+00:35:33.329 --> 00:35:37.769
+with the Plotly plot here.
+
+00:35:37.769 --> 00:35:41.609
+Let's say reset view, hide the eight-cylinder trace.
+
+00:35:41.609 --> 00:35:44.528
+I can select the sports cars.
+
+00:35:44.528 --> 00:35:47.568
+My brain is breaking because it's going so fast.
+
+00:35:47.568 --> 00:35:50.128
+When I build apps and widgets like this,
+
+00:35:50.128 --> 00:35:53.089
+they take a little bit of time to do each thing.
+
+00:35:53.089 --> 00:35:56.649
+And also I can break them if I click around too quickly.
+
+00:35:56.649 --> 00:36:00.369
+Right, yeah, so the difference in architecture
+
+00:36:00.369 --> 00:36:03.968
+between IRID and Shiny is that when you're doing
+
+00:36:03.968 --> 00:36:06.408
+this kind of complex reactivity in Shiny,
+
+00:36:06.408 --> 00:36:10.209
+you often have to, whenever you change something,
+
+00:36:10.209 --> 00:36:14.769
+you have to re-render the entire tag tree that goes in there.
+
+00:36:14.769 --> 00:36:16.128
+Yes, yeah, yeah.
+
+00:36:16.128 --> 00:36:21.128
+Right, whereas with IRID, it emits these surgical updates
+
+00:36:21.128 --> 00:36:25.408
+that only change whatever that specific tag is.
+
+00:36:25.408 --> 00:36:29.528
+So you can have a, in Shiny,
+
+00:36:29.528 --> 00:36:32.248
+when I wanna change like this little thing over here,
+
+00:36:32.248 --> 00:36:34.489
+then it has to re-render the entire,
+
+00:36:35.649 --> 00:36:39.728
+you have to often re-render your entire universe
+
+00:36:39.728 --> 00:36:42.288
+in order to make that small change.
+
+00:36:42.288 --> 00:36:45.929
+Whereas with IRID, it will just surgically flip
+
+00:36:46.688 --> 00:36:49.728
+whatever that is and have that ready for you to go.
+
+00:36:49.728 --> 00:36:51.489
+That is so freaking cool.
+
+00:36:51.489 --> 00:36:53.769
+Dave just said, I always get the error
+
+00:36:53.769 --> 00:36:56.449
+that I try to do something outside of a reactive context
+
+00:36:56.449 --> 00:36:59.369
+and my imprisonment is imminent.
+
+00:36:59.369 --> 00:37:02.248
+And like the straight to jail GIF is in my brain right now
+
+00:37:02.248 --> 00:37:04.049
+because I feel the same way.
+
+00:37:05.248 --> 00:37:06.209
+Definitely, yeah.
+
+00:37:06.209 --> 00:37:10.008
+And so the nice thing about IRID is,
+
+00:37:10.008 --> 00:37:13.169
+I mean, you still can get that error,
+
+00:37:13.169 --> 00:37:15.529
+but usually when you get that error in Shiny,
+
+00:37:16.128 --> 00:37:20.008
+that's a sign that you need to move to a render UI
+
+00:37:20.008 --> 00:37:23.209
+or UI output.
+
+00:37:23.209 --> 00:37:26.608
+With IRID, and so then that's where you start getting
+
+00:37:28.729 --> 00:37:32.808
+these like large, these kind of slow rendering transitions
+
+00:37:32.808 --> 00:37:34.289
+and stuff like that.
+
+00:37:34.289 --> 00:37:38.769
+With IRID, when you hit one of those points where it's,
+
+00:37:38.769 --> 00:37:41.089
+oh, you're trying to access this reactive
+
+00:37:41.089 --> 00:37:42.688
+outside of a reactive context,
+
+00:37:42.688 --> 00:37:43.849
+that usually just means,
+
+00:37:43.849 --> 00:37:47.889
+okay, you need to wrap your,
+
+00:37:47.889 --> 00:37:49.729
+what you're trying to do in a react
+
+00:37:49.729 --> 00:37:53.488
+in the anonymous function, the slash and parentheses.
+
+00:37:53.488 --> 00:37:57.808
+And then that will just start working automatically in IRID.
+
+00:37:59.248 --> 00:38:00.089
+Amazing, okay.
+
+00:38:00.089 --> 00:38:02.688
+I totally interrupted you with looking at the code.
+
+00:38:04.329 --> 00:38:07.008
+Oh yeah, so let's look at the code here.
+
+00:38:07.008 --> 00:38:10.688
+Actually, let's look at one more example.
+
+00:38:10.688 --> 00:38:11.529
+Yeah, all right.
+
+00:38:11.529 --> 00:38:12.368
+Here's the-
+
+00:38:12.368 --> 00:38:13.568
+Let me find it.
+
+00:38:14.248 --> 00:38:15.488
+Here's the temperature app.
+
+00:38:16.449 --> 00:38:21.568
+So this is another example of two controls
+
+00:38:21.568 --> 00:38:24.168
+being driven by the same reactive value.
+
+00:38:25.048 --> 00:38:26.808
+I have a control that's in Celsius.
+
+00:38:26.808 --> 00:38:29.048
+I have a control that in Fahrenheit.
+
+00:38:29.048 --> 00:38:33.608
+In Shiny, like I said, like I mentioned at the beginning,
+
+00:38:33.608 --> 00:38:38.608
+if I was going to do this, I'd have to have the Celsius,
+
+00:38:38.608 --> 00:38:41.729
+or I'd have to have two controls here.
+
+00:38:41.729 --> 00:38:44.529
+And then when one changes, I have to update the other.
+
+00:38:44.529 --> 00:38:47.128
+And then when the other changes, I have to update the first.
+
+00:38:47.128 --> 00:38:49.128
+And so they're sort of chasing each other
+
+00:38:49.128 --> 00:38:50.209
+to try to make updates.
+
+00:38:50.209 --> 00:38:52.649
+In IRID, this is driven by a single,
+
+00:38:52.649 --> 00:38:55.289
+both controls are driven by a single reactive value.
+
+00:38:55.289 --> 00:38:59.769
+So you don't have to do that kind of circular chasing.
+
+00:38:59.769 --> 00:39:03.568
+So let's go back and look at the to-do.
+
+00:39:06.969 --> 00:39:09.889
+And I wasn't able to copy this.
+
+00:39:09.889 --> 00:39:13.008
+I'm having trouble getting into the...
+
+00:39:14.449 --> 00:39:16.649
+I was going to try to copy this into my editor window,
+
+00:39:16.649 --> 00:39:18.608
+but this isn't copying for some reason.
+
+00:39:19.808 --> 00:39:22.008
+So let's look at the app.
+
+00:39:22.008 --> 00:39:26.529
+So the to-do app here, like all IRID apps,
+
+00:39:26.529 --> 00:39:28.368
+it's just a function.
+
+00:39:28.368 --> 00:39:31.608
+I have a ID.
+
+00:39:32.529 --> 00:39:37.529
+This tells me what my current ID number is.
+
+00:39:38.128 --> 00:39:40.289
+And so every time I create a new to-do,
+
+00:39:40.289 --> 00:39:43.128
+I increment this ID by one.
+
+00:39:43.128 --> 00:39:47.168
+And then I have my list of to-dos here.
+
+00:39:47.168 --> 00:39:49.248
+These are just the to-dos that show up
+
+00:39:49.248 --> 00:39:51.688
+when you open the app.
+
+00:39:51.688 --> 00:39:55.568
+And again, this is a reactive value of a list of items.
+
+00:39:56.969 --> 00:40:01.969
+Then this is the reactive value
+
+00:40:02.488 --> 00:40:06.089
+that holds the text input of what I'm currently typing
+
+00:40:06.089 --> 00:40:07.488
+as my new to-do.
+
+00:40:07.488 --> 00:40:11.089
+And then this filter right here is a reactive value
+
+00:40:11.089 --> 00:40:15.488
+that just says whether I've currently selected
+
+00:40:15.488 --> 00:40:17.688
+all active or done up here.
+
+00:40:20.128 --> 00:40:25.128
+These are helper functions that allow me to add to-dos,
+
+00:40:26.089 --> 00:40:30.769
+remove to-dos, and then this is one that will tell me
+
+00:40:30.769 --> 00:40:33.568
+if which to-dos match a particular filter.
+
+00:40:33.568 --> 00:40:38.568
+So whether I've clicked all active or completed.
+
+00:40:40.568 --> 00:40:43.488
+Let's go down, and here's some more helper functions.
+
+00:40:43.488 --> 00:40:46.568
+Let's go down to the actual page that's being constructed.
+
+00:40:46.568 --> 00:40:51.568
+So in my page here, I have a bunch of cards.
+
+00:40:54.409 --> 00:40:59.409
+So my controls at the top are just,
+
+00:40:59.849 --> 00:41:01.729
+that's this card up here.
+
+00:41:01.849 --> 00:41:04.128
+It's a card with a text box and an add button.
+
+00:41:04.128 --> 00:41:07.368
+So let's go down here and see what that looks like.
+
+00:41:08.849 --> 00:41:13.248
+So here's my card, card body with,
+
+00:41:13.248 --> 00:41:16.649
+here's the text box, which is just an HTML input.
+
+00:41:16.649 --> 00:41:18.969
+And then here's the add button here.
+
+00:41:20.449 --> 00:41:25.449
+You can see I have the on-click of my button wired
+
+00:41:26.048 --> 00:41:28.289
+such that when a person clicks this,
+
+00:41:28.289 --> 00:41:31.488
+it runs the add to-do helper.
+
+00:41:31.808 --> 00:41:34.849
+So I have the add to-do helper up here.
+
+00:41:34.849 --> 00:41:39.329
+Like I said, it adds the to-dos to my list
+
+00:41:40.168 --> 00:41:42.769
+of what the person currently clicked.
+
+00:41:42.769 --> 00:41:44.849
+It increments to the next ID,
+
+00:41:44.849 --> 00:41:47.808
+and then it clears the text that we're looking at.
+
+00:41:49.289 --> 00:41:53.329
+If I scroll down further, I get to the section
+
+00:41:53.329 --> 00:41:57.649
+where I have the filter tabs.
+
+00:41:57.769 --> 00:42:01.128
+Here, I have all active and completed,
+
+00:42:01.128 --> 00:42:05.488
+and then corresponding click events
+
+00:42:05.488 --> 00:42:08.449
+that allow me to change the filtering mode.
+
+00:42:09.849 --> 00:42:12.568
+And then if I go down to the actual cards
+
+00:42:12.568 --> 00:42:17.568
+that are being written, here's the card sort of stack.
+
+00:42:20.289 --> 00:42:25.289
+And I have, this is a when function in IRID.
+
+00:42:26.289 --> 00:42:31.289
+This allows you to conditionally show part of your UI
+
+00:42:32.969 --> 00:42:35.048
+when a particular condition is true.
+
+00:42:35.048 --> 00:42:39.628
+So our condition is when the visible account is above zero,
+
+00:42:39.628 --> 00:42:42.649
+it will show all of the to-dos.
+
+00:42:42.649 --> 00:42:45.168
+When this condition is not true,
+
+00:42:45.168 --> 00:42:50.168
+it will show the no to-dos, the no to-dos left.
+
+00:42:51.168 --> 00:42:56.168
+And you can see here, there's a nested when in here
+
+00:42:57.928 --> 00:43:01.209
+such that when you're in one of the filters,
+
+00:43:01.209 --> 00:43:03.488
+it will give you a no matching to-dos
+
+00:43:03.488 --> 00:43:05.849
+instead of no to-dos yet, add one above.
+
+00:43:05.849 --> 00:43:08.409
+We can actually test that up here.
+
+00:43:08.409 --> 00:43:12.688
+If I clear all my to-dos, no to-dos yet, add one above.
+
+00:43:13.568 --> 00:43:17.409
+Oh, I guess that's not, oh, no matching to-dos.
+
+00:43:17.449 --> 00:43:22.409
+So if I add one here, if I go to active or done,
+
+00:43:22.409 --> 00:43:25.529
+there's no matching to-dos because I have to-dos,
+
+00:43:25.529 --> 00:43:28.529
+but there's in this particular section,
+
+00:43:28.529 --> 00:43:30.209
+I don't have any matching to-dos.
+
+00:43:31.808 --> 00:43:33.568
+I think where it gets really interesting
+
+00:43:33.568 --> 00:43:37.849
+is where we render each of the to-dos.
+
+00:43:37.849 --> 00:43:40.048
+This is done inside this each block,
+
+00:43:40.048 --> 00:43:42.649
+which is also, which is, I mentioned,
+
+00:43:42.649 --> 00:43:45.449
+one of IRID's control functions.
+
+00:43:46.409 --> 00:43:49.649
+So it allows me to go through each of these to-dos
+
+00:43:50.688 --> 00:43:52.889
+and for each to-do,
+
+00:43:52.889 --> 00:43:55.449
+it's gonna run this anonymous function
+
+00:43:55.449 --> 00:43:58.969
+and it's either going to render the to-do
+
+00:43:58.969 --> 00:44:01.928
+when it matches the current filter that we're looking at,
+
+00:44:03.529 --> 00:44:06.368
+but yeah, it's either gonna render the to-do item
+
+00:44:06.368 --> 00:44:07.488
+when it matches the filter.
+
+00:44:07.488 --> 00:44:09.409
+Otherwise, it's just gonna render nothing.
+
+00:44:09.409 --> 00:44:13.048
+So you can see there's no otherwise in this when clause.
+
+00:44:13.048 --> 00:44:17.488
+And so when it does render this to-do,
+
+00:44:19.168 --> 00:44:22.969
+it calls this to-do item function,
+
+00:44:22.969 --> 00:44:27.329
+which is just another function that accepts a to-do
+
+00:44:27.329 --> 00:44:32.329
+and then a function here that tells it how to remove a to-do.
+
+00:44:36.289 --> 00:44:41.089
+The analogous setup here is in Shiny modules
+
+00:44:41.089 --> 00:44:45.928
+in the same way that you can invoke a Shiny module
+
+00:44:45.928 --> 00:44:50.449
+that's like a pocket of interactivity and reactivity.
+
+00:44:52.329 --> 00:44:55.688
+In IRID, instead of having to do this
+
+00:44:55.688 --> 00:44:57.529
+by a separate module system,
+
+00:44:57.529 --> 00:45:01.568
+this is simply, to create this component,
+
+00:45:01.568 --> 00:45:03.769
+it's simply just another function.
+
+00:45:05.008 --> 00:45:06.969
+Let's look at that function.
+
+00:45:06.969 --> 00:45:09.008
+Here's my to-do item function.
+
+00:45:09.008 --> 00:45:13.409
+It accepts a to-do and then an onRemove function.
+
+00:45:13.409 --> 00:45:18.409
+And so here's the to-do item that will render the checkbox
+
+00:45:19.409 --> 00:45:22.089
+as well as the contents of the to-do
+
+00:45:22.089 --> 00:45:25.729
+and then a X that onClick,
+
+00:45:25.729 --> 00:45:28.128
+it'll run the onRemove function.
+
+00:45:28.128 --> 00:45:33.128
+So this allows you by composing your items in this way,
+
+00:45:33.289 --> 00:45:37.488
+you can split off your app into components.
+
+00:45:37.488 --> 00:45:40.729
+So like here, this is a very simple app.
+
+00:45:40.729 --> 00:45:42.529
+I realize it looks complex,
+
+00:45:42.529 --> 00:45:45.329
+but apps get really, really complicated.
+
+00:45:45.329 --> 00:45:47.808
+We have our main app component
+
+00:45:47.808 --> 00:45:50.528
+and then we have our to-do item component.
+
+00:45:50.528 --> 00:45:53.888
+And so our app is creating multiple instances
+
+00:45:53.888 --> 00:45:56.528
+of this to-do item component.
+
+00:45:56.528 --> 00:45:59.729
+And that's just as simple as calling the function of item
+
+00:45:59.729 --> 00:46:02.369
+for every to-do that we're currently looking at
+
+00:46:02.369 --> 00:46:06.489
+and then wiring up the onRemove items through.
+
+00:46:06.489 --> 00:46:11.048
+So don't worry if you're not following the details
+
+00:46:11.048 --> 00:46:12.969
+of all of these pieces.
+
+00:46:12.969 --> 00:46:17.249
+This is where we're really diving in deep now.
+
+00:46:17.249 --> 00:46:21.688
+But the reason I'm sort of showing this
+
+00:46:21.688 --> 00:46:23.808
+is to kind of show where,
+
+00:46:23.808 --> 00:46:28.808
+at the beginning, I really showed the basics of IRID.
+
+00:46:29.688 --> 00:46:33.089
+And I think that the challenge is
+
+00:46:33.089 --> 00:46:37.688
+that you don't really start appreciating
+
+00:46:37.688 --> 00:46:40.568
+how those basics are serving you
+
+00:46:40.568 --> 00:46:44.648
+until you get to this level of complexity in your app,
+
+00:46:44.648 --> 00:46:48.648
+where, again, if you try to do this in Shiny,
+
+00:46:50.528 --> 00:46:52.449
+you start running into blocks.
+
+00:46:53.489 --> 00:46:56.568
+You start sort of having to contort yourself in the app
+
+00:46:56.568 --> 00:46:57.568
+in a bunch of different ways
+
+00:46:57.568 --> 00:47:00.528
+in order to get this level of interactivity.
+
+00:47:00.528 --> 00:47:02.849
+But with the IRID approach,
+
+00:47:03.729 --> 00:47:05.489
+it's very straightforward
+
+00:47:06.408 --> 00:47:10.609
+and easy to maintain and troubleshoot.
+
+00:47:11.568 --> 00:47:12.408
+I agree.
+
+00:47:12.408 --> 00:47:13.768
+This is so super cool.
+
+00:47:13.768 --> 00:47:18.408
+We had a question from Dan that was a little bit earlier
+
+00:47:18.408 --> 00:47:19.768
+that is kind of on this.
+
+00:47:19.768 --> 00:47:21.648
+I think you just answered it.
+
+00:47:21.648 --> 00:47:23.129
+He said, component functions
+
+00:47:23.129 --> 00:47:25.609
+that handle UI server reactivity.
+
+00:47:25.609 --> 00:47:26.849
+That sounds like modules.
+
+00:47:26.849 --> 00:47:30.729
+And yes, that's what you kind of built for us right there,
+
+00:47:30.729 --> 00:47:34.288
+this reusable chunk that we can do different things with.
+
+00:47:34.288 --> 00:47:39.288
+And I wanted to show one of my favorite examples
+
+00:47:39.568 --> 00:47:44.568
+besides the to-do list is the nested questions one.
+
+00:47:46.808 --> 00:47:49.808
+I think it's called nested each,
+
+00:47:53.048 --> 00:47:54.768
+which is so cool because it's one of those things
+
+00:47:54.768 --> 00:47:56.609
+where it's like a quiz builder kind of.
+
+00:47:56.609 --> 00:47:58.048
+There you go.
+
+00:47:58.048 --> 00:48:01.888
+So you can, that little add question button at the bottom.
+
+00:48:03.568 --> 00:48:06.888
+I cannot express how hard that is for me to do
+
+00:48:06.888 --> 00:48:08.009
+when I build things.
+
+00:48:08.009 --> 00:48:10.249
+So this is really, really cool.
+
+00:48:10.249 --> 00:48:11.928
+All of these things have different options.
+
+00:48:11.928 --> 00:48:15.528
+You can even add options inside of the module
+
+00:48:15.528 --> 00:48:16.849
+that you just added, right?
+
+00:48:16.849 --> 00:48:19.928
+So like Kyle just added another question
+
+00:48:19.928 --> 00:48:21.489
+and then inside of that question,
+
+00:48:21.489 --> 00:48:23.129
+he's able to add more options.
+
+00:48:23.129 --> 00:48:26.928
+Just like when I build a poll in Discord or whatever, right?
+
+00:48:26.928 --> 00:48:29.609
+This has always been extremely hard for me to do in Shiny.
+
+00:48:29.609 --> 00:48:31.209
+And so this is really exciting for me
+
+00:48:31.209 --> 00:48:33.568
+that it's so easy to use as a user
+
+00:48:33.568 --> 00:48:35.209
+and it's pretty smooth and seamless.
+
+00:48:35.209 --> 00:48:37.089
+So I'm super, super impressed.
+
+00:48:37.089 --> 00:48:39.528
+I wanted to make sure that we didn't have any questions
+
+00:48:39.528 --> 00:48:40.768
+that did not get answered.
+
+00:48:40.768 --> 00:48:42.168
+So if you are in the chat right now
+
+00:48:42.168 --> 00:48:43.408
+and you were like, I had a question
+
+00:48:43.408 --> 00:48:44.249
+and it didn't get answered,
+
+00:48:44.249 --> 00:48:45.849
+please let me know so I can make sure
+
+00:48:45.849 --> 00:48:47.329
+we go back and grab it.
+
+00:48:47.329 --> 00:48:49.888
+We're missing our amazing Isabella today
+
+00:48:50.849 --> 00:48:52.969
+who always makes sure that everything gets
+
+00:48:52.969 --> 00:48:54.089
+handled perfectly.
+
+00:48:55.209 --> 00:48:56.048
+Okay.
+
+00:48:57.329 --> 00:49:00.688
+I wanted to ask you all as well from the beginning,
+
+00:49:00.688 --> 00:49:01.928
+but I didn't want to sidetrack us.
+
+00:49:01.928 --> 00:49:03.288
+Why did you call it Irrid?
+
+00:49:04.928 --> 00:49:09.209
+Irrid, I called it Irrid as short for iridescent.
+
+00:49:09.209 --> 00:49:13.928
+So it's like, so Irrid is built on Shiny,
+
+00:49:13.928 --> 00:49:18.129
+but it's this extra layer that sort of gives you extra Shiny.
+
+00:49:18.129 --> 00:49:23.129
+So it's, so you have, and actually I can show
+
+00:49:23.288 --> 00:49:25.408
+in the Shiny interop example,
+
+00:49:27.449 --> 00:49:32.009
+here is a, an Irrid app that's,
+
+00:49:32.009 --> 00:49:36.648
+or an Irrid component that is running within a Shiny app.
+
+00:49:36.648 --> 00:49:41.648
+So if you look at my app.r, I have my counter UI,
+
+00:49:41.849 --> 00:49:43.308
+my counter server.
+
+00:49:44.849 --> 00:49:49.849
+These, this Shiny module that I've created
+
+00:49:50.568 --> 00:49:53.209
+is actually calling out to Irrid
+
+00:49:53.209 --> 00:49:56.009
+where it's, I'm rendering this Irrid component
+
+00:49:56.048 --> 00:49:57.528
+within my Shiny app.
+
+00:49:58.408 --> 00:50:03.408
+So in order to use Irrid, you don't have to use,
+
+00:50:04.768 --> 00:50:08.129
+it's not like an all or nothing thing to adopt.
+
+00:50:08.129 --> 00:50:10.209
+You can have an existing Shiny app
+
+00:50:10.209 --> 00:50:13.249
+and then you can start running into this situation
+
+00:50:13.249 --> 00:50:16.048
+where, you know, oh, I need a bunch of cards,
+
+00:50:16.048 --> 00:50:17.729
+you know, one for each download.
+
+00:50:17.729 --> 00:50:20.928
+And I'm, you know, having trouble, you know,
+
+00:50:20.928 --> 00:50:23.288
+like I'm starting to hit these limitations
+
+00:50:23.288 --> 00:50:25.888
+that are coming in because of, you know,
+
+00:50:25.888 --> 00:50:28.048
+I'm trying to do this really advanced thing
+
+00:50:28.048 --> 00:50:30.888
+that's giving me a lot of problems.
+
+00:50:30.888 --> 00:50:33.329
+You can write that as an Irrid,
+
+00:50:34.249 --> 00:50:36.089
+you can write that as an Irrid component
+
+00:50:36.089 --> 00:50:38.768
+and you can just drop that into your Shiny app.
+
+00:50:38.768 --> 00:50:41.688
+You don't have to change anything else in your Shiny app,
+
+00:50:41.688 --> 00:50:42.969
+if that makes sense.
+
+00:50:42.969 --> 00:50:43.808
+Amazing.
+
+00:50:43.808 --> 00:50:45.928
+Well, Amelia was asking something very close to this
+
+00:50:45.928 --> 00:50:49.089
+in the chat, which was,
+
+00:50:49.089 --> 00:50:51.129
+do you have any specific recommendations
+
+00:50:51.129 --> 00:50:55.129
+when you want to convert an existing Shiny app to use Irrid?
+
+00:50:55.129 --> 00:50:58.048
+Is it best to just build it back up from scratch
+
+00:50:58.048 --> 00:51:00.209
+or is there a good shortcut method?
+
+00:51:00.209 --> 00:51:01.048
+And she was saying,
+
+00:51:01.048 --> 00:51:02.688
+maybe that's what you're kind of saying right now
+
+00:51:02.688 --> 00:51:06.209
+is that you can just plug and play these components
+
+00:51:06.209 --> 00:51:07.209
+to make it easier.
+
+00:51:08.888 --> 00:51:11.009
+I know that Irrid just hit CRAN.
+
+00:51:11.009 --> 00:51:12.808
+This is like a brand new thing.
+
+00:51:12.808 --> 00:51:15.009
+By the way, your hex is gorgeous.
+
+00:51:15.009 --> 00:51:15.849
+I love it.
+
+00:51:15.849 --> 00:51:16.688
+It's beautiful.
+
+00:51:16.688 --> 00:51:18.609
+Thank you.
+
+00:51:18.609 --> 00:51:20.648
+But, so I don't wanna like push you on like,
+
+00:51:21.168 --> 00:51:22.009
+do you have this and do you have that?
+
+00:51:22.009 --> 00:51:24.449
+But I was wondering if you had in your documentation
+
+00:51:26.048 --> 00:51:31.168
+things like any templates or advice on starting over
+
+00:51:31.168 --> 00:51:34.129
+or building or rebuilding or converting.
+
+00:51:34.129 --> 00:51:37.528
+Or maybe like skills for Claude or anything like that.
+
+00:51:37.528 --> 00:51:42.009
+Yeah, I think skills for Claude is the next step
+
+00:51:42.009 --> 00:51:47.009
+because, yeah, with, I mean, right now what I'm doing,
+
+00:51:47.648 --> 00:51:50.408
+if I develop an Irrid app with Claude,
+
+00:51:51.168 --> 00:51:54.928
+I say, hey, Claude, look at the Irrid documentation
+
+00:51:54.928 --> 00:51:57.249
+to understand what it's about.
+
+00:51:57.249 --> 00:52:01.768
+And then put together this app for me.
+
+00:52:01.768 --> 00:52:03.129
+That would be a lot more efficient
+
+00:52:03.129 --> 00:52:04.729
+if I just turned that into a skill
+
+00:52:04.729 --> 00:52:06.609
+that had a compressed,
+
+00:52:06.609 --> 00:52:11.609
+like a compressed overview of Irrid's API
+
+00:52:12.768 --> 00:52:14.568
+and what an Irrid app looks like.
+
+00:52:14.568 --> 00:52:16.849
+So it could quickly just churn out,
+
+00:52:17.928 --> 00:52:19.969
+you could just describe the app that you wanted
+
+00:52:20.528 --> 00:52:23.369
+and then it would be able to write that immediately.
+
+00:52:24.888 --> 00:52:26.768
+So I don't have that yet,
+
+00:52:26.768 --> 00:52:28.528
+but I think that's kind of the next steps.
+
+00:52:28.528 --> 00:52:30.528
+The question though, I think I realized
+
+00:52:30.528 --> 00:52:31.969
+that that was sort of a tangent.
+
+00:52:31.969 --> 00:52:36.969
+The question was about using this with existing Shiny apps.
+
+00:52:37.449 --> 00:52:41.729
+I think my advice there is if your Shiny app
+
+00:52:41.729 --> 00:52:46.729
+is working just fine, like there's no reason to convert it.
+
+00:52:47.729 --> 00:52:52.729
+I think the situation I built Irrid for
+
+00:52:53.009 --> 00:52:56.729
+is when you start reaching for these extra complex
+
+00:52:56.729 --> 00:52:59.129
+kinds of interactivity in your Shiny app.
+
+00:52:59.129 --> 00:53:00.969
+So if you know ahead of time,
+
+00:53:00.969 --> 00:53:04.688
+oh, I'm sitting down and I'm creating a Shiny app
+
+00:53:04.688 --> 00:53:08.609
+where I'm creating a Shiny app
+
+00:53:08.609 --> 00:53:11.249
+that's gonna have a bunch of user activity
+
+00:53:11.249 --> 00:53:14.648
+and I want the users to be able to save state
+
+00:53:14.648 --> 00:53:16.449
+and generate reports
+
+00:53:16.449 --> 00:53:21.449
+and have really advanced bookmarks,
+
+00:53:22.609 --> 00:53:25.168
+maybe that's something that you would wanna write
+
+00:53:25.168 --> 00:53:28.609
+with Irrid from the beginning.
+
+00:53:28.609 --> 00:53:30.969
+But in general, if you're working in Shiny
+
+00:53:30.969 --> 00:53:32.449
+and then you're just like, oh darn,
+
+00:53:32.449 --> 00:53:35.808
+I wish I had a control that did X, Y, Z,
+
+00:53:37.129 --> 00:53:39.648
+before you start going down the rabbit hole
+
+00:53:39.648 --> 00:53:43.329
+of creating HTML widgets
+
+00:53:43.329 --> 00:53:44.888
+and a whole JavaScript library
+
+00:53:44.888 --> 00:53:48.768
+to accommodate that kind of interactivity,
+
+00:53:49.928 --> 00:53:54.048
+excuse me, Irrid is an option of doing that
+
+00:53:54.048 --> 00:53:56.609
+without even leaving the Shiny ecosystem.
+
+00:53:57.969 --> 00:53:59.089
+Amazing.
+
+00:53:59.089 --> 00:54:02.408
+Amelia clarified, well, my app is not working just fine
+
+00:54:02.408 --> 00:54:06.648
+because we have lags and freezes on multiple clicks.
+
+00:54:06.648 --> 00:54:08.568
+I wonder if you're hitting that same thing
+
+00:54:08.568 --> 00:54:10.849
+that I usually hit when I'm building stuff like this,
+
+00:54:10.849 --> 00:54:13.808
+where I'm like, oh, I've clicked too much, I've broken it.
+
+00:54:13.808 --> 00:54:15.129
+And it just doesn't work as smoothly
+
+00:54:15.129 --> 00:54:18.568
+as Kyle's showing with Irrid, which is cool.
+
+00:54:19.489 --> 00:54:21.808
+Definitely, that's like that moment
+
+00:54:21.808 --> 00:54:24.888
+where you're starting to get like refresh loops,
+
+00:54:24.888 --> 00:54:27.449
+where you click something and that changes something
+
+00:54:27.449 --> 00:54:28.288
+and it changes something
+
+00:54:28.288 --> 00:54:31.449
+and then your app is possessed, like I said.
+
+00:54:32.768 --> 00:54:33.969
+If you're hitting those,
+
+00:54:36.849 --> 00:54:38.849
+if you load your Shiny app, you click something
+
+00:54:38.849 --> 00:54:42.249
+and then this part locks up, that part locks up
+
+00:54:42.249 --> 00:54:43.168
+and then it has to wait
+
+00:54:43.168 --> 00:54:45.209
+and then you have to wait for everything to settle
+
+00:54:45.209 --> 00:54:47.688
+and then you finally get what you want.
+
+00:54:47.688 --> 00:54:50.369
+Or while that's happening, you click something else
+
+00:54:50.369 --> 00:54:52.648
+and then the whole app breaks.
+
+00:54:52.648 --> 00:54:55.768
+If you're starting to run into those situations,
+
+00:54:55.768 --> 00:54:57.568
+Irrid will relieve your pain.
+
+00:54:59.528 --> 00:55:01.849
+If you're just doing a regular straightforward,
+
+00:55:03.888 --> 00:55:06.969
+if you're doing a regular straightforward dashboard,
+
+00:55:06.969 --> 00:55:09.729
+Irrid is probably overkill for what you're doing.
+
+00:55:11.489 --> 00:55:14.408
+Irrid is targeted at folks
+
+00:55:14.408 --> 00:55:16.449
+that are making really complex,
+
+00:55:16.449 --> 00:55:20.329
+interactive production web apps.
+
+00:55:21.568 --> 00:55:22.489
+So cool.
+
+00:55:22.489 --> 00:55:24.808
+Well, we've reached the top of our hour,
+
+00:55:24.808 --> 00:55:25.729
+so we have to stop.
+
+00:55:25.729 --> 00:55:29.048
+However, I will say, go use Irrid.
+
+00:55:29.048 --> 00:55:32.408
+And Kyle, if people would like to ask questions,
+
+00:55:32.408 --> 00:55:34.489
+let you know about bugs, suggest things,
+
+00:55:34.489 --> 00:55:37.768
+is the GitHub repo the best place for that?
+
+00:55:37.768 --> 00:55:41.568
+Yes, please feel free to file issues in GitHub
+
+00:55:41.568 --> 00:55:44.768
+and feel free to reach out to me as well.
+
+00:55:44.768 --> 00:55:46.729
+My email's on my website.
+
+00:55:46.729 --> 00:55:50.568
+I'm really excited to share this with you all
+
+00:55:50.568 --> 00:55:53.849
+and get feedback and hear from people that are using it.
+
+00:55:53.849 --> 00:55:55.808
+This is very experimental,
+
+00:55:56.768 --> 00:56:01.369
+so bear with me as we figure things out together,
+
+00:56:01.369 --> 00:56:04.449
+but I'm really, if this looks interesting to you
+
+00:56:05.408 --> 00:56:07.528
+if you've run into these kind of similar problems
+
+00:56:07.528 --> 00:56:12.528
+with these sort of similar glass ceiling
+
+00:56:13.048 --> 00:56:15.729
+with really, really interactive apps,
+
+00:56:15.729 --> 00:56:20.288
+I'd love to hear how you're using it
+
+00:56:20.288 --> 00:56:23.528
+and how it might be solving your problems.
+
+00:56:23.528 --> 00:56:26.329
+Yeah, I look forward to a data science lab in the future
+
+00:56:26.329 --> 00:56:29.329
+where we feature several people
+
+00:56:29.329 --> 00:56:30.888
+who have built cool things with Irrid
+
+00:56:30.888 --> 00:56:31.928
+and we can have a show and tell,
+
+00:56:31.928 --> 00:56:34.048
+like an Irrid show and tell, that sounds really fun.
+
+00:56:34.048 --> 00:56:37.688
+So putting the challenge out for everybody.
+
+00:56:37.688 --> 00:56:39.168
+Okay, everybody, this was super fun.
+
+00:56:39.168 --> 00:56:40.369
+I'm so glad everybody joined us.
+
+00:56:40.369 --> 00:56:41.249
+Kyle, thank you so much.
+
+00:56:41.249 --> 00:56:43.528
+I hope you had a good time hanging out too.
+
+00:56:43.528 --> 00:56:44.808
+Yeah, yeah, this was a blast.
+
+00:56:44.808 --> 00:56:46.249
+Thank you so much for having me.
+
+00:56:46.249 --> 00:56:51.249
+♪ This is love, this is love, this is love, this is love ♪
+
+00:56:53.408 --> 00:56:58.408
+♪ This is love, this is love, this is love, this is love ♪

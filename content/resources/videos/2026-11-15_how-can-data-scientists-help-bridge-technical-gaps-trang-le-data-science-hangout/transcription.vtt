@@ -1,0 +1,2446 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:16.600
+Hey there, welcome to the Paws at Data Science Hangout. I'm Libby Herron, and this is a recording
+
+00:00:16.600 --> 00:00:21.959
+of our weekly community call that happens every Thursday at 12 p.m. U.S. Eastern Time.
+
+00:00:21.959 --> 00:00:27.200
+If you are not joining us live, you miss out on the amazing chat that's going on. So find
+
+00:00:27.200 --> 00:00:30.639
+the link in the description where you can add our call to your calendar and come hang
+
+00:00:30.639 --> 00:00:35.520
+out with the most supportive, friendly, and funny data community you'll ever experience.
+
+00:00:35.520 --> 00:00:37.119
+We can't wait to see you there.
+
+00:00:37.119 --> 00:00:42.959
+Hey everybody, I am so excited to introduce you to Trang Le. Okay, let me get your title
+
+00:00:42.959 --> 00:00:48.680
+right. Senior Principal Scientist at BMS, which is Bristol-Myers Squibb, but we usually
+
+00:00:48.680 --> 00:00:50.160
+just say BMS, right?
+
+00:00:50.160 --> 00:00:51.160
+Yes, yes.
+
+00:00:51.160 --> 00:00:55.560
+Wonderful. Okay, I would love it if you could introduce yourself, tell us a little bit about
+
+00:00:55.560 --> 00:00:58.480
+your role, and something you like to do for fun.
+
+00:00:58.480 --> 00:01:07.440
+Hi everyone, thanks Libby. Yeah, Trang Le, I am a data scientist at BMS. I sit kind of
+
+00:01:07.440 --> 00:01:16.360
+in between data engineering and the computational biologists, so I would optimize your analysis,
+
+00:01:16.360 --> 00:01:25.160
+I would make your data flow into production, scalability, all those kind of things. Yeah,
+
+00:01:25.160 --> 00:01:32.919
+and what I do for fun, I run, hike, live here in the Northeast, so a lot of skiing
+
+00:01:32.919 --> 00:01:35.360
+in the winter too.
+
+00:01:35.360 --> 00:01:39.879
+A lot of skiing, and I feel like we should focus on skiing just a little bit, because
+
+00:01:39.879 --> 00:01:49.839
+also Trang seems to contribute to open source for fun as well, like you do so much. And
+
+00:01:49.839 --> 00:01:55.879
+I really wanted to share the links to your scrollytelling, because you won, I think it
+
+00:01:55.879 --> 00:02:03.800
+was last year you won a prize, like best technical for the CloseRead prize, and I had never ever
+
+00:02:03.800 --> 00:02:09.559
+seen your entry before. I remember reading the results for the CloseRead prize and being
+
+00:02:09.559 --> 00:02:16.919
+like, oh, this is so cool. But learning about ski roses was really, really fun. Okay, I'm
+
+00:02:17.919 --> 00:02:23.440
+There it is. Okay, Isabella just put the CloseRead winners in there. I would love to ask you a
+
+00:02:23.440 --> 00:02:30.279
+little bit about OpenSkiStats. Why did OpenSkiStats come about? And what got you curious about
+
+00:02:30.279 --> 00:02:36.600
+this question enough to make a whole scrollytelling quarto website about it?
+
+00:02:36.600 --> 00:02:42.559
+Great question. So yeah, my husband and I, we love skiing. And you know, one of the questions
+
+00:02:42.559 --> 00:02:47.559
+that often come I was like, oh, when you ski down a mountain, where does this trail lead to? Is
+
+00:02:47.559 --> 00:02:54.320
+it you know, kind of going north or south or east or west? And do most trailmakers make the
+
+00:02:54.320 --> 00:02:58.800
+trail this way? Because you know, perhaps a certain side of the mountains sustain the snow
+
+00:02:58.800 --> 00:03:07.720
+better. And so we thought, oh, maybe we'll just pull data from OpenSkiMaps, which is a
+
+00:03:07.720 --> 00:03:17.320
+layer on top of OpenStreetMap to get all this data down. And then yeah, explore that. And once
+
+00:03:17.320 --> 00:03:21.039
+we kind of have it together, we're like, yeah, but how do we explain this to people? You know, we
+
+00:03:21.479 --> 00:03:29.039
+would rise lifts. And if you ski, you know that on kind of a 10 minute lift, you kind of stuck with
+
+00:03:29.039 --> 00:03:33.320
+this person. So we always like kind of pull out the map and showing them like, this is what we
+
+00:03:33.320 --> 00:03:39.880
+found. Is it interesting? They were like, really cool, but it's, it's really hard to understand. And
+
+00:03:39.880 --> 00:03:45.440
+at that time, my one of my colleagues at BMS actually told me about Glowseed. He had seen a
+
+00:03:45.440 --> 00:03:53.679
+talk by the maker of Glowseed at PositConf. And he mentioned that I said, oh, maybe I should figure
+
+00:03:53.679 --> 00:03:58.000
+that out. And once I figure out Glowseed, I'm like, this is perfect for this particular project,
+
+00:03:58.000 --> 00:04:05.160
+because then I can explain the ski roads a little better with scrollytelling. And so that's how
+
+00:04:05.199 --> 00:04:13.399
+everything came about. So yeah, if you are curious, you know, what is the direction of most of the
+
+00:04:13.399 --> 00:04:17.079
+trails when you ski down a mountain, maybe check out the story.
+
+00:04:18.000 --> 00:04:25.200
+I love it so much. I'm putting, I'm putting pictures from the scrollytelling into the chat so
+
+00:04:25.200 --> 00:04:33.359
+everybody can see what a ski rose is, and also see the United States in ski roses, which I think is
+
+00:04:33.399 --> 00:04:40.959
+so cool. Florence Nightingale would love this. Absolutely. If anybody doesn't know, Florence
+
+00:04:40.959 --> 00:04:47.519
+Nightingale is the one who invented the sort of like radial density type of plot, or a rose plot.
+
+00:04:48.200 --> 00:04:54.200
+And I just think it's so, so fun. Trang asked me, what side of the mountain, what side
+
+00:04:54.200 --> 00:05:00.559
+directionally do you think most ski hills are on? And I was like, I'm from South Texas. I have, I
+
+00:05:00.559 --> 00:05:08.359
+didn't see snow till I was 24. I have no idea about directions. And I definitely got it wrong. So
+
+00:05:08.359 --> 00:05:14.640
+everybody go check that out. Yes, you're getting lots of stuff in the chat that says this is beautiful
+
+00:05:14.640 --> 00:05:16.880
+and wonderful. And you worked on this with your husband, right?
+
+00:05:17.320 --> 00:05:22.799
+Thanks, everyone. Yes, yes. He's the engineer behind a lot of the data pulling and he contributes to
+
+00:05:23.760 --> 00:05:31.720
+OpenStreetMaps, which is, you know, he draws a lot of the trails in our area. But yeah, he's doing a lot
+
+00:05:31.720 --> 00:05:38.640
+of the data pulling. And we're also writing a manuscript, although that's not working super fast,
+
+00:05:38.640 --> 00:05:46.399
+because we have two little kids. So manuscript pending. But yeah, and I do some math behind it to
+
+00:05:46.399 --> 00:05:52.160
+calculate all these things. And then we put it all together in the in the story. So amazing. Well, I
+
+00:05:52.160 --> 00:05:57.559
+yeah, you probably don't need to get together. Rachel's a snowboarder. I don't know if you know
+
+00:05:57.559 --> 00:06:03.279
+this. I was just saying we should plan a trip in New England for some hangout with people who ski and
+
+00:06:03.279 --> 00:06:08.880
+snowboard. I think you have enough people up the concentrated up there, you could probably do it.
+
+00:06:08.880 --> 00:06:14.799
+And we're coming up on ski and snowboard season very soon, right? I keep saying like there has to
+
+00:06:14.799 --> 00:06:21.760
+be some way with our snowflake partnership that we do some sort of skiing event. Can we get snowflake
+
+00:06:21.760 --> 00:06:29.279
+to sponsor something? Yeah. Okay. Fantastic. Okay, well, I will stop talking about skiing. But please,
+
+00:06:29.279 --> 00:06:34.559
+everybody, if you have questions about open ski sets, or about open source projects, we're going
+
+00:06:34.559 --> 00:06:39.519
+to talk more about that with Trang because this is not the only open source project that Trang
+
+00:06:39.519 --> 00:06:45.839
+contributes to or is an author of. But let's go ahead and get into Slido questions. Because I
+
+00:06:45.839 --> 00:06:49.600
+would love to learn a little bit more about your role and a little bit more of the nuance around it.
+
+00:06:49.600 --> 00:06:54.559
+I see Natasha asked a question with a asterisk on it. So I'm going to ask it for her. And it says,
+
+00:06:54.559 --> 00:07:00.160
+what does a typical day or week look like for you? What areas do you split your time between? It could
+
+00:07:00.160 --> 00:07:05.359
+be programming, meetings, planning, stuff like that. Because it sounds like you're in a sort of
+
+00:07:06.799 --> 00:07:13.920
+facilitation role that might be a little unique to people who do data science work or data analytics
+
+00:07:13.920 --> 00:07:23.519
+work. Yeah, great question. So this definitely changes week to week. I first thing I want to say
+
+00:07:23.519 --> 00:07:31.359
+is like, I love my job. I feel like my particular skill set there is very fitting for this position.
+
+00:07:33.119 --> 00:07:39.519
+You know, we make a lot of dashboards to serve for competition to biologists and also the biologists
+
+00:07:39.519 --> 00:07:47.359
+themselves. Getting what I don't love are the meetings. And I try my best to either, you know,
+
+00:07:47.359 --> 00:07:54.959
+keep it very agenda focused. Or, you know, it can be an email. Maybe let's make an email. So
+
+00:07:56.480 --> 00:08:02.399
+splitting time. So this week, for example, we have a hackathon going on at the company.
+
+00:08:03.359 --> 00:08:09.519
+I'm missing the presentation today. But yeah, so there's a lot of fun things going on.
+
+00:08:10.959 --> 00:08:13.279
+Definitely, you know, there's still meetings and stuff. But
+
+00:08:15.519 --> 00:08:21.519
+I think we, if we do have meetings, we try to keep it small and more one on one, you know,
+
+00:08:21.519 --> 00:08:28.000
+or like a very core group for a short period of time. Yeah. Does that answer the question?
+
+00:08:28.720 --> 00:08:35.919
+Yeah. And I'd love to hear a little bit of background or some context details around
+
+00:08:35.919 --> 00:08:41.359
+the types of problems that the teams that you support are solving and what type of data they
+
+00:08:41.359 --> 00:08:46.000
+use. So a lot of us come from all different backgrounds. We're in insurance, we're in retail
+
+00:08:46.000 --> 00:08:52.559
+banking, we're in different areas of science. What would people expect to see from some of
+
+00:08:52.559 --> 00:08:58.880
+the teams that you work with in the sort of, I will say, biomedical and pharma space? Am I right?
+
+00:08:59.520 --> 00:09:06.320
+Yep. Yeah. So that's another part that I like a lot about my job is that we interact with a lot
+
+00:09:06.320 --> 00:09:14.880
+of different kinds of data. So genomics, genetics data, things that, you know, a lot of research,
+
+00:09:14.880 --> 00:09:21.119
+a lot of academia groups focus on. But I'll tell you one thing that we kind of,
+
+00:09:22.080 --> 00:09:30.239
+or I started maybe a year or two ago where, and maybe we'll talk about OpenAlex a little bit too,
+
+00:09:30.239 --> 00:09:41.440
+but basically improving the literature review workflow for scientists. So, for example,
+
+00:09:41.440 --> 00:09:47.520
+right now you have a scientific question, what causes breast cancer? You know, you would
+
+00:09:47.520 --> 00:09:54.559
+go on archive, bio-archive, med-archive, PubMed, everything. And we try to figure out,
+
+00:09:55.280 --> 00:10:02.320
+okay, what are the relevant literature? Then you read the abstract. So what I was interested in,
+
+00:10:02.320 --> 00:10:10.159
+or the way that I envisioned this and helped scientists is, okay, now with AI, can we,
+
+00:10:11.039 --> 00:10:14.880
+but right now, you know, if you go to Chachabiti, maybe it's gotten better,
+
+00:10:14.880 --> 00:10:18.960
+like not hallucinating as much, but still it doesn't have the context or like the things
+
+00:10:18.960 --> 00:10:24.719
+that you were interested in. But perhaps I can give it the context that I'm interested in
+
+00:10:24.719 --> 00:10:32.479
+by grabbing abstracts from OpenAlex and feed these scientific abstracts into that prompt that I have
+
+00:10:32.479 --> 00:10:38.960
+and then get back a question. So that became something I call AskAlex that is actually
+
+00:10:38.960 --> 00:10:45.840
+open source. And this is very early on when Elmer didn't exist, you know, not a lot of LLM
+
+00:10:45.840 --> 00:10:53.599
+tooling was quite in R yet. So I actually developed a shiny Python app to, for this.
+
+00:10:53.599 --> 00:11:00.000
+And it's still very much being used a lot within BMS, but yeah, also open source if you want to
+
+00:11:00.000 --> 00:11:05.280
+check out AskAlex. But yeah, just to back up a little bit, what is OpenAlex? It's basically a
+
+00:11:05.440 --> 00:11:12.640
+open collection of metadata of all the world's literature, basically. So if you've heard of
+
+00:11:12.640 --> 00:11:19.840
+Web of Sciences or Microsoft Academic Graph, like that's kind of an older generation. OpenAlex,
+
+00:11:19.840 --> 00:11:28.799
+I like the thing is the newer generation of this collection. So nice. Okay. So I have the definition
+
+00:11:29.520 --> 00:11:36.880
+Nice. Okay. So I have the definition of OpenAlex as an open catalog, free and open catalog of the
+
+00:11:36.880 --> 00:11:42.479
+world's scholarly research system. Anybody who works in knowledge graphs will know that this
+
+00:11:42.479 --> 00:11:50.479
+is sort of an enormous knowledge graph and also a source for building bibliographies and stuff
+
+00:11:50.479 --> 00:11:54.799
+like that, right? So if you were in a research space, this is something you would use heavily.
+
+00:11:54.799 --> 00:12:04.000
+I did put a question, a poll out there. Has anyone heard of OpenAlex? And we got 75% saying
+
+00:12:04.000 --> 00:12:11.760
+no. About, you know, 25% saying yes. So it sounds like we have some science folks in there. And
+
+00:12:11.760 --> 00:12:20.960
+Trang, you helped wrap the OpenAlex API for R. So you helped build an R wrapper. And you are
+
+00:12:20.960 --> 00:12:26.080
+currently both an author and the main maintainer for that, although you're not the original author,
+
+00:12:26.080 --> 00:12:32.239
+I know. And you also developed something called ADIS notes. Do you want to talk about that at
+
+00:12:32.239 --> 00:12:38.400
+BMS, which is separate from OpenAlex, but is an initiative that is, I think, wonderful.
+
+00:12:39.440 --> 00:12:42.719
+Thank you. Yeah. So another thing that I'm very passionate about,
+
+00:12:43.520 --> 00:12:48.000
+that's also my boss is very passionate about, is sharing knowledge within the company.
+
+00:12:48.239 --> 00:12:55.520
+You know, when I first joined, there was kind of the scattered notes here and there. And so,
+
+00:12:56.080 --> 00:12:59.679
+you know, I would go to one person who asked a certain question. I got the answer.
+
+00:13:00.239 --> 00:13:05.200
+Another person who asked another question got the answer. But there was not really like a share
+
+00:13:05.200 --> 00:13:12.719
+space for all of my questions and answers. So I started something, I think, a repo called
+
+00:13:12.719 --> 00:13:19.280
+all things BMS. And now we have kind of renamed it to ADIS notes. But basically,
+
+00:13:19.280 --> 00:13:24.479
+where all the institutional knowledge on to, like, how to set up proxy at BMS, how, you know,
+
+00:13:24.479 --> 00:13:32.159
+how does one get connection to the particular server that we have, how to start an R package,
+
+00:13:32.159 --> 00:13:36.000
+you know, all those kind of things, like, all in one. Now, what I'm very proud of is
+
+00:13:36.000 --> 00:13:41.119
+that a lot of people have contributed to it. And it's grown a lot since the beginning.
+
+00:13:42.960 --> 00:13:50.080
+And yeah, I think that the drive for like, sharing knowledge doesn't stop there, though,
+
+00:13:50.080 --> 00:13:57.440
+you know, we have, again, very siloed findings over a particular target for a particular,
+
+00:13:57.440 --> 00:14:02.799
+you know, from a certain group. And then that other group was also like, Oh, maybe about this
+
+00:14:02.799 --> 00:14:07.359
+target. And there's not really a central place that we share that knowledge within the company.
+
+00:14:08.159 --> 00:14:14.000
+And so yeah, we, you know, now building servers and apps and things like that to really,
+
+00:14:15.440 --> 00:14:19.679
+hopefully, you know, let people discover these findings a little bit faster.
+
+00:14:21.119 --> 00:14:25.440
+I love this. This is something that I believe that this is one of the hearts of community
+
+00:14:25.440 --> 00:14:31.840
+building is sharing tacit knowledge. And it's one of the ways that you can be a community builder
+
+00:14:31.840 --> 00:14:37.919
+without getting people together for meetings, right? It's just building a place where tacit
+
+00:14:37.919 --> 00:14:42.799
+knowledge is shared, therefore building psychological safety, right? Because it's like,
+
+00:14:42.799 --> 00:14:48.000
+no dumb questions. This is something that nobody's written down how to connect to the VPN,
+
+00:14:48.719 --> 00:14:53.919
+whatever it is, something that everybody else seems to know, but maybe you don't know,
+
+00:14:53.919 --> 00:14:58.400
+that can create a sense of vulnerability. So bravo.
+
+00:14:58.799 --> 00:15:02.320
+And a lot of times, you know, I get new hire who asked me a question. I'm like,
+
+00:15:02.320 --> 00:15:06.000
+you know what, I don't know. And it's not an old thing to be a mess. So can you figure that
+
+00:15:06.000 --> 00:15:10.479
+and then like contribute that to the document? Because yeah, I don't have that yet. So
+
+00:15:11.359 --> 00:15:16.799
+and that's community building to if everybody, anybody who wants to contribute, that can add
+
+00:15:16.799 --> 00:15:22.719
+to the knowledge space? Well, Mike, I saw you had a question. I would love it if you would ask it
+
+00:15:22.719 --> 00:15:34.960
+live. Mike Smith. We'll get you unmuted. Sure. So I guess a bit like you, I feel that I kind of
+
+00:15:34.960 --> 00:15:41.200
+sit in between like business lines and you know, another group. So in my case, it's more like the
+
+00:15:41.200 --> 00:15:46.960
+IT group. But you know, for you, it's the data engine, you said data engineering and the
+
+00:15:47.679 --> 00:15:54.960
+CompIO folks. So what do you think are, you know, key skills for being in that kind of
+
+00:15:54.960 --> 00:16:01.280
+intermediate space? You know, so that you're not in one camp or the other, but you're trying to
+
+00:16:01.280 --> 00:16:07.599
+help them talk to each other and, you know, get the best solutions? That's such a great question.
+
+00:16:07.679 --> 00:16:19.280
+I feel like communication is key, always. I think, you know, also being vulnerable, like,
+
+00:16:19.280 --> 00:16:23.840
+I don't know this. Can you explain like, we, you know, we in the competition of biology,
+
+00:16:23.840 --> 00:16:27.119
+we're unsure about this part. Can you in data engineering explain it better?
+
+00:16:29.119 --> 00:16:34.400
+With cloud's help these days, I feel like, you know, I'm just drafting all these emails and
+
+00:16:34.400 --> 00:16:44.559
+trying to make it not as aggressive sometimes, I think is really helpful. And, you know, yeah,
+
+00:16:44.559 --> 00:16:52.400
+so I think just getting that communication across the team, and that's not an easy thing.
+
+00:16:53.359 --> 00:16:59.840
+Someone yesterday was talking about how they really don't love working with people. And,
+
+00:17:00.400 --> 00:17:06.000
+you know, AI has made that a lot easier, and that they don't have to really talk to anyone,
+
+00:17:06.000 --> 00:17:13.599
+which I think is fine, but maybe use AI to help you improve that communication skill and help you
+
+00:17:14.160 --> 00:17:20.880
+be more open and exposed to different things, I think is maybe a nicer way.
+
+00:17:23.599 --> 00:17:28.880
+Uh-huh. All right. Thank you so much, Mike, for your question. And I just put openalexr
+
+00:17:28.880 --> 00:17:34.319
+package info in the chat. I thought I did before, but I didn't. Maybe somebody else did,
+
+00:17:34.319 --> 00:17:38.319
+and I missed it, but I wanted everybody to see. So if you want to go check out the
+
+00:17:38.319 --> 00:17:42.560
+rOpenSci docs, definitely go check it out. I also put a poll in the chat asking,
+
+00:17:42.560 --> 00:17:47.920
+do you have a place to learn or ask that tacit or unspoken knowledge at work?
+
+00:17:48.479 --> 00:17:53.920
+I'm very curious because this is an aspect of community building that I'd love to learn about
+
+00:17:53.920 --> 00:17:58.880
+other people. Do you have those spaces at your work? If you don't, would you be willing to
+
+00:17:58.880 --> 00:18:03.760
+create them or work on creating them? What information do you need in order to do that?
+
+00:18:04.400 --> 00:18:10.880
+This is a place to ask Trang how she did it. Ask Rachel and I how we would do it. Ask Isabella
+
+00:18:10.880 --> 00:18:15.280
+how she would build it. Like, let's talk about it. It looks like about 70% of people are saying,
+
+00:18:15.280 --> 00:18:20.400
+I do have a space to ask or to learn about that sort of tacit, unspoken knowledge.
+
+00:18:21.359 --> 00:18:24.319
+We'll see how the votes change as they roll in here.
+
+00:18:25.119 --> 00:18:29.040
+Okay, Mike, thank you for your question. Let's head back over to Slido where we have so
+
+00:18:29.040 --> 00:18:34.719
+many questions coming in so fast. We have one from Allie Warren, and I would love it if Allie
+
+00:18:34.719 --> 00:18:40.800
+could ask that one live if she's available. Let's see. Allie, are you willing to unmute?
+
+00:18:40.800 --> 00:18:41.040
+Yeah.
+
+00:18:41.040 --> 00:18:41.599
+There she is. Hey!
+
+00:18:41.599 --> 00:18:47.119
+Yeah, I was curious what strategy did you use to get people to continue to use and keep the
+
+00:18:47.119 --> 00:18:50.400
+knowledge base updated so that it is a living resource?
+
+00:18:52.560 --> 00:19:00.880
+That's a great question. You're talking about the, is it Ada's notes you're asking?
+
+00:19:02.479 --> 00:19:04.160
+Or open Allie.
+
+00:19:04.160 --> 00:19:09.199
+Yes, she says she remuted and she couldn't remute. So, yeah, how do you get people to
+
+00:19:09.199 --> 00:19:12.239
+contribute? This is a similar one to like, how do you get people to show up?
+
+00:19:12.239 --> 00:19:20.000
+Yeah, I think the first part to get people to contribute, I think,
+
+00:19:22.000 --> 00:19:26.239
+especially with GitHub repos nowadays, I feel like if you make an issue and make it
+
+00:19:26.239 --> 00:19:34.560
+beginner-friendly, you know, tag it with, what is the tag again? First issue or like,
+
+00:19:34.560 --> 00:19:38.560
+first issue welcome or something like that. Anyways, there's a tag on each of these issues
+
+00:19:38.560 --> 00:19:44.560
+that you can tag so that, you know, someone who comes to your package or whatever project
+
+00:19:44.560 --> 00:19:49.040
+you're working on and say, like, hey, can I please contribute to this? They know exactly
+
+00:19:49.040 --> 00:19:56.160
+where to go. And then they can contribute. Keeping, maintaining it and keeping it up
+
+00:19:56.160 --> 00:20:03.280
+to date is definitely a challenge. Right now, BMS is in a transition and a migration of
+
+00:20:03.280 --> 00:20:09.119
+the server being a different thing. So we're, a lot of that knowledge is now, you know, outdated
+
+00:20:09.119 --> 00:20:14.479
+and we need to update that. Now with Cloud and, you know, Codex and things like that,
+
+00:20:14.479 --> 00:20:23.680
+it's become a lot easier. But again, you know, we have to really carve out some time to do that.
+
+00:20:24.319 --> 00:20:31.359
+And I think this speaks to, you know, as a person who wants to always like do things very fast and
+
+00:20:31.599 --> 00:20:37.839
+get moving and get to the final product really quickly, I have to really force myself to sit down
+
+00:20:37.839 --> 00:20:44.959
+and really document things, really carve out time to contribute and, you know, write up
+
+00:20:44.959 --> 00:20:51.280
+things and review things that Cloud or Codex writes for you so that it's actually valuable.
+
+00:20:51.280 --> 00:20:58.640
+So that someone else who come in can actually see it and hopefully contribute. So, yeah, I think
+
+00:20:59.280 --> 00:21:07.920
+just take it slow. Yeah. You know, due diligence with all the things that you put out there. It's
+
+00:21:07.920 --> 00:21:13.680
+very easy to, you know, see the final product and like, you know, I'm done with it. That's great.
+
+00:21:13.680 --> 00:21:19.680
+Put it out there. But not maintaining it. I think that's, yeah. I'm also learning a lot of that
+
+00:21:19.680 --> 00:21:24.079
+on the open source side of things as well. The maintenance part. Do you feel, do you find
+
+00:21:24.079 --> 00:21:30.160
+yourself reaching out to people one-on-one is valuable? Because it sounds like you were like,
+
+00:21:30.160 --> 00:21:35.920
+oh, somebody asked if that existed and you said, oh, can you add it? Like reaching out to people
+
+00:21:35.920 --> 00:21:40.800
+one-on-one specifically to ask them to add things. Do you feel like that has been valuable in getting
+
+00:21:40.800 --> 00:21:46.640
+other people to contribute? Oh, definitely. Yeah. And I feel like in my, you know, I don't know how
+
+00:21:46.640 --> 00:21:52.479
+other people operate, but if my repo, you know, get contribution from like 10 different people,
+
+00:21:52.479 --> 00:22:00.079
+I would be so happy. So, just be very welcome and, you know, open to those contributions.
+
+00:22:00.079 --> 00:22:09.040
+Obviously, that also, you know, you probably need like a contributing guide. We had one before we
+
+00:22:09.040 --> 00:22:16.479
+were merging to the ROpenSci. ROpenSci has its own. So, yeah, follow those, you know,
+
+00:22:16.479 --> 00:22:22.880
+either the tidyverse, ROpenSci, contribution guide. Just having it there so that like not
+
+00:22:22.880 --> 00:22:30.000
+someone just, you know, open a PR and want you to review it when you actually don't need that
+
+00:22:30.000 --> 00:22:34.160
+particular like you're not seeing the package going a certain direction. So, navigate some of
+
+00:22:34.160 --> 00:22:39.839
+that conversation can be challenging, too. But, again, I think you can let them down gently with
+
+00:22:40.400 --> 00:22:47.839
+God's help. I also think that just having instructions on how to contribute will get
+
+00:22:47.839 --> 00:22:53.119
+people to do it when they wouldn't otherwise because there's people like me who are
+
+00:22:55.839 --> 00:22:58.959
+like not going to contribute because they're afraid they'll do it wrong.
+
+00:23:00.479 --> 00:23:06.479
+Give people a way to do it and then I feel like they'll do it more. Okay. I feel like we had a
+
+00:23:06.479 --> 00:23:12.800
+couple more questions that might be fantastic to put together and they're both from Noor. So,
+
+00:23:12.800 --> 00:23:18.400
+Noor, would you like to unmute and ask your question live? So, you had a career-oriented
+
+00:23:18.400 --> 00:23:22.160
+question, which I think is fantastic and I would love you to ask and then feel free to tack on
+
+00:23:23.520 --> 00:23:32.239
+your question about OpenAlex, too. Oh, okay. Can people hear me? Yes. Okay. Excellent. Hi,
+
+00:23:32.239 --> 00:23:37.280
+Trent. Nice to meet you. I actually come from the bioinformatics space, so this is really exciting
+
+00:23:37.280 --> 00:23:45.280
+and I just dug through OpenAlex and actually found my paper on it. So, I am now might be
+
+00:23:45.280 --> 00:23:51.680
+swayed towards it, actually. So, my career-oriented question is AI has drastically changed the
+
+00:23:51.680 --> 00:23:57.040
+hiring needs of biomen pharma companies and for bioinformaticians who are
+
+00:23:57.040 --> 00:24:03.839
+trying to pivot into the biotech pharma space. What are your, if you know, what are things that
+
+00:24:03.839 --> 00:24:09.599
+would help them get a leg up on hiring? Is it better to go all in on AI tools, which I have
+
+00:24:10.479 --> 00:24:15.920
+a healthy amount of skepticism towards still, even though I've started getting more familiar
+
+00:24:15.920 --> 00:24:24.079
+with them or more side project development and then sort of tacked on to that as Libby mentioned.
+
+00:24:24.719 --> 00:24:30.479
+What are the benefits of using OpenAlex compared to PubMed? Like, I understand like a non-bio,
+
+00:24:30.479 --> 00:24:39.199
+non-like PubMed space, the benefits of OpenAlex, but everyone in biotech loves PubMed. So, like,
+
+00:24:39.199 --> 00:24:45.680
+how would you sort of like consider them to another valuable tool, per se?
+
+00:24:47.199 --> 00:24:50.719
+That was a great question. Thank you so much. I do have those two parts, okay.
+
+00:24:51.280 --> 00:24:58.640
+Yeah. We can start with OpenAlex. Yeah. So, great. I'm so glad to meet an author on OpenAlex. And if
+
+00:24:58.640 --> 00:25:06.239
+you're an author on OpenAlex, you can edit your author profile. So, if, you know, you have a
+
+00:25:06.239 --> 00:25:13.520
+common name that, you know, maybe the algorithm, the assigned like different articles to your name,
+
+00:25:13.520 --> 00:25:19.119
+like mine is very common in Vietnamese. You want to make sure that, you know, those are
+
+00:25:19.119 --> 00:25:25.119
+kind of disassociated from your account. OpenAlex allows you to do that and very quickly you can,
+
+00:25:25.119 --> 00:25:32.400
+you know, link to your author and stuff like that. So, great tooling, but definitely check,
+
+00:25:32.400 --> 00:25:37.760
+yeah, if you can help the OpenAlex folks, they are great people. I think a very small team of
+
+00:25:37.760 --> 00:25:45.439
+six or seven people right now. That would be a great help to them. Regarding their comparison
+
+00:25:45.520 --> 00:25:54.239
+with PubMed. So, we've actually done an internal kind of sweep. We do find that OpenAlex in this
+
+00:25:54.239 --> 00:26:01.680
+field has a little bit more coverage in terms of how scientific apps are. So, you know, whether
+
+00:26:02.479 --> 00:26:10.479
+that helps your search for a particular question be more comprehensive or more complete.
+
+00:26:10.800 --> 00:26:17.920
+I just really love the company and it's all open and I don't have to deal with, you know,
+
+00:26:19.599 --> 00:26:26.479
+all these paywall stuff. I think it's very nice. And OpenAlex also has a on the metadata you can
+
+00:26:26.479 --> 00:26:33.520
+find if the article is open access, it will have like the PDF URL and then you can get that. You
+
+00:26:33.520 --> 00:26:39.280
+can go to that URL to get the full PDF. And some other fields as well that would kind of like point
+
+00:26:39.280 --> 00:26:44.959
+you to the full article. And they have something they call like best open URL at some point,
+
+00:26:45.839 --> 00:26:52.000
+which is like maybe the article itself is closed access, but maybe they have put it on
+
+00:26:52.000 --> 00:26:58.959
+bioRxiv at some point. So, that would be kind of the closest URL. Regarding the career question,
+
+00:26:58.959 --> 00:27:05.760
+you mentioned so, I definitely think AI tooling is really important in this day and age.
+
+00:27:06.719 --> 00:27:12.239
+You mentioned side project. And I think that is such an important place to start,
+
+00:27:12.239 --> 00:27:16.800
+whether you're pivoting, whether you're just beginning your career, whether you're doing
+
+00:27:16.800 --> 00:27:25.119
+something else. And I actually did give a Posit.com talk on small package. Like, I was advocating for
+
+00:27:25.119 --> 00:27:29.920
+starting with a very small package when you started the company. But similar idea, you know,
+
+00:27:30.479 --> 00:27:41.280
+if you have I've spent so many hours on learning Python via reading a book, taking courses,
+
+00:27:41.280 --> 00:27:46.319
+doing all these things. And every single time I have to come back to a Python project, I'm like,
+
+00:27:46.319 --> 00:27:53.439
+how do I get a column out again of this data? I'm like, I don't know. So, not until I created
+
+00:27:53.520 --> 00:28:00.400
+Ask Alex that I realized, oh, this is doable. This is okay. I'm getting a swing of it now.
+
+00:28:00.400 --> 00:28:07.199
+So, I think starting with a project, knowing your goal, again, so easy nowadays with the
+
+00:28:07.199 --> 00:28:14.880
+help of AI, right? But I think knowing what you want to do, what is the end result, you know,
+
+00:28:14.880 --> 00:28:21.439
+and then you can do it. Go through the maybe you're not a full stack developer, but AI can
+
+00:28:21.439 --> 00:28:27.920
+help you become a more complete, you know, like putting maybe you have like a local HTML for
+
+00:28:28.479 --> 00:28:33.839
+your profile. Can you turn that into a website? Can you then put that on GitHub pages? Can you
+
+00:28:33.839 --> 00:28:39.680
+so, with the help of AI, I think that has lowered the barrier for many, many folks like us where
+
+00:28:39.680 --> 00:28:45.040
+we're like very academic focused. You know, we know our coding. Like, we may know a little bit
+
+00:28:45.119 --> 00:28:50.160
+of GitHub, but just, yeah, start with a project, see it to the end,
+
+00:28:50.880 --> 00:28:54.800
+and AI is going to be a really good help with all of that. So.
+
+00:28:55.179 --> 00:28:59.339
+and AI is going to be a really good help with all of that.
+
+00:28:59.339 --> 00:29:03.739
+So well, we can continue on the AI train
+
+00:29:03.739 --> 00:29:06.139
+because we have a couple of questions about it
+
+00:29:06.139 --> 00:29:08.539
+that we can tack on here.
+
+00:29:08.539 --> 00:29:12.099
+And I wanted to start with Morgana's question,
+
+00:29:12.099 --> 00:29:13.779
+and then we can go.
+
+00:29:13.779 --> 00:29:17.499
+Actually, yes, let's start with Morgana's question.
+
+00:29:17.499 --> 00:29:20.898
+Things jump around a little bit as you guys upvote them.
+
+00:29:20.898 --> 00:29:23.299
+Morgana, would you like to ask yours live?
+
+00:29:23.299 --> 00:29:27.219
+Or let me just go back to see what it was that I asked.
+
+00:29:27.219 --> 00:29:28.899
+I highlighted it, and you know what?
+
+00:29:28.899 --> 00:29:30.899
+I'm going to put it in the chat too.
+
+00:29:30.899 --> 00:29:31.938
+I do see it.
+
+00:29:31.938 --> 00:29:34.659
+So as somebody that builds agents, I was curious,
+
+00:29:34.659 --> 00:29:37.699
+how do you identify tasks or projects that are
+
+00:29:37.699 --> 00:29:39.778
+appropriate for agentic use?
+
+00:29:39.778 --> 00:29:42.379
+And is there a risk threshold component,
+
+00:29:42.379 --> 00:29:47.978
+or what other kind of guidelines do you consider?
+
+00:29:47.978 --> 00:29:49.618
+Risk threshold.
+
+00:29:49.618 --> 00:29:52.978
+This is a great place for Posit to advertise
+
+00:29:52.978 --> 00:29:55.778
+their new commons framework.
+
+00:29:55.778 --> 00:29:57.579
+Well, you could talk a little bit
+
+00:29:57.579 --> 00:30:03.339
+about how you navigate this inside of our framework
+
+00:30:03.339 --> 00:30:07.259
+that you all use too, speaking of AI governance
+
+00:30:07.259 --> 00:30:11.138
+that we're going to be talking about in December too.
+
+00:30:11.138 --> 00:30:11.979
+No, totally.
+
+00:30:11.979 --> 00:30:15.899
+Yeah, that was just me trying to say that maybe check out
+
+00:30:15.899 --> 00:30:24.018
+the keynote talk at PositConf a month ago.
+
+00:30:24.018 --> 00:30:25.499
+Yeah, from Simon and Sarah.
+
+00:30:25.499 --> 00:30:27.138
+We can put a link in the chat too.
+
+00:30:27.138 --> 00:30:30.219
+Simon and Sarah just did a workflow demo.
+
+00:30:30.219 --> 00:30:33.698
+So I think that Rachel can probably find that link.
+
+00:30:33.698 --> 00:30:34.179
+Awesome.
+
+00:30:34.179 --> 00:30:36.539
+Because I don't think that the talk is up yet on YouTube.
+
+00:30:36.539 --> 00:30:38.299
+But if you have registered for PositConf,
+
+00:30:38.299 --> 00:30:39.458
+you could go watch it.
+
+00:30:39.458 --> 00:30:43.299
+Just log back into the platform.
+
+00:30:43.378 --> 00:30:48.579
+But identify tasks for appropriate agent use.
+
+00:30:48.579 --> 00:30:53.859
+I think it's with or without AI.
+
+00:30:53.859 --> 00:31:00.299
+Whether you're aligned on a certain goal for a project,
+
+00:31:00.299 --> 00:31:05.139
+you just got to communicate that with your stakeholders, right?
+
+00:31:05.139 --> 00:31:09.179
+And I think that's such a good question
+
+00:31:09.179 --> 00:31:13.419
+because a lot of times, I would be thinking in my head,
+
+00:31:13.419 --> 00:31:17.419
+I'm like, this is such a good use of an agent.
+
+00:31:17.419 --> 00:31:20.578
+It could do this and this and this.
+
+00:31:20.578 --> 00:31:24.619
+But then when I come to my sticker order and say,
+
+00:31:24.619 --> 00:31:26.899
+oh, we can do this, they're like, no, no, no.
+
+00:31:26.899 --> 00:31:28.298
+That's actually not what we want.
+
+00:31:28.298 --> 00:31:29.259
+Or like, no, no, no.
+
+00:31:29.259 --> 00:31:30.298
+That's very risky.
+
+00:31:30.298 --> 00:31:32.979
+We would much prefer doing it ourselves.
+
+00:31:32.979 --> 00:31:35.139
+So again, coming back to Mike's question,
+
+00:31:35.139 --> 00:31:38.419
+like communication, communication, communication.
+
+00:31:38.419 --> 00:31:42.339
+With or without AI, I could go off on like,
+
+00:31:42.339 --> 00:31:44.938
+oh, I think this would be really cool for your project.
+
+00:31:44.938 --> 00:31:47.339
+I want to build it.
+
+00:31:47.339 --> 00:31:55.179
+I think the time that you can present that final product
+
+00:31:55.179 --> 00:31:58.938
+is a lot easier and faster now to your stakeholder
+
+00:31:58.938 --> 00:32:00.699
+and then they can iterate on that.
+
+00:32:00.699 --> 00:32:06.218
+But yeah, it's with or without AI,
+
+00:32:06.979 --> 00:32:11.339
+you have to really align with your stakeholders.
+
+00:32:11.339 --> 00:32:12.539
+Yeah, that makes sense.
+
+00:32:12.539 --> 00:32:13.699
+Thank you.
+
+00:32:13.699 --> 00:32:18.098
+Knowing the business problem is sort of the thing
+
+00:32:18.098 --> 00:32:20.779
+that we have always done in data science even before AI
+
+00:32:20.779 --> 00:32:21.298
+existed.
+
+00:32:21.298 --> 00:32:23.899
+And so now it's even more still getting by
+
+00:32:23.899 --> 00:32:25.779
+and still understanding the business problem
+
+00:32:25.779 --> 00:32:27.578
+and understanding what's appropriate as far
+
+00:32:27.578 --> 00:32:28.218
+as a solution.
+
+00:32:28.218 --> 00:32:32.499
+Because the solutions that are too complex for the problem
+
+00:32:32.499 --> 00:32:34.259
+have always existed as well.
+
+00:32:34.259 --> 00:32:35.979
+You could always solve something with ML
+
+00:32:35.979 --> 00:32:39.979
+when it could have been a really simple statistical learning
+
+00:32:39.979 --> 00:32:42.139
+method to solve it.
+
+00:32:42.139 --> 00:32:45.938
+Or you could have applied some really, really big NLP
+
+00:32:45.938 --> 00:32:48.419
+when it could have just been heuristics.
+
+00:32:48.419 --> 00:32:49.139
+A hard decision.
+
+00:32:49.139 --> 00:32:49.738
+Fantastic.
+
+00:32:49.738 --> 00:32:51.139
+Yeah.
+
+00:32:51.139 --> 00:32:57.098
+And Hubert had asked a question about the concerns about AI
+
+00:32:57.098 --> 00:32:58.699
+and reproducibility.
+
+00:32:58.699 --> 00:33:02.378
+And I would like to say, we had somebody at BMS
+
+00:33:02.378 --> 00:33:05.419
+just recently who was talking about AI reproducibility, which
+
+00:33:05.419 --> 00:33:06.218
+is Leslie Emery.
+
+00:33:06.218 --> 00:33:09.339
+And she gave a whole talk on this at PositConf.
+
+00:33:09.339 --> 00:33:11.098
+So I am going to say we should go
+
+00:33:11.098 --> 00:33:15.458
+watch Leslie Emery's talk on AI and reproducibility.
+
+00:33:15.458 --> 00:33:19.138
+And so I'm going to mark that one, Hubert, as answered.
+
+00:33:19.138 --> 00:33:20.978
+I just want to add that I feel like-
+
+00:33:20.978 --> 00:33:23.978
+Add anything you like, because I know that you know Leslie.
+
+00:33:23.978 --> 00:33:28.619
+Leslie's talk and Hadley's talk are very similar.
+
+00:33:28.619 --> 00:33:30.619
+Are they really?
+
+00:33:30.619 --> 00:33:34.819
+We'll talk about config files and YAML and write things down.
+
+00:33:34.819 --> 00:33:39.899
+And so I just want to put on the record that, yep,
+
+00:33:39.899 --> 00:33:44.418
+my very dear mentor Leslie has the same idea as Hadley
+
+00:33:44.418 --> 00:33:46.379
+when he did so.
+
+00:33:46.379 --> 00:33:49.978
+Developed independently, I assure you.
+
+00:33:49.978 --> 00:33:50.978
+Indeed, indeed.
+
+00:33:50.978 --> 00:33:53.179
+And she was on the Hangout, and she was so much fun.
+
+00:33:53.179 --> 00:33:55.258
+So we'd love it if everybody could go check out
+
+00:33:55.258 --> 00:33:58.899
+both her Hangout and her Conf Talk.
+
+00:33:58.899 --> 00:34:02.339
+And the Conf Talks will be up on YouTube at some point
+
+00:34:02.339 --> 00:34:03.179
+in a few months.
+
+00:34:03.179 --> 00:34:03.858
+Give us time.
+
+00:34:03.858 --> 00:34:06.059
+They're on the Conf platform still,
+
+00:34:06.059 --> 00:34:08.339
+though you can go watch them.
+
+00:34:08.339 --> 00:34:10.499
+OK, we had a question.
+
+00:34:10.499 --> 00:34:14.458
+We are all very interested in open source contribution
+
+00:34:14.458 --> 00:34:16.619
+as well as Ada's notes.
+
+00:34:16.619 --> 00:34:18.219
+And Christina had a question that I
+
+00:34:18.219 --> 00:34:19.858
+think is about Ada's notes.
+
+00:34:19.858 --> 00:34:23.018
+Christina, would you like to ask that one live?
+
+00:34:23.018 --> 00:34:25.059
+Let me see if we can find you to unmute.
+
+00:34:25.619 --> 00:34:27.018
+Christina Im.
+
+00:34:27.018 --> 00:34:28.138
+Aha, there you are.
+
+00:34:28.138 --> 00:34:29.418
+I'm going to ask you to unmute.
+
+00:34:29.418 --> 00:34:31.659
+And you'll have to press a little button on your screen
+
+00:34:31.659 --> 00:34:32.538
+if you're willing to.
+
+00:34:35.018 --> 00:34:35.819
+And I can find you.
+
+00:34:35.819 --> 00:34:37.018
+Yeah, thanks a lot.
+
+00:34:37.018 --> 00:34:37.619
+There you go.
+
+00:34:37.619 --> 00:34:38.138
+Hey.
+
+00:34:38.138 --> 00:34:41.138
+Hey.
+
+00:34:41.138 --> 00:34:43.819
+OK, I'm doing it freely now.
+
+00:34:43.819 --> 00:34:46.138
+I'm not just repeating what I wrote down.
+
+00:34:46.138 --> 00:34:49.619
+But how do you keep the structure appropriate
+
+00:34:49.619 --> 00:34:52.258
+in your knowledge space?
+
+00:34:53.258 --> 00:34:58.138
+And how do you make things searchable?
+
+00:34:58.138 --> 00:35:00.659
+Because often it's the difficult question
+
+00:35:00.659 --> 00:35:02.659
+is the one that you cannot even phrase
+
+00:35:02.659 --> 00:35:05.379
+because you're lacking the knowledge of what you actually,
+
+00:35:05.379 --> 00:35:07.939
+how you have to ask.
+
+00:35:07.939 --> 00:35:09.978
+OK, there's a little bit of a sound break up there.
+
+00:35:09.978 --> 00:35:11.738
+Treyng, did you get that question?
+
+00:35:11.738 --> 00:35:12.939
+Yeah, I see it on Slido.
+
+00:35:12.939 --> 00:35:15.939
+Thank you.
+
+00:35:15.939 --> 00:35:17.578
+Yeah, again, great question.
+
+00:35:18.578 --> 00:35:20.418
+Yeah, again, great question.
+
+00:35:20.418 --> 00:35:24.458
+I think, I assume that you're talking about data notes,
+
+00:35:24.458 --> 00:35:29.099
+but really any kind of knowledge being shared.
+
+00:35:29.099 --> 00:35:31.659
+Again, I think, can we keep going back to this,
+
+00:35:31.659 --> 00:35:36.578
+but AI is so helpful in this situation, right?
+
+00:35:36.578 --> 00:35:40.458
+A lot of times my notes, everywhere on Obsidian,
+
+00:35:40.458 --> 00:35:45.379
+like just talking about my personal notes, how I don't,
+
+00:35:45.458 --> 00:35:48.659
+it's not structured by any means.
+
+00:35:48.659 --> 00:35:50.418
+It's still very searchable.
+
+00:35:50.418 --> 00:35:55.339
+And you can turn that easily into an MCP
+
+00:35:55.339 --> 00:35:57.379
+and then ask it questions.
+
+00:35:57.379 --> 00:35:59.418
+Yes, you have to know the question to ask,
+
+00:35:59.418 --> 00:36:00.978
+but sometimes you don't.
+
+00:36:00.978 --> 00:36:03.099
+I kind of, a lot of times I'm like,
+
+00:36:03.099 --> 00:36:05.298
+I kind of want the buttons to look this way
+
+00:36:05.298 --> 00:36:08.619
+or I kind of remember I have something about this.
+
+00:36:08.619 --> 00:36:12.578
+You don't have to really phrase it well.
+
+00:36:12.619 --> 00:36:17.499
+But yeah, AI can help you figure out
+
+00:36:17.499 --> 00:36:21.179
+what you really wanna ask and then answer that exactly.
+
+00:36:21.179 --> 00:36:22.939
+At least that's in my opinion.
+
+00:36:25.619 --> 00:36:28.219
+In my experience, I have gotten really far
+
+00:36:28.219 --> 00:36:32.779
+with a lot of half asked questions.
+
+00:36:34.538 --> 00:36:36.538
+I don't know if you agree, Libby.
+
+00:36:36.538 --> 00:36:40.458
+I mean, yeah, I think that the information
+
+00:36:40.458 --> 00:36:43.018
+on how to do things being missing
+
+00:36:43.018 --> 00:36:47.698
+will keep me from doing them as an IC or as a user.
+
+00:36:47.698 --> 00:36:50.698
+And so I always want there to be some way for me
+
+00:36:50.698 --> 00:36:51.939
+to do something halfway
+
+00:36:51.939 --> 00:36:54.819
+so that I don't have to risk doing it wrong.
+
+00:36:54.819 --> 00:36:57.578
+And like, it's okay in whatever way you wanna contribute
+
+00:36:57.578 --> 00:37:01.499
+or whatever way you wanna ask this question, it's okay.
+
+00:37:01.499 --> 00:37:03.978
+Otherwise I'm just less likely to do it.
+
+00:37:03.978 --> 00:37:07.779
+And that might be something that other people can really do.
+
+00:37:07.819 --> 00:37:12.538
+Okay, so we had a question from Natasha
+
+00:37:12.538 --> 00:37:14.418
+that has risen to the top here,
+
+00:37:14.418 --> 00:37:17.379
+has an asterisk so I can ask it for her.
+
+00:37:17.379 --> 00:37:19.939
+And I think that this is a great opportunity
+
+00:37:19.939 --> 00:37:22.619
+to get more context around your tooling too
+
+00:37:22.619 --> 00:37:24.219
+because Natasha asked,
+
+00:37:24.219 --> 00:37:27.338
+could you speak more to the data engineering side of things?
+
+00:37:27.338 --> 00:37:29.218
+I'm very interested in data engineering
+
+00:37:29.218 --> 00:37:32.819
+but I don't have much context of what that entails.
+
+00:37:32.819 --> 00:37:36.218
+And so I thought that this would be a good chance to ask,
+
+00:37:36.218 --> 00:37:38.379
+for example, where you deploy things
+
+00:37:38.379 --> 00:37:41.418
+or where people inside of BMS deploy things,
+
+00:37:41.418 --> 00:37:44.619
+what sort of tooling they're working in
+
+00:37:44.619 --> 00:37:46.418
+so that we can understand
+
+00:37:46.418 --> 00:37:50.579
+what you are facilitating the data engineering for.
+
+00:37:50.579 --> 00:37:52.418
+Like are people in Workbench,
+
+00:37:52.418 --> 00:37:54.978
+are they using mainly RStudio or Positron?
+
+00:37:54.978 --> 00:37:57.379
+Do you have R users and Python users
+
+00:37:57.379 --> 00:38:02.298
+that you are catering to both or SAS users as well?
+
+00:38:02.298 --> 00:38:04.819
+And then how deployment works,
+
+00:38:04.819 --> 00:38:05.939
+is it multiple things?
+
+00:38:05.939 --> 00:38:08.179
+Are you like putting stuff on Power BI
+
+00:38:08.179 --> 00:38:10.778
+and Tableau and Shiny apps?
+
+00:38:10.778 --> 00:38:11.699
+Or how does that work?
+
+00:38:11.699 --> 00:38:15.179
+Are you like managing packages in Artifactory
+
+00:38:15.179 --> 00:38:16.898
+and Posit Package Manager?
+
+00:38:18.978 --> 00:38:23.819
+So the team that I'm in or like the broader department,
+
+00:38:23.819 --> 00:38:28.418
+we don't really use any Tableau or Power BI.
+
+00:38:28.418 --> 00:38:31.978
+And by the way, I'm sitting kind of early stage
+
+00:38:31.978 --> 00:38:34.059
+drug development, so not, okay,
+
+00:38:34.059 --> 00:38:36.218
+with clinical data like Leslie does.
+
+00:38:37.898 --> 00:38:39.218
+But yeah, great question.
+
+00:38:39.218 --> 00:38:40.819
+I'm not a data engineer,
+
+00:38:41.778 --> 00:38:43.499
+or I don't consider myself to be one,
+
+00:38:43.499 --> 00:38:47.819
+but I would say that Posit has made it so much easier
+
+00:38:49.298 --> 00:38:52.218
+with all the Posit team tooling
+
+00:38:52.218 --> 00:38:55.538
+that allows you to just productionize things so fast
+
+00:38:55.538 --> 00:38:58.699
+and just so seamless.
+
+00:38:58.699 --> 00:39:00.978
+I joined BMS about five years ago
+
+00:39:00.978 --> 00:39:04.939
+when we just started to use Posit Connect,
+
+00:39:04.939 --> 00:39:09.939
+Package Manager, Workbench.
+
+00:39:10.059 --> 00:39:12.898
+And it's been so nice
+
+00:39:12.898 --> 00:39:15.298
+because I don't need to worry so much
+
+00:39:15.298 --> 00:39:17.978
+about all these different parameters.
+
+00:39:17.978 --> 00:39:21.819
+I mean, I can still tweak them for an app
+
+00:39:21.819 --> 00:39:26.819
+or like how many seconds you want to wait until it reuploads,
+
+00:39:27.139 --> 00:39:28.459
+things like that.
+
+00:39:28.459 --> 00:39:30.179
+Posit Connect has made it so much easier
+
+00:39:30.179 --> 00:39:32.499
+and so much easier to share within the company too.
+
+00:39:32.499 --> 00:39:35.259
+I just send someone a link and then they,
+
+00:39:35.259 --> 00:39:38.538
+I don't have to worry about the Shiny server elsewhere.
+
+00:39:39.379 --> 00:39:44.379
+Yeah, so we use our Shiny Python.
+
+00:39:45.098 --> 00:39:46.619
+I don't work with a lot of SAS folks,
+
+00:39:46.619 --> 00:39:48.418
+so I don't know yet,
+
+00:39:48.418 --> 00:39:52.858
+but we actually just started some collaboration
+
+00:39:52.858 --> 00:39:56.298
+with some of the statistical folks as well.
+
+00:39:56.738 --> 00:40:00.978
+Yeah, it's made it so much easier.
+
+00:40:00.978 --> 00:40:03.858
+Now, the data engineer team does a little bit,
+
+00:40:03.858 --> 00:40:08.298
+I would say, heavier stuff like Airflows
+
+00:40:08.298 --> 00:40:09.819
+and Daxter and all of that.
+
+00:40:09.819 --> 00:40:14.579
+And it's not my favorite thing in the world to be doing,
+
+00:40:14.579 --> 00:40:18.139
+but with, again, AI's help,
+
+00:40:18.139 --> 00:40:20.579
+you can understand those so easy now.
+
+00:40:20.579 --> 00:40:22.298
+And with good documentation,
+
+00:40:23.298 --> 00:40:26.379
+I just point Claude to,
+
+00:40:26.379 --> 00:40:30.579
+hey, look at the agents.md file here
+
+00:40:30.579 --> 00:40:33.338
+in this for this particular server
+
+00:40:33.338 --> 00:40:38.338
+and just make me a dataset that would fit that type of data
+
+00:40:39.658 --> 00:40:41.459
+to upload on the server.
+
+00:40:41.459 --> 00:40:44.298
+So, and it does all of that for me.
+
+00:40:44.298 --> 00:40:46.978
+It tested in Daxter locally,
+
+00:40:46.978 --> 00:40:49.898
+push it, do the testing there on the server.
+
+00:40:50.499 --> 00:40:53.858
+So again, I don't need to know everything,
+
+00:40:53.858 --> 00:40:57.019
+but at high level, I understand what it's doing.
+
+00:40:57.019 --> 00:40:58.499
+And I think that's important.
+
+00:40:59.778 --> 00:41:02.218
+Yeah, so if you're interested in data engineering,
+
+00:41:02.218 --> 00:41:05.418
+go for it, get Claude to really teach you
+
+00:41:05.418 --> 00:41:07.338
+a lot of different things.
+
+00:41:07.338 --> 00:41:12.338
+But again, just put it in production and see how it does.
+
+00:41:13.858 --> 00:41:14.699
+I like that.
+
+00:41:14.699 --> 00:41:17.019
+Find something low stakes, maybe a little bit.
+
+00:41:17.019 --> 00:41:18.898
+Yeah, publish your website or something.
+
+00:41:18.898 --> 00:41:19.738
+Yeah.
+
+00:41:21.259 --> 00:41:23.218
+The moment you mentioned Airflow and Daxter,
+
+00:41:23.218 --> 00:41:24.819
+I'm like biting my fingernails.
+
+00:41:24.819 --> 00:41:26.738
+All those things make me so nervous.
+
+00:41:26.738 --> 00:41:30.298
+And I think that Claude and other AI tools
+
+00:41:30.298 --> 00:41:33.259
+have sort of democratized a little bit the knowledge,
+
+00:41:33.259 --> 00:41:35.218
+but I'm always so afraid that they will just be wrong.
+
+00:41:35.218 --> 00:41:37.418
+Like that I will go try to learn about these things
+
+00:41:37.418 --> 00:41:38.259
+and they'll be wrong.
+
+00:41:38.259 --> 00:41:39.579
+I always want a person.
+
+00:41:39.579 --> 00:41:41.658
+If there is somebody out there who is like really good
+
+00:41:41.658 --> 00:41:44.259
+at Airflow or Daxter or any of those things,
+
+00:41:44.259 --> 00:41:45.778
+get in touch with me.
+
+00:41:45.778 --> 00:41:46.939
+Wait, I'm going maternity leave.
+
+00:41:46.939 --> 00:41:47.939
+Get in touch with Isabella.
+
+00:41:48.338 --> 00:41:51.898
+Get you on the lab, the data science lab on Tuesdays
+
+00:41:51.898 --> 00:41:53.819
+and help the community, the data science,
+
+00:41:53.819 --> 00:41:56.459
+like IC community learn more about these tools.
+
+00:41:56.459 --> 00:41:58.218
+That would be great.
+
+00:41:58.218 --> 00:41:59.699
+Okay.
+
+00:41:59.699 --> 00:42:02.819
+So Brent asked a question and then he had to leave.
+
+00:42:02.819 --> 00:42:04.699
+I would still love to ask it for him.
+
+00:42:06.259 --> 00:42:09.259
+And he said, BMS is a large organization
+
+00:42:09.259 --> 00:42:11.139
+over different continents.
+
+00:42:11.139 --> 00:42:13.858
+How do you get people to contribute
+
+00:42:13.858 --> 00:42:17.298
+when members speak various domain languages,
+
+00:42:17.898 --> 00:42:20.259
+someone's an admin versus a biologist
+
+00:42:20.259 --> 00:42:21.658
+versus a data scientist.
+
+00:42:21.658 --> 00:42:24.259
+And for reference, Brent is a physician and a teacher.
+
+00:42:24.259 --> 00:42:27.139
+And so he has lots of different like subject matter experts
+
+00:42:27.139 --> 00:42:30.098
+and people in various roles around him too.
+
+00:42:30.098 --> 00:42:32.218
+So I'm sure this is very relevant for him.
+
+00:42:33.858 --> 00:42:34.898
+Another good question.
+
+00:42:34.898 --> 00:42:38.738
+I don't want to use the phrase, dumb it down,
+
+00:42:38.738 --> 00:42:43.059
+but I think make it approachable.
+
+00:42:43.098 --> 00:42:47.379
+Obviously you have to be accurate and proper
+
+00:42:47.379 --> 00:42:50.218
+with the way that you articulate things.
+
+00:42:50.218 --> 00:42:54.139
+But I think just be aware of the fact
+
+00:42:54.139 --> 00:42:55.699
+that not everyone is a data engineer.
+
+00:42:55.699 --> 00:43:00.298
+Not everyone is a comp bio scientist.
+
+00:43:00.298 --> 00:43:05.298
+Like it's okay to speak more at a higher level
+
+00:43:06.778 --> 00:43:11.778
+and not disclose details that's important
+
+00:43:12.699 --> 00:43:13.538
+to the conversation.
+
+00:43:13.538 --> 00:43:18.379
+But if you can, again, communicate well,
+
+00:43:20.379 --> 00:43:23.978
+being aware of what the other person is interested in
+
+00:43:24.978 --> 00:43:29.978
+and just give people some slack when they make a mistake
+
+00:43:29.978 --> 00:43:33.019
+or they say certain things that are like completely wrong.
+
+00:43:34.499 --> 00:43:38.418
+Use code to make your language a little more gentle
+
+00:43:38.418 --> 00:43:40.098
+when responding to those questions.
+
+00:43:40.098 --> 00:43:42.738
+I think is key.
+
+00:43:42.738 --> 00:43:47.418
+So yeah, just again, be open, show empathy,
+
+00:43:47.418 --> 00:43:49.059
+all that good stuff.
+
+00:43:49.059 --> 00:43:51.218
+Empathy, yes, my favorite topic.
+
+00:43:51.218 --> 00:43:52.579
+I also wanted to call out Noor
+
+00:43:52.579 --> 00:43:57.338
+because I was talking to Noor about this just recently.
+
+00:43:57.338 --> 00:44:01.579
+Noor has the self-awareness to know
+
+00:44:01.579 --> 00:44:04.179
+that sometimes when she writes,
+
+00:44:04.179 --> 00:44:09.019
+she can sound overly technical,
+
+00:44:09.858 --> 00:44:11.978
+overly PhD-ish, right?
+
+00:44:11.978 --> 00:44:14.699
+Noor has a PhD, this is a reasonable thing.
+
+00:44:14.699 --> 00:44:16.858
+And I was telling her, I used to be the same way.
+
+00:44:16.858 --> 00:44:21.098
+I used to write at a very, very different level.
+
+00:44:21.098 --> 00:44:24.699
+And I realized over time that I did sort of sound pedantic.
+
+00:44:24.699 --> 00:44:27.858
+Like as you're reading my writing, you're like,
+
+00:44:27.858 --> 00:44:30.059
+oh, Libby, you don't need to write like this.
+
+00:44:30.059 --> 00:44:31.978
+And I learned over time that I didn't really need to.
+
+00:44:31.978 --> 00:44:36.218
+And then I learned that teaching was so much easier
+
+00:44:36.218 --> 00:44:38.699
+when you just speak really plainly
+
+00:44:39.379 --> 00:44:40.538
+and more people understand what you're saying.
+
+00:44:40.538 --> 00:44:41.939
+And there's so much value in that.
+
+00:44:41.939 --> 00:44:44.699
+There's immense power in actually
+
+00:44:44.699 --> 00:44:46.019
+pulling back your own language
+
+00:44:46.019 --> 00:44:49.978
+and having that sense of self-awareness.
+
+00:44:49.978 --> 00:44:52.538
+And I think that that is a skill.
+
+00:44:52.538 --> 00:44:55.579
+And you gave a talk about breaking things down, I think,
+
+00:44:55.579 --> 00:44:57.459
+and making things more accessible.
+
+00:44:58.579 --> 00:45:00.978
+Was that your PositConf talk this year?
+
+00:45:02.259 --> 00:45:04.658
+No, that was, wait, are you talking to me?
+
+00:45:04.658 --> 00:45:05.499
+Yes.
+
+00:45:05.499 --> 00:45:06.338
+Okay.
+
+00:45:07.179 --> 00:45:09.778
+Well, I gave a talk like two years ago.
+
+00:45:09.778 --> 00:45:10.619
+Two years ago?
+
+00:45:10.619 --> 00:45:11.459
+Okay.
+
+00:45:11.459 --> 00:45:13.379
+Yeah, yeah, I think.
+
+00:45:13.379 --> 00:45:14.218
+I can't remember now.
+
+00:45:14.218 --> 00:45:15.978
+About making topics more accessible, right?
+
+00:45:15.978 --> 00:45:17.699
+Yeah, yeah, making things,
+
+00:45:18.978 --> 00:45:20.379
+it was the title, I think,
+
+00:45:20.379 --> 00:45:23.538
+was something like small and mighty package.
+
+00:45:23.538 --> 00:45:24.658
+Yes, starting small.
+
+00:45:24.658 --> 00:45:27.579
+You have a minimal something, right?
+
+00:45:27.579 --> 00:45:29.978
+Did you want to give a little,
+
+00:45:29.978 --> 00:45:31.379
+see if we can find a link to that,
+
+00:45:31.379 --> 00:45:33.858
+but also like give a little pitch for that,
+
+00:45:33.858 --> 00:45:35.738
+a little recap of it?
+
+00:45:36.098 --> 00:45:37.499
+Yeah, yeah, yeah, no, totally.
+
+00:45:38.418 --> 00:45:43.418
+Basically, I wanted New Hire to not get to,
+
+00:45:44.338 --> 00:45:46.699
+this, by the way, I just started at BMS,
+
+00:45:46.699 --> 00:45:49.538
+so everything was so overwhelmed.
+
+00:45:49.538 --> 00:45:51.418
+I don't know, like this project,
+
+00:45:51.418 --> 00:45:53.738
+the stakeholders, then get to meet everyone.
+
+00:45:53.738 --> 00:45:55.298
+I don't remember anyone's name.
+
+00:45:56.259 --> 00:45:57.939
+So it was just really overwhelming.
+
+00:45:57.939 --> 00:46:01.778
+And I needed to anchor myself down somehow.
+
+00:46:01.778 --> 00:46:04.739
+And the way that I did that was basically come up
+
+00:46:04.739 --> 00:46:06.579
+with this theming package,
+
+00:46:06.579 --> 00:46:10.018
+because my manager had asked,
+
+00:46:10.018 --> 00:46:13.099
+like, oh, it'd be great if we got a Shiny theme package.
+
+00:46:13.099 --> 00:46:14.778
+And I was like, oh, I can do that.
+
+00:46:14.778 --> 00:46:15.939
+That's easy enough.
+
+00:46:15.939 --> 00:46:18.699
+Turns out it was a lot harder than I thought.
+
+00:46:18.699 --> 00:46:20.979
+But even just with that
+
+00:46:20.979 --> 00:46:23.018
+and being able to publish that package,
+
+00:46:23.018 --> 00:46:25.258
+and you can use package manager
+
+00:46:25.258 --> 00:46:28.459
+and having that a lot easy access.
+
+00:46:28.459 --> 00:46:30.579
+And now everyone at BMS,
+
+00:46:30.579 --> 00:46:31.778
+when they build a Shiny app,
+
+00:46:31.778 --> 00:46:32.739
+they use that theme.
+
+00:46:32.739 --> 00:46:34.739
+And it's actually in our cloud skill.
+
+00:46:35.658 --> 00:46:37.498
+So it's one of the main skills for the Shiny.
+
+00:46:37.498 --> 00:46:41.418
+So anyways, I think, yeah,
+
+00:46:41.418 --> 00:46:45.699
+having small things to focus on.
+
+00:46:45.699 --> 00:46:48.179
+And yeah, I don't wanna keep talking
+
+00:46:48.179 --> 00:46:49.898
+about like having that one project,
+
+00:46:49.898 --> 00:46:51.418
+but yeah, keep it small.
+
+00:46:51.418 --> 00:46:53.378
+Don't, you know, see it to the end,
+
+00:46:53.378 --> 00:46:58.378
+but don't say you work on a Tidy Tuesday project this week.
+
+00:47:00.099 --> 00:47:01.898
+You get into the data.
+
+00:47:02.179 --> 00:47:04.459
+Like, oh, I don't know all this missing data.
+
+00:47:04.459 --> 00:47:06.618
+Like, don't worry about that.
+
+00:47:06.618 --> 00:47:08.498
+Just, you know, focus on, you know,
+
+00:47:08.498 --> 00:47:10.939
+getting again, clogging up with missing data,
+
+00:47:10.939 --> 00:47:12.859
+but don't focus on that.
+
+00:47:12.859 --> 00:47:14.658
+Let's focus on what you want to visualize
+
+00:47:14.658 --> 00:47:16.699
+was what questions you can ask
+
+00:47:16.699 --> 00:47:18.219
+from this particular dataset.
+
+00:47:18.219 --> 00:47:19.979
+And then once you have that visualized,
+
+00:47:19.979 --> 00:47:21.979
+like don't worry about too much about the colors.
+
+00:47:21.979 --> 00:47:22.819
+Yeah, sure.
+
+00:47:22.819 --> 00:47:25.979
+Make it pretty, make it colorblind friendly and so on.
+
+00:47:25.979 --> 00:47:29.179
+But, you know, perhaps your end goal
+
+00:47:29.179 --> 00:47:31.699
+is to publish a blog post instead
+
+00:47:32.378 --> 00:47:34.778
+or to, you know, make a tweet.
+
+00:47:34.778 --> 00:47:37.258
+I don't know if people tweet these days,
+
+00:47:37.258 --> 00:47:39.498
+but post it on Reddit.
+
+00:47:39.498 --> 00:47:41.298
+You know, the subreddit data is beautiful.
+
+00:47:41.298 --> 00:47:42.138
+It's nice.
+
+00:47:42.138 --> 00:47:43.099
+So where do I start?
+
+00:47:43.099 --> 00:47:45.059
+Just anywhere, but see it to the end
+
+00:47:45.059 --> 00:47:48.018
+and, you know, don't get so sidetracked
+
+00:47:48.018 --> 00:47:52.219
+and they're like into a rabbit hole for these little things.
+
+00:47:52.219 --> 00:47:53.059
+I agree.
+
+00:47:53.059 --> 00:47:53.898
+That's great advice.
+
+00:47:53.898 --> 00:47:56.459
+And for Tidy Tuesday, limiting yourself to a timeline
+
+00:47:56.459 --> 00:48:00.258
+could also be helpful, but go check out Trang's talk.
+
+00:48:00.258 --> 00:48:01.579
+There are links in the chat
+
+00:48:01.579 --> 00:48:03.618
+to both the talk and the slides.
+
+00:48:03.618 --> 00:48:05.298
+I don't want you to minimize the importance
+
+00:48:05.298 --> 00:48:06.819
+of that talk, Trang, because it's great.
+
+00:48:06.819 --> 00:48:09.099
+It's like how to get up to speed quickly
+
+00:48:09.099 --> 00:48:11.658
+for somebody who's new by using a minimal project
+
+00:48:11.658 --> 00:48:12.778
+or a small project.
+
+00:48:12.778 --> 00:48:13.979
+Yeah, it gets you through like-
+
+00:48:13.979 --> 00:48:16.179
+They're still using it though, that's amazing.
+
+00:48:16.179 --> 00:48:17.219
+Thank you.
+
+00:48:17.219 --> 00:48:20.498
+Yeah, but I, you know, I didn't know what Package Manager was.
+
+00:48:20.498 --> 00:48:22.418
+I didn't know what Workbench was,
+
+00:48:22.418 --> 00:48:24.498
+but just that one project, you know,
+
+00:48:24.498 --> 00:48:27.459
+gives you such breadth of knowledge that you wouldn't,
+
+00:48:27.459 --> 00:48:29.498
+you know, you would theoretically understand,
+
+00:48:29.498 --> 00:48:33.778
+but not ever touch and not quite fully understand, so.
+
+00:48:33.778 --> 00:48:35.778
+Yeah, you might pick up some of that tacit knowledge
+
+00:48:35.778 --> 00:48:37.018
+that nobody is talking about
+
+00:48:37.018 --> 00:48:38.979
+and need to ask questions and meet people.
+
+00:48:38.979 --> 00:48:41.418
+Well, this is the place where we have four minutes left
+
+00:48:41.418 --> 00:48:43.778
+and I would love to ask you for a piece of career advice.
+
+00:48:43.778 --> 00:48:45.138
+I feel like we just got one from you,
+
+00:48:45.138 --> 00:48:48.059
+which is start with a minimal viable project
+
+00:48:48.059 --> 00:48:50.099
+and use it to learn about things.
+
+00:48:50.099 --> 00:48:53.498
+But is there something that you would give to other people
+
+00:48:53.498 --> 00:48:55.658
+as a piece of advice who are new to the field
+
+00:48:55.658 --> 00:48:57.459
+or something you wish you knew?
+
+00:48:57.459 --> 00:48:58.618
+Oh my gosh, that's all I have.
+
+00:48:58.618 --> 00:49:01.939
+No, I think, yeah, start with a project.
+
+00:49:01.939 --> 00:49:03.339
+I have some notes here.
+
+00:49:03.339 --> 00:49:07.498
+Oh, I think, you know, go to a meetup.
+
+00:49:07.498 --> 00:49:09.219
+I think it's so easy for us
+
+00:49:09.219 --> 00:49:11.099
+to get connected online these days,
+
+00:49:11.099 --> 00:49:15.498
+but that in-person connection is so nice.
+
+00:49:15.498 --> 00:49:20.498
+You know, when you let your cloud codecs work at home
+
+00:49:21.099 --> 00:49:24.538
+on multiple different things, let the agents roam,
+
+00:49:24.538 --> 00:49:28.579
+but actually go and make the connection, you know,
+
+00:49:29.418 --> 00:49:30.459
+and if there's not a meetup in your area yet,
+
+00:49:30.459 --> 00:49:32.138
+maybe start one.
+
+00:49:32.138 --> 00:49:36.459
+I think that's really how I got this job five years ago
+
+00:49:36.459 --> 00:49:40.298
+when I gave a machine learning workshop at R-Ladies Philly
+
+00:49:40.298 --> 00:49:44.898
+and Alice Swash, who was running the R-Ladies at the time,
+
+00:49:44.898 --> 00:49:46.979
+was inviting me to give that talk
+
+00:49:46.979 --> 00:49:49.378
+and then later inviting me to apply.
+
+00:49:49.378 --> 00:49:53.378
+So yeah, make personal connection.
+
+00:49:53.378 --> 00:49:58.378
+I think, and if you haven't seen Karan's talk,
+
+00:49:58.699 --> 00:50:02.099
+at Posit in one of the mini talks
+
+00:50:02.099 --> 00:50:03.939
+that the Posit folks give,
+
+00:50:03.939 --> 00:50:05.979
+I highly recommend checking it out.
+
+00:50:06.979 --> 00:50:09.979
+Yeah, I think, not really a career advice,
+
+00:50:09.979 --> 00:50:12.618
+but I think it's nice because you get to make connections
+
+00:50:12.618 --> 00:50:16.459
+and yeah, those connection can turn into something big, so.
+
+00:50:16.459 --> 00:50:18.018
+I think that is career advice.
+
+00:50:18.018 --> 00:50:21.859
+Go to what you can in person and meet people,
+
+00:50:21.859 --> 00:50:23.339
+and you can do that online too
+
+00:50:23.339 --> 00:50:25.739
+if you don't have stuff around you that's accessible.
+
+00:50:25.778 --> 00:50:28.979
+I think you met Rachel through in-person stuff
+
+00:50:28.979 --> 00:50:30.059
+in the Boston area, right?
+
+00:50:30.059 --> 00:50:31.859
+You were in the Cambridge area.
+
+00:50:31.859 --> 00:50:35.939
+Yeah, I think I got to see the Posit company
+
+00:50:35.939 --> 00:50:39.219
+when we were doing our user group there, so.
+
+00:50:39.219 --> 00:50:40.339
+Awesome.
+
+00:50:40.339 --> 00:50:43.298
+Yeah, I was trying to think how many years ago that was,
+
+00:50:43.298 --> 00:50:47.699
+and I can't remember, but the Boston user group is back.
+
+00:50:47.699 --> 00:50:49.258
+And so I just put it in the chat
+
+00:50:49.258 --> 00:50:52.018
+if people wanna join next week too.
+
+00:50:52.018 --> 00:50:55.018
+Yes, and thank you so much to Dami Pak,
+
+00:50:55.018 --> 00:50:57.219
+to Donald Slozak, to all the people
+
+00:50:57.219 --> 00:51:00.739
+who are sort of reinvigorating.
+
+00:51:00.739 --> 00:51:04.099
+The in-person online space in Boston's amazing.
+
+00:51:04.099 --> 00:51:06.219
+And Trang, I know that you are mostly
+
+00:51:06.219 --> 00:51:08.258
+in the New Hampshire area these days.
+
+00:51:08.258 --> 00:51:10.778
+Do you ever make it back to Cambridge?
+
+00:51:10.778 --> 00:51:11.859
+Sometimes, yeah.
+
+00:51:11.859 --> 00:51:16.378
+Yeah, no, I love going to Boston and do fun things.
+
+00:51:16.378 --> 00:51:17.219
+Hanging out.
+
+00:51:17.219 --> 00:51:19.138
+Okay, well, if you are in the Boston area,
+
+00:51:19.138 --> 00:51:21.219
+please look out for the R user group.
+
+00:51:21.219 --> 00:51:22.258
+Please check it out.
+
+00:51:22.258 --> 00:51:26.219
+And yes, Marcos just said what I was gonna say.
+
+00:51:26.219 --> 00:51:28.219
+We have two channels for sharing things
+
+00:51:28.219 --> 00:51:29.538
+in the Posit Discord.
+
+00:51:29.538 --> 00:51:31.459
+We have like a show and share channel.
+
+00:51:31.459 --> 00:51:32.819
+There's also a package dev channel.
+
+00:51:32.819 --> 00:51:34.298
+You can ask for a review.
+
+00:51:34.298 --> 00:51:36.979
+You can ask for people to look at stuff.
+
+00:51:36.979 --> 00:51:38.618
+There is an in-person meetup.
+
+00:51:38.618 --> 00:51:40.819
+There's a community building channel.
+
+00:51:40.819 --> 00:51:42.699
+Hop on the Discord, hang out with us.
+
+00:51:42.699 --> 00:51:43.939
+We love to see it.
+
+00:51:43.939 --> 00:51:45.658
+Trang, this has been so much fun.
+
+00:51:45.658 --> 00:51:47.418
+Thank you for talking to us so much
+
+00:51:47.418 --> 00:51:50.378
+about all of the fun things that you're doing at BMS,
+
+00:51:50.378 --> 00:51:51.459
+sharing all of your wisdom.
+
+00:51:51.459 --> 00:51:53.538
+I hope you had a good time.
+
+00:51:53.538 --> 00:51:54.699
+Yeah, I did, totally.
+
+00:51:54.699 --> 00:51:57.859
+And yeah, thanks everyone for the fun questions.
+
+00:51:57.859 --> 00:51:59.658
+Thank you, everybody who asked a question.
+
+00:51:59.658 --> 00:52:01.018
+We have a few that didn't get answered.
+
+00:52:01.018 --> 00:52:02.538
+We can never get to all of them,
+
+00:52:02.538 --> 00:52:04.099
+but they're always amazing.
+
+00:52:05.018 --> 00:52:08.258
+I hope that you have a wonderful and safe weekend.
+
+00:52:08.258 --> 00:52:10.219
+Don't forget, we won't be meeting on Thanksgiving
+
+00:52:10.219 --> 00:52:11.939
+or the week of Christmas or New Year's.
+
+00:52:11.939 --> 00:52:13.179
+Don't forget that I am leaving
+
+00:52:13.179 --> 00:52:14.538
+and I'll be back in the spring
+
+00:52:14.538 --> 00:52:17.219
+and I'm gonna miss you so much.
+
+00:52:17.219 --> 00:52:18.979
+And I hope that you have tons of fun
+
+00:52:18.979 --> 00:52:21.258
+with Rachel and Isabella at the Data Science Hangout
+
+00:52:22.059 --> 00:52:22.898
+and the lab.
+
+00:52:22.898 --> 00:52:24.219
+Best of luck to you, Libby.
+
+00:52:24.219 --> 00:52:25.258
+Thank you.
+
+00:52:25.258 --> 00:52:27.179
+Libby, we are gonna miss you so much,
+
+00:52:27.179 --> 00:52:29.979
+but I hope you enjoy this wonderful time
+
+00:52:29.979 --> 00:52:31.099
+and don't worry about us.
+
+00:52:31.099 --> 00:52:32.298
+We'll be okay over here.
+
+00:52:33.739 --> 00:52:34.579
+I'm gonna miss you.
+
+00:52:34.579 --> 00:52:35.739
+Everybody be good to Rachel,
+
+00:52:35.739 --> 00:52:36.579
+be good to Isabella,
+
+00:52:36.579 --> 00:52:37.498
+be good to each other.
+
+00:52:37.498 --> 00:52:39.859
+Get on the Discord, hang out with each other.
+
+00:52:39.859 --> 00:52:41.258
+I can still come on the Discord
+
+00:52:41.258 --> 00:52:42.859
+as a community member, right?
+
+00:52:42.859 --> 00:52:44.699
+I probably won't be programming at all.
+
+00:52:44.699 --> 00:52:45.699
+I will be busy.
+
+00:52:46.538 --> 00:52:48.219
+Oh, thank you.
+
+00:52:48.219 --> 00:52:49.059
+I will see you.
+
+00:52:49.059 --> 00:52:50.498
+Everybody, if you wanna save the chat,
+
+00:52:50.498 --> 00:52:52.219
+three dots, top right-hand corner
+
+00:52:52.219 --> 00:52:53.939
+of your little chat pane,
+
+00:52:53.939 --> 00:52:55.859
+we try to grab it and save it
+
+00:52:55.859 --> 00:52:58.179
+and stick it in the Discord when we can.
+
+00:52:58.179 --> 00:53:01.258
+Go to the Data Science Hangout channel, okay?
+
+00:53:01.258 --> 00:53:02.099
+All right.
+
+00:53:02.099 --> 00:53:03.378
+Bye, everybody.
