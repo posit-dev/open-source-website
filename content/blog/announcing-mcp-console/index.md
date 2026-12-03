@@ -1,6 +1,6 @@
 ---
 title: Announcing MCP Console
-date: 2026-12-02
+date: 2026-12-03
 people:
   - Tomasz Kalinowski
 description: An interactive data workbench for AI agents
