@@ -1,0 +1,2131 @@
+WEBVTT
+
+00:00:00.640 --> 00:00:05.040
+Thank you, everyone, very much for joining. I'm Chris DeMontmont, product marketing manager for
+
+00:00:05.040 --> 00:00:10.080
+Connect Cloud, and I'm joined here by Alex Chisholm, product manager for Connect Cloud.
+
+00:00:10.080 --> 00:00:15.920
+And before we get started, I mentioned this right when we joined, two little pieces of housekeeping.
+
+00:00:15.920 --> 00:00:20.160
+We are recording. Everyone registered will get access to the recording, and we'll also publish
+
+00:00:20.160 --> 00:00:26.639
+it on YouTube and Posit.co. We'll take questions at the end through the Zoom Q&A panel, and if you
+
+00:00:26.639 --> 00:00:31.840
+just joined, the Q&A panel may be hidden behind more, and if you then click Q&A, you can find it
+
+00:00:31.840 --> 00:00:37.840
+there. So please drop in any questions there. We'd be very happy to answer them. And also in chat,
+
+00:00:37.840 --> 00:00:41.759
+if you want to tell us about, you know, if you are using Connect Cloud or if you have use cases that
+
+00:00:41.759 --> 00:00:47.360
+you're interested in using Connect Cloud, happy to chat with you as I talk. Alex can chat, and then
+
+00:00:47.360 --> 00:00:55.439
+he'll go over some content later, and I'm happy to chat in the chat window. And so lots of content
+
+00:00:55.439 --> 00:01:00.560
+for you today. First, we'll look at why our users work with Connect Cloud and how we built
+
+00:01:00.560 --> 00:01:05.440
+the product to support our users over the last couple of years. And it really comes down to
+
+00:01:05.440 --> 00:01:10.720
+empowering data professionals to quickly share work, and also we added features that make sure
+
+00:01:10.720 --> 00:01:17.040
+that users are able to share it securely, and, you know, those that are working with security teams
+
+00:01:17.040 --> 00:01:23.199
+are able to, you know, fill those, you know, needs that the security teams have. Alex will walk
+
+00:01:23.199 --> 00:01:28.239
+through and show specific features we've added, how they help with secure sharing, and we'll also
+
+00:01:28.239 --> 00:01:33.120
+go through some account level features that help better manage your portfolio. And if you are
+
+00:01:33.120 --> 00:01:38.080
+working with a security team, you know, have conversations with them and know what the top
+
+00:01:38.080 --> 00:01:44.800
+things they are looking for in a platform. Then we'll finish with a brief word on the shinyapps.io
+
+00:01:44.800 --> 00:01:52.879
+migration tool and timeline for the Q&A. And so a lot changed with Connect Cloud this year. When we
+
+00:01:52.879 --> 00:01:58.400
+started out, the core goal was to have a fast and flexible way to publish R and Python work to the
+
+00:01:58.400 --> 00:02:04.720
+cloud, so that's shiny, streamlit, dash, and more in your preferred workflow and with the tools that you
+
+00:02:04.720 --> 00:02:09.440
+want to use. And that's across the whole spectrum of sharing, really internal insights and BI,
+
+00:02:10.080 --> 00:02:15.119
+audiences inside the organization, data shouldn't leave it, and we do have a lot of customers on
+
+00:02:15.119 --> 00:02:20.960
+Connect Cloud that use it for this, that specifically even a specific department will use
+
+00:02:20.960 --> 00:02:27.279
+Connect Cloud, only share within that department, and, you know, no one else in the organization
+
+00:02:27.279 --> 00:02:32.639
+really has access to that. There's also private external sharing, and this is a dashboard for a
+
+00:02:32.639 --> 00:02:38.320
+single client or partner that might either get handed off or archived after the project is done.
+
+00:02:38.320 --> 00:02:42.960
+So in this use case, like think consultancies. They have a lot of different clients that they
+
+00:02:42.960 --> 00:02:48.880
+work with. Each one has a specific deliverable. This helps them build something, share it with
+
+00:02:48.880 --> 00:02:52.800
+the client, and then take it down when the project's done or hand it off to the client.
+
+00:02:52.800 --> 00:02:57.919
+If the deliverable is the, you know, dashboard or the app, they're able to hand it off, and that
+
+00:02:57.919 --> 00:03:03.759
+client either posts it on Connect Cloud or just takes it over themselves. And then finally, public
+
+00:03:03.759 --> 00:03:09.839
+dissemination, things like broad communication and research analysis, but also we have organizations
+
+00:03:09.839 --> 00:03:15.679
+that are using Connect Cloud to give broad dissemination of, you know, either aggregating
+
+00:03:15.679 --> 00:03:21.679
+public information or just giving their customers, you know, kind of a free look at information to
+
+00:03:21.679 --> 00:03:25.919
+help them make decisions. And we actually have a banking customer that uses Connect Cloud for
+
+00:03:25.919 --> 00:03:30.880
+this purpose. They help customers, you know, understand kind of financial information,
+
+00:03:30.880 --> 00:03:36.800
+the jobs market, and what this does is, of course, brings users to their website, but it also
+
+00:03:36.800 --> 00:03:41.919
+provides a, you know, a baseline for all of their customers to have an understanding before they
+
+00:03:41.919 --> 00:03:47.199
+talk to them. It really is brought to the public, have a better understanding of the job market
+
+00:03:47.199 --> 00:03:54.240
+and the environment that they're in. And so, the goal across all of these is to simplify the
+
+00:03:54.240 --> 00:03:59.440
+process of publishing your work that's internal and external, and really have control of the
+
+00:03:59.440 --> 00:04:03.520
+security and government of that work at the individual content level and the account level.
+
+00:04:04.880 --> 00:04:10.479
+And as we built our roadmap and selected the most important features for cloud sharing,
+
+00:04:11.119 --> 00:04:17.839
+what we really did as a first step is worked with our self-managed version of Connect customers that,
+
+00:04:17.839 --> 00:04:22.959
+you know, are working on their own infrastructure, but they may have realized they have a lot of
+
+00:04:22.959 --> 00:04:27.359
+different use cases that don't really require that level of security or, you know, they do
+
+00:04:27.359 --> 00:04:32.559
+want to do public dissemination. They want to start publishing things that the public views
+
+00:04:33.359 --> 00:04:38.880
+or, you know, either as a revenue generator or as just a, you know, a free tool that, you know,
+
+00:04:38.880 --> 00:04:46.559
+they can use as a marketing tool. And really, these conversations inevitably evolved around
+
+00:04:47.440 --> 00:04:52.239
+what features they would need for that to be possible. And we worked with them and, you know,
+
+00:04:52.239 --> 00:04:58.399
+as we brought in this feedback, as we got a better understanding of what specifically they would need,
+
+00:04:58.399 --> 00:05:03.440
+it really fit into five main buckets of what security teams in general would look for,
+
+00:05:03.440 --> 00:05:07.839
+and really, you know, kind of the immediate things they would need as they, you know, start moving
+
+00:05:07.839 --> 00:05:14.160
+over to cloud or building new use cases on cloud. And, you know, all of those customers are
+
+00:05:14.160 --> 00:05:18.720
+organizations, but if you are an individual plan, this is good to know because it does represent
+
+00:05:18.720 --> 00:05:23.519
+some of the best practices for secure cloud sharing and what features can help meet those
+
+00:05:23.519 --> 00:05:28.320
+needs. So, if you're working with a security team or you start to get questions about your own
+
+00:05:28.320 --> 00:05:32.959
+individual work, you're able to, you know, kind of talk through what features are available
+
+00:05:32.959 --> 00:05:36.559
+and, you know, just know what the best practices are for each level.
+
+00:05:38.160 --> 00:05:43.279
+And so, just going left to right, one, access is granted by role, not by name,
+
+00:05:44.079 --> 00:05:49.519
+and permissions are a small set of roles anyone can read, not a new list of individuals that
+
+00:05:49.519 --> 00:05:54.959
+changes every time someone joins or leaves. So, that's like role-based access control at
+
+00:05:54.959 --> 00:05:59.760
+the account level, like administrator of the account and publishers and viewers,
+
+00:05:59.760 --> 00:06:05.600
+or on Connect Cloud, the content level as well. The editor of a particular piece of content
+
+00:06:05.600 --> 00:06:09.359
+will obviously be the editor, and they can make others either the editor or the viewer.
+
+00:06:10.480 --> 00:06:16.000
+And then, two, signing goes through one identity source, giving one login. Instead of introducing
+
+00:06:16.000 --> 00:06:20.480
+a new set of accounts, someone has to remember to clean up. So, examples would be single sign-on
+
+00:06:20.480 --> 00:06:27.760
+through Okta, Microsoft Entry ID, and others. Also, outside access is scoped to specific content,
+
+00:06:27.760 --> 00:06:33.920
+and it can be taken back. Again, that content level access control, you know, like we talked
+
+00:06:33.920 --> 00:06:39.119
+about with the consultancy, when a client or a board member, you know, you give them access,
+
+00:06:39.679 --> 00:06:44.559
+and they should only have access to that one, you know, this quarter report, and next quarter you
+
+00:06:44.559 --> 00:06:48.959
+want to make sure that they find the one for next quarter, you're able to revoke that access,
+
+00:06:48.959 --> 00:06:53.519
+grant it for the new piece of content, and only grant it to the people you want to.
+
+00:06:54.480 --> 00:07:00.799
+And the four credentials never sit in code. An API key sitting in code is a known vulnerability,
+
+00:07:00.799 --> 00:07:05.119
+I think, you know, a lot of developers know this is something you should try to avoid,
+
+00:07:05.119 --> 00:07:09.519
+but it really is a very common one, especially as we see more and more new publishers
+
+00:07:09.519 --> 00:07:15.279
+building content with AI assistance. You know, if the LLM doesn't know specifically
+
+00:07:15.279 --> 00:07:19.200
+what the capabilities are in a particular publishing platform, it may just take the
+
+00:07:19.279 --> 00:07:24.399
+quickest route and put, you know, build it around having the API key in code and that kind of thing,
+
+00:07:25.040 --> 00:07:28.799
+and the script may end up in a repo, you may give someone editing access,
+
+00:07:28.799 --> 00:07:35.440
+they may pull it down to their, you know, local to do some editing on it. So, really, you know,
+
+00:07:35.440 --> 00:07:40.000
+if those credentials are not in the code, and they're in the platform as a secret variable,
+
+00:07:40.000 --> 00:07:45.279
+that really helps with, you know, reproducibility, shareability, and things not getting,
+
+00:07:45.279 --> 00:07:51.119
+you know, stolen or lost. And then finally, a record of what's changed. And this is pretty
+
+00:07:51.119 --> 00:07:57.200
+standard, but very important, you know, if a number or change or deployment broke, you can go back to
+
+00:07:57.200 --> 00:08:01.600
+the exact version that was live, see when it was changed, and recover the code behind it.
+
+00:08:03.119 --> 00:08:07.920
+And really, just as important as those five, is these need to be easy to configure,
+
+00:08:09.040 --> 00:08:13.200
+and behind a UI that makes it easy to tell what the current settings are. The more
+
+00:08:13.200 --> 00:08:17.920
+pieces of content you have, the more tedious it would be to go into the individual content,
+
+00:08:18.640 --> 00:08:22.880
+check settings, or to have it on different platforms, and just have to remember what
+
+00:08:22.880 --> 00:08:28.959
+the different settings are for each one. If it's in the platform, and it's toggles instead of code,
+
+00:08:28.959 --> 00:08:35.599
+it really helps speed thing up, speed things up. And very last line, Connect Cloud did complete a
+
+00:08:35.599 --> 00:08:42.799
+SOC 2 Type 1 audit this year. Pipe 2 is targeted for Q1 2027, and a SOC 2 report is usually the
+
+00:08:42.799 --> 00:08:48.080
+first document a security team might ask for, for a new platform. At Conf, we even had someone come
+
+00:08:48.080 --> 00:08:53.359
+up and say, personally, exactly this, they said, our security team is talking about SOC 2, I don't
+
+00:08:53.359 --> 00:08:59.679
+know what that is, what should I tell them? What we're looking to, you know, in this webinar later,
+
+00:08:59.679 --> 00:09:04.080
+talk about what SOC 2 is, what it isn't, and really give you a good way to, you know,
+
+00:09:04.080 --> 00:09:11.359
+communicate that, or just know that Connect Cloud is, you know, SOC 2 audited. And as I hand this
+
+00:09:11.359 --> 00:09:16.400
+off to Alex, really want to underline that we aim to make these features sit seamlessly into the
+
+00:09:16.400 --> 00:09:22.799
+platform, not slow down how you want to work. And that means each content piece doesn't need
+
+00:09:22.799 --> 00:09:30.239
+all five of these, but all five do represent specific best practices that Connect Cloud can
+
+00:09:30.239 --> 00:09:35.599
+help meet. And that goal was for these security options to be there for when you need them,
+
+00:09:35.599 --> 00:09:40.640
+not in the way when you don't. And that's across all of your content and different workflows.
+
+00:09:41.440 --> 00:09:47.200
+And with that broad view, I will pass it off over to Alex to kind of go through a deeper dive
+
+00:09:47.200 --> 00:09:50.400
+and, you know, names that show a lot of these features.
+
+00:09:51.520 --> 00:09:57.039
+All right. Thank you so much, Chris. And hello, everybody. My name is Alex Chisholm. I'm a product
+
+00:09:57.039 --> 00:10:02.159
+manager here at Posit. I've been here for about four years, working entirely on our hosted
+
+00:10:02.159 --> 00:10:08.640
+platforms. So these include Connect Cloud and Posit Cloud and Shinyapps.io, also the Posit AI
+
+00:10:08.640 --> 00:10:13.359
+pass to give access to Posit Assistant. And what's really unique, I think, about a lot of
+
+00:10:13.359 --> 00:10:18.479
+these tools is we work with a variety of both free users all the way up to enterprise, right?
+
+00:10:18.479 --> 00:10:22.479
+So we have people who are graduate students that want to share a Shiny application and they want
+
+00:10:22.479 --> 00:10:27.200
+to share it with their professor. They want to tie it to their dissertation. We've talked with
+
+00:10:27.200 --> 00:10:32.400
+Fortune 500 companies that are using the enterprise plan on Connect Cloud. And our goal, as Chris
+
+00:10:32.400 --> 00:10:37.119
+mentioned, is to provide like the underlying security to make this a safe place to operate,
+
+00:10:37.119 --> 00:10:41.039
+whether you are on the left side of that spectrum or the right side of that spectrum.
+
+00:10:41.039 --> 00:10:45.359
+And we also want to give the control to the people who are using it to get more out of the tool and
+
+00:10:45.359 --> 00:10:51.119
+just make their lives easier. So I would say most of my time is spent dealing with data practitioners
+
+00:10:51.119 --> 00:10:55.840
+or data professionals that are just looking for a really simple environment to put the things that
+
+00:10:55.840 --> 00:11:01.200
+they have made in front of other people and add layers of control in terms of who can access what.
+
+00:11:01.840 --> 00:11:07.280
+So this webinar, yes, we're focusing and leaning into a lot of the security functionality and work
+
+00:11:07.280 --> 00:11:12.719
+that we've done over the last year. But because this is the tool that we have dedicated most of
+
+00:11:12.719 --> 00:11:18.960
+our engineering resources to for the last two years, at least within the hosted side of Posit,
+
+00:11:18.960 --> 00:11:23.200
+we've added a lot this year. And Connect Cloud looks very different today than it did at the
+
+00:11:23.200 --> 00:11:28.159
+end of last year. So I want to talk through some of these big changes that I hope can improve
+
+00:11:28.400 --> 00:11:33.919
+your workflows. So the first is deploying from where you're working, right? Like where are you
+
+00:11:33.919 --> 00:11:40.799
+comfortable working? And we launched two years ago, Connect Cloud in July of 2024. At the time,
+
+00:11:40.799 --> 00:11:46.080
+the only way to deploy anything was to put your code up in GitHub, add a dependency file,
+
+00:11:46.080 --> 00:11:51.280
+and then deploy to Connect Cloud. And we did a lot with that integration. It's very fast.
+
+00:11:51.280 --> 00:11:57.039
+You can set up a CI pipeline. So like you're going in, you're pushing to your main branch,
+
+00:11:57.039 --> 00:12:00.799
+it automatically updates on Connect Cloud. You don't have to come back into the platform.
+
+00:12:00.799 --> 00:12:07.200
+And this was great for a subset of users who used GitHub religiously. But we knew over time,
+
+00:12:07.200 --> 00:12:11.200
+there are people that are operating in other areas that we also wanted to bring forth.
+
+00:12:12.400 --> 00:12:17.679
+But on the version control front, we didn't stop our work on the GitHub integration either. And one
+
+00:12:17.679 --> 00:12:22.400
+of the feedback points that we got most often was, well, it's easy for me to connect one GitHub
+
+00:12:22.400 --> 00:12:28.960
+account right now to my Connect Cloud account, but I have partners or I have research collaborators
+
+00:12:28.960 --> 00:12:33.119
+that have different GitHub accounts that we will also want to be able to pull content into the same
+
+00:12:33.119 --> 00:12:38.400
+account. So we've added this recently. So if you go into Connect Cloud, actually,
+
+00:12:38.400 --> 00:12:44.000
+and you go into admin integrations, you'll see a new button now. So before you could only connect
+
+00:12:44.000 --> 00:12:50.239
+your one GitHub app to one GitHub account, now you can add a second one to this as well, which
+
+00:12:50.239 --> 00:12:55.119
+makes it really easy to be able to do things if you're at an organization that has multiple
+
+00:12:55.119 --> 00:12:59.119
+organizations like the one that I work in. Or again, if you're working with people externally
+
+00:12:59.119 --> 00:13:04.159
+that have others that you want to be able to connect to. So that was new, really only in the
+
+00:13:04.159 --> 00:13:12.159
+last month or so that we put into Connect Cloud. Obviously, many of us still use IDEs as our main
+
+00:13:12.159 --> 00:13:17.359
+place that we are doing our development, whether we're talking data applications or documents.
+
+00:13:18.159 --> 00:13:23.039
+So this year, we added support within our studio, within that push button framework.
+
+00:13:23.039 --> 00:13:26.960
+So it makes it very easy, especially if you're working, let's say, on a Shiny application,
+
+00:13:26.960 --> 00:13:31.679
+and you go in, you press the blue button, and now you'll see Connect Cloud at the top of that list.
+
+00:13:32.239 --> 00:13:37.200
+You press that, it'll be an easy handshake with Connect Cloud, and you'll be able to maintain
+
+00:13:37.200 --> 00:13:44.479
+and iterate on that Shiny application again and again. If you are working in Positron or VS Code,
+
+00:13:44.479 --> 00:13:50.080
+there's also an extension called the Posit Publisher extension. It comes natively bundled
+
+00:13:50.080 --> 00:13:54.559
+with Positron, but this is akin to the push button publishing you see in our studio,
+
+00:13:54.559 --> 00:13:58.799
+where you should be able to go in, go to the Shiny application, let's say,
+
+00:13:58.799 --> 00:14:04.080
+press the button for Posit Publisher, and it'll start triggering the workflow to get your content
+
+00:14:04.080 --> 00:14:10.960
+up onto Connect Cloud. We've also added in the last year, year and a half, command line tooling.
+
+00:14:10.960 --> 00:14:17.039
+So both the rsconnect-r package and the rsconnect-python package, both of these can
+
+00:14:17.039 --> 00:14:23.119
+help you deploy programmatically to Connect Cloud. When we first launched them, the only way to use
+
+00:14:23.119 --> 00:14:28.400
+them was to first have a handoff with your browser. So you would call it from the command line, it
+
+00:14:28.400 --> 00:14:32.640
+would open up the browser, you would authorize essentially this. But in the last two months,
+
+00:14:32.640 --> 00:14:37.919
+we've added the ability to generate an API token within the Posit Connect Cloud
+
+00:14:38.239 --> 00:14:44.400
+system. And from that, you can get an API token, you can add this directly to the deployment,
+
+00:14:44.400 --> 00:14:48.719
+so you can skip that handshake that you're doing for the web browser, which means it's purely
+
+00:14:48.719 --> 00:14:55.119
+programmatic at this stage. Also, if you're building Quarto documents, or you're making
+
+00:14:55.119 --> 00:15:02.799
+Quarto reports, the Quarto CLI also supports Connect Cloud. And then lastly, one that is
+
+00:15:02.799 --> 00:15:10.159
+relatively new, AI workflows. So if you've used Posit Assistant, and if you're powering that with
+
+00:15:10.159 --> 00:15:16.239
+Posit AI Pass, or your own provider, or something maybe from your employer, there's a skill for
+
+00:15:16.239 --> 00:15:21.039
+Connect Cloud specifically that Posit Assistant knows. So if you ask it at any stage, like,
+
+00:15:21.039 --> 00:15:25.440
+can you deploy this to Connect Cloud, it'll be able to help you through those processes
+
+00:15:25.440 --> 00:15:30.400
+to be able to, again, make that handshake to Connect Cloud and deploy directly into it. And
+
+00:15:30.400 --> 00:15:36.799
+this is from, again, Posit Assistant. If you are using other harnesses, or using cloud code, or
+
+00:15:36.799 --> 00:15:43.679
+other agents, in 2027, we will be starting on some work to lean into these AI workflows.
+
+00:15:43.679 --> 00:15:49.200
+So we are looking right now at the best way to sort of build an MCP onto Connect Cloud, which
+
+00:15:49.200 --> 00:15:55.119
+would make it easy for some of these other agents to be able to streamline your final steps of your
+
+00:15:55.119 --> 00:15:59.919
+process. And again, like, that's the goal for what Connect Cloud is meant to be. You have put all of
+
+00:15:59.919 --> 00:16:05.919
+your energy and effort into making the thing, the document, or the application. We want these final
+
+00:16:05.919 --> 00:16:10.559
+steps to be able to share it, and scale it, and share it, and get it in front of other people
+
+00:16:11.119 --> 00:16:12.400
+to be as easy as possible.
+
+00:16:16.239 --> 00:16:22.880
+The other thing that has been added recently is the ability to schedule redeployments. So if we
+
+00:16:22.880 --> 00:16:28.640
+think about, let's say you're working on a quarto document, and every day you want this quarto
+
+00:16:28.640 --> 00:16:33.760
+document to be able to go out to an API, which might have new data, or it scrapes a website, or
+
+00:16:33.760 --> 00:16:38.799
+it's making just a one-time database connection. In the past, you'd have to come in, and you'd
+
+00:16:38.799 --> 00:16:43.200
+press redeploy, it would go pick up everything again, and then your document would be up and
+
+00:16:43.200 --> 00:16:47.919
+running. For the first time on one of our hosted products, we've added scheduling. And scheduling
+
+00:16:47.919 --> 00:16:53.760
+removes this pain, right? So now I can go in there, I can enable a schedule, and it's going to say at a
+
+00:16:53.760 --> 00:17:00.159
+certain time at each period, I'm going to redeploy this, which can then pick up some of that data.
+
+00:17:00.880 --> 00:17:07.199
+And as we live, right, in a world where you might want to scale to thousands and thousands of viewers,
+
+00:17:07.199 --> 00:17:11.199
+I've worked with a lot of users who are saying, well, I might not use a Shiny application for
+
+00:17:11.199 --> 00:17:16.079
+every specific case, because that has, you know, compute requirements that get eaten away by the
+
+00:17:16.079 --> 00:17:22.959
+number of people who are competing to view that live application. Where a static document, or a
+
+00:17:22.959 --> 00:17:27.680
+static document with HTML widgets that make it feel a little bit less static, you know, this can
+
+00:17:27.680 --> 00:17:32.479
+scale, you know, essentially to infinity, and as many people can be on it at one time.
+
+00:17:33.359 --> 00:17:39.040
+So to look for the schedule, you're going to go into Connect Cloud, and let's say we have this
+
+00:17:39.040 --> 00:17:44.319
+quarto document here, earthquake tracking. I can either go into it directly, or I can just pull up
+
+00:17:44.319 --> 00:17:51.199
+its settings by looking at this hamburger menu here. I'm going to go down to schedule, and you
+
+00:17:51.199 --> 00:17:57.280
+can see right now there's no schedule for this quarto document, but I can enable this. I can say,
+
+00:17:57.280 --> 00:18:02.800
+well, I want this to be monthly, or weekly, or hourly, or not repeating at all. And maybe I wanted to
+
+00:18:02.800 --> 00:18:10.560
+update every day, and maybe we want this to be done at, you know, 12 30, you know, pm, or 12 29 pm.
+
+00:18:10.560 --> 00:18:14.719
+And I also have the ability to skip weekends. So maybe you don't need to update this, you know, when
+
+00:18:14.719 --> 00:18:20.079
+it's not, you know, one of the business working days. All you need to do is go ahead and save this,
+
+00:18:20.079 --> 00:18:25.680
+and once you do, again, this thing will redeploy. So it'll take your source code, it'll run everything
+
+00:18:25.680 --> 00:18:31.439
+again on Connect Cloud, and it'll pick up any of those external dependencies you have on data.
+
+00:18:31.439 --> 00:18:36.239
+So you can refresh it, and you can get the most recent data to come back into your document.
+
+00:18:40.000 --> 00:18:44.000
+The other thing we wanted to provide visibility on is what has changed over time.
+
+00:18:44.880 --> 00:18:50.640
+So package versions change, right? Deployments at times can fail. Tracking what's new in your
+
+00:18:50.640 --> 00:18:55.920
+iterations can be difficult, especially if you're not using something like GitHub for version control.
+
+00:18:56.719 --> 00:19:02.079
+So earlier this year, we added in revision history, and gave you more flexibility about how you can
+
+00:19:02.079 --> 00:19:08.079
+engage with those previous versions of what has been deployed. So for this, I can also go back
+
+00:19:08.079 --> 00:19:13.599
+into the product. But in essence, we're giving you, right, every time something has had a deployment,
+
+00:19:13.760 --> 00:19:20.000
+the outcome of that deployment, and any logs associated with it. So if I go back into the
+
+00:19:20.000 --> 00:19:25.839
+platform again, and I'll go to my home page here, I have an application that's a shiny application
+
+00:19:25.839 --> 00:19:32.400
+called Tipping Analysis. I can come in. Let's just go actually straight into the application.
+
+00:19:32.400 --> 00:19:37.040
+This will take a second to spin up. But if you can see a lot of the new icons that have emerged
+
+00:19:37.040 --> 00:19:42.319
+on the top of the product this year, one of them is history. And if I click on history,
+
+00:19:42.800 --> 00:19:48.560
+you'll be able to see the six times that this thing has been deployed since 2025.
+
+00:19:49.760 --> 00:19:56.719
+So I can, I can track changes right in software versions, I can track changes in the logs each
+
+00:19:56.719 --> 00:20:02.079
+time I can go back to the specific commit if I'm using GitHub to do this deployment. So it gives
+
+00:20:02.079 --> 00:20:06.000
+you a lot more visibility, which can especially be helpful if you're troubleshooting things that
+
+00:20:06.000 --> 00:20:11.119
+seem to be going wrong, because you can compare previous versions. And the other thing that we've
+
+00:20:11.119 --> 00:20:16.479
+added to this page, again, I think in the last few months, are the ability to download the bundle
+
+00:20:16.479 --> 00:20:22.319
+behind it. And the bundle is just the set of files that represent your deployment. So this is the code
+
+00:20:22.319 --> 00:20:27.439
+to your application, it could be any dependency files that are telling Connect Cloud what packages
+
+00:20:27.439 --> 00:20:34.239
+to install. So if I go to, you know, the fifth one here, I can go download source, and it's going to
+
+00:20:34.239 --> 00:20:39.599
+spit out, you know, a zip folder that includes all those files. So you're able to go back to that
+
+00:20:39.599 --> 00:20:45.599
+point in time to see what your code looked like in that moment. The other two things that we added
+
+00:20:45.599 --> 00:20:51.680
+this week, or at least in the last two weeks, one, you can also now download logs as a text file.
+
+00:20:52.719 --> 00:20:57.920
+So these also can come out. And if you want to throw those right into your own LLM to do some
+
+00:20:57.920 --> 00:21:01.520
+analysis on what might be happening, you can do that for sure. Or if you're logging specific
+
+00:21:01.520 --> 00:21:06.640
+things you want to track over time. And then also a new one, which we'll see up here, I can also from
+
+00:21:06.640 --> 00:21:10.719
+a UI perspective, wrap some of these lines so that they're not, you know, scrolling over to
+
+00:21:10.719 --> 00:21:18.239
+infinity to the right hand side of my screen. So a lot added to that page over the course of 2026.
+
+00:21:21.280 --> 00:21:28.000
+We also had one of the items that had been requested the most from users, and that was
+
+00:21:28.000 --> 00:21:36.479
+the ability to improve the URL associated with what's being shared. And the chance to promote
+
+00:21:36.479 --> 00:21:42.239
+your brand. So imagine you go through all the effort to build this report, you're able to get
+
+00:21:42.239 --> 00:21:46.880
+an audience of thousands of people, let's say, but you're sending them, you know, the default URL,
+
+00:21:47.439 --> 00:21:51.839
+which might be something like the name of your connect cloud account advocate dash the name of
+
+00:21:51.839 --> 00:21:56.959
+your content analytics dot share dot connect deposit dot cloud. And just saying that out loud,
+
+00:21:56.959 --> 00:22:02.160
+like we know that is a is a mouthful. And the way that we wanted to improve upon this was to have a
+
+00:22:02.160 --> 00:22:08.000
+really good implementation of custom domains. And for people on the call who have used shiny
+
+00:22:08.000 --> 00:22:13.839
+apps.io in years past, they had custom domains there. But we never supported HTTPS or had that
+
+00:22:13.839 --> 00:22:21.599
+secure SSL connection. And now we do on connect cloud. So with your custom domains, you have the
+
+00:22:21.599 --> 00:22:28.079
+ability to go out sync with one of the domains that you have that you own. And you can make that
+
+00:22:28.079 --> 00:22:33.119
+specific application you're trying to share, either come at the top level or the apex level
+
+00:22:33.119 --> 00:22:39.439
+of this domain, right advocate.com. Or you could use it as a wildcard domain and do the name of it,
+
+00:22:39.439 --> 00:22:45.359
+the the the application dot your your name as well. So the way that you set all of this up
+
+00:22:46.079 --> 00:22:52.479
+is to come in, we'll go to connect cloud. Once again, if I go into admin, and integrations,
+
+00:22:52.479 --> 00:22:59.439
+sorry, go into domains, you'll see that I have two, I've one domain in this account,
+
+00:22:59.439 --> 00:23:05.280
+and that domain is new era teaching.com. But I have two records. And there are two records here,
+
+00:23:05.280 --> 00:23:10.560
+because you set up two things independently. One is the ability to let you assign something to that
+
+00:23:10.560 --> 00:23:16.000
+top level domain. So in this case, tipping analysis, that shiny application that we looked at
+
+00:23:16.000 --> 00:23:23.199
+is tied to new era teaching.com. But even more flexibly, we're able to give you the wildcard
+
+00:23:23.199 --> 00:23:29.040
+domain for this as well. And I can add as many pieces of content as I want to this as a sub
+
+00:23:29.040 --> 00:23:34.560
+domain on that that that main domain. So let's let's let's add one of these. So once once they're
+
+00:23:34.560 --> 00:23:39.680
+all set up, and this requires like if you manage your own DNS records, through something like
+
+00:23:39.680 --> 00:23:44.959
+Namecheap, or GoDaddy, you'll be able to set this up yourself, you would come into add domain,
+
+00:23:44.959 --> 00:23:49.119
+you would type it in, we'll give you some records that you need to add to that DNS service.
+
+00:23:49.839 --> 00:23:53.920
+And if you're working within an organization where maybe an IT department manages these,
+
+00:23:53.920 --> 00:23:58.800
+oftentimes, it's as simple as just sending them to the person in IT who's responsible for it.
+
+00:23:58.800 --> 00:24:05.119
+And they'll be able to do the sync. And then it'll be confirmed within Connect Cloud. So let's see,
+
+00:24:05.119 --> 00:24:13.920
+let's look at earthquake tracking. So I'm going to go to settings. I'm going to go to URL.
+
+00:24:14.959 --> 00:24:18.719
+And you can see by default, and I just published this one, I think yesterday,
+
+00:24:19.359 --> 00:24:23.920
+you can see that we have the default UUID associated with this piece of content.
+
+00:24:24.880 --> 00:24:29.839
+And the first way that we we improved upon this was we made it so anybody can add a custom domain,
+
+00:24:29.839 --> 00:24:34.160
+right, so I can say earthquake tracking. And now I have, again, the name of my account,
+
+00:24:34.160 --> 00:24:40.319
+the name of the app, share.connect.pasa.cloud. But because I've set up a custom domain,
+
+00:24:40.319 --> 00:24:46.239
+I can set now New Era Teaching to be the domain used with this. And I can do something like,
+
+00:24:46.239 --> 00:24:52.959
+well, this is my app.newerateaching.com. And as soon as I republish this, now the URL is going
+
+00:24:52.959 --> 00:24:58.479
+to be able to be picked up. And anybody who goes to that that domain is going to see the
+
+00:24:58.479 --> 00:25:04.719
+quarter document that I want them to. And the best news about this, again, you see the S here,
+
+00:25:04.719 --> 00:25:08.000
+right, so we have, you're going to get the certificate that you'll see, you know,
+
+00:25:08.000 --> 00:25:15.199
+in most browsers as well that show that secure handshake. And this will automatically renew for
+
+00:25:15.199 --> 00:25:19.680
+you. There's nothing you need to do to renew the certificate yourself. This will constantly be
+
+00:25:19.680 --> 00:25:23.680
+updated by our systems. So it'll be a secure connection moving forward once you sync those
+
+00:25:23.680 --> 00:25:34.640
+DNS records. And then one of the last things I want to talk about from the data practitioner side
+
+00:25:34.640 --> 00:25:40.239
+is getting an understanding about how your content is performing, right. And this is work
+
+00:25:40.239 --> 00:25:44.640
+that we've started in the last three or four months. But you've spent all this time, again,
+
+00:25:44.640 --> 00:25:48.800
+making this application, you've maybe put a nice custom domain on it, you have people that are
+
+00:25:48.800 --> 00:25:53.760
+interacting with it, but you don't really have a sense on how it is being used, and if it is
+
+00:25:53.760 --> 00:25:59.599
+performing the right way. So we've added a lot of analytics, that we're starting to add a lot of
+
+00:25:59.599 --> 00:26:04.640
+metrics and analytics to help you get a better understanding of this. So the first things that
+
+00:26:04.640 --> 00:26:10.479
+we added were usage and performance metrics. And we added these, I think, back in September.
+
+00:26:11.199 --> 00:26:16.560
+So this is going to report back to you the total compute time that your applications have been
+
+00:26:16.560 --> 00:26:22.079
+running or that the deployment of your static documents have been going. And it's also going
+
+00:26:22.079 --> 00:26:28.239
+to tie back to the total amount of credits used for the account or for a specific piece of content.
+
+00:26:30.560 --> 00:26:37.760
+We also look at performance metrics. And here we are seeing that we have the level of CPU we set
+
+00:26:37.760 --> 00:26:41.839
+for it and the memory that we've set for it. And then you can see what's actually being used.
+
+00:26:42.640 --> 00:26:47.599
+What we hope these performance metrics eventually lead to are people who are deploying content
+
+00:26:47.599 --> 00:26:54.000
+being able to understand like what is the right level of compute to back up my application with.
+
+00:26:54.000 --> 00:26:58.400
+So if I look over a long period of time of sustained use, and I've got this big, you know,
+
+00:26:58.880 --> 00:27:02.959
+gap between what I'm setting it at and what it's consuming, you know, I probably have the ability
+
+00:27:02.959 --> 00:27:07.520
+to lower some of these levels, which is going to give you more credits for each month
+
+00:27:09.199 --> 00:27:13.359
+to be able to use for your assets while still being able to handle the traffic that you have
+
+00:27:13.359 --> 00:27:19.119
+coming in. Let me also jump back into the platform and show the two ways that we surface
+
+00:27:19.119 --> 00:27:26.719
+this information. So first, I would go to admin. So any administrator or owner of an account
+
+00:27:26.719 --> 00:27:34.000
+would be able to go to usage. And you'd see this is so this is looking at just the last seven days,
+
+00:27:34.000 --> 00:27:39.599
+right? Or really this week, so the last five days, and you can see that of the applications
+
+00:27:39.599 --> 00:27:44.079
+that I have, we have 15 total hours that have been consumed. And what this really means is
+
+00:27:44.079 --> 00:27:50.079
+your app was up for this amount of time when somebody was engaging with it. You can also see
+
+00:27:50.079 --> 00:27:55.680
+the total amount of credits that have been consumed during this period. And I can see down
+
+00:27:55.680 --> 00:27:58.800
+to the level of the content, which ones are driving this.
+
+00:27:58.989 --> 00:28:04.309
+the total amount of credits that have been consumed during this period, and I can see
+
+00:28:04.309 --> 00:28:08.449
+down to the level of the content, which ones are driving this.
+
+00:28:08.449 --> 00:28:12.629
+So in my case, it's the tipping analysis that is the one that is getting the most amount
+
+00:28:12.629 --> 00:28:15.708
+of traffic.
+
+00:28:15.708 --> 00:28:20.548
+If I go to metrics at the account level, I can see that this one that is getting the
+
+00:28:20.548 --> 00:28:26.669
+most amount of traffic is actually doing quite well in terms of like, it's not putting a
+
+00:28:26.669 --> 00:28:29.109
+burden on the compute behind it.
+
+00:28:29.109 --> 00:28:34.128
+So CPU average usage is very low relative to my limit, memory is as well.
+
+00:28:34.128 --> 00:28:38.549
+So this would be a good opportunity for me actually to come into tipping analysis, go
+
+00:28:38.549 --> 00:28:45.128
+into my compute and say, you know, I probably don't need 16 gigabytes and four CPU for this
+
+00:28:45.128 --> 00:28:49.229
+based upon the level of traffic that I have.
+
+00:28:49.229 --> 00:28:54.829
+One thing that we are still finalizing for paid plans is like what this level of usage
+
+00:28:54.829 --> 00:28:56.669
+credits look like.
+
+00:28:56.669 --> 00:29:00.349
+And what this just means is, you know, you have the ability to deploy an application
+
+00:29:00.349 --> 00:29:02.229
+to Connect Cloud.
+
+00:29:02.229 --> 00:29:08.109
+If this is shared with an unlimited number of people, and you have great visibility on
+
+00:29:08.109 --> 00:29:11.588
+it, you're going to get a lot of time where your application is up and running, and there's
+
+00:29:11.588 --> 00:29:14.349
+obviously a cost associated with that.
+
+00:29:14.349 --> 00:29:19.868
+And the larger size of your memory or CPU that you select, you know, the more expensive
+
+00:29:19.868 --> 00:29:24.529
+it is to run, and the more usage credits you're trying, you're going to go through.
+
+00:29:25.228 --> 00:29:29.728
+So if I were to bring this down, let's say to two gigabytes in one CPU, instead of going
+
+00:29:29.728 --> 00:29:34.408
+through in an hour of the app being up about seven or eight credits, it's going to come
+
+00:29:34.408 --> 00:29:37.408
+down to 1.25.
+
+00:29:37.408 --> 00:29:39.569
+This is still relatively new for us right now.
+
+00:29:39.569 --> 00:29:43.628
+We are not enforcing this at all on paid plans.
+
+00:29:43.628 --> 00:29:45.128
+And the level is not yet set.
+
+00:29:45.128 --> 00:29:49.209
+We're looking at a lot of the usage data to see what the right levels are.
+
+00:29:49.209 --> 00:29:56.048
+And our goal really is not to have the vast majority of customers ever hit these limits.
+
+00:29:56.048 --> 00:30:00.889
+It's to safeguard us in case you do deploy 500 shiny applications, which is within your
+
+00:30:00.889 --> 00:30:05.469
+right, and they all get a ton of traffic, which has a ton of underlying costs associated
+
+00:30:05.469 --> 00:30:06.469
+with it.
+
+00:30:06.469 --> 00:30:11.929
+But more to come on that in the first half of 2027.
+
+00:30:11.929 --> 00:30:17.809
+The last thing I want to talk about is a new type of analytics that we are about to add.
+
+00:30:17.809 --> 00:30:20.128
+So we have usage that I showed you.
+
+00:30:20.128 --> 00:30:24.449
+We have metrics that look at compute utilization.
+
+00:30:24.449 --> 00:30:28.309
+We're also going to add viewer analytics.
+
+00:30:28.309 --> 00:30:33.388
+So we're going to give you the ability to say, for my application, we estimate that
+
+00:30:33.388 --> 00:30:37.309
+you have 35 people who have looked at this in the last week.
+
+00:30:37.309 --> 00:30:41.429
+These people come from the Netherlands, Italy, and France.
+
+00:30:41.429 --> 00:30:44.289
+They're coming on mobile devices versus tablets, right?
+
+00:30:44.289 --> 00:30:47.509
+So think of Google Analytics or Plausible.
+
+00:30:47.509 --> 00:30:54.309
+We want to give you visibility into how popular your content is and how that has changed over time.
+
+00:30:54.309 --> 00:30:59.709
+We want to give you visibility into how people got to your content in the first place and
+
+00:30:59.709 --> 00:31:07.628
+where they're coming from and what they look like, in essence.
+
+00:31:07.628 --> 00:31:12.429
+So I imagine by January, we'll have a lot more to say on what that's going to look like.
+
+00:31:15.268 --> 00:31:21.268
+So between all the new ways you can deploy content to Connect Cloud and some of these
+
+00:31:21.268 --> 00:31:26.548
+features that set up more advanced workflows for data professionals, we feel that Connect
+
+00:31:26.548 --> 00:31:31.989
+Cloud is becoming really a playground for people who work with data to be able to nimbly
+
+00:31:31.989 --> 00:31:38.108
+put the things they're working on in front of other people in a public or a private way.
+
+00:31:38.108 --> 00:31:41.229
+As we've talked to a lot of individuals who have said, well, this is great.
+
+00:31:41.229 --> 00:31:44.149
+We want to be able to do this within our teams.
+
+00:31:45.009 --> 00:31:47.888
+So I am doing private sharing of more sensitive data.
+
+00:31:47.888 --> 00:31:53.209
+We've run into a lot more conversations with IT and governance and security teams.
+
+00:31:53.209 --> 00:31:56.888
+And a lot of the work that we've done since the beginning to make this cloud platform
+
+00:31:56.888 --> 00:32:01.048
+as secure as possible, one, is starting to pay off, but two, is starting to stack on
+
+00:32:01.048 --> 00:32:04.089
+top of each other so that these conversations are going much easier.
+
+00:32:04.089 --> 00:32:10.209
+So if you are trying to get your organization to use Connect Cloud to work with internal
+
+00:32:10.209 --> 00:32:15.548
+data or more sensitive data, I think this conversation is a lot easier now because some
+
+00:32:15.548 --> 00:32:17.108
+of the things that we put into place.
+
+00:32:18.268 --> 00:32:24.429
+So first off, I mentioned two years ago, it was only public GitHub repositories that could
+
+00:32:24.429 --> 00:32:27.309
+be deployed and there were no Notion of plans.
+
+00:32:27.309 --> 00:32:30.348
+It was all free and the bells and whistles were very, very minimal.
+
+00:32:31.309 --> 00:32:34.589
+Over time, we knew we were going to add on top of this organization plans.
+
+00:32:35.288 --> 00:32:40.048
+So we want to give people the ability to collaborate with other publishers, to work
+
+00:32:40.048 --> 00:32:45.929
+internally, to give visibility to colleagues, or to share content privately, but either
+
+00:32:45.929 --> 00:32:51.209
+within your team or your organization, as well as external clients, like Chris mentioned
+
+00:32:51.209 --> 00:32:57.768
+earlier. And we've done this by adding two things in the last year and almost a half
+
+00:32:57.768 --> 00:33:00.929
+at this point. We have two organization plans.
+
+00:33:01.409 --> 00:33:03.288
+One is called the Advanced Plan.
+
+00:33:04.108 --> 00:33:09.668
+This is a credit card only plan where you have the ability to pay with either monthly or
+
+00:33:09.668 --> 00:33:10.788
+annual options.
+
+00:33:11.749 --> 00:33:16.728
+And then you have the Enterprise Plan, which is a annual purchase order that has
+
+00:33:16.728 --> 00:33:23.429
+additional functionality, including SSO and auth integrations and the ability to have
+
+00:33:23.429 --> 00:33:25.788
+higher compute on the things that you are deploying.
+
+00:33:26.029 --> 00:33:30.388
+So right now, these are the two options for organizations who are using Connect Cloud.
+
+00:33:30.649 --> 00:33:34.768
+And what you get when you're operating in an organization account is the ability to set
+
+00:33:34.768 --> 00:33:38.448
+controls at both the account level and the content level.
+
+00:33:39.328 --> 00:33:46.129
+At the account level, you can bring in a specific person to be either an admin, a
+
+00:33:46.129 --> 00:33:47.689
+publisher or a viewer.
+
+00:33:48.328 --> 00:33:53.409
+And that means if you invite someone in to take up one of your seats as a viewer, this
+
+00:33:53.409 --> 00:33:57.369
+viewer will not have permission to be able to deploy something from anywhere.
+
+00:33:57.369 --> 00:34:00.948
+If you bring them in as a publisher, however, now you're going to give them rights to use
+
+00:34:00.948 --> 00:34:06.429
+RStudio or Positron or the command line and be able to get content into this organization
+
+00:34:06.429 --> 00:34:15.108
+account. And then if you have enterprise SSO, right, like Okta or Microsoft Entra, you're
+
+00:34:15.108 --> 00:34:16.348
+on the enterprise account.
+
+00:34:16.429 --> 00:34:20.668
+It's also very easy for us to help you set up SSO to be able to force people, at least
+
+00:34:20.668 --> 00:34:25.228
+internally, who need to access content to go through your validated SSO.
+
+00:34:25.929 --> 00:34:32.008
+On the content side, we want to give permissions to the person who is publishing that are
+
+00:34:32.008 --> 00:34:33.448
+very gated to start with.
+
+00:34:33.929 --> 00:34:38.768
+So when I'm on Connect Cloud and I'm in an account that supports private sharing, the
+
+00:34:38.768 --> 00:34:42.288
+first way that it is deployed is completely locked down to me.
+
+00:34:43.328 --> 00:34:47.568
+So it would only be available to see by me, the person who published it, the person who
+
+00:34:47.568 --> 00:34:50.608
+published the content, and then the person who publishes the content.
+
+00:34:51.589 --> 00:34:56.268
+So it would only be available to see by me, the person who published it, on a specific
+
+00:34:56.268 --> 00:35:00.388
+piece of content, I'm then called an editor because I have the ability to delete it or
+
+00:35:00.388 --> 00:35:02.228
+change it or iterate over it.
+
+00:35:03.149 --> 00:35:06.909
+What I can do at the content level, though, is I can invite other people who are already
+
+00:35:06.909 --> 00:35:07.989
+in my organization.
+
+00:35:08.709 --> 00:35:11.029
+So let me go back over here to show this.
+
+00:35:11.948 --> 00:35:19.348
+So I'll go into Home, Admin, People, and you can see these are the four people right now
+
+00:35:19.409 --> 00:35:21.328
+that are in this organization account.
+
+00:35:22.168 --> 00:35:24.048
+I'm the admin, Kyle's the owner.
+
+00:35:24.409 --> 00:35:28.288
+I have a publisher, Omar, who has the ability to deploy things, and then Zach.
+
+00:35:28.328 --> 00:35:31.728
+And Zach's only role in this account is to be able to see things that have been shared
+
+00:35:31.728 --> 00:35:32.209
+with them.
+
+00:35:33.768 --> 00:35:39.568
+So if I go to this earthquake tracking, what I'm able to do is say, well, I want to
+
+00:35:39.568 --> 00:35:42.048
+begin with maybe, you know, just Zach to come in here.
+
+00:35:42.568 --> 00:35:45.448
+And Zach's going to be able to come in here as a viewer now.
+
+00:35:45.709 --> 00:35:50.029
+He'll get an email that says you've been invited by Alex to this account to go see this
+
+00:35:50.029 --> 00:35:50.869
+piece of content.
+
+00:35:52.228 --> 00:35:55.469
+Maybe I want everyone in my account to be able to see it.
+
+00:35:55.869 --> 00:36:00.068
+And then everybody who was on that initial organization list can now see this content.
+
+00:36:01.189 --> 00:36:05.149
+And perhaps like your ultimate goal is to share things publicly, which a lot of people
+
+00:36:05.149 --> 00:36:06.108
+do on Connect Cloud.
+
+00:36:06.429 --> 00:36:08.029
+You might go through this iterative approach, right?
+
+00:36:08.068 --> 00:36:10.989
+You bring on one person who kind of validates and signs off on it.
+
+00:36:11.268 --> 00:36:13.029
+Then you open it up internally for everyone.
+
+00:36:13.328 --> 00:36:16.809
+And then when people are happy and content, you're going to say, let's make this publicly
+
+00:36:16.809 --> 00:36:23.168
+available. And now the URL associated with this can be accessed by anyone anywhere in
+
+00:36:23.168 --> 00:36:28.568
+the world. And those are how we set permissions at the content level.
+
+00:36:32.048 --> 00:36:37.449
+We also have a new set of functionality that have been added in the last month that give
+
+00:36:37.449 --> 00:36:40.848
+admins even more control over what an account can and can't do.
+
+00:36:41.749 --> 00:36:45.668
+And we're grouping these into permissions and security and preferences for admins to be
+
+00:36:45.668 --> 00:36:49.148
+able to set that dictates organization wide policy.
+
+00:36:49.189 --> 00:36:50.548
+So it's not at the content level.
+
+00:36:50.588 --> 00:36:51.629
+It's not even at the role level.
+
+00:36:51.629 --> 00:36:55.348
+It's saying, like, I don't want our account to be able to do X, Y or Z.
+
+00:36:57.629 --> 00:36:58.869
+So these are the new settings.
+
+00:37:00.028 --> 00:37:04.668
+So we think some of the main benefits of Connect Cloud, right, are the ability to share
+
+00:37:04.668 --> 00:37:09.509
+content publicly or the ability to invite an external guest, which isn't something that I
+
+00:37:09.509 --> 00:37:13.288
+mentioned. But on these organization plans, you have the ability to invite in someone
+
+00:37:13.329 --> 00:37:19.208
+outside of your SSO to still come in and have to use email authentication to be able to
+
+00:37:19.208 --> 00:37:24.009
+see things. But maybe like I'm operating in a more locked down environment and I don't want
+
+00:37:24.009 --> 00:37:25.369
+that possibility to come up.
+
+00:37:25.408 --> 00:37:29.908
+I want everybody who sees anything to come in through our SSO every single time.
+
+00:37:30.489 --> 00:37:32.728
+So I might turn off enable external guests.
+
+00:37:33.009 --> 00:37:35.288
+I might turn off enable public content.
+
+00:37:35.788 --> 00:37:39.869
+The other two settings you can do, if you are an organization that does a lot of public
+
+00:37:39.869 --> 00:37:44.949
+sharing, instead of maintaining separate links or sending out a bunch of links to your
+
+00:37:44.949 --> 00:37:48.228
+public resources, you can also turn this page public.
+
+00:37:49.189 --> 00:37:52.788
+And the only things that would be made available to the public viewer would be those that
+
+00:37:52.788 --> 00:37:54.348
+are designated as public already.
+
+00:37:54.389 --> 00:37:58.389
+So they would not see your internal work that has not been designated to public.
+
+00:37:59.028 --> 00:38:03.708
+But you can come in and you could share, like, the direct link to your URL for your
+
+00:38:03.929 --> 00:38:06.009
+account, which would be this.
+
+00:38:07.088 --> 00:38:10.329
+And then people could come here and they would see those two things that are public and
+
+00:38:10.329 --> 00:38:11.369
+they can engage with them.
+
+00:38:12.249 --> 00:38:16.329
+This is really useful, like if you have several reports or several applications that are
+
+00:38:16.329 --> 00:38:20.769
+updating frequently and you're like, people, you know, go to this website to pay attention
+
+00:38:20.769 --> 00:38:21.809
+for what's new.
+
+00:38:26.168 --> 00:38:29.048
+Another thing on the security side, require matching email.
+
+00:38:29.548 --> 00:38:34.908
+So the way that we've set account invitations up in the past, what we would do is we
+
+00:38:34.908 --> 00:38:39.309
+would send an email to a specific address, write an email address that you are been
+
+00:38:39.309 --> 00:38:40.749
+invited to be a publisher here.
+
+00:38:41.108 --> 00:38:44.509
+But that person could then, when they get to Connect Cloud, use a different email if
+
+00:38:44.509 --> 00:38:47.148
+they wanted to, to be able to sign up for the service.
+
+00:38:47.509 --> 00:38:49.908
+This works really well in workshop settings.
+
+00:38:49.908 --> 00:38:53.069
+It works good in education settings where people might use their Gmail accounts.
+
+00:38:53.348 --> 00:38:56.468
+But a lot of times you don't want to give that level of freedom and control.
+
+00:38:56.809 --> 00:39:01.329
+So now admins can turn that off and again, lock down to specifically the email that they
+
+00:39:01.329 --> 00:39:04.889
+invited in, most commonly a company email address.
+
+00:39:06.449 --> 00:39:12.288
+And then the last thing we get this frequently, people ask us, what level of AI is
+
+00:39:12.288 --> 00:39:14.489
+baked into your system right now?
+
+00:39:15.088 --> 00:39:20.288
+And at the moment, the only level of AI that is that is in Connect Cloud is if you were
+
+00:39:20.288 --> 00:39:24.809
+to have a failed deployment, there's an optional button you can click that's going to
+
+00:39:24.829 --> 00:39:29.869
+take your logs and essentially go through them and see if they can find any obvious
+
+00:39:29.869 --> 00:39:35.148
+errors or recommendations for how to unblock you from doing that deployment.
+
+00:39:35.548 --> 00:39:39.908
+So now admins also have the ability to turn off error assist and remove that AI
+
+00:39:39.908 --> 00:39:41.749
+capability from Connect Cloud.
+
+00:39:43.348 --> 00:39:45.108
+The goal with all this is just more control.
+
+00:39:46.269 --> 00:39:50.949
+And then one of the last things that that will show also on auth integrations, we
+
+00:39:50.949 --> 00:39:56.809
+started thinking this year, you know, the secret variables that were definitely a step
+
+00:39:56.809 --> 00:40:02.648
+up from Posit Cloud and ShinyApps.io enabled you to be able to go and store securely
+
+00:40:02.648 --> 00:40:04.929
+that API key or that database credential.
+
+00:40:05.809 --> 00:40:11.208
+But depending on your organization, a lot of IT administrators really don't like giving
+
+00:40:11.208 --> 00:40:16.249
+out credentials at all, and they prefer to use some of these integrations that they have
+
+00:40:16.249 --> 00:40:18.569
+with specific platforms.
+
+00:40:19.228 --> 00:40:24.788
+So we added this year viewer level auth integrations, which means the admin could come
+
+00:40:24.788 --> 00:40:30.788
+in and configure Snowflake, let's say, to be a validated data source on the account.
+
+00:40:31.749 --> 00:40:36.228
+And then the data professional could do some code that would be able to pick up what the
+
+00:40:36.228 --> 00:40:40.069
+database or the IT administrator secured in the account.
+
+00:40:40.548 --> 00:40:46.069
+And what this enables is if Chris comes to my application and he has a set of row level
+
+00:40:46.088 --> 00:40:50.208
+permissions in our databases, his experience in that app is going to be different and he
+
+00:40:50.208 --> 00:40:54.408
+might not get full visibility to all the data that I'm trying to show.
+
+00:40:54.929 --> 00:40:59.848
+But maybe my CEO comes in and they log in essentially to Snowflake before they get to
+
+00:40:59.848 --> 00:41:03.088
+the application. And that's going to open up the full gamut of everything that's
+
+00:41:03.088 --> 00:41:04.329
+available in that app.
+
+00:41:04.809 --> 00:41:06.848
+So it works really well at that viewer level.
+
+00:41:07.129 --> 00:41:11.129
+And it makes a lot of sense on Databricks and on Snowflake, right, like on database
+
+00:41:11.129 --> 00:41:13.569
+level things where there tend to be individual roles.
+
+00:41:14.108 --> 00:41:19.348
+It doesn't work as well for things like Amazon S3 or a bucket, like it's going to be
+
+00:41:19.348 --> 00:41:24.069
+harder for you to get someone in IT to be able to set up, if it's even possible, like a
+
+00:41:24.069 --> 00:41:30.309
+service account integration or one of viewer level integration for that use case.
+
+00:41:30.509 --> 00:41:33.069
+For that, we need what's known as a service account integration.
+
+00:41:33.629 --> 00:41:36.629
+And we're working on ways to set that up for early 2027.
+
+00:41:36.908 --> 00:41:42.348
+But that would make it so the admin could say, let's make S3, which is just a file
+
+00:41:42.348 --> 00:41:47.848
+storage system on Amazon, be able to be accessed by any application in our system.
+
+00:41:47.889 --> 00:41:53.249
+They would set up their AWS integration and then you, the data professional, could go
+
+00:41:53.249 --> 00:41:58.728
+out to different buckets on S3 and be able to use these to drive some content within
+
+00:41:58.728 --> 00:42:00.608
+your applications or your documents.
+
+00:42:00.608 --> 00:42:06.668
+And then, as Chris mentioned, all of this, it's easy to say and describe what we've done
+
+00:42:06.668 --> 00:42:10.869
+at each of these levels from a security point of view, but it's always simpler just to
+
+00:42:10.869 --> 00:42:16.028
+have something that says this organization, this product has thought through these and
+
+00:42:16.028 --> 00:42:18.309
+there's some kind of compliance at the end of the tunnel.
+
+00:42:18.989 --> 00:42:23.309
+So we've started the process for being SOC 2 compliant.
+
+00:42:23.629 --> 00:42:27.108
+Right now, we've got a couple of things in the pipeline that we're working on, but we're
+
+00:42:27.288 --> 00:42:29.689
+for being SOC 2 compliant.
+
+00:42:30.009 --> 00:42:36.009
+Right now, we went through our SOC 2 Type 1 audit, and this is available now and can
+
+00:42:36.009 --> 00:42:36.968
+be viewed by people.
+
+00:42:37.009 --> 00:42:41.489
+This is an independent audit where people outside of our company come in and they
+
+00:42:41.489 --> 00:42:47.449
+validate that not just Connect Cloud, but also how Posit handles data is done in a way
+
+00:42:47.449 --> 00:42:48.249
+that is safe.
+
+00:42:49.208 --> 00:42:53.528
+If you're interested in this, this is available for download from our Trust Center.
+
+00:42:54.189 --> 00:42:59.429
+And we expect in the first half of 2027, the second step of this would be the Type 2
+
+00:42:59.429 --> 00:43:04.989
+compliance. The audit for that would be completed in the first half of next year as
+
+00:43:04.989 --> 00:43:11.069
+well. And Chris's story, I think, is very illustrative, like we, when I say we, I mean
+
+00:43:11.069 --> 00:43:17.429
+like data people, like we hear the terms like SOC 2 and ISO 27001, we don't fully grasp
+
+00:43:17.429 --> 00:43:21.548
+what they mean. But for a lot of times, I've seen this on calls, like when you get the
+
+00:43:21.548 --> 00:43:24.168
+IT person on there, like you're walking through what you do.
+
+00:43:24.168 --> 00:43:28.329
+But then at the end, when you can say, we're also doing this or we're audited from here,
+
+00:43:28.489 --> 00:43:33.408
+like their faces get a lot more relaxed and it becomes easier to like push this
+
+00:43:33.408 --> 00:43:36.608
+conversation through so that you can use it internally.
+
+00:43:40.088 --> 00:43:44.088
+What we've tried to do with Connect Cloud this whole year is push things as far as we
+
+00:43:44.088 --> 00:43:47.009
+can on security in the cloud environment.
+
+00:43:47.548 --> 00:43:52.749
+There are going to be organizations, depending on their industry, depending on how much
+
+00:43:52.749 --> 00:43:58.509
+regulation might be in front of them, where operating in a multi-tenant SaaS solution is
+
+00:43:58.509 --> 00:43:59.869
+not going to work for them at all.
+
+00:44:00.269 --> 00:44:06.588
+So if you do need that total isolation, that total control, the self-managed version of
+
+00:44:06.588 --> 00:44:09.548
+Connect is probably a good option to look at.
+
+00:44:10.189 --> 00:44:11.629
+And of course, reach out to us.
+
+00:44:11.629 --> 00:44:13.309
+We're happy to talk about that as well.
+
+00:44:13.528 --> 00:44:17.329
+This is something that is a piece of software that's going to be installed right within
+
+00:44:17.329 --> 00:44:22.249
+your own infrastructure, which means an engineer on your side has to both install, set up
+
+00:44:22.249 --> 00:44:26.929
+and maintain and do updates on this environment for continued use.
+
+00:44:27.489 --> 00:44:31.929
+So there are tradeoffs here about cloud flexibility and then this total isolation and
+
+00:44:31.929 --> 00:44:38.769
+control. All right, I'm going to wrap up here before we turn to Q&A with a quick word
+
+00:44:38.769 --> 00:44:41.369
+about migrating from ShinyApps.io.
+
+00:44:41.908 --> 00:44:48.108
+I hope you can tell from the first part of this session, the level of features and
+
+00:44:48.108 --> 00:44:52.108
+functionality and control that we're putting into Connect Cloud, again, should be
+
+00:44:52.108 --> 00:44:55.908
+supporting people from the free user all the way up to the enterprise account.
+
+00:44:56.148 --> 00:45:01.509
+And we feel very good that Connect Cloud is the modern, more secure, more performant
+
+00:45:01.509 --> 00:45:05.228
+platform for sharing content worldwide.
+
+00:45:06.588 --> 00:45:10.269
+We want it to be as good of experience, again, all the way down to the free tier.
+
+00:45:10.269 --> 00:45:18.249
+So if I look at how the free plan compares on Connect Cloud versus ShinyApps.io, so
+
+00:45:18.249 --> 00:45:21.688
+first off, right, like there are no documents available on ShinyApps, you can't do
+
+00:45:21.688 --> 00:45:26.409
+Quarto, you can't do R Markdown, you have unlimited documents you can put on Connect
+
+00:45:26.409 --> 00:45:33.369
+Cloud. On the application side, both support for free users up to five applications, but
+
+00:45:33.369 --> 00:45:37.049
+there are more applications that are supported on Connect Cloud, obviously.
+
+00:45:37.588 --> 00:45:40.909
+So ShinyApps.io, very hyper focused on Shiny applications.
+
+00:45:41.228 --> 00:45:45.328
+When you get over to Connect Cloud, you have Shiny apps on the Python side, you have
+
+00:45:45.328 --> 00:45:47.228
+Streamlet and Dash and Bokeh.
+
+00:45:47.828 --> 00:45:51.228
+It has the ability to have these documents that I just mentioned, as well as Jupyter
+
+00:45:51.228 --> 00:45:57.828
+Notebooks. So a lot more can be hosted and shared on Connect Cloud than ShinyApps.io.
+
+00:45:58.869 --> 00:46:01.029
+I will put out a teaser also for next year.
+
+00:46:01.928 --> 00:46:08.369
+We've had a lot of conversations with users about API support, so the ability to deploy
+
+00:46:08.369 --> 00:46:13.049
+APIs on Connect Cloud or the ability to deploy pins on Connect Cloud.
+
+00:46:13.289 --> 00:46:14.848
+And these are on our mind.
+
+00:46:14.848 --> 00:46:18.409
+And I think it probably ties into some of these more AI related workflows that we're
+
+00:46:18.409 --> 00:46:20.208
+going to start building out next year as well.
+
+00:46:20.249 --> 00:46:21.968
+So they are on the horizon.
+
+00:46:23.769 --> 00:46:28.848
+I looked earlier at the deployment optionality, a lot more ways to easily get content on
+
+00:46:28.869 --> 00:46:34.029
+the Connect Cloud. Secret variables is something that we knew we needed from day one on
+
+00:46:34.029 --> 00:46:37.308
+Connect Cloud to support data connections and API usage.
+
+00:46:38.149 --> 00:46:42.149
+And then compute as well. So you have four times the amount of memory on the free plan
+
+00:46:42.149 --> 00:46:44.708
+for Connect Cloud that you do on ShinyApps.io.
+
+00:46:46.068 --> 00:46:49.948
+And as we think through making the transition from one to the other as smooth as
+
+00:46:49.948 --> 00:46:55.348
+possible, like it's both feature based, but it's also in terms of how I can grow into a
+
+00:46:55.348 --> 00:46:57.428
+tool where I can do more sophisticated work.
+
+00:46:57.928 --> 00:47:02.848
+So we have this SOC2 type one attestation and then all the other functionality that I sort
+
+00:47:02.848 --> 00:47:05.808
+of talked about along the way separates Connect Cloud.
+
+00:47:08.328 --> 00:47:14.129
+So in terms of the migration, there are a series of gates coming up.
+
+00:47:14.489 --> 00:47:18.489
+We are in what we're calling right now a proactive migration window where there is a
+
+00:47:18.489 --> 00:47:24.249
+dedicated tool within ShinyApp, within Connect Cloud that can sync with your ShinyApps
+
+00:47:24.249 --> 00:47:27.409
+account. We have a full webinar on this that you can take a look at.
+
+00:47:27.448 --> 00:47:31.968
+To learn more and see more about that, there's documentation I'll link to in a second.
+
+00:47:32.808 --> 00:47:36.728
+So people right now, thousands of people are going through and they're kind of starting
+
+00:47:36.728 --> 00:47:39.789
+this transition. They're getting to Connect Cloud and there's going to be a period where
+
+00:47:39.789 --> 00:47:41.489
+they have access to both systems.
+
+00:47:42.448 --> 00:47:48.169
+At the end of January, any free user who has not gone through the proactive migration,
+
+00:47:48.369 --> 00:47:53.728
+we're going to start automatic migrations, which means we'll take content from ShinyApps.io.
+
+00:47:54.029 --> 00:47:58.749
+We will attempt to redeploy it on Connect Cloud and we'll put a redirect in place from
+
+00:47:58.749 --> 00:48:01.029
+the old URL to the new URL.
+
+00:48:02.269 --> 00:48:06.989
+And then we are going to do the paid plan starting at the end of March for the two lower
+
+00:48:06.989 --> 00:48:11.509
+ones, for starter and basic, and then the end of June next year for standard and pro.
+
+00:48:12.669 --> 00:48:16.188
+We pretty much see at the moment feature parity.
+
+00:48:17.669 --> 00:48:20.789
+We've covered everything that ShinyApps.io can do.
+
+00:48:21.169 --> 00:48:23.889
+The one exception to that is horizontal scaling.
+
+00:48:24.448 --> 00:48:28.728
+That's only available in the ShinyApps.io standard and professional plans, and we expect
+
+00:48:28.728 --> 00:48:33.448
+to get that in by the end of the period, in time for this automatic migration at the end
+
+00:48:33.448 --> 00:48:35.728
+of next year. But our goal is flexibility.
+
+00:48:36.049 --> 00:48:40.688
+I've had countless conversations with ShinyApps.io users and customers.
+
+00:48:40.928 --> 00:48:42.968
+So do feel free to reach out to me.
+
+00:48:43.848 --> 00:48:46.169
+I'm happy to talk through kind of like your specific use case.
+
+00:48:46.208 --> 00:48:47.568
+But our goal is flexibility.
+
+00:48:47.828 --> 00:48:51.869
+We also have a very what I think is generous grandfathering program here.
+
+00:48:52.129 --> 00:48:57.989
+So if you are an existing ShinyApps.io customer from earlier this year and you move to
+
+00:48:57.989 --> 00:49:02.789
+Connect Cloud, you'll be paying the same price for the same level of functionality through
+
+00:49:02.789 --> 00:49:06.749
+2028. So there's a program there that you can learn more about in some of these
+
+00:49:06.749 --> 00:49:13.068
+resources. First, though, I encourage you who were not able to join the Connect Cloud
+
+00:49:13.068 --> 00:49:17.769
+migration webinar in September, you can watch that up on YouTube right now.
+
+00:49:18.129 --> 00:49:20.009
+This will take you to a landing page for it.
+
+00:49:20.009 --> 00:49:21.409
+This is a direct link to YouTube.
+
+00:49:21.769 --> 00:49:27.489
+And then we also have general information, FAQs and migration tool documentation
+
+00:49:27.489 --> 00:49:32.009
+directly that I'll try to drop into the chat for people to be able to see.
+
+00:49:32.928 --> 00:49:37.688
+For the migration tool specifically, the way that you find that in Connect Cloud is to go
+
+00:49:37.749 --> 00:49:44.428
+into admin ShinyApps.io and then you'll be able to link your ShinyApps.io account.
+
+00:49:44.909 --> 00:49:48.468
+When you do that, it'll bring over all of your content here and you'll go through four
+
+00:49:48.468 --> 00:49:50.828
+stages. One is you'll see it listed.
+
+00:49:51.308 --> 00:49:54.068
+Then you're going to go ahead and say migrate.
+
+00:49:54.348 --> 00:49:58.108
+This will give you a test deployment for you to experiment with to make sure that it's
+
+00:49:58.549 --> 00:50:00.068
+performing as you think it should.
+
+00:50:00.549 --> 00:50:03.108
+Once that's ready, you're able to finalize it.
+
+00:50:03.728 --> 00:50:08.688
+And once you finalize it, that is when a redirect, it'll archive the application on
+
+00:50:08.688 --> 00:50:11.169
+ShinyApps.io. It'll put in a redirect.
+
+00:50:11.208 --> 00:50:17.129
+So anybody going to your old URL will take you to Connect Cloud and be able to interact
+
+00:50:17.129 --> 00:50:18.968
+with that same content as before.
+
+00:50:20.728 --> 00:50:24.208
+So we are excited about simplifying how we think about publishing.
+
+00:50:24.489 --> 00:50:32.009
+In reality, if you think two years ago, you had ShinyApps.io and QuartoPub and
+
+00:50:32.228 --> 00:50:39.389
+Rpubs and Bookdown.org, there are a lot of different places that people working in R and
+
+00:50:39.389 --> 00:50:41.828
+Python ecosystems were going to to deploy.
+
+00:50:42.389 --> 00:50:47.468
+We want our energy focused on making Connect and Connect Cloud the best destinations
+
+00:50:47.468 --> 00:50:48.669
+for your content.
+
+00:50:50.669 --> 00:50:55.509
+So with that, I know we covered a lot, happy to answer any questions that we have for the
+
+00:50:55.509 --> 00:50:56.909
+next five or so minutes.
+
+00:50:57.889 --> 00:51:03.649
+Yeah, we've had several come in, I have tried to answer what I can on the Q&A.
+
+00:51:04.129 --> 00:51:09.169
+One thing I'll pitch over to you, and I believe I know the answer to this, but my
+
+00:51:09.169 --> 00:51:14.208
+Shiny app has several files, but sometimes only one needs to be updated.
+
+00:51:14.568 --> 00:51:16.489
+Can deployments be less than all?
+
+00:51:16.489 --> 00:51:18.889
+I think generally the answer is it must be the whole bundle.
+
+00:51:18.889 --> 00:51:21.009
+But can you give more detail on that?
+
+00:51:21.568 --> 00:51:24.989
+Yeah, depending on where you're publishing from, it makes it easier than others to pick
+
+00:51:25.208 --> 00:51:27.568
+which files you want to go up for that deployment.
+
+00:51:27.848 --> 00:51:32.249
+But you're right in thinking that the the act of deploying is going to essentially
+
+00:51:32.249 --> 00:51:33.848
+overwrite the bundle that is there.
+
+00:51:34.328 --> 00:51:38.649
+So I don't think there's a big performance hit in general, unless maybe you're talking
+
+00:51:38.649 --> 00:51:42.688
+about like very large data files that might be slowing down the process.
+
+00:51:43.088 --> 00:51:46.568
+But I think in general, you do need to go ahead and do the full deployment with those
+
+00:51:46.568 --> 00:51:51.568
+files again. Anything that needs to be accessed by the live version on Connect Cloud,
+
+00:51:51.708 --> 00:51:56.509
+it has to be within that current revision, which you can now see from that revisions
+
+00:51:56.509 --> 00:52:02.029
+pane. And then that brings up a good point also around data and data storage, because I
+
+00:52:02.029 --> 00:52:06.669
+think the one bottleneck there could be if you're trying to put up a 300 megabyte, 500
+
+00:52:06.669 --> 00:52:12.428
+megabyte data file, thinking through where is the best place for data to reside?
+
+00:52:12.789 --> 00:52:20.509
+And if it's better to put something in a location like S3, or if it makes more sense
+
+00:52:20.509 --> 00:52:25.049
+for it to turn into something like a pin next year, I think this is one thing that we
+
+00:52:25.049 --> 00:52:28.448
+want to work with to make sure that those deployments are as efficient as possible as
+
+00:52:28.448 --> 00:52:36.249
+well. And one other question, any options for triggers to update instead of scheduled
+
+00:52:36.249 --> 00:52:41.169
+publishing? Yeah, so if you use GitHub and you want to set up GitHub actions, you can do
+
+00:52:41.169 --> 00:52:45.049
+that now, you know, the exact same way programmatically.
+
+00:52:45.129 --> 00:52:49.608
+And because we've added those API tokens that are able to be used to then power the
+
+00:52:49.828 --> 00:52:54.708
+RSConnect call, you know, coming from it, that should be able to work for your needs.
+
+00:52:55.909 --> 00:53:01.629
+Excellent. And can you tell us more about your analytics that are coming into Connect
+
+00:53:01.629 --> 00:53:07.389
+Cloud? Yeah, I think like what we've been doing the last couple of weeks is just taking a
+
+00:53:07.389 --> 00:53:09.948
+review of everything that you lean on right now.
+
+00:53:09.989 --> 00:53:14.828
+So our answer to this for at least the four years that I've been here are take Google
+
+00:53:14.848 --> 00:53:20.088
+Analytics, shove it in shinyapps.io, in your app that you've deployed to shinyapps.io and
+
+00:53:20.088 --> 00:53:21.328
+then use Google Analytics.
+
+00:53:21.769 --> 00:53:26.249
+What we want to do is provide a very simple environment that gives you the high level
+
+00:53:26.249 --> 00:53:30.129
+statistics that you can filter down and find out more about your audience.
+
+00:53:30.448 --> 00:53:37.289
+So we're looking at Google Analytics and Plausible and Netlify and others to see how
+
+00:53:37.289 --> 00:53:38.529
+these things are being reported out.
+
+00:53:38.968 --> 00:53:43.529
+I think to begin with, what we're looking at is like visits and unique visitors, right, is
+
+00:53:43.529 --> 00:53:49.348
+the high level metric like over time drilled down to the daily or the hourly view.
+
+00:53:50.149 --> 00:53:53.749
+And then below that, you have where people came from.
+
+00:53:53.789 --> 00:53:57.588
+So things like, you know, you should be able to add UTM parameters and find out like how
+
+00:53:57.588 --> 00:53:59.509
+that traffic got to your site.
+
+00:53:59.549 --> 00:54:02.989
+You should be able to find out what are they coming from search engines?
+
+00:54:02.989 --> 00:54:05.389
+Are they coming from, you know, AI bots like these?
+
+00:54:05.389 --> 00:54:07.188
+These things should be surfaced as well.
+
+00:54:07.188 --> 00:54:08.208
+These are these referrers.
+
+00:54:09.448 --> 00:54:16.529
+If you have a complex Quarto document with multiple pages, we want to give you visibility
+
+00:54:16.529 --> 00:54:20.688
+into how many pages are being seen within that specific application that has these
+
+00:54:20.688 --> 00:54:22.728
+different paths, URL paths.
+
+00:54:23.409 --> 00:54:29.928
+And then coming back to the who is coming, the other would be geography, right?
+
+00:54:29.928 --> 00:54:35.808
+So country, region, city are things that I envision we're going to be able to deploy, to
+
+00:54:35.808 --> 00:54:39.708
+show you to a surface and then the device as well.
+
+00:54:39.948 --> 00:54:44.468
+So I think this is actually important here, because if you if you are public sharing, you
+
+00:54:44.468 --> 00:54:47.749
+know, you probably don't have a great sense of people are pulling up your your
+
+00:54:47.749 --> 00:54:50.828
+application or document on a mobile device or a desktop.
+
+00:54:51.068 --> 00:54:55.629
+And that changes how your application probably needs to behave, especially if it's not
+
+00:54:55.629 --> 00:54:57.749
+like in a great responsive shape right now.
+
+00:54:58.308 --> 00:55:01.989
+I think those are the core level components where we're going to try to get into the
+
+00:55:01.989 --> 00:55:07.049
+first version of viewer analytics here, starting in early twenty twenty seven.
+
+00:55:09.808 --> 00:55:15.568
+I think just one more, how familiar are you with the Shiny Manager package and how that
+
+00:55:15.568 --> 00:55:21.848
+might compare to kind of how it's handled in Connect Cloud authentication?
+
+00:55:22.328 --> 00:55:26.228
+Yeah, I'm actually not familiar with the Shiny Manager package, but from what I can
+
+00:55:26.228 --> 00:55:30.169
+read from the rest of that question, it sounds like, you know, building your own
+
+00:55:30.169 --> 00:55:34.269
+authentication layer against an application that you've deployed and that is totally
+
+00:55:34.269 --> 00:55:39.428
+within kind of our terms of use for public application sharing at the different plans on
+
+00:55:39.428 --> 00:55:44.269
+Connect Cloud. I think if you can find a way to set it up and maintain it, I think that
+
+00:55:44.269 --> 00:55:49.029
+is a viable approach to get people to view your content in a gated way.
+
+00:55:49.549 --> 00:55:52.029
+But I don't know too much about the package myself, to be honest.
+
+00:55:53.389 --> 00:55:57.228
+Thank you very much. And Olivier, I mentioned I'll reach out to see if there's any
+
+00:55:57.448 --> 00:56:01.489
+specific questions or hang ups that you have and we can get help you out a little bit
+
+00:56:01.489 --> 00:56:04.409
+there. But looks like that's all the questions.
+
+00:56:04.728 --> 00:56:06.649
+Thank you all very much for joining.
+
+00:56:06.649 --> 00:56:08.169
+Alex, thank you very much.
+
+00:55:59.439 --> 00:56:02.439
+you have and we can get help you out a little bit there.
+
+00:56:02.439 --> 00:56:05.039
+But looks like that's all the questions.
+
+00:56:05.039 --> 00:56:07.119
+Thank you-all very much for joining.
+
+00:56:07.119 --> 00:56:09.119
+Alex, thank you very much.
+
+00:56:09.119 --> 00:56:13.839
+We will again publish this on Posit.co and YouTube,
+
+00:56:13.839 --> 00:56:16.419
+and we are looking to start providing
+
+00:56:16.419 --> 00:56:19.879
+these webinars that do have demo segments,
+
+00:56:19.879 --> 00:56:26.279
+and different parts on the demo gallery on Posit.co.
+
+00:56:26.279 --> 00:56:28.238
+So if you just want to look at specific parts,
+
+00:56:28.238 --> 00:56:33.759
+we will have a separated viewing option there as well.
+
+00:56:33.759 --> 00:56:36.378
+But again, thank you very much for joining,
+
+00:56:36.378 --> 00:56:39.679
+and I hope you-all have a wonderful rest of your week.
+
+00:56:39.679 --> 00:56:42.319
+All right. Thank you, Chris. Thanks, everybody.
+
+00:56:42.319 --> 00:56:44.238
+Thank you.

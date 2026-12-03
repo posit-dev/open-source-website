@@ -1,0 +1,761 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:14.800
+Hello everyone, and welcome to PyData Global 2025. I'm very excited for you to be joining
+
+00:00:14.800 --> 00:00:22.639
+us today for communicating data quality with Richard. He is joining us from Toronto,
+
+00:00:22.639 --> 00:00:28.719
+so welcome Richard, thanks for being here. If you're attending today, we encourage you to
+
+00:00:30.000 --> 00:00:36.880
+use the chat feature off to the right-hand side, and also there's a Q&A spot, so engage with one
+
+00:00:36.880 --> 00:00:41.599
+another, engage with the speaker, ask some questions. We'll have about five minutes at the
+
+00:00:41.599 --> 00:00:48.639
+end to take any questions you have, but I don't want to take any time away from you, so the floor
+
+00:00:48.639 --> 00:00:52.400
+is all yours. Thanks for being here. Thank you. I'm going to share my screen now.
+
+00:00:56.240 --> 00:01:04.400
+Great. Start presentation, here we go. So today I'm talking about communicating data quality,
+
+00:01:04.400 --> 00:01:10.160
+making the invisible visible, and fun with Pointblank. So the invisible visible part is
+
+00:01:10.160 --> 00:01:15.440
+data errors, trying to sort of unearth those and understand where they are. But anyways,
+
+00:01:15.440 --> 00:01:21.120
+what's Pointblank? It's a Python package for validation, profiling, and beautiful data quality
+
+00:01:21.120 --> 00:01:24.800
+reporting. Sometimes I'll say DQ in this presentation, that just means data quality.
+
+00:01:25.440 --> 00:01:30.959
+So we really have an opportunity here, an opportunity in data quality. It's foundational
+
+00:01:30.959 --> 00:01:37.360
+to every data-driven decision in your organization that you know. And how do we know this? Well,
+
+00:01:37.360 --> 00:01:43.680
+when the processes work well, teams tend to work a bit faster, there's less time spent
+
+00:01:43.680 --> 00:01:50.160
+firefighting data issues, there's better decisions made due to the trust in the team's metrics and
+
+00:01:50.160 --> 00:01:55.199
+reports, and the confidence in the data system, since quality is upfront, visible, and measurable.
+
+00:01:56.080 --> 00:02:01.919
+However, this is a sad story, many teams tend to struggle with communicating the data quality
+
+00:02:01.919 --> 00:02:05.040
+problems. So the communication piece is the bit that needs a bit of work.
+
+00:02:07.680 --> 00:02:11.119
+So you might have great validation logic, that we have all the tools,
+
+00:02:12.000 --> 00:02:16.320
+but the key piece is if stakeholders can't understand what failed and why,
+
+00:02:17.039 --> 00:02:20.960
+nothing really gets fixed. So I have a schematic I want to develop here of the data quality
+
+00:02:20.960 --> 00:02:26.639
+communication gap. So it starts off pretty rosy. Detection, we got that locked in. We got
+
+00:02:26.639 --> 00:02:31.199
+sophisticated validation logic. Many tools are available, many libraries for data validation
+
+00:02:31.199 --> 00:02:38.080
+are around in Python. Where it sort of breaks down, again, is communication. This link is
+
+00:02:38.080 --> 00:02:42.240
+somewhat severed, because, you know, if we're too technical with the outputs, they lose the context
+
+00:02:42.240 --> 00:02:46.160
+of what's, you know, what's wrong. And there's always going to be like an audience mismatch with
+
+00:02:46.160 --> 00:02:51.839
+stakeholders, it's developers speaking with business people, sometimes not, but usually
+
+00:02:51.839 --> 00:02:57.600
+there's a bit of an audience mismatch, they only speak the same language. And because communication
+
+00:02:57.600 --> 00:03:04.320
+is stymied, action is blocked. So in the end, stakeholders can't really act, and unfortunately,
+
+00:03:04.320 --> 00:03:13.119
+issues will just persist now. So finding data issues, it's only half the battle. You can have
+
+00:03:13.119 --> 00:03:17.440
+the most sophisticated validation logic in the world, but if you can't explain what failed and
+
+00:03:17.440 --> 00:03:22.000
+why, nothing really gets fixed, as I said before. So the challenge is communicating data quality
+
+00:03:22.000 --> 00:03:27.679
+issues. And we have to do this effectively to pipeline owners and to also less technical
+
+00:03:27.679 --> 00:03:34.160
+stakeholders and to leadership. So what do we need? We need outputs that are clear and actionable,
+
+00:03:34.160 --> 00:03:39.119
+to the different audiences. So clear as in what's wrong, and actionable as in where is it wrong.
+
+00:03:39.839 --> 00:03:46.639
+So enter point blank. This is a package I work on at Posit, and it's a Python package
+
+00:03:47.520 --> 00:03:52.080
+designed to make the entire data quality lifecycle easier, clearer, and much more collaborative.
+
+00:03:53.199 --> 00:03:58.559
+The library addresses all the barriers we just discussed with its API design, and it provides
+
+00:03:58.559 --> 00:04:06.080
+stakeholder-ready outputs. Every design decision in the package prioritizes clarity and usability,
+
+00:04:06.080 --> 00:04:08.960
+and it makes the data quality work accessible to more people in your org.
+
+00:04:10.479 --> 00:04:14.479
+Okay, so I'm just showing you a bunch of the outputs you can get from point blank.
+
+00:04:14.479 --> 00:04:21.440
+We get validation reports. We can also have data set previews and profiles of different parts of
+
+00:04:21.440 --> 00:04:27.200
+your data, just to get to grips with the data set. So we have an emphasis on beautiful reporting,
+
+00:04:27.200 --> 00:04:31.920
+and we use the great tables library, another library developed at Posit, to make these tables
+
+00:04:31.920 --> 00:04:37.279
+for your reporting. So let's get into the API part of this. Let's learn how to use point blank.
+
+00:04:37.920 --> 00:04:41.839
+So everything starts with the validate class. It's how you define validation plans.
+
+00:04:42.480 --> 00:04:46.799
+You create a validation object with your data, and then you chain validation methods together
+
+00:04:46.799 --> 00:04:51.119
+to build your data quality checks, sort of like step by step. Let me show you how this looks like.
+
+00:04:52.079 --> 00:04:57.200
+So pbValidate, that's the class I'm talking about, and you feed it a target data table.
+
+00:04:57.200 --> 00:05:01.839
+It could be all sorts of tables. It could be pollers, data frames, pandas, DuckDB,
+
+00:05:04.399 --> 00:05:11.760
+you name it. It could be all sorts of things. Then the next few steps are the validation steps right here.
+
+00:05:11.760 --> 00:05:27.359
+We also check. We're checking that rows are complete. There's no none or null values within
+
+00:05:27.359 --> 00:05:32.720
+the rows. We're checking for that. And lastly, we have a check here, which is a table structure
+
+00:05:32.720 --> 00:05:38.559
+check. Call exists, and we're checking that the call API, it's pretty simple. As you can see here,
+
+00:05:38.559 --> 00:05:43.839
+we just have this core pattern. Yeah, it's pretty powerful, as the validation methods
+
+00:05:43.839 --> 00:05:48.559
+share some really powerful arguments that can do lots of things. For instance, we have
+
+00:05:48.559 --> 00:05:56.559
+thresholds for setting tolerances for failures, actions for executing code when failure thresholds
+
+00:05:56.559 --> 00:06:01.200
+are exceeded. The pre will actually modify the target table just for its depth. So if you want
+
+00:06:01.200 --> 00:06:05.519
+to add an extra column and validate that, you can do it with pre. And segments allows you to split
+
+00:06:06.079 --> 00:06:10.880
+to perform validation on subsets of your column data. So you can split across or split down,
+
+00:06:10.880 --> 00:06:17.679
+and we run the same validation on bits of your column. So in terms of reporting, you just have
+
+00:06:17.679 --> 00:06:22.720
+to print the object itself, and you get the validation report, as we see down here. Let's
+
+00:06:22.720 --> 00:06:27.519
+see it a little bit more large. And this is what it looks like. It's just a few columns. It's meant
+
+00:06:27.519 --> 00:06:32.880
+to be kind of simple, not too much information, but not too little. So let's go over how this
+
+00:06:32.880 --> 00:06:39.279
+table is laid out. So here on the left, we have a number of columns relating to validation rules.
+
+00:06:40.000 --> 00:06:46.399
+On the right is everything related to validation results. And then each of the rows is a validation
+
+00:06:46.399 --> 00:06:51.600
+step. So validation step is each test, each step is a test of the table, and it's focused on a
+
+00:06:51.600 --> 00:06:56.640
+certain aspect of the table. Okay. And validation rules typically have the key constraints. The
+
+00:06:56.640 --> 00:07:00.720
+results have, you know, the results, breaking down test units, and a few more things.
+
+00:07:03.200 --> 00:07:07.119
+So the intent, really, with this report is to provide the key information in one place,
+
+00:07:07.119 --> 00:07:11.200
+and to have it really interpretable by data stakeholders. So you notice here, there's a
+
+00:07:11.200 --> 00:07:15.839
+nice little affordance on the last column. There's a CSV button. And that's because there are some
+
+00:07:15.839 --> 00:07:20.559
+row failures in this one step. So what a data college stakeholder could do is click this to
+
+00:07:20.559 --> 00:07:25.279
+download a CSV of the filling rows for that step. It's really nice, because the person doesn't even
+
+00:07:25.279 --> 00:07:30.320
+have to know how to use point blank. They could just be given this report. And they already have
+
+00:07:30.320 --> 00:07:35.359
+a solution that they can follow, or they can dig into the rows and try to figure out a solution.
+
+00:07:37.040 --> 00:07:41.119
+So the other big concepts for reporting in point blank are test units and failure thresholds. So
+
+00:07:41.119 --> 00:07:47.119
+let's go over test units next. Each validation step will execute a type of validation test
+
+00:07:47.119 --> 00:07:52.880
+against the target table. And so a call val's LT validation step tests that each value in a column
+
+00:07:52.880 --> 00:07:57.679
+is less than a specified number. So the key finding here is, and this is shown in the report,
+
+00:07:58.399 --> 00:08:04.239
+is each step has a number of test units that pass or fail. So you have a total number of units.
+
+00:08:04.799 --> 00:08:10.959
+That's basically each cell in the column. And then we have a passing amount, and then a failing
+
+00:08:10.959 --> 00:08:16.000
+amount. We have the absolute number of test units passing. And then below is always a fraction of
+
+00:08:16.000 --> 00:08:23.440
+thereof. And so the test units are dependent on the test being run. Some methods will test
+
+00:08:23.440 --> 00:08:28.160
+every value in a particular column. So each value will be a test unit. But others will only have a
+
+00:08:28.160 --> 00:08:33.919
+single test unit, because they're just testing the overall, an overall thing. Not individual values,
+
+00:08:33.919 --> 00:08:41.440
+but if an overall test passes or fails. So test units, they're basically foundational to point
+
+00:08:41.440 --> 00:08:48.479
+blanks threshold system. So if you look here, you see units pass and fail, have a number of numbers.
+
+00:08:48.479 --> 00:08:53.520
+But we also have a number of columns over here, W, E, and C. And these are thresholds. They represent
+
+00:08:53.520 --> 00:08:57.919
+thresholds that let you define acceptable levels of data quality. So let's get into that.
+
+00:09:00.400 --> 00:09:05.599
+Different severity signals, which are these right here, can occur when failure conditions are met.
+
+00:09:05.599 --> 00:09:09.679
+So if you see here, we can map this to what we set for our thresholds. So this is basically the
+
+00:09:09.679 --> 00:09:15.679
+fraction of failing test units that will trigger this sort of like signal, either warning, error,
+
+00:09:15.679 --> 00:09:21.119
+or critical. So we see here in this first row, we have a failure rate of 0.15, which is 15%,
+
+00:09:21.919 --> 00:09:25.840
+which is greater than 0.1 threshold for warning. So that gets filled in with a gray.
+
+00:09:26.719 --> 00:09:31.520
+The next one has no failures. So there's no circles filled in, no signals for failure.
+
+00:09:32.640 --> 00:09:38.640
+The third and the fourth one, they go a little bit above the critical threshold of 30%. So these
+
+00:09:38.640 --> 00:09:44.640
+get all of the signals filled in. So this is just a way to see at a glance that we have
+
+00:09:45.280 --> 00:09:49.200
+failures above and beyond what we accept as data quality.
+
+00:09:51.440 --> 00:09:55.919
+So now I'm going to skip over to my favorite IDE, which is Positron at the moment.
+
+00:09:55.919 --> 00:09:59.599
+And I'm going to go over some demos. And I'm going to show you point blank in action.
+
+00:10:00.479 --> 00:10:04.719
+So the first thing I'm going to do is load the NYC flights data set as a Polar's data frame.
+
+00:10:04.719 --> 00:10:09.039
+We have a function in point blank called load data set. So we can just like get a data set out
+
+00:10:09.039 --> 00:10:14.799
+and experiment with it. So we have NYC flights. And we get a new data set. It's really good to
+
+00:10:14.799 --> 00:10:20.960
+at least look at the first few rows of the data set to see that it's okay. So let's actually run
+
+00:10:20.960 --> 00:10:26.960
+this cell. And we get a preview right here. And we see right here, it's basically the data set,
+
+00:10:26.960 --> 00:10:30.719
+the first five rows and last five rows. So it's kind of nice to have. And the cool thing about
+
+00:10:30.719 --> 00:10:36.479
+this preview function is that any type of table will work with it. So it could be like a WDB table,
+
+00:10:36.479 --> 00:10:44.479
+it could be a database, it'll just work just fine. Now going to the second one right here,
+
+00:10:44.479 --> 00:10:48.880
+this function call summary table, we can get more detailed look at the table itself.
+
+00:10:49.440 --> 00:10:54.080
+What we're getting is like summary information, including like null counts, unique values,
+
+00:10:54.400 --> 00:11:02.000
+a number of values, which are get the mean as well and other stats measures across here. So
+
+00:11:02.000 --> 00:11:06.479
+it's kind of cool. We can look up and down and get a sense for what's in here and look at outliers
+
+00:11:06.479 --> 00:11:13.599
+in the table itself. Now the next thing we can do is get a missing value summary. So running
+
+00:11:13.599 --> 00:11:19.840
+missing values table will give us this. And it really allows us to get a picture of like what's
+
+00:11:19.840 --> 00:11:23.760
+missing in our table. We see some columns have missing values and others don't, which are the
+
+00:11:23.760 --> 00:11:31.039
+blue columns here. So this is really cool for seeing where missing values, whether they exist
+
+00:11:31.039 --> 00:11:40.400
+and where they might live inside your table. Okay. Let's now create a validation plan for the
+
+00:11:40.400 --> 00:11:46.320
+MIT Flights data set. The plan will include several assertions to check data quality.
+
+00:11:46.320 --> 00:11:51.840
+So here's what we want to validate. We want to see that, you know, all columns ending with the
+
+00:11:51.840 --> 00:11:58.479
+X time don't have null values. Same goes for the carrier column. And we also want to check whether
+
+00:11:58.479 --> 00:12:05.919
+the values in the distance column are all greater than zero. Since this data set is about flights
+
+00:12:06.479 --> 00:12:10.080
+originating from the New York area, we want to check that the origin column has values in this
+
+00:12:10.080 --> 00:12:18.080
+set. You want to see that all rows in the table are distinct or unique. So we have our validation
+
+00:12:18.080 --> 00:12:23.919
+plan right here. We have our data set right here. This is just some metadata for the report that
+
+00:12:23.919 --> 00:12:29.599
+will just be displayed. And we have thresholds here. So in this argument, we're saying one
+
+00:12:29.599 --> 00:12:37.520
+warning, one test unit is a warning. 1,000 results in error. And 10% of failing test units will result
+
+00:12:37.520 --> 00:12:44.239
+in a critical signal being shown. And here they are right here. The cool thing to deal with all
+
+00:12:44.239 --> 00:12:49.440
+columns ending with time is using a selector. So we have PB ends with and using the stream time.
+
+00:12:50.000 --> 00:12:54.880
+Okay. So that's it. I'm going to run this whole thing. And it's fine. And now we have the report
+
+00:12:54.880 --> 00:12:59.039
+on the right here. So you can see some things failed and they triggered, you know, like some
+
+00:12:59.039 --> 00:13:04.000
+error states. Some things did not. But we get a breakdown of what failed and what did not. In some
+
+00:13:04.000 --> 00:13:09.919
+cases, we have, you know, thousands of failed test units. And in one case, we have only four
+
+00:13:09.919 --> 00:13:17.119
+failed test units, which is pretty interesting. Let's actually investigate this one row. It's
+
+00:13:17.119 --> 00:13:21.599
+seen that the arrival delay should be less than 1,000 minutes. Okay. That's really strange that
+
+00:13:22.320 --> 00:13:27.200
+it should be that large, but there's some errors there. So let's take a look at that. We can use
+
+00:13:27.200 --> 00:13:34.159
+get data extracts, a method on the validation, the object. And we can zero in on the seventh
+
+00:13:34.159 --> 00:13:38.000
+step. It's the seventh right here. Okay. So I'm going to run that. And actually, I'm going to
+
+00:13:38.000 --> 00:13:42.320
+take that data extract, which is really a data frame, and pass it over to preview.
+
+00:13:44.000 --> 00:13:48.960
+And this is kind of cool. This is the four rows. And these are the indices that the rows are from.
+
+00:13:48.960 --> 00:13:55.200
+And we see here that the arrival delay is very large for these ones. So we're able to, you know,
+
+00:13:55.200 --> 00:14:03.760
+find some interesting possibly a data error in our large dataset here. And the above is great,
+
+00:14:03.760 --> 00:14:09.200
+if you just want to pass a data frame to somebody. What we can also do is use the get step report
+
+00:14:09.200 --> 00:14:14.400
+method. It will do much the same as here, except it will provide it in a report style.
+
+00:14:14.400 --> 00:14:20.640
+So it will say what the assertion is, what you're meant to what the column should have.
+
+00:14:21.599 --> 00:14:25.119
+You're showing also, like, you know, how many rows have failed. And it actually
+
+00:14:25.679 --> 00:14:30.960
+highlights them right here, if you move across. So arrival delay is way above 1,000 in these cases.
+
+00:14:32.719 --> 00:14:38.320
+So pretty cool. Another thing you can do, and this is part of the communication piece,
+
+00:14:38.320 --> 00:14:44.159
+is you can use something called briefs. And what they do is they provide concise summaries
+
+00:14:44.159 --> 00:14:48.400
+of each validation step's outcome. And they can be automatically generated, which is kind of cool.
+
+00:14:49.119 --> 00:14:51.840
+Here's an example. All we got to do is take the previous example.
+
+00:14:52.400 --> 00:14:56.400
+And all that here was brief equals true in the original validate call.
+
+00:14:57.119 --> 00:15:02.400
+And this will auto generate text, basically. I'm going to run that. And we see right now,
+
+00:15:02.400 --> 00:15:06.080
+the only change from the first table you saw is that there's some text here explaining,
+
+00:15:06.080 --> 00:15:10.640
+certainly in plain English, what we expect, you know, like, what our expectation is for each of
+
+00:15:10.640 --> 00:15:15.679
+these validation steps. So this is really kind of cool. It's more context than just seeing the,
+
+00:15:15.760 --> 00:15:19.599
+you know, the name of the validation step. We actually got a bit of descriptive text.
+
+00:15:22.239 --> 00:15:28.239
+Okay. And now another bit of functionality in the package is sundering. We have this method
+
+00:15:28.239 --> 00:15:35.039
+called getSunderedData. What that allows you to do is to, based on the validation itself,
+
+00:15:35.039 --> 00:15:41.760
+split the actual table into a pass piece and into a fail piece. Okay. So basically,
+
+00:15:42.640 --> 00:15:48.000
+any validations that find errors, they'll be sort of moved into, like, the fail piece.
+
+00:15:48.559 --> 00:15:52.799
+And any rows that had no errors will be the passing piece. Let me show you the passing piece
+
+00:15:52.799 --> 00:16:02.400
+right here. Okay. Well, we got the data right here. We pass it into preview. And essentially,
+
+00:16:02.400 --> 00:16:07.440
+these are the, or at least a preview of the failing rows, right? And it seems to be quite
+
+00:16:07.440 --> 00:16:12.640
+a few of them because a lot of the rows went through some failures. So it contains all of
+
+00:16:12.640 --> 00:16:19.679
+the rows that met all the validation criteria set in our plan. Okay. So that's getSunderedData,
+
+00:16:19.679 --> 00:16:23.919
+a really good one. And that is actually it for my demo. I'm going to go back to my slides right now.
+
+00:16:27.520 --> 00:16:31.919
+And there's many more things in the package in terms of workflow flexibility.
+
+00:16:32.159 --> 00:16:35.919
+Like, for instance, if you want to get off the ground running, you can use an LLM-powered draft
+
+00:16:35.919 --> 00:16:41.280
+validation class right here. You provide the data set and the model you want to use. You just have
+
+00:16:41.280 --> 00:16:47.760
+to have a key available. And what will happen is it will return a full validation plan that covers
+
+00:16:47.760 --> 00:16:54.320
+a lot. Basically, it's more than you can write, like, really quickly. And it's actually a great
+
+00:16:54.320 --> 00:16:59.520
+starting point, and you can adapt it to your needs. And the cool thing is the plan generally
+
+00:17:00.000 --> 00:17:04.560
+And the cool thing is the plan generates a very large validation report, but it all passes.
+
+00:17:04.560 --> 00:17:08.719
+So it gives you, like, essentially something that you can sort of tweak. You can omit some
+
+00:17:08.719 --> 00:17:16.640
+of the steps. But it's a great sort of starting point. One more thing you can do is you can define
+
+00:17:16.640 --> 00:17:20.479
+validation plans as YAML. And this makes validation plans version controllable and
+
+00:17:20.479 --> 00:17:26.239
+much more easier to review. So here's, like, a text version, basically YAML, defining a validation
+
+00:17:26.239 --> 00:17:30.079
+plan. Instead of using the Python API, you can just create a text file with YAML. And then you
+
+00:17:30.079 --> 00:17:34.479
+can actually run it from the Python API using YAML interrogate, point it towards the file,
+
+00:17:35.359 --> 00:17:40.640
+and you will get a report based on that YAML. And it can make it easier to read. People don't
+
+00:17:40.640 --> 00:17:44.239
+really have to know about the Python API. It's just sometimes a bit easier. And, again, more
+
+00:17:44.239 --> 00:17:49.760
+version controllable. So data quality checks, they really ought to be part of your deployment
+
+00:17:49.760 --> 00:17:54.800
+pipeline, just like unit tests and linting. But how do you automatically respond when validations
+
+00:17:54.800 --> 00:18:01.359
+fail? Well, here's a little demo right here. You can create functions right here, like show
+
+00:18:01.359 --> 00:18:06.400
+alert or block deployment. So the first one will print a custom message about a failure.
+
+00:18:07.199 --> 00:18:11.280
+And the second one will exit the process, the pipeline process, after printing a message.
+
+00:18:12.560 --> 00:18:18.400
+Okay. We follow that up in an actions class right here. So assign warning to just a string.
+
+00:18:18.400 --> 00:18:23.920
+That'll just print it. Error will use a show alert function. And then critical will block
+
+00:18:23.920 --> 00:18:28.880
+the deployment. So now we have actions. We put that into our validate constructor,
+
+00:18:28.880 --> 00:18:34.560
+and we have to have thresholds. So if any of these are entered, these threshold states,
+
+00:18:35.439 --> 00:18:45.280
+these actions will fire. Okay. So, yeah. So the combination of thresholds and actions
+
+00:18:45.280 --> 00:18:49.280
+will guard a pipeline against data quality issues in this way. So it's a good pattern to have.
+
+00:18:50.079 --> 00:18:56.239
+So using thresholds and actions in a validate class is good for smart automation. And we can
+
+00:18:56.239 --> 00:19:02.239
+recommend a few things for the warning threshold. We can block the DQ issue and just continue.
+
+00:19:03.119 --> 00:19:07.760
+For an error state, we might want to send alerts, but still continue the pipeline. And for the
+
+00:19:07.760 --> 00:19:13.439
+critical threshold, we probably want to log the issue and block the deployment immediately.
+
+00:19:13.839 --> 00:19:17.680
+So this approach will, if designed well, will prevent false alarms while ensuring that critical
+
+00:19:17.680 --> 00:19:23.680
+issues don't slip through. So when we design point blank, we want to design it for collaboration.
+
+00:19:24.400 --> 00:19:28.880
+We know that small design choices will make a big difference in adoption. So every choice by
+
+00:19:28.880 --> 00:19:33.760
+me in the API, every open format, and so on, is an opportunity to make data quality work a bit
+
+00:19:33.760 --> 00:19:39.520
+more collaboratively. So the major design goals were to have, of course, those easy to understand
+
+00:19:39.920 --> 00:19:44.079
+summaries, so people really get the gist quickly. You can just show them the report, and there's not
+
+00:19:44.079 --> 00:19:48.079
+too much explaining to do. We want to have actionable extracts that show exactly what's
+
+00:19:48.079 --> 00:19:52.239
+wrong. So you can just pass them off to a data engineer, for instance. We definitely want to have
+
+00:19:52.239 --> 00:19:56.319
+ready to share reports, so they're in a shareable state. You can pass them on through email,
+
+00:19:56.880 --> 00:20:01.199
+through Slack, through a core document. Lots of ways you can share it, because it's just HTML.
+
+00:20:02.239 --> 00:20:07.199
+And we also want to have multi-language support. Point blank actually has the ability to generate
+
+00:20:07.359 --> 00:20:10.800
+point blank actually has the ability to generate those reports that you saw
+
+00:20:10.800 --> 00:20:13.839
+in over 40 different languages. You just got to change the lang parameter.
+
+00:20:15.280 --> 00:20:21.359
+And then also a big thing was support for many data sources, like Polars, Pandas, DuckDB, Parquet,
+
+00:20:21.359 --> 00:20:29.119
+CSV, anything that is supported by IBIS or by normals. And again, what's this all for? Basically,
+
+00:20:29.680 --> 00:20:35.199
+when DEQ outputs are accessible, more people will engage with them. And as its accessibility
+
+00:20:35.199 --> 00:20:39.920
+leads to participation, we get more ownership of data quality in an organization.
+
+00:20:41.920 --> 00:20:47.040
+Okay, just to conclude, I'm going to give you some takeaway points. Data quality is what I think is
+
+00:20:47.040 --> 00:20:52.000
+a communication problem, not just a technical one. And solving the technical side is only valuable
+
+00:20:52.000 --> 00:20:57.520
+when you can effectively communicate those issues to stakeholders. Point blank, the package makes
+
+00:20:57.520 --> 00:21:01.760
+validation, profiling, and reporting accessible. And it's not just about technical users, it's
+
+00:21:01.760 --> 00:21:08.560
+about making the data quality work inclusive across the org. Beautiful outputs lead to better
+
+00:21:08.560 --> 00:21:15.359
+collaboration and faster resolution. When these reports are clear and they're actionable, people
+
+00:21:15.359 --> 00:21:21.839
+actually want to read them and possibly take action. That's the hope. Finally, flexible
+
+00:21:21.839 --> 00:21:27.040
+workflows. So we have, I showed you the Python API, I showed you some YAML, you can use LLMs,
+
+00:21:27.040 --> 00:21:31.199
+there's actually more stuff in the package involving LLMs, I just didn't show. We also
+
+00:21:31.199 --> 00:21:36.400
+have a CLI, can't show that because of time restrictions, but there's lots of ways to work
+
+00:21:36.400 --> 00:21:40.239
+with point blank. And it kind of meets you where you are. So you shouldn't have to change your
+
+00:21:40.239 --> 00:21:47.680
+entire workflow just to adopt better DQ practices. And finally, we realize that small design choices
+
+00:21:47.680 --> 00:21:52.959
+make the work less annoying, more rewarding, and some thoughtful UX can transform data quality
+
+00:21:52.959 --> 00:22:00.079
+from what could be a dreaded task into a valued practice. And that's really it. That's my
+
+00:22:00.079 --> 00:22:04.959
+presentation. You can find more about point blank in GitHub, the positive organization,
+
+00:22:04.959 --> 00:22:09.839
+just look for point blank. And my closing remark is, please try out the package. Let me know how
+
+00:22:09.839 --> 00:22:16.079
+it goes. Drop me an issue. I read them all. You want to start a discussion, I'm there too. Thank
+
+00:22:16.079 --> 00:22:26.560
+you. Thanks so much, Richard. Can you all hear me okay? Okay. We did have, let's see. We do have
+
+00:22:26.560 --> 00:22:32.000
+a question. I'm going to post it up on the stage here for you. A question about another product
+
+00:22:32.000 --> 00:22:40.239
+deposit. Is Shiny GPU accelerated yet? I don't really work on Shiny, but I want to say no.
+
+00:22:41.439 --> 00:22:47.119
+That's my guess. I don't take my word for it, but I think no, it's not. Yeah.
+
+00:22:47.839 --> 00:22:53.119
+Okay. And then we've got one more question that just came in from Josh.
+
+00:22:53.839 --> 00:22:59.599
+Do you think it's important for internal IT auditors to validate the AI engineers
+
+00:23:00.560 --> 00:23:02.800
+are measuring and communicating data quality?
+
+00:23:06.239 --> 00:23:09.199
+Internal IT auditors. I mean, they may have some part in it.
+
+00:23:12.560 --> 00:23:17.280
+I mean, if there's more people in the game, yeah, more power to it. Usually it's like a dearth of
+
+00:23:17.280 --> 00:23:22.479
+people that want to participate in measuring and communicating data quality. So, if I tell you
+
+00:23:23.359 --> 00:23:30.880
+auditors want in, I say, yeah, that's, I would accept. I don't think it's important, but I think
+
+00:23:30.880 --> 00:23:35.439
+it's more important to have more people. So, that's really what I'm driving at.
+
+00:23:36.800 --> 00:23:43.040
+Okay. All right. We still have a few moments if anyone wants to put in any final questions.
+
+00:23:43.599 --> 00:23:49.599
+Just give it one moment here and I want to thank you so much for speaking.
+
+00:23:49.599 --> 00:23:50.160
+Yeah, thank you.
+
+00:23:51.760 --> 00:23:56.079
+And earlier we did have a little freeze up. Apologies for that. It seems like it cleared
+
+00:23:56.079 --> 00:24:00.880
+itself up though. So, all good. But all right. Not seeing any more questions come through. So,
+
+00:24:00.880 --> 00:24:05.760
+thanks so much, everyone. Thank you again, Richard, and we will see you at the next session.
+
+00:24:05.760 --> 00:24:06.640
+All right. Thank you.
+
+00:24:06.640 --> 00:24:08.319
+All right. Bye, everyone.
+
+00:24:13.040 --> 00:24:13.540
+Bye.
+

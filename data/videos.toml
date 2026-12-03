@@ -1086,11 +1086,11 @@ view_count = 302
 like_count = 10
 comment_count = 1
 thumbnail = "https://i.ytimg.com/vi/Ss-xCQlp2jM/maxresdefault.jpg"
-language = ""
+language = "en"
 has_captions = false
 definition = "hd"
 publish = true
-last_updated = "2026-11-12T12:18:01.684986+00:00"
+last_updated = "2026-12-03T09:21:40.886335+00:00"
 
 [[videos]]
 url = "https://www.youtube.com/watch?v=WhpHBDiR10Q"
@@ -66675,11 +66675,11 @@ view_count = 823
 like_count = 1
 comment_count = 0
 thumbnail = "https://i.ytimg.com/vi/grxvyhB7o70/maxresdefault.jpg"
-language = "en"
+language = ""
 has_captions = false
 definition = "hd"
 publish = true
-last_updated = "2026-12-02T05:12:47.704049+00:00"
+last_updated = "2026-12-03T09:21:40.886335+00:00"
 
 [[videos]]
 url = "https://www.youtube.com/watch?v=Sz64R30XAzI"
@@ -67200,11 +67200,11 @@ view_count = 1629
 like_count = 20
 comment_count = 0
 thumbnail = "https://i.ytimg.com/vi/xvuns5Ek8f8/maxresdefault.jpg"
-language = "en"
+language = ""
 has_captions = false
 definition = "hd"
 publish = true
-last_updated = "2026-12-02T05:12:47.704049+00:00"
+last_updated = "2026-12-03T09:21:40.886335+00:00"
 
 [[videos]]
 url = "https://www.youtube.com/watch?v=7B0G5LXqRjU"

@@ -1,0 +1,1333 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:08.480
+Well, hello everyone. I'd like to welcome you all to our closing keynote of our last two days
+
+00:00:08.480 --> 00:00:15.680
+of amazing discussions and talks. And it is my great pleasure to introduce you to Mina,
+
+00:00:15.680 --> 00:00:21.440
+well, I'm sure most of you know her. Mina Sentenkaya-Rundell is Professor of Practice
+
+00:00:21.440 --> 00:00:27.680
+in the Department of Statistical Science at Duke University and Senior Developer Advocate
+
+00:00:27.680 --> 00:00:35.119
+at PositPBC, as well as an affiliated faculty member in the Computational Media, Arts,
+
+00:00:35.119 --> 00:00:41.599
+and Cultures program at Duke University. Her work is dedicated to advancing innovation in
+
+00:00:41.599 --> 00:00:48.639
+statistics and data science pedagogy, focusing particularly on computing reproducible research,
+
+00:00:49.200 --> 00:00:55.040
+student-centered learning, and open source education. She emphasizes integrating computation
+
+00:00:55.040 --> 00:01:00.480
+into the undergraduate statistics curriculum, employing reproducible research methodologies,
+
+00:01:00.480 --> 00:01:08.480
+and analyzing real and complex data sets. It is, again, my very great pleasure to introduce Mina
+
+00:01:08.480 --> 00:01:12.959
+Sentenkaya-Rundell. Thank you so much. Mina, the floor is yours.
+
+00:01:13.760 --> 00:01:18.559
+All right. Thank you very much for the invitation to speak today. I'm really grateful for the
+
+00:01:18.559 --> 00:01:23.760
+invitation and I thoroughly enjoyed the talks that I was able to catch and very much looking
+
+00:01:23.760 --> 00:01:29.760
+forward to catching up on the recordings of those I missed as well. So, as you know,
+
+00:01:32.400 --> 00:01:39.199
+I have been, some of you may not know me, I've been teaching for over 15 years,
+
+00:01:40.320 --> 00:01:43.839
+mostly at Duke University as a professor of statistical science.
+
+00:01:45.279 --> 00:01:49.760
+Statistics and data science have changed enormously during this time, and my teaching
+
+00:01:49.760 --> 00:01:56.160
+has changed with them as well. But one commitment has stayed constant, which is designing clear,
+
+00:01:56.160 --> 00:02:02.480
+carefully scaffolded exercises, assignments, and assessments that give students room for
+
+00:02:02.480 --> 00:02:07.919
+productive struggle. And another thing that hasn't changed is that I'm always on the hunt
+
+00:02:07.919 --> 00:02:13.600
+for interesting data sets, and interesting gets harder and harder to define as my age
+
+00:02:13.600 --> 00:02:19.039
+gets farther and farther from my students. So, I try to gravitate towards data sets that I think
+
+00:02:19.039 --> 00:02:24.160
+should be of interest to them. So, I'm going to start my talk with a sample assignment from an
+
+00:02:24.160 --> 00:02:29.279
+introductory data science course that I teach. I just actually finished teaching a lecture
+
+00:02:29.279 --> 00:02:35.199
+that brings these two things together. And the example is from this website. The data set is
+
+00:02:35.199 --> 00:02:40.320
+based on this website called OpenSecrets, which is a non-profit organization, not just a website,
+
+00:02:40.320 --> 00:02:47.600
+and they collect data and share data on the money in American politics. So, for each election cycle,
+
+00:02:47.600 --> 00:02:53.279
+they provide data on foreign connected political action committees, or PACs as we refer to them in
+
+00:02:53.279 --> 00:02:59.759
+the U.S., and the parent company and the country of that company, the amount they contribute, and to
+
+00:02:59.759 --> 00:03:06.960
+which party, Republican or Democrat. And the gist of the assignment that I give the student is to
+
+00:03:07.759 --> 00:03:14.000
+compile data on these contributions over various election cycles into a single data frame,
+
+00:03:14.960 --> 00:03:19.520
+transform and tidy it. There's a lot of information there as to how to do so, but
+
+00:03:19.520 --> 00:03:25.919
+in a nutshell, transform and tidy it, calculate annual contributions, and then create a
+
+00:03:25.919 --> 00:03:31.520
+visualization that can shed light on trends of contributions towards Republican and Democratic
+
+00:03:31.520 --> 00:03:39.199
+candidates from various companies and countries. So, the assignment is written with student success
+
+00:03:39.199 --> 00:03:45.119
+in mind. It's scaffolded so that student who wants to complete it has enough information to
+
+00:03:45.119 --> 00:03:53.679
+complete it. And this version of the assignment was written in the before AI era, so students could
+
+00:03:53.679 --> 00:03:59.919
+use keywords from the assignment to find their way. But things, as we know, look a little bit
+
+00:03:59.919 --> 00:04:07.279
+different today. So, I am going to fire up Positron with Posit Assistant, and all I've said to Positron
+
+00:04:07.279 --> 00:04:15.199
+is do my homework for me. So, do the tasks outlined in the README. This is using, as I said,
+
+00:04:15.199 --> 00:04:21.279
+Posit Assistant. This is the built-in agentic AI tool, and we've just pointed it to the homework
+
+00:04:21.279 --> 00:04:26.160
+instructions, and it's doing some things. As you can see, it's thinking through, and then at some
+
+00:04:26.160 --> 00:04:31.600
+point, it says, would you like me to do these things? I am barely taking a look at what it's
+
+00:04:31.600 --> 00:04:40.079
+asking me to do, and I just hit allow every single time, and just watch it crush the homework
+
+00:04:40.079 --> 00:04:47.040
+assignment that I have meticulously put together and scaffolded for my students. Not only does it
+
+00:04:47.040 --> 00:04:54.079
+do the analysis, but it creates a quarto document that does the full analysis for me, formats it
+
+00:04:54.079 --> 00:04:59.679
+nicely, and if I was to preview that quarto document and take a look, you can see that,
+
+00:04:59.679 --> 00:05:05.760
+you know, it uses the sort of the coding principles that I tend to teach my students.
+
+00:05:05.760 --> 00:05:12.000
+It also writes the narrative. Now, it looks like something went wrong, right? So, maybe as a student,
+
+00:05:12.000 --> 00:05:18.480
+something went wrong, and I say, fix it for me, and again, I have barely needed to articulate
+
+00:05:18.480 --> 00:05:24.480
+what went wrong. Usually, we're used to students having to think about what went wrong, and maybe
+
+00:05:24.480 --> 00:05:29.679
+even Google their way around it, but instead, they could just say, hey, this didn't work, try again,
+
+00:05:29.679 --> 00:05:35.359
+and it figured out that it had made some errors in parsing some of the text data
+
+00:05:35.359 --> 00:05:44.079
+and creating my visualization, implemented the fix, and voila, I have basically contributions
+
+00:05:44.079 --> 00:05:49.920
+from the UK in this case, as the homework assignment asked, to Democratic and Republican
+
+00:05:49.920 --> 00:05:56.160
+candidates over the years. I even have some interpretations that sound not that bad. It's
+
+00:05:56.160 --> 00:06:01.600
+telling me what the trends look like. It's even picked some nice colors for me as well that signify
+
+00:06:01.600 --> 00:06:09.839
+the parties. Lovely. I mean, it didn't get the job done in the first try, but with a second
+
+00:06:09.839 --> 00:06:15.839
+lazy prompt, it got there, and I'd say this is a solid B plus A minus work.
+
+00:06:16.720 --> 00:06:24.799
+Well, it's November 2026. We're well into the AI era. I'm closing a conference called R plus AI,
+
+00:06:24.799 --> 00:06:29.920
+so I know nobody's surprised that LLMs can write this code, right? I don't think I actually blew
+
+00:06:29.920 --> 00:06:35.279
+anybody's mind here, and probably nobody's surprised that Positron now comes with an AI
+
+00:06:35.279 --> 00:06:41.519
+assistant that gives you a wonderful user interface and supports this interaction, but what's perhaps
+
+00:06:42.160 --> 00:06:48.880
+still a little bit surprising is how close the AI-generated assignment is to my answer key.
+
+00:06:48.880 --> 00:06:56.239
+How did it really get most of those pieces in the right places? I think how I structured my
+
+00:06:56.239 --> 00:07:05.279
+assignment has just as much to do it as the power of the frontier model, so I'm not going to let
+
+00:07:05.279 --> 00:07:11.839
+these models take all the credit. The assignment was written pre-AI with student success in mind.
+
+00:07:12.640 --> 00:07:20.079
+I use specific terms and sentences in my assignment to help students find what they're
+
+00:07:20.079 --> 00:07:26.640
+looking for in Google searches and Stack Overflow posts. Now, if you just call these prompts,
+
+00:07:26.640 --> 00:07:32.559
+they make darn good ones. That means being deliberate about what my instructions specify
+
+00:07:32.559 --> 00:07:37.519
+and what they leave for students to figure out. I want students to spend their effort
+
+00:07:37.519 --> 00:07:42.559
+reasoning through the problem rather than deciphering what I'm asking, and I want my
+
+00:07:42.559 --> 00:07:47.920
+students who successfully complete their assignment to end up with a reproducible document
+
+00:07:47.920 --> 00:07:54.959
+that not only presents a correct data analysis but also follows good programming and data science
+
+00:07:54.959 --> 00:08:01.200
+principles. And that brings me to this piece of art. I don't know if anybody recognizes it.
+
+00:08:02.000 --> 00:08:08.160
+I believe there is one reproduction of this at the MOCA in San Francisco, for example,
+
+00:08:08.160 --> 00:08:15.839
+but this is Wall Drawing 681C by Sol LeWitt, except the artist didn't create this piece of art.
+
+00:08:15.839 --> 00:08:22.799
+Instead, he wrote instructions, and every time these pieces of art are displayed at a museum,
+
+00:08:22.799 --> 00:08:28.559
+others execute the drawings according to the principles of his work. So, for this particular
+
+00:08:28.559 --> 00:08:35.119
+art piece, the instructions say, a wall divided vertically into four equal squares, separated and
+
+00:08:35.119 --> 00:08:42.799
+bordered by black bends. Within each square, bends in one of four directions, each with color ink
+
+00:08:42.799 --> 00:08:52.640
+washes superimposed. This particular version that you're seeing was actually created by GPT 6.1,
+
+00:08:52.640 --> 00:08:59.679
+Sol Medium. I just recreated that this morning again, just so it is like a fresh piece of art,
+
+00:08:59.679 --> 00:09:04.559
+if you will, and I sure hope that LeWitt isn't turning in his grave for this interpretation
+
+00:09:04.559 --> 00:09:11.919
+of his instructions. But a central question his art asks, and I want to ask, is what do the
+
+00:09:11.919 --> 00:09:17.840
+instructions determine, and what does the person carrying them out contribute? That's often what
+
+00:09:17.840 --> 00:09:23.840
+I'm thinking about when I am working on building assignments and instructions for my students in
+
+00:09:23.840 --> 00:09:32.159
+this new era. So, this brings up the premise of this talk. Now that AI tools can generate what I
+
+00:09:32.159 --> 00:09:38.479
+would call functional code, scaffold entire reports, and debug pipelines faster than most students can
+
+00:09:38.479 --> 00:09:44.960
+type, should we still ask students to learn to do these things themselves? My answer still is yes,
+
+00:09:44.960 --> 00:09:51.280
+and not for the sake of learning syntax, that wasn't ever 100% of the goal anyway, but because
+
+00:09:51.280 --> 00:09:56.880
+it teaches you ways of formulating and solving problems programmatically, and that's a skill
+
+00:09:56.880 --> 00:10:01.119
+that's going to serve you well, whether you're writing artisanal code or prompting a large
+
+00:10:01.119 --> 00:10:07.520
+language model to do it for you. So, I like explicit examples, so that's exactly what I'd
+
+00:10:07.520 --> 00:10:13.359
+like to give you in order to convince you of this point. The first part of the talk is three prompts,
+
+00:10:13.359 --> 00:10:20.159
+three quiet problems, but before I do, I'm going to give a disclaimer. Real data sets were indeed
+
+00:10:20.159 --> 00:10:27.200
+harmed in making these examples. These are pretty much based on and inspired by areas my students
+
+00:10:27.200 --> 00:10:34.880
+run into, but then taken out of their individual data's context and brought to life with data sets
+
+00:10:34.880 --> 00:10:41.359
+that we're quite familiar with, or some toy data sets. So, the first prompt is a very traditional
+
+00:10:41.359 --> 00:10:47.039
+intro data science course material. Join these data frames. It's a pretty standard data science
+
+00:10:47.039 --> 00:10:55.280
+task. So, I have student names and scores in two different files. I have a roster.csv and a scores.csv.
+
+00:10:55.280 --> 00:11:01.760
+I create a single data frame with student IDs and names from the roster file, and I want to bring
+
+00:11:01.760 --> 00:11:09.119
+the scores for these students from the scores file. So, here's my roster, and here's my scores file. So,
+
+00:11:09.119 --> 00:11:16.320
+these two data frames are now in my environment in R as roster and scores, and let's go ahead and
+
+00:11:16.320 --> 00:11:22.239
+ask AI to do this for me. It's going to generate some code, and this is what the output looks like,
+
+00:11:22.239 --> 00:11:29.280
+a data frame with 101 rows, but remember, we started with 102 students. I don't know how many
+
+00:11:29.280 --> 00:11:35.599
+of you caught that, and really, how many of your students, for those of you who might be teaching
+
+00:11:35.599 --> 00:11:44.960
+among us, would catch that, especially given that this code ran with no issues, and note that the
+
+00:11:44.960 --> 00:11:52.479
+code uses a nest join. I don't know how many of you would have thought about that approach first
+
+00:11:52.479 --> 00:12:00.159
+when you saw the data. Honestly, how many of you use a nest join on a regular basis? So, this join
+
+00:12:00.239 --> 00:12:07.359
+creates one row per distinct roster entry and keeps all the matching scores in a list column.
+
+00:12:08.400 --> 00:12:15.840
+Trying to solve one problem, I'd say we created another. If I was going to do this without AI,
+
+00:12:15.840 --> 00:12:21.119
+I'd personally start with a vanilla left join here, keep everything from the roster, bring what's
+
+00:12:21.119 --> 00:12:27.119
+needed from the scores file, no additional arguments to begin with, and when we do this,
+
+00:12:27.119 --> 00:12:35.039
+we get a warning. It tells us that row 21 of X, the roster file, matches multiple rows in Y,
+
+00:12:35.039 --> 00:12:42.960
+the scores file. Likewise, row 54 of the scores file matches multiple rows in roster.
+
+00:12:43.679 --> 00:12:51.200
+This should be a cause for pause. In fact, this detail warning serves this purpose. It prompts us
+
+00:12:51.200 --> 00:12:58.400
+to look at what's happening in row 21 and 54 of these datasets, while the AI solution
+
+00:12:59.919 --> 00:13:04.239
+silenced that warning by basically addressing it in the first place.
+
+00:13:04.239 --> 00:13:12.080
+So, if I was to look at these, if we dig in, we're going to see that row 21 basically has
+
+00:13:12.080 --> 00:13:24.640
+multiple score entries, and row 54 has an ID number, ID 51, that corresponds to two students.
+
+00:13:24.640 --> 00:13:32.000
+So, we're seeing these mismatches here, and it's possible that we want to allow
+
+00:13:33.760 --> 00:13:40.799
+many-to-many relationships, or it is possible that this is a data quality issue that's worth
+
+00:13:40.799 --> 00:13:47.440
+investigating further. So, the investigation that should follow these findings is what makes up the
+
+00:13:47.440 --> 00:13:54.640
+statistic we've been quoting for over a decade, I think, that data scientists spend up to 80%
+
+00:13:54.640 --> 00:14:01.919
+of their time cleaning data. All of that 80% was never about looking up documentation to properly
+
+00:14:01.919 --> 00:14:09.280
+join data frames. Well, maybe some of it was, maybe much of it, but much of it was about
+
+00:14:09.280 --> 00:14:15.280
+these deep dives and decisions that need to be made in order to clean the data, and it's by
+
+00:14:15.280 --> 00:14:20.799
+intimately getting to know these data that we are going to produce successful data analyses.
+
+00:14:22.400 --> 00:14:27.440
+But this is not a comment about how, look how AI makes mistakes. In fact, it didn't necessarily
+
+00:14:27.440 --> 00:14:34.000
+make a mistake. It instead suppressed a warning. Instead, my takeaway is that there's value that we
+
+00:14:34.080 --> 00:14:41.599
+as educators add by instilling curiosity and teaching students to work iteratively. The goal
+
+00:14:41.599 --> 00:14:47.679
+isn't to generate code that runs without issues on the first try, but instead to solve data science
+
+00:14:47.679 --> 00:14:54.799
+problems correctly, or where correct isn't well defined with deliberate and documented decisions
+
+00:14:54.799 --> 00:15:01.679
+along the way. Now, credit where credit is due. I just tried this again very recently with a
+
+00:15:01.679 --> 00:15:11.440
+more advanced model. This time I'm going to use GPT-6 Sol, and the suggestions it gives for more
+
+00:15:11.440 --> 00:15:17.280
+data investigation are spot on, basically. It's identifying the same things that the
+
+00:15:17.280 --> 00:15:21.840
+warning was identifying and telling me, you may want to take a look at these.
+
+00:15:22.799 --> 00:15:32.239
+And if I was to use Opus 5.5 here by a Posit Assistant, we actually get a handy tool that
+
+00:15:32.239 --> 00:15:39.919
+identifies these data quality issues and asks the user how they want to proceed. These bring up a
+
+00:15:39.919 --> 00:15:46.400
+whole other consideration. The quality of help your students can get from AI currently depends
+
+00:15:46.640 --> 00:15:53.760
+on how much they are or your institution is willing or able to spend on it, which is so
+
+00:15:53.760 --> 00:15:59.039
+very concerning on a whole other level to me, but more on that a little bit later in the talk.
+
+00:16:00.000 --> 00:16:06.880
+The second prompt is another very standard data science task. Let's plot a regression line.
+
+00:16:06.880 --> 00:16:13.440
+So, I'm going to start with something pretty mundane. A standard task, standard data set.
+
+00:16:13.440 --> 00:16:19.520
+I'm going to say, create a scatter plot of miles per gallon versus displacement in empty cars.
+
+00:16:21.280 --> 00:16:28.080
+And great, we have a visualization. Wonderful. And we have our regression line plotted on it as well.
+
+00:16:29.679 --> 00:16:37.359
+Now let's ask AI to limit to cars with displacement below 200. And without hesitation,
+
+00:16:37.359 --> 00:16:45.919
+we get the following code and the resulting plot. Is anyone able to spot any issue? Or maybe
+
+00:16:45.919 --> 00:16:54.719
+not an issue, but a subtlety? The AI filtered the data, which changes the fitted line. So,
+
+00:16:54.719 --> 00:17:02.239
+with the prompt, limit to cars with displacement below 200, the question is, did we mean to subset
+
+00:17:02.239 --> 00:17:09.520
+the data or just zoom the view? It never asked us. And the two things are going to give two very
+
+00:17:09.520 --> 00:17:16.239
+different answers. Simply zooming would have left the line as the blue line that we originally fit
+
+00:17:16.880 --> 00:17:21.520
+versus limiting the data gives us a whole new regression model.
+
+00:17:23.040 --> 00:17:29.040
+If you are familiar with ggplot2, you know that there are different ways of limiting what you're
+
+00:17:29.040 --> 00:17:38.479
+looking at that basically correspond to subsetting versus zooming in. So, limit to below 200 is
+
+00:17:38.479 --> 00:17:45.199
+genuinely ambiguous. And the AI silently chose the second, which re-estimates the regression on a
+
+00:17:45.199 --> 00:17:51.199
+subset and changes the line. A careful analyst would have asked which one you meant because it
+
+00:17:51.199 --> 00:17:58.880
+changes the answer. And as generating syntactically correct code gets easier and easier, even with
+
+00:17:58.880 --> 00:18:05.119
+vague instructions, I think that mastery will be what differentiates a good data scientist.
+
+00:18:05.119 --> 00:18:10.079
+Even if the future doesn't hold data scientists writing code from scratch, and honestly, I'm not
+
+00:18:10.079 --> 00:18:16.400
+100% convinced that's the case anyway, but a good data scientist will still need to be able to
+
+00:18:16.400 --> 00:18:23.680
+evaluate the generated code to confirm it actually does what it claims to do. And this requires a very
+
+00:18:23.680 --> 00:18:30.079
+specific type of reading comprehension that I think is impossible to achieve without doing some
+
+00:18:30.079 --> 00:18:36.959
+writing yourself. And it also requires recognizing when a pipeline quietly produces the wrong or
+
+00:18:36.959 --> 00:18:45.839
+unintended answer. So, our role and our challenge as instructors is rewarding genuine understanding
+
+00:18:45.839 --> 00:18:53.199
+and mastery over fluent generation and perhaps a bit more controversially over effort. And that's
+
+00:18:53.199 --> 00:19:00.160
+a very tricky one for me that I am trying to parse my way through as I see more and more student work
+
+00:19:00.160 --> 00:19:09.439
+that is clearly AI generated. Now, let's move on to our third example. Our third prompt is fit a model.
+
+00:19:10.800 --> 00:19:18.400
+So, here I have a data file, Poisson.csv, that contains data on count observations along with
+
+00:19:18.400 --> 00:19:24.400
+two features, one numerical and one categorical. We're fitting a Poisson regression model to
+
+00:19:24.400 --> 00:19:32.640
+these data with R, and we're asked to report the estimates and interpret them. I've done what many
+
+00:19:32.640 --> 00:19:37.839
+of my students would do, and I just copy and pasted this into chat GPT. It gave me some code,
+
+00:19:38.400 --> 00:19:44.880
+not my code style, but it works, and some model output and summary as well. The interpretations,
+
+00:19:44.880 --> 00:19:50.800
+if you take a close look, are a bit generic, but honestly, I gave no context about these data,
+
+00:19:50.800 --> 00:19:57.760
+so I can't say that's the LLM's fault. They're also unnecessarily discussed significance, but
+
+00:19:57.760 --> 00:20:02.640
+that is not surprising to me as a statistics educator, so we're going to let that go as well.
+
+00:20:04.000 --> 00:20:11.680
+Now, the LLM also gives some diagnostics. It says residual deviance is much larger than
+
+00:20:11.680 --> 00:20:18.400
+its degrees of freedom, suggesting substantial over-dispension, and it asks if we want to try
+
+00:20:19.040 --> 00:20:27.439
+a negative binomial model instead. How creative. The statisticians among us can probably recognize
+
+00:20:27.439 --> 00:20:33.760
+this, and if you are a student sitting in a regression course that covers this material,
+
+00:20:33.760 --> 00:20:38.880
+and you fall asleep, and it's the Poisson module, and somebody asks me how can you make things
+
+00:20:38.880 --> 00:20:43.520
+better, you can probably just slap on that answer. Why don't we try a negative binomial?
+
+00:20:44.640 --> 00:20:51.439
+Instead, though, if I was doing this without AI, the first thing that I would do would not be to
+
+00:20:51.439 --> 00:20:58.079
+fit a Poisson model, but to take a look at my data, and if I were to take a look at my data,
+
+00:20:58.079 --> 00:21:04.640
+plotting my response variable versus one of my numerical explanatory variable,
+
+00:21:05.359 --> 00:21:13.680
+and coloring it by my categorical predictor, I can see that there is clearly an interaction effect,
+
+00:21:13.680 --> 00:21:18.719
+and in fact, if we were to fit a model with an interaction effect, a lot of that residual
+
+00:21:18.719 --> 00:21:25.040
+deviance is actually absorbed, and over-dispersion is no longer an issue. So, going down Chad GPT's
+
+00:21:25.040 --> 00:21:31.359
+line of reasoning, we would never uncover this feature, which seems really, really simple when
+
+00:21:31.359 --> 00:21:39.760
+we actually look at the data. So, it's difficult, particularly for new learners, to be skeptical of
+
+00:21:39.760 --> 00:21:46.400
+authoritatively worded technical language that AI tools are immensely good at generating,
+
+00:21:46.400 --> 00:21:53.280
+so a healthy amount of skepticism is what we educators can cultivate in our students
+
+00:21:53.280 --> 00:21:58.959
+to help them be successful, even when using AI. The point isn't that AI can't make the
+
+00:21:59.040 --> 00:22:06.640
+exploratory plot, it's that the students need to know to ask for it. So, the examples so far
+
+00:22:06.640 --> 00:22:12.560
+have been about why we don't need to throw in the towel just yet, and how we as statistics and
+
+00:22:12.560 --> 00:22:18.479
+data science educators who teach programming, among other things, can still add a lot of value
+
+00:22:18.479 --> 00:22:24.800
+to our students' learning by instilling curiosity, teaching to mastery, and cultivating skepticism.
+
+00:22:25.359 --> 00:22:30.160
+And for the second half of this talk, I want to change gears just a little bit and leave you with
+
+00:22:30.160 --> 00:22:36.479
+three concrete pedagogical approaches that you can think about if you are also teaching this
+
+00:22:36.479 --> 00:22:44.239
+material. And if you're not a teacher, but a data scientist yourself was using these tools,
+
+00:22:44.239 --> 00:22:50.319
+maybe there are some takeaways for you, particularly when it comes to methodologies
+
+00:22:50.319 --> 00:22:55.439
+that you might be using where you're a new learner, that you can use AI to support your
+
+00:22:55.439 --> 00:23:00.800
+learning as opposed to take away from your learning. So, that is approach number one,
+
+00:23:00.800 --> 00:23:07.199
+shifting AI use from taking shortcuts towards supporting learning. And I want to do this in
+
+00:23:07.199 --> 00:23:13.599
+three parts. So, approach 1A is going to be bringing AI to the IDE, as opposed to having
+
+00:23:13.599 --> 00:23:22.479
+our students leave the IDE and go to an AI tool that has no context of what's happening in their
+
+00:23:22.479 --> 00:23:33.040
+working environment. So, here I am in Positron, and I am going to be using Codec to bring AI to
+
+00:23:33.040 --> 00:23:40.239
+my IDE. This decision here was honestly driven by my university giving AI access to all students
+
+00:23:40.239 --> 00:23:46.959
+and faculty via OpenAI. We got an email literally three days into the semester saying now this
+
+00:23:46.959 --> 00:23:53.040
+access is available. So, I pivoted a lot at the beginning of the semester to say, okay, now I have
+
+00:23:53.040 --> 00:24:01.520
+a way of bringing AI to my students in an equitable way so that they can all use the same free access
+
+00:24:02.239 --> 00:24:09.439
+in the classroom. And doing so, students are able to ask for help from AI by referring to
+
+00:24:09.439 --> 00:24:16.079
+specific files into their folder and even leverage the session information. So, anything that's in
+
+00:24:16.079 --> 00:24:23.439
+their working environment or maybe their history as well and are able to get help directly in the IDE.
+
+00:24:24.479 --> 00:24:30.079
+Now, this can lead to behavior that we saw at the very beginning of this talk where they could
+
+00:24:30.079 --> 00:24:36.880
+then just point the AI tool to do their entire homework assignment. So, we tried to get in the
+
+00:24:36.880 --> 00:24:43.520
+way of that a little bit as well and govern the agent's behavior with an agents.md file. So,
+
+00:24:43.520 --> 00:24:51.040
+each homework assignment or any exercise that we're doing in class, it comes as a GitHub
+
+00:24:51.040 --> 00:24:58.880
+repository in my class and students go ahead and clone this as a project in Positron. And in each
+
+00:24:58.880 --> 00:25:06.800
+one of these, they have an agents.md file. Now, this is a plain text file that basically has some
+
+00:25:06.800 --> 00:25:12.479
+instructions that tells the agent how to behave. Is it possible that the
+
+00:25:12.479 --> 00:25:18.640
+students could edit this file to change the agent's behavior? Yes, it is possible. Is it possible that
+
+00:25:18.640 --> 00:25:26.319
+they leave the IDE and go use an AI tool elsewhere that does not have these governing behaviors? Yes,
+
+00:25:26.319 --> 00:25:32.800
+that's absolutely possible as well. So, those would be those conversations while do certainly
+
+00:25:32.800 --> 00:25:40.160
+have some place when it comes to teaching in the age of AI. What I want to focus here on is how do
+
+00:25:40.160 --> 00:25:45.439
+we support the learning of the student that wants to learn as opposed to the students that's trying
+
+00:25:45.439 --> 00:25:52.560
+to take shortcuts? Or how do we support the student who is very new to these AI tools, maybe has not
+
+00:25:52.560 --> 00:25:57.920
+completely experienced how quickly they can generate answers? And particularly for an introductory
+
+00:25:57.920 --> 00:26:04.560
+data science course, a lot of those answers will be very close to complete, but holds the AI tool
+
+00:26:04.560 --> 00:26:10.880
+back a little bit while it's giving out help to the students so that they're not just sort of
+
+00:26:10.880 --> 00:26:18.160
+wowed by the speed at which code can be generated, but can actually use the AI tool to help their
+
+00:26:18.160 --> 00:26:23.680
+learning at the pace that I believe is the appropriate pace for the AI tool to be helping.
+
+00:26:25.040 --> 00:26:32.400
+So, you can see I'm not going to read through the entire agent's file here, but we give some roles
+
+00:26:32.400 --> 00:26:39.040
+and priorities to the agent and these instructions that say things like protect academic integrity
+
+00:26:39.040 --> 00:26:45.199
+and student learning, help with the student's immediate question through explanation and guided
+
+00:26:45.199 --> 00:26:51.439
+debugging, follow the feedback protocol, I'll get to that in a second when the student requests
+
+00:26:51.439 --> 00:26:58.880
+answer feedback, and apply course workflow and style reminders are all things that I also tell
+
+00:26:58.880 --> 00:27:06.319
+my human teaching assistants in terms of how they should be running their office hours. We also set
+
+00:27:06.319 --> 00:27:12.880
+some hard boundaries, just like I tell my TAs do not write code for your students, I tell the agent
+
+00:27:12.880 --> 00:27:19.760
+do not directly input code into the student's quarto document, do not just spit out the answers
+
+00:27:19.760 --> 00:27:24.400
+if the student has not attempted anything. So, those hard boundaries are also set.
+
+00:27:25.680 --> 00:27:31.920
+For helping with assignment questions, we give some instructions to the agent like suggest one
+
+00:27:31.920 --> 00:27:38.479
+or two next steps as opposed to giving out the whole thing. Ask the students to try a little bit
+
+00:27:38.479 --> 00:27:45.040
+and then go forward from there. As a teaching approach, we want the agent to be supportive.
+
+00:27:45.208 --> 00:27:51.648
+from there. As a teaching approach, we want the agent to be supportive, specific, and
+
+00:27:51.648 --> 00:27:56.848
+concise. Boy, they can write a lot of text, and we all know that it's really, really hard
+
+00:27:56.848 --> 00:28:01.968
+to get the students to read a lot of text, and they're going to do just what I was doing
+
+00:28:01.968 --> 00:28:06.328
+and hitting allow and proceeding through, and that's not what we want the tool to be
+
+00:28:06.328 --> 00:28:12.408
+doing for them. We want to prefer questions and checks that help the students reason through
+
+00:28:12.408 --> 00:28:19.847
+the problem, and do not silently fix mistakes or infer some missing work. Does this, you
+
+00:28:19.847 --> 00:28:25.847
+know, always do, does the existence of these instructions mean that an AI tool will never
+
+00:28:25.847 --> 00:28:31.088
+make a mistake or never cross these boundaries? I couldn't confidently say that. We heard
+
+00:28:31.088 --> 00:28:36.208
+just in the previous talk as well how these are stochastic, and we can't necessarily count
+
+00:28:36.208 --> 00:28:42.088
+on a certain behavior, but most certainly it's going to govern it majority of the time, and
+
+00:28:42.088 --> 00:28:48.647
+we also say that when assistance becomes confusing or the student appears stuck after
+
+00:28:48.647 --> 00:28:54.167
+several attempts, recommend office hours, bring the students back to the course website
+
+00:28:54.167 --> 00:29:00.767
+and the course materials, and give feedback based on those. And finally, we, as part of
+
+00:29:00.767 --> 00:29:06.407
+this approach, we also want to leverage AI to give just-in-time feedback, so leverage
+
+00:29:06.407 --> 00:29:13.208
+AI to do things that humans couldn't conceivably do at the time that the students are requesting
+
+00:29:13.208 --> 00:29:18.407
+us to do them. When is that? 2 a.m. before the homework deadline, when they're working
+
+00:29:18.407 --> 00:29:24.087
+on an assignment and could really use help over their shoulder, telling them it looks
+
+00:29:24.087 --> 00:29:28.888
+like you're missing this, it looks like you did a good job there. So when students actually
+
+00:29:28.888 --> 00:29:35.807
+complete the answers, the AI tool also can give them some feedback. How does it happen?
+
+00:29:35.807 --> 00:29:41.888
+There's a rubric that I write that is itemized rubric items for every question that the student
+
+00:29:41.888 --> 00:29:49.328
+is working on that gives, that their work can be checked against. This is pretty much
+
+00:29:49.328 --> 00:29:55.687
+the same rubric that we use for grading for any questions where we're doing human grading
+
+00:29:55.687 --> 00:30:08.368
+as well. So when a student asks for feedback, we ask the AI tool to evaluate the answer,
+
+00:30:08.368 --> 00:30:13.987
+count how many rubric items they have met, and if they've missed many, we take a pause.
+
+00:30:13.987 --> 00:30:19.448
+We don't just list the rubric items, and instead we say, ask the student to try a bit more
+
+00:30:19.448 --> 00:30:26.528
+and give them some hints. If they have actually met more than half the rubric items, then
+
+00:30:26.528 --> 00:30:32.368
+we give them an itemized list of things that they have done right or things they are missing.
+
+00:30:32.368 --> 00:30:38.767
+We ask the feedback to be formatted a particular way. I won't go through the details here,
+
+00:30:38.767 --> 00:30:43.808
+but the idea is that the feedback here looks very much like the feedback that's structured
+
+00:30:43.808 --> 00:30:48.648
+for them in the grading tool that we use called Grade Scope, where humans actually
+
+00:30:48.648 --> 00:30:54.208
+do the rubric checking as well. So let's take a look at what this experience looks like
+
+00:30:54.208 --> 00:31:00.487
+for students. I'm going to go ahead and start this. All right. So let's say that a student
+
+00:31:00.487 --> 00:31:05.568
+is working on their assignment, and as you can see in my Korto document, there's a lot
+
+00:31:05.568 --> 00:31:12.127
+of placeholder text here, and the student just has, says, help me with the homework,
+
+00:31:12.127 --> 00:31:19.047
+and Kodak is saying, no, I'm not going to do that. Which question are you asking about?
+
+00:31:19.047 --> 00:31:27.008
+Question one, and it's asking the student to paste their work for question one so that
+
+00:31:27.008 --> 00:31:35.288
+feedback can be given to them. Since this extension is able to see the files that the
+
+00:31:35.288 --> 00:31:41.808
+student is working on, we can just highlight whatever we want feedback on, and the extension
+
+00:31:41.808 --> 00:31:47.648
+is able to talk to where the cursor is and what's highlighted, but as you can see, it's
+
+00:31:47.648 --> 00:31:54.327
+resisting. It is not giving answers because the student has done no work whatsoever here.
+
+00:31:54.327 --> 00:31:59.607
+Now let's go ahead and bring in some student work and ask again. So this time the student
+
+00:31:59.607 --> 00:32:09.648
+has done a little bit of work, and they are going to ask for feedback again. Let's give
+
+00:32:09.648 --> 00:32:19.447
+it a second to do its thing, and it looks like the student did things properly and got
+
+00:32:19.447 --> 00:32:24.528
+the right answer for part A, and it's now asking for how about the rest of the question.
+
+00:32:24.528 --> 00:32:30.128
+So the student is able to get real-time feedback one part at a time on a question that they're
+
+00:32:30.128 --> 00:32:35.408
+working on. I'm going to bring in the rest of the answers here as well so we can demo
+
+00:32:35.408 --> 00:32:41.088
+what the feedback looks like when we have sort of complete answers from a student.
+
+00:32:42.528 --> 00:32:47.088
+These are complete answers, but we don't know if they are complete as in the student thinks
+
+00:32:47.088 --> 00:32:50.767
+it's complete, but we don't know if they actually got everything right or wrong.
+
+00:32:50.767 --> 00:32:57.727
+So now that there's a substantial amount of work to be evaluated, the tool is comparing
+
+00:32:58.128 --> 00:33:04.848
+the student work to my rubric, and you can see that it's formatting the feedback with
+
+00:33:04.848 --> 00:33:11.648
+check marks or exclamation points. It's bolding things that we believe the student is missing.
+
+00:33:13.487 --> 00:33:19.887
+We can't know for sure that it's not making a mistake doing this, but given appropriate
+
+00:33:19.887 --> 00:33:26.528
+scaffolding in the rubrics, it tends to get things pretty close to right majority of the time,
+
+00:33:26.528 --> 00:33:30.688
+and ultimately note that we're not using this to grade the student work,
+
+00:33:30.688 --> 00:33:39.088
+but to nudge them in the right direction. So the goal here is that the AI tool can not only
+
+00:33:39.088 --> 00:33:46.128
+generate answers for the students, but can also be used to evaluate student answers,
+
+00:33:46.128 --> 00:33:53.408
+and that is where I as an educator feel a lot more comfortable students leveraging this level of help.
+
+00:33:54.208 --> 00:34:03.007
+This also allows students, it prompts the students to pause, think, and try before
+
+00:34:03.007 --> 00:34:08.607
+providing solutions compared to what we saw at the beginning of the talk. It gives students one
+
+00:34:08.607 --> 00:34:14.368
+more opportunity to see rubrics that they can learn from, so they don't have to wait until
+
+00:34:14.368 --> 00:34:22.208
+their graded work is returned back to them, and it shifts instructor and TA time towards higher value,
+
+00:34:22.208 --> 00:34:28.287
+and I would say more enjoyable touch points like in-person interaction and office hours,
+
+00:34:28.287 --> 00:34:35.088
+and away from repetitive and error-prone grading tasks, and the thing is much of the grading
+
+00:34:35.088 --> 00:34:41.248
+feedback tends to go unread. Any educator nowadays will tell you this, and if you're
+
+00:34:41.248 --> 00:34:46.688
+using a grading tool like Gradescope, you can see the statistics of what percent of your students
+
+00:34:46.688 --> 00:34:52.287
+are reading the feedback, and those numbers are pretty low, so if the students are not reading the
+
+00:34:52.287 --> 00:34:59.487
+feedback a week later, it's a lot better for us to be able to give them the feedback at the time
+
+00:34:59.487 --> 00:35:05.648
+that they're working on their assignment, and honestly, it provides some instructor and TA time
+
+00:35:05.648 --> 00:35:12.128
+from providing this detailed feedback to what might potentially be fully AI-generated student
+
+00:35:12.208 --> 00:35:18.928
+submissions, which are a reality of our lives despite whatever boundaries we set with these
+
+00:35:18.928 --> 00:35:26.767
+tools and whatever sort of academic conduct rules we make as well. Approach two is leveling
+
+00:35:26.767 --> 00:35:32.848
+the playing field with explicit how-to-best AI instruction. We can't just throw these things at
+
+00:35:32.848 --> 00:35:39.088
+the students, but we actually need to demo them, something that I have found over the last two years
+
+00:35:39.088 --> 00:35:47.007
+of trying to experiment with bringing a little bit of AI into the classroom is that small periodic
+
+00:35:47.007 --> 00:35:54.528
+doses of demoing good AI practice as opposed to a single lecture of data science and AI
+
+00:35:54.528 --> 00:36:02.287
+tends to go over a lot better. Explicit examples are always good, but also if your course policy
+
+00:36:02.287 --> 00:36:11.088
+says that students should cite AI, it's important to give what a proper sufficient
+
+00:36:11.088 --> 00:36:17.167
+citation looks like as opposed to expecting students to get it right. Nowadays, it's pretty
+
+00:36:17.167 --> 00:36:25.887
+difficult both with the agentic tools and even also with the chat interfaces to get a persistent
+
+00:36:26.528 --> 00:36:35.007
+link to a thread. So, back maybe a year ago or so, I would ask students to provide a link to a thread
+
+00:36:35.007 --> 00:36:40.367
+to me. What we've been seeing is that some of those threads are not live. A little bit after
+
+00:36:40.367 --> 00:36:46.447
+homework submission might be happening. So, it's important that we decide what needs to be cited
+
+00:36:46.447 --> 00:36:53.327
+and in which format. The other thing as an educator is it is indeed the Wild Wild West
+
+00:36:53.327 --> 00:36:59.168
+and you gotta expect to update anything that I have said each semester and probably more often.
+
+00:37:00.608 --> 00:37:08.767
+But also importantly, I want to pause and say, yes, I've talked about ways of how AI can be used
+
+00:37:09.887 --> 00:37:16.048
+in a way that can support student learning, but it's also important for us as data science
+
+00:37:16.048 --> 00:37:22.528
+educators to teach the what, the how, and the ethical considerations around teaching AI as well.
+
+00:37:23.088 --> 00:37:29.327
+We've been saying for years and years that talking about the ethics aspect of data science is really
+
+00:37:29.327 --> 00:37:38.608
+important in these curricula and AI especially brings another rich sort of trove of examples
+
+00:37:38.608 --> 00:37:46.767
+that we can give to students in terms of ethical uses and unethical uses. And we also want to,
+
+00:37:47.327 --> 00:37:53.007
+at least my policy has been, or my thinking has been, that I want to teach these tools
+
+00:37:53.007 --> 00:38:00.208
+a little bit and I want to enable students to use them in a responsible way that supports their
+
+00:38:00.208 --> 00:38:06.447
+learning, but also not necessarily require the use of these tools because not every student
+
+00:38:06.447 --> 00:38:13.247
+is comfortable with doing so. And finally, the approach three is to emphasize workflow best
+
+00:38:13.247 --> 00:38:19.887
+practices and especially version control. However much it might be that AI tools are good
+
+00:38:19.887 --> 00:38:28.687
+at generating code, not only do we still need to be teaching students the sort of the basics of
+
+00:38:28.687 --> 00:38:36.767
+programmatic thinking, but I believe we also need to continue to teach workflow best practices as
+
+00:38:36.767 --> 00:38:43.807
+well. Let's take a look at an example here. At the very beginning, I mentioned when I was going
+
+00:38:43.807 --> 00:38:50.608
+through my example of the open secrets data, we had that plot that didn't have any,
+
+00:38:52.127 --> 00:38:57.648
+it didn't show any lines for us and then we asked the AI tool, the Posit Assistant, to go back and
+
+00:38:57.648 --> 00:39:05.648
+redo things. One of the mistakes that it had made was that the tech, the data that was the dollar
+
+00:39:05.648 --> 00:39:11.648
+contribution amounts was not parsed properly. There were some parentheses there that were
+
+00:39:12.608 --> 00:39:18.367
+basically making it impossible to sort of identify the numeric values and those parentheses
+
+00:39:18.367 --> 00:39:26.208
+actually are mean negative values. So we had some negative values in the data. So now I ask
+
+00:39:26.208 --> 00:39:34.127
+perhaps Posit Assistant to go back and fix them. These are the fixes that it does in my analysis.
+
+00:39:34.127 --> 00:39:38.767
+It goes and writes a new function. I don't know why it writes a new function for something that
+
+00:39:38.767 --> 00:39:44.767
+already exists, but it writes a new function to clean up those parentheses and make those
+
+00:39:44.767 --> 00:39:53.408
+numbers negative. And then it changes my mutate statement later to going from parse number to this
+
+00:39:53.408 --> 00:40:01.648
+parse dollar sign, parse dollar function that it wrote. Without version control, it would be
+
+00:40:01.648 --> 00:40:08.288
+impossible to see this diff and if the students are asking for changes that affect multiple areas
+
+00:40:08.288 --> 00:40:14.208
+in their document, it will be really difficult for them to keep track of it. Now those of us who use
+
+00:40:14.208 --> 00:40:20.208
+these tools know that with each change that they make at the end of their work, they tend to show
+
+00:40:20.208 --> 00:40:26.048
+a diff as well, but those diffs are ephemeral in the sense that they remain in that chat window,
+
+00:40:26.048 --> 00:40:34.208
+but they're not necessarily version controlled at each time. So if we are using students to use
+
+00:40:34.208 --> 00:40:40.208
+version control as part of teaching them data science as well, it will necessarily help them
+
+00:40:40.208 --> 00:40:46.927
+sort of have a better sense of the changes that AI tools are making in their work and be able to
+
+00:40:46.927 --> 00:40:52.767
+connect the prompt that they're writing to the actual changes that they result in in their work.
+
+00:40:53.648 --> 00:41:00.687
+So as we close the talk, I want to end with a quote from a book that I very much enjoy,
+
+00:41:00.687 --> 00:41:05.408
+The Art of Statistics by David Spiegelhalter. And the quote says,
+
+00:41:05.408 --> 00:41:12.687
+there is no substitute for simply looking at data properly. And I sure hope that as myself
+
+00:41:12.687 --> 00:41:20.127
+and my students and all of us leverage AI tools more and more to help us do our data science work,
+
+00:41:21.088 --> 00:41:29.168
+we don't veer away from looking at data properly and still sort of find the wherewithal to do the
+
+00:41:29.168 --> 00:41:35.488
+investigative tasks that are required, not just necessary, but required to do correct data
+
+00:41:35.488 --> 00:41:41.968
+analyses. Thank you so much for listening. And if there are any questions, I would be happy to
+
+00:41:41.968 --> 00:41:49.648
+answer those as well. And the link that's on this slide is where you can find these slides posted
+
+00:41:49.648 --> 00:41:58.687
+as a PDF file as well. Fantastic. Thank you so much, Mina. Really, again, I'm so thrilled with
+
+00:41:59.488 --> 00:42:07.887
+the talk and your points about enabling curiosity, giving them a path to mastery,
+
+00:42:08.608 --> 00:42:13.728
+teaching them to be skeptical because the world is definitely not always what people think.
+
+00:42:14.447 --> 00:42:25.408
+And it just fits so well with how I feel like the R community in general is approaching AI of,
+
+00:42:25.408 --> 00:42:34.048
+yes, it's useful, but it must be managed. And especially in bringing new students and
+
+00:42:34.048 --> 00:42:41.247
+new practitioners into the fold to give them this framework is so valuable and so amazing.
+
+00:42:41.247 --> 00:42:49.567
+Really just truly enjoyed so much. And questions in the chat. As a practitioner,
+
+00:42:50.848 --> 00:42:57.168
+what version of your agents.md file would be appropriate to still drive progress,
+
+00:42:57.168 --> 00:43:03.327
+but allow the practitioner to develop new skills and learn new areas?
+
+00:43:04.288 --> 00:43:13.887
+So, I think one of the things that I might take out of that file as a practitioner would be the
+
+00:43:14.447 --> 00:43:22.848
+rules around never inject code or never write code into a script file or a quarto document.
+
+00:43:22.848 --> 00:43:31.327
+As a more experienced user who is not just learning to code, but maybe learning how to do
+
+00:43:31.648 --> 00:43:39.247
+new things with code, I think many of us can handle, particularly if we're good with version
+
+00:43:39.247 --> 00:43:49.247
+control as well for these tools to, you know, put stuff into our documents. But I would still keep
+
+00:43:49.247 --> 00:43:55.968
+things around code style. Maybe not the code style that I'm using, but I actually point the
+
+00:43:55.968 --> 00:44:01.887
+agents file to the tidyverse style guide. So, I would certainly keep that. If you like working
+
+00:44:01.887 --> 00:44:12.848
+in a particular ecosystem, for example, if you are using tidyverse and tidy models for your
+
+00:44:13.567 --> 00:44:21.168
+programming, I would add that there so that the code that's generating is sort of within those
+
+00:44:21.168 --> 00:44:27.247
+bounds or tends to be within those bounds. So, I would recommend doing that. Another thing is,
+
+00:44:27.968 --> 00:44:34.127
+and some of this might be driven by the agents file, some of it actually is how you set some
+
+00:44:34.127 --> 00:44:40.687
+preferences in the tool that you're using, whether that's Codec or Posit Assistant or anything else,
+
+00:44:40.687 --> 00:44:46.848
+whether you want things to be done automatically for you or what the right cadence of pausing and
+
+00:44:46.848 --> 00:44:52.927
+asking you is. And for someone who is trying to develop new skills, you could, for example,
+
+00:44:53.807 --> 00:44:59.008
+if you know for a particular project you're going to work with, you know, some new models or a new
+
+00:44:59.008 --> 00:45:04.527
+aspect of a shiny app you're building or something, you could put some hard boundaries there saying,
+
+00:45:04.527 --> 00:45:11.248
+when you are building these components, show me, you know, 10 lines of code at a time or something
+
+00:45:11.248 --> 00:45:16.687
+like that and do that bit slowly. But the data prep, you're welcome to write a lot of the code
+
+00:45:16.687 --> 00:45:22.768
+yourself. So, one can tweak these from project to project as they're learning new things. And my
+
+00:45:22.768 --> 00:45:29.008
+experience, the current version of my agents file, I don't know if you all caught, was homework six.
+
+00:45:29.008 --> 00:45:34.848
+That's version six of the file that I'm using, honestly, tweaking it along the way. Sometimes
+
+00:45:34.848 --> 00:45:40.848
+those tweaks are probably going to be perpetual and maybe not that necessary as models change.
+
+00:45:40.848 --> 00:45:46.927
+But some of it is me learning how to really phrase things so that we walk this fine line
+
+00:45:46.927 --> 00:45:53.567
+between being helpful and frustrating students. You know, just like a human TA doesn't want to be
+
+00:45:53.567 --> 00:46:00.527
+just mute and not answering questions and hence basically motivating the student to go get help
+
+00:46:00.527 --> 00:46:07.008
+elsewhere, we want to be able to have it be a little bit lenient so that it is actually being
+
+00:46:07.008 --> 00:46:15.888
+helpful and supportive. Excellent. How do you handle AI giving multiple solutions,
+
+00:46:17.008 --> 00:46:21.888
+using solutions that you may not have taught, but they're correct?
+
+00:46:24.287 --> 00:46:30.768
+Yeah, well, it's impossible to handle in some sense. It's how I know that the code is not at
+
+00:46:30.768 --> 00:46:37.407
+all written by my students at that point. However, one of the things that has helped is,
+
+00:46:38.208 --> 00:46:47.728
+again, in this agents file, we say, one, use a tidyverse code. I give, I say like what they have
+
+00:46:47.728 --> 00:46:55.088
+learned so far. So I have been trying to, as the course progresses, change the agents file to say
+
+00:46:55.088 --> 00:47:01.807
+the code students have learned so far is up to chapter N of R for data science. So since I'm
+
+00:47:01.807 --> 00:47:09.008
+doing this sort of over time, I'm able to shift that boundary and say things like prefer methods
+
+00:47:09.008 --> 00:47:15.008
+introduced before that as opposed to after that. Sometimes just giving like an entire book
+
+00:47:15.888 --> 00:47:21.248
+and like asking it to really like ingest all of that can honestly be very sort of token hungry
+
+00:47:21.327 --> 00:47:26.608
+as well. So you may want to be a little bit more specific about that. So you can build those hard
+
+00:47:26.608 --> 00:47:34.608
+boundaries. I will never be able to do that, sort of like 100% of the time, but I'm trying to find
+
+00:47:34.608 --> 00:47:43.167
+the balance between governing the AI's behavior, which I realize I can only do sometimes and not
+
+00:47:43.167 --> 00:47:50.447
+very predictively, but also teaching and motivating my students to pause and ask
+
+00:47:50.447 --> 00:47:57.407
+things like, I don't understand this code. Can you try to do it another way? So they also can
+
+00:47:57.407 --> 00:48:03.888
+prompt AI to say, I don't get this. This looks nothing like what I have learned in class.
+
+00:48:03.888 --> 00:48:09.008
+Can you show me another way? And it will happily show another way. And hopefully it will get to the
+
+00:48:09.008 --> 00:48:16.687
+point where they're starting to recognize things. Yeah. Excellent. Again, it just, the
+
+00:48:17.807 --> 00:48:23.008
+driving the curiosity. And I think that's one of the, I think that's one of the key things that
+
+00:48:24.368 --> 00:48:34.208
+humans engaging with AI on a regular basis need to keep up front with all of it is being curious
+
+00:48:34.208 --> 00:48:43.807
+because I found that sometimes AI use can kind of dampen that for people. Yeah. And also here's a,
+
+00:48:43.807 --> 00:48:49.248
+here's a huge compliment. Fantastic pedagogical thinking, many useful lessons to take away.
+
+00:48:49.248 --> 00:48:58.047
+Thank you. So that was from one of our viewers. And also do you have an example of the agents.md
+
+00:48:58.047 --> 00:49:05.088
+file that you're willing to share? You know, I, I should have prepared it and I didn't,
+
+00:49:05.088 --> 00:49:11.728
+but what I will do. So I said, my slides are at this link. I will repost the slides where
+
+00:49:11.728 --> 00:49:17.167
+on the last slide, it will lead, I'll add a link to a GitHub repository as well.
+
+00:49:18.047 --> 00:49:23.647
+I'll do that right after the talk. So if you go to that deck, I don't know, in 15 minutes or
+
+00:49:23.647 --> 00:49:29.407
+whatever, I'll point to a repository where the agents file will be there too. And all the examples
+
+00:49:29.407 --> 00:49:38.527
+that I walk through as well. Awesome. Amazing. Oh, and Raymond is asking, adding a gist would be
+
+00:49:39.248 --> 00:49:50.447
+great. So we don't have any more questions in chat, but again, thank you so much for giving us
+
+00:49:51.008 --> 00:50:00.927
+a really amazing review and way to think about not only personal use, but a lot of these people
+
+00:50:00.927 --> 00:50:08.447
+work in teams. A lot of these people are teachers and giving us a framework to really engage
+
+00:50:09.647 --> 00:50:16.287
+teammates, students, and the AI tools that are in use and really just brilliant, brilliant
+
+00:50:16.287 --> 00:50:24.047
+thinking. Thank you so much for closing out our second RN-AI conference. Thank you to everyone
+
+00:50:24.047 --> 00:50:31.407
+for joining us for our second conference. And you'll be hearing more. The recordings will be
+
+00:50:31.407 --> 00:50:39.567
+going up and we'll be revisiting a lot of these ideas over the coming year, including the results
+
+00:50:39.567 --> 00:50:47.327
+from our RN-AI survey. So again, thank you so much, Mina. Thank you everyone for joining us
+
+00:50:47.327 --> 00:50:51.647
+and have an excellent, excellent day. Cheers.
