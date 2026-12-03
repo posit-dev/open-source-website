@@ -173,6 +173,8 @@ and finally normalize all the numeric features.
 There are a couple of things to take note of here.
 The only time we specified something as a string was when we specified the target,
 everything else uses selectors, which we will get back to later in the post.
+One of the reasons why we do this is as an act of protection from previous steps that might remove a feature.
+Using selectors makes it so we don't have to manually track each feature.
 Also, a recipe is a linear sequence of steps,
 not a graph of interconnected processes.
 This is not because we couldn't support a graph.
@@ -565,7 +567,7 @@ A recipe is a specification you fit once and apply anywhere,
 which also means you can save a fitted recipe to JSON or YAML and load it back in production without the training data (see `to_json()` and `from_json()`).
 
 In the next two posts, we'll look at how recipes fit into the rest of your stack:
-first with [scikit-learn](https://scikit-learn.org/) pipelines, cross-validation,
+In the meantime, the [mlfeatures documentation](https://tidymodels.github.io/mlfeatures/) has the full list of steps and six worked examples ported from [*Tidy Modeling with R*](https://www.tmwr.org/).
 and tuning, then with polars and the `df.mlf` accessor.
 In the meantime, the [mlfeatures documentation](https://tidymodels.github.io/mlfeatures/) has the full list of steps and six worked examples ported from *Tidy Modeling with R*.
 
