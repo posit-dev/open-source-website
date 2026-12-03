@@ -5,8 +5,8 @@ people:
   - Emil Hvitfeldt
 description: >
   A tour of mlfeatures, a Python library for declaring, fitting, and applying feature engineering as a recipe: roles, selectors, and why steps can find columns that earlier steps created.
-image: ""
-image-alt: ""
+image: featured.png
+image-alt: "A Python recipe pipeline on the left with the StepDummy line highlighted, and on the right two penguin data tables: before, with island and sex columns, and after, with those columns split into island_Dream, island_Torgersen, sex_male and sex_unknown indicator columns."
 topics:
   - Machine Learning
   - Data Wrangling
