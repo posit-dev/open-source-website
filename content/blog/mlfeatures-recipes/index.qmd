@@ -390,9 +390,18 @@ In the meantime, the [mlfeatures documentation](https://tidymodels.github.io/mlf
 and tuning, then with polars and the `df.mlf` accessor.
 In the meantime, the [mlfeatures documentation](https://tidymodels.github.io/mlfeatures/) has the full list of steps and six worked examples ported from *Tidy Modeling with R*.
 
+mlfeatures is new and there are plenty of great things to come.
+This is mainly focused on additional steps that will be useful to users.
+This initial release provides a solid foundation and a set of steps that should cover a lot of basic cases.
+
 A note on where this comes from:
 mlfeatures is a Python port of the R package [recipes](/software/recipes/), part of tidymodels.
 If you have used recipes, most of this will feel familiar.
+We have been working on the R package for quite a while and think that it is worth porting to our Python users as well.
+We know that 1:1 ports are usually not great, so we took the best of recipes,
+added some cool things,
+and made sure that it was as pythonic as possible.
+
 Two differences are deliberate:
 mlfeatures follows scikit-learn's vocabulary ("feature" and "target" rather than "predictor" and "outcome"),
 and role changes such as `add_role()` take effect at the point you write them,
