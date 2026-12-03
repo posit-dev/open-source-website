@@ -19,7 +19,6 @@ languages:
 source: ai
 ---
 
-
 <!-- fmt: wrap=sentence -->
 
 What tools does an agent need to work with data?
@@ -36,6 +35,11 @@ Console gives agents a persistent, sandboxed environment for working with data i
 MCP Console is a standalone binary written in Rust that runs on macOS, Linux, and Windows.
 It works with MCP-compatible clients such as Codex, Claude Code, and Pi, as well as libraries and SDKs for building AI-powered applications.
 
+At Posit, we're also exploring different ways for people to work with agents.
+Projects like [Posit Assistant](https://assistant.posit.co/) and the [Positron MCP tools](https://opensource.posit.co/blog/2026-11-04_positron-mcp/) bring people and agents together to collaborate in shared interactive sessions.
+
+MCP Console approaches the problem from a different direction: it gives agents dedicated interactive sessions of their own, with a runtime interface designed solely for agents, including agents working unattended.
+
 [Get started with MCP Console](https://posit-dev.github.io/mcp-console/getting-started/)
 
 ## An interactive session for your agent
@@ -46,7 +50,7 @@ An analyst rarely knows at the outset every step an analysis will involve: what 
 This is why so many of the tools that analysts prefer, like REPLs and notebooks, are built around a stateful session.
 With data and intermediate results still in memory, asking another question is often trivial.
 
-In contrast, asking another question in be much more involved for an agent working through a shell tool .
+In contrast, asking another question can be much more involved for an agent working through a shell tool.
 Each time the agent wants to run a snippet of R or Python code, it has to start a fresh process.
 Even a simple follow-up can mean editing a script or resubmitting code from previous turns, reloading the data, and repeating preprocessing steps --- wasting time, compute, tokens, and context redoing work every turn.
 
@@ -65,22 +69,42 @@ If we want to leave an agent working unattended, instructions about what it shou
 We need firm limits on what its code can access and change outside the runtime.
 
 Console runs the agent's code in an operating-system sandbox.
-The boundaries it establishes are walls, not signposts for the model: the operating system enforces limits on file and network access independently of the agent's decisions.
-These restrictions apply equally to the code the agent writes, the packages it loads, and any subprocesses it starts.
-Within its session, the agent is free to explore and manipulate data; what it can access and change outside the session remains up to you.
+The boundaries it establishes are walls, not signposts for the model: the operating system enforces limits on file and network access for all code run in Console, including any subprocesses it starts.
+Within its session, the agent is free to explore and manipulate data; what its code can access and change outside the session remains up to you.
 
 By default, Console uses a built-in sandbox policy named `read_only`.
-Under this policy, agents can read files accessible to your account and work in private temporary storage, but cannot create, modify, or delete files elsewhere or access the network.
+Under this policy, code running in Console can read files accessible to your account and work in private temporary storage, but it cannot create, modify, or delete files elsewhere nor access the network.
 
-Console also ships with a built-in `workspace` policy designed for ordinary project work.
-It extends the `read_only` policy by allowing agents to create, edit, and delete files in the project directory, with exceptions for sensitive locations such as `.git` and agent configuration files.
-Filesystem modifications outside the project and private temporary storage remain restricted, and network access is configured separately.
-Project configurations created with `mcp-console config init` use the `workspace` policy by default.
+The default policy makes Console a safe complement to an agent's existing tools, granting it rich computational capabilities without expanding its write or network permissions.
+In practice, agents with access to other tools can often work comfortably within these restrictions.
+For example, an agent might download a dataset using `curl` through its shell tool, where network access may be permitted (perhaps after approval), then return to Console to load and explore the data.
+Similarly, an agent can use its editing tools to modify the source files of an R or Python package while using Console to develop and test it.
 
-The built-in policies are starting points for a more extensive configuration system that supports layering global and project policies.
-You can grant write access to selected directories, deny reads from sensitive paths, configure temporary storage, and allow network access to selected domains through a proxy.
+For tasks where you want to grant agents broader permissions within Console, we also provide a built-in `workspace` policy that allows writes in the project directory, with exceptions for sensitive locations such as `.git` and agent configuration files.
 
-[Sandbox and trust](https://posit-dev.github.io/mcp-console/sandbox/) · [Configuration](https://posit-dev.github.io/mcp-console/configuration/)
+These built-in policies are starting points for a configuration system that supports layering global and project-specific policies.
+You can grant write access to selected directories, deny reads from sensitive paths, and allow network access to selected domains through a proxy.
+
+[Sandbox and permissions](https://posit-dev.github.io/mcp-console/sandbox/) · [Configuration](https://posit-dev.github.io/mcp-console/configuration/)
+
+### Installing packages on demand
+
+It's rarely possible to anticipate every package an analysis will need.
+An interesting question might come up halfway through that calls for a particular statistical method, visualization, or file reader.
+Agents, like analysts, benefit from being able to reach for these tools as the need arises.
+
+Sandboxing complicates this.
+Installing packages typically requires network access and permission to write to package libraries.
+We want agents to be able to request packages as they work without granting those permissions to the session, modifying your own R or Python environments, or asking you to approve every installation.
+
+Console handles package installation separately from code execution.
+An agent can declare package requirements, implicitly or explicitly, and Console prepares the dependencies in a separate sandbox with its own permissions.
+
+Following a pattern used by `uv`, `reticulate`, and `ir`, Console assembles lightweight, ephemeral environments that are essentially views over persistent local package caches.
+Console can resolve packages dynamically as the session's requirements evolve, giving agents the freedom to pull in packages on demand without weakening the runtime sandbox, modifying the environments you use for other work, or requiring you to approve installations or manually manage dependencies.
+Packages can be added to a running session without forcing a restart or losing the work already in memory.
+
+[Packages and environments](https://posit-dev.github.io/mcp-console/requirements/)
 
 ## An interface for agents
 
@@ -149,25 +173,6 @@ Console makes it easy for agents to work across languages, but works equally wel
 
 [Sessions and languages](https://posit-dev.github.io/mcp-console/builtin_runtime/)
 
-## Packages and environments
-
-A data analysis environment is much more than its language runtime.
-Much of what makes R and Python useful for working with data comes from the packages developed by their communities.
-
-It's rarely possible to anticipate every package an analysis will need.
-An interesting question might come up halfway through that calls for a particular statistical method, visualization, or file reader.
-Agents, like analysts, benefit from being able to reach for these tools as the need arises.
-
-Console lets agents request packages as they work, even when the runtime has no network access or permission to write to package libraries.
-An agent can declare package requirements alongside its code, and Console prepares the dependencies in a separate sandbox with its own permissions.
-Console can add compatible packages without forcing a session restart or losing the work already in memory.
-
-By default, Console manages its own Python environment and separate R package libraries, so the agent's package installations don't alter the environments you use for other work.
-It prepares a starter set of packages, including NumPy, pandas, and Matplotlib for Python and tidyverse packages for R.
-You can also point Console at an existing Python environment.
-
-[Packages and environments](https://posit-dev.github.io/mcp-console/requirements/)
-
 ## Keeping a journal
 
 A scientist's notebook is as much a tool for doing science as it is a record of it.
@@ -224,21 +229,7 @@ The range of things an agent can accomplish with Console can grow considerably w
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if you don't already have it.
 
-To use Console with an MCP-compatible client, register `uvx mcp-console serve` as a stdio MCP server.
-For clients that use an `mcpServers` configuration, this looks like:
-
-```json
-{
-  "mcpServers": {
-    "console": {
-      "command": "uvx",
-      "args": ["mcp-console", "serve"]
-    }
-  }
-}
-```
-
-For Codex and Claude Code, we also provide one-time setup commands that configure the client for you and make Console available across your projects.
+For Codex and Claude Code, we provide one-time setup commands that configure the client for you and make Console available across your projects.
 
 For Codex:
 
@@ -251,6 +242,8 @@ For Claude Code:
 ```sh
 uvx mcp-console configure-client claude
 ```
+
+For other MCP-compatible clients, register `uvx mcp-console serve` as a stdio MCP server.
 
 Restart your client and you're ready to go.
 Python and SQL work out of the box.
