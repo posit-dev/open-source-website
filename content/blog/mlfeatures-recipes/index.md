@@ -49,6 +49,18 @@ This one covers the recipe itself and the two ideas
 that make it different from a scikit-learn pipeline:
 **selectors** and **roles**.
 
+<div class="callout callout-note" role="note" aria-label="Note">
+<div class="callout-header">
+<span class="callout-title">Join us live</span>
+</div>
+<div class="callout-body">
+
+We will talk about mlfeatures next Tuesday 12pm ET / 9am PT (December 8) at the Data Science Lab.
+[Register here](https://events.zoom.us/ev/ApTgbXfayxBte4tEQA-D_09stCkOkSJmS5ODfzJdYbvRujqrLvif~AiPekDHhQ_V2bF9o_UeDz-wC2nelt4nibrrf3ip1aBKxt89ZcTEBnMYo6A).
+
+</div>
+</div>
+
 You can install it with:
 
 ``` bash
