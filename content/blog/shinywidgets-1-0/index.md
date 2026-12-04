@@ -9,6 +9,7 @@ description: >
   to Shiny, plus a new website and a simpler way to react to clicks, selections,
   and other user interactions.
 image: featured.jpg
+image-video: featured.mp4
 image-alt: >
   The words "shinywidgets 1.0: Bring your Jupyter widgets to Shiny" beside a
   wall of widget screenshots, including a map of US counties, a protein
