@@ -41,39 +41,15 @@ Integrations are the bulk of this release, but not all of it. Here are the highl
 - [Added support for 40+ libraries](#40-integrations), all documented on a new website, [shinywidgets.org](#a-new-website).
 - [Reactive accessors](#reactive-accessors) that turn common interactions, from a click to a map pan, into reactive values.
 - [Many fixes and improvements](#many-improvements), especially for widgets in deployed, multi-user apps.
-- An [agent skill](#getting-started) that teaches coding assistants to build widget apps.
+- An [agent skill](#build-one-with-a-coding-agent) that teaches coding assistants to build widget apps.
 
 If you're upgrading an existing app, see [Upgrading](#upgrading) for the few things to check.
-
-## Getting started
-
-This post sticks to what's new in 1.0, so it won't reintroduce shinywidgets from scratch.
-If you're new to it, [Why shinywidgets?](https://shinywidgets.org/guide/why/) covers what an app adds to the widgets you use in notebooks, and how it compares to Voilà, Streamlit, and Dash.
-[Your first widget app](https://shinywidgets.org/guide/first-app/) then builds one step by step, and each step opens in [Shinylive](https://shiny.posit.co/py/get-started/shinylive.html) so you can try it without installing anything.
-
-If you use a coding agent, you can also let it do the building.
-shinywidgets ships an [Agent Skill](https://agentskills.io) that teaches coding agents its decorators, accessors, and what each library is good for.
-To try it on your own data, paste this into your coding agent:
-
-``` text
-Help me build a Shiny for Python app with linked, interactive widgets
-using shinywidgets.
-
-1. Set up: create a uv project (`uv init`, `uv add shinywidgets`), then
-   run `uvx library-skills -s shinywidgets --yes` (add `--claude` if
-   you're Claude Code) and read the skill it installs.
-2. Brainstorm with me: ask what data I have (or suggest an interesting
-   public dataset) and what I want to learn from it, one question at a
-   time. Then pitch three app ideas where widgets react to each other,
-   at least one using a library I probably haven't tried.
-3. Build it: once I pick one, install the extras it needs, build the
-   app, run it in the background, and give me the URL and what to click
-   first.
-```
 
 ## A new website
 
 [shinywidgets.org](https://shinywidgets.org) has a guide for every supported library, a gallery of complete apps, and longer guides on everything from choosing a widget to keeping an app fast.
+
+<img src="website-home.webp" alt="The shinywidgets.org homepage, with the headline 'Bring your Jupyter widgets to Shiny' over a tiled wall of widget app screenshots, and buttons to get started or browse the gallery." class="shadow rounded" />
 
 ### 40+ integrations
 
@@ -174,12 +150,35 @@ Pivots and filters you apply in either view sync back to Python, where they driv
 
 ### Guides
 
+- **New to shinywidgets?** [Why shinywidgets?](https://shinywidgets.org/guide/why/) covers what an app adds to the widgets you use in notebooks, and how it compares to Voilà, Streamlit, and Dash. [Your first widget app](https://shinywidgets.org/guide/first-app/) builds one step by step, and each step opens in [Shinylive](https://shiny.posit.co/py/get-started/shinylive.html) so you can try it without installing anything.
 - **[Choosing a widget](https://shinywidgets.org/guide/choosing-a-widget/)** compares the libraries by task and data size.
 - **[Linking widgets](https://shinywidgets.org/guide/linked-views/)** walks through eight patterns for making widgets react to each other, from click-to-detail cards to crossfilter, with 20 runnable examples.
 - **[Updating in place](https://shinywidgets.org/guide/updating-in-place/)** shows how to change a widget that's already on screen rather than rebuilding it. That keeps the user's zoom, and it's much cheaper. Recoloring a plotly chart's points this way sends 36 KB, versus 5.5 MB for a re-render.
 - **[Large data & performance](https://shinywidgets.org/guide/performance/)** benchmarks three ways to scale, which are drawing on the GPU in the browser, summarizing on the server, and sending only what's visible. With datashader, for example, the payload stays around 2.2-2.5 MB whether you plot ten thousand points or ten million.
 - **[AI exploration](https://shinywidgets.org/guide/ai-exploration/)** pairs widgets with an LLM chat that can both read and drive them.
 - **[Any widget](https://shinywidgets.org/guide/any-widget/)** covers libraries without their own decorator, and how to write a widget of your own.
+
+## Build one with a coding agent
+
+If you use a coding agent, you can let it do the building.
+shinywidgets ships an [Agent Skill](https://agentskills.io) that teaches coding agents its decorators, accessors, and what each library is good for.
+To try it on your own data, paste this into your coding agent:
+
+``` text
+Help me build a Shiny for Python app with linked, interactive widgets
+using shinywidgets.
+
+1. Set up: create a uv project (`uv init`, `uv add shinywidgets`), then
+   run `uvx library-skills -s shinywidgets --yes` (add `--claude` if
+   you're Claude Code) and read the skill it installs.
+2. Brainstorm with me: ask what data I have (or suggest an interesting
+   public dataset) and what I want to learn from it, one question at a
+   time. Then pitch three app ideas where widgets react to each other,
+   at least one using a library I probably haven't tried.
+3. Build it: once I pick one, install the extras it needs, build the
+   app, run it in the background, and give me the URL and what to click
+   first.
+```
 
 ## Reactive accessors
 
