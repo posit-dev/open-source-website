@@ -35,9 +35,9 @@ In principle, shinywidgets lets you use any Jupyter widget library (plotly, alta
 In practice, most widgets are written for one person's notebook, and many need workarounds before they reliably load, size, re-render, and scale to many concurrent users.
 In 1.0, dozens of libraries get those workarounds built in, and the failure modes they had in common led to fixes in the logic every widget shares.
 
-That's the bulk of the work in this release, but not all of it. Here are the highlights:
+Integrations are the bulk of this release, but not all of it. Here are the highlights:
 
-- [Dedicated support for 40+ libraries](#40-integrations), up from three, all documented on a new website, [shinywidgets.org](#a-new-website).
+- [Added support for 40+ libraries](#40-integrations), all documented on a new website, [shinywidgets.org](#a-new-website).
 - [Reactive accessors](#reactive-accessors) that turn common interactions, from a click to a map pan, into reactive values.
 - [Many fixes and improvements](#many-improvements), especially for widgets in deployed, multi-user apps.
 - An [agent skill](#getting-started) that teaches coding assistants to build widget apps.
