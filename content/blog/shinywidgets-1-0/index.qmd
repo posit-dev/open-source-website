@@ -81,10 +81,12 @@ I can't test every widget out there — if yours doesn't work, please [let me kn
 The [gallery](https://shinywidgets.org/gallery/) has 18 complete apps and 17 smaller templates, all with source code.
 Here's a taste of the apps featured on its home page:
 
+```{=html}
 <video autoplay loop muted playsinline preload="metadata" poster="gallery-reel-poster.webp" class="shadow rounded" aria-label="Screen recording cycling through four shinywidgets gallery apps: clicking a US county highlights its five closest matches on a map, lassoing loans on a scatter plot filters a lending dashboard, brushing a histogram of ship speeds crossfilters the other charts, and a trading desk streams live trades into a table and treemap.">
   <source src="gallery-reel.mp4" type="video/mp4">
   Your browser does not support embedded videos.
 </video>
+```
 
 - **[Which US counties are alike?](https://shinywidgets.org/gallery/showcases/county-clusters/)** clusters US counties with k-means on income, age, health, and more. Clicking a county highlights its closest matches, which are often nowhere near it.
 - **[Lending Club loans, in plain English](https://shinywidgets.org/gallery/showcases/loan-chat/)** uses [querychat](https://posit-dev.github.io/querychat/) to filter 10,000 loans from a chat, and every chart on the dashboard updates to match. You can also lasso loans on the scatter and ask Claude about that selection directly.

@@ -90,9 +90,8 @@ The [gallery](https://shinywidgets.org/gallery/) has 18 complete apps and 17 sma
 Here's a taste of the apps featured on its home page:
 
 <video autoplay loop muted playsinline preload="metadata" poster="gallery-reel-poster.webp" class="shadow rounded" aria-label="Screen recording cycling through four shinywidgets gallery apps: clicking a US county highlights its five closest matches on a map, lassoing loans on a scatter plot filters a lending dashboard, brushing a histogram of ship speeds crossfilters the other charts, and a trading desk streams live trades into a table and treemap.">
-<source src="gallery-reel.mp4" type="video/mp4">
-
-Your browser does not support embedded videos.
+  <source src="gallery-reel.mp4" type="video/mp4">
+  Your browser does not support embedded videos.
 </video>
 
 - **[Which US counties are alike?](https://shinywidgets.org/gallery/showcases/county-clusters/)** clusters US counties with k-means on income, age, health, and more. Clicking a county highlights its closest matches, which are often nowhere near it.
