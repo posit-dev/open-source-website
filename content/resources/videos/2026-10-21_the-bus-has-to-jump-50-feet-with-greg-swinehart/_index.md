@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 3309
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-03T09:21:40.886335+00:00'
   like_count: 1
   people:
   - Greg Swinehart
