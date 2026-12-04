@@ -207,7 +207,7 @@ To get a feel for them, here are a few examples, each turning an interaction int
 
 ### Lasso to table
 
-With selection reporting turned on via `listen_to`, `plot.selected_rows(df)` returns the rows of your data frame that the user lassoed.
+With selection reporting turned on via `@render_plotly(listen_to=)`, `plot.selected_rows(df)` returns the rows of your data frame that the user lassoed.
 
 ``` python { filename="app.py" shinylive="https://shinylive.io/py/editor/#code=NobwRAdghgtgpmAXGKAHVA6VBPMAaMAYwHsIAXOcpMASxlWICcyACVAG2LPewzgA9UjOAGcRLKONT8AOhABmjYjBYiAFjQi8BQ0eLoNmLYRAAmcRnhYBXGnMXLVGrQHcapgOZwy++k1Ym5owA+hxcPHJypvIsALxs-BimUGRQGB5oMJpBABQAlBgAjtYW2DkyYNhwUIxx8QBMAAyNAOwVeZEQtlhQXsHEqD45ZDTccLEVADKSIsQsZHOpAEbscBVW8jTs7FAr4wAqjCUdEHJuZGo2NBg72MTWZMEk7NYwECI5z8FuphciscAWlYAKwAXTyiDkLGhLHOl26hBqphy8ms22CIkIwkosUOx0hEBhRKuGERjFMwTU1VyUxmc1m8BYJGs5EYNFE7U6xJhAAFAhZQpxuGV2DQRBQIMEFgCKiI4KtCBQKUoXCIKuCodyWOYYmEyPkCVriZsPHEEhhMSkKIwctErPwJmAPKZUAAFCyI1DrFjYR2i+RwACigm9nA8wQdeLgVkI1nFymCyVSAOiGGyAg1hKNMOEZGsjEJJow1lQSbgwVu931pkYvRgxHMfrpnNOWehcJJZORqPRmOxEFxRzgEM13IRSMp1Is5TAAGV5XBFXBTEz7qz2WqwCdR8S+ZQgkkUlBgopYGs28SdaoF0vkSOL0bc-nCXqLTelcEVR9oicwABfPBwGgeBqGEYoaGEeByBEDAyH4Mh8CIUgJQQ5B1E0bAfi8Hw5D1CIIFQKAzEkOR-1BIA" }
 from shiny.express import render
@@ -349,9 +349,9 @@ The [changelog](https://shinywidgets.org/changelog.html) lists every breaking ch
 In a lot of ways, shinywidgets 1.0 is a celebration of other people's work, from the 40+ libraries above to projects like [anywidget](https://anywidget.dev) that make new widgets easy to write.
 Thank you to everyone who built them, and especially to the maintainers who welcomed fixes and reports from upstream: [@manzt](https://github.com/manzt) (anywidget), [@giswqs](https://github.com/giswqs) (GeoLibre), [@koaning](https://github.com/koaning) (drawdata), [@texodus](https://github.com/texodus) (Perspective), [@philippjfr](https://github.com/philippjfr) (Panel), and [@juba](https://github.com/juba) (pyobsplot).
 
-If a library you rely on doesn't have its own decorator yet, you can help.
+If a library you rely on doesn't have its own decorator yet, you can help!
 The repo includes an [agent skill for adding integrations](https://github.com/posit-dev/py-shinywidgets/tree/main/.agents/skills/adding-shinywidgets-integrations) that takes a coding agent from "does this widget even work?" to a decorator, sizing, accessors, and a guide, checking each step in a real browser.
-Each new integration can surface another failure mode in the logic every widget shares, so PRs are very welcome, and so is an [issue](https://github.com/posit-dev/py-shinywidgets/issues) that just says what didn't work.
+Each new integration can surface another failure mode in the logic every widget shares, so Pull Requests are very welcome, and so is an [Issue](https://github.com/posit-dev/py-shinywidgets/issues) that just says what didn't work.
 
 So go bring your Jupyter widgets to Shiny, and if you build something neat, I'd love to see it!
 You can find me on socials via my [profile page](../../people/carson-sievert/).
