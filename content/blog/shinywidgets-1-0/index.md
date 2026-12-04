@@ -3,6 +3,7 @@ title: 'shinywidgets 1.0: bring your Jupyter widgets to Shiny'
 date: 2026-12-02T00:00:00.000Z
 people:
   - Carson Sievert
+  - Shiny Team
 description: >
   shinywidgets 1.0 brings dedicated support for 40+ interactive Python libraries
   to Shiny, plus a new website and a simpler way to react to clicks, selections,
