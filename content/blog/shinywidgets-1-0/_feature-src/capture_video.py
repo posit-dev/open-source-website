@@ -24,8 +24,11 @@ FRAMES = pathlib.Path("/tmp/feature-frames")
 
 WIDTH, HEIGHT = 1200, 675
 FPS = 24
-SECONDS = 20
-OFFSET_MS = 500  # start the capture window half a second into the drift
+# All columns share one drift period (phase-shifted for variety), so capturing
+# exactly one period gives a pixel-perfect loop with no crossfade. 40s at
+# 830px/period is a slow ~21px/s drift.
+SECONDS = 40  # must equal the animation period passed to the page
+OFFSET_MS = 0
 # One set of 5 tiles + 5 gaps in feature.html's .col (5*150 + 5*16)
 DRIFT_PX = 830
 
@@ -46,7 +49,7 @@ with sync_playwright() as p:
         raise SystemExit(f"images not loaded: {broken}")
 
     page.evaluate(
-        """(driftPx) => {
+        """([driftPx, periodSeconds]) => {
             const style = document.createElement('style');
             style.textContent = `@keyframes sw-drift {
                 from { transform: translateY(0); }
@@ -55,13 +58,13 @@ with sync_playwright() as p:
             document.head.appendChild(style);
             document.querySelectorAll('.wall .col').forEach((col, i) => {
                 col.innerHTML += col.innerHTML;  // repeat the set so the drift loops
-                const dur = [64, 82, 72][i % 3];  // slow, slightly desynced
-                col.style.animation = `sw-drift ${dur}s linear infinite`;
+                col.style.animation = `sw-drift ${periodSeconds}s linear infinite`;
+                col.style.animationDelay = `-${(periodSeconds * i) / 3}s`;
                 if (i === 1) col.style.animationDirection = 'reverse';
             });
             document.getAnimations().forEach(a => a.pause());
         }""",
-        DRIFT_PX,
+        [DRIFT_PX, SECONDS],
     )
 
     total = FPS * SECONDS
@@ -77,8 +80,5 @@ with sync_playwright() as p:
 
 print(f"frames in {FRAMES}")
 print("encode: ffmpeg -y -framerate 24 -i /tmp/feature-frames/%04d.png "
-      "-filter_complex \"[0:v]trim=0:17,setpts=PTS-STARTPTS[main];"
-      "[0:v]trim=17:20,setpts=PTS-STARTPTS[tail];"
-      "[tail][main]xfade=transition=fade:duration=3:offset=0,"
-      "scale=1920:1080:flags=lanczos\" -an -c:v libx264 -pix_fmt yuv420p "
+      "-vf scale=1920:1080:flags=lanczos -an -c:v libx264 -pix_fmt yuv420p "
       "-crf 21 -preset slow -movflags +faststart featured.mp4")

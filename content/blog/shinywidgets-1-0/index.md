@@ -88,19 +88,19 @@ I can't test every widget out there --- if yours doesn't work, please [let me kn
 ### Gallery
 
 The [gallery](https://shinywidgets.org/gallery/) has 18 complete apps and 17 smaller templates, all with source code.
-Here's a taste of the apps featured on its home page:
+Here's a tour of the six apps featured on its home page:
 
-<video autoplay loop muted playsinline preload="metadata" poster="gallery-reel-poster.webp" class="shadow rounded" aria-label="Screen recording cycling through four shinywidgets gallery apps: clicking a US county highlights its five closest matches on a map, lassoing loans on a scatter plot filters a lending dashboard, brushing a histogram of ship speeds crossfilters the other charts, and a trading desk streams live trades into a table and treemap.">
-  <source src="gallery-reel.mp4" type="video/mp4">
-  Your browser does not support embedded videos.
-</video>
+<script src="https://fast.wistia.com/player.js" async></script>
+<script src="https://fast.wistia.com/embed/1mxnrpwcrg.js" async type="module"></script>
+<style>wistia-player[media-id='1mxnrpwcrg']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/1mxnrpwcrg/swatch'); display: block; filter: blur(5px); padding-top:61.46%; }</style>
+<wistia-player media-id="1mxnrpwcrg" aspect="1.627119"></wistia-player>
 
-- **[Which US counties are alike?](https://shinywidgets.org/gallery/showcases/county-clusters/)** clusters US counties with k-means on income, age, health, and more. Clicking a county highlights its closest matches, which are often nowhere near it.
-- **[Lending Club loans, in plain English](https://shinywidgets.org/gallery/showcases/loan-chat/)** uses [querychat](https://posit-dev.github.io/querychat/) to filter 10,000 loans from a chat, and every chart on the dashboard updates to match. You can also lasso loans on the scatter and ask Claude about that selection directly.
-- **[Ships slow down for whales](https://shinywidgets.org/gallery/showcases/whale-slowdown/)** puts 2.68 million vessel positions on a GPU-rendered lonboard map, filtered by brushing Mosaic charts.
-- **[Every star within 330 light-years](https://shinywidgets.org/gallery/showcases/nearby-stars/)** links three unrelated libraries: stars you lasso in a jupyter-scatter plot are also highlighted in a k3d 3D view and an ipyaladin sky map.
-- **[The Shiny issue atlas](https://shinywidgets.org/gallery/showcases/issue-atlas/)** uses Embedding Atlas to lay out 6,088 GitHub issues from nine Shiny repos by meaning. Claude summarizes whatever region you select.
-- **[Live trading desk](https://shinywidgets.org/gallery/showcases/trading-desk/)** streams trades into a single Perspective table that feeds a blotter and a treemap. Pivots and filters you apply in either view sync back to Python.
+- [Which US counties are alike?](https://shinywidgets.org/gallery/showcases/county-clusters/)
+- [Lending Club loans, in plain English](https://shinywidgets.org/gallery/showcases/loan-chat/)
+- [Ships slow down for whales](https://shinywidgets.org/gallery/showcases/whale-slowdown/)
+- [Every star within 330 light-years](https://shinywidgets.org/gallery/showcases/nearby-stars/)
+- [The Shiny issue atlas](https://shinywidgets.org/gallery/showcases/issue-atlas/)
+- [Live trading desk](https://shinywidgets.org/gallery/showcases/trading-desk/)
 
 ### Guides
 
