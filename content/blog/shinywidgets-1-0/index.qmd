@@ -69,8 +69,6 @@ using shinywidgets.
    first.
 ```
 
-Now that that's out of the way, let's focus on the release highlights, starting with the new website.
-
 ## A new website
 
 [shinywidgets.org](https://shinywidgets.org) has a guide for every supported library, a gallery of complete apps, and longer guides on everything from choosing a widget to keeping an app fast.
@@ -98,8 +96,7 @@ The table below groups them by what you're building, and each name links to its 
 ::: {.callout-tip title="Don't see your library?"}
 It may still work.
 `@render_widget` renders any [ipywidget](https://ipywidgets.readthedocs.io/en/stable/), including [anywidget](https://anywidget.dev)-based ones you write yourself.
-I can't test every widget out there, but at this point I'd be surprised to find one that doesn't work.
-If you do, please [let me know](https://github.com/posit-dev/py-shinywidgets/issues).
+I can't test every widget out there — if yours doesn't work, please [let me know](https://github.com/posit-dev/py-shinywidgets/issues).
 :::
 
 ### Gallery
