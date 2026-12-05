@@ -44,6 +44,7 @@
       {{- $content = replaceRE `src="([^":/][^"]*)"` (printf `src="%s$1"` .Permalink) $content -}}
       {{- $content = replace $content (printf `src="%shttps://` .Permalink) `src="https://` -}}
       {{- $content = replace $content (printf `src="%shttp://` .Permalink) `src="http://` -}}
+      {{- $content = replaceRE `<img(?![^>]*style=)` `<img style="max-width:100%;height:auto;"` $content -}}
       <description>{{ printf `<![CDATA[%s]]>` $content | safeHTML }}</description>
       {{- with .Resources.GetMatch (.Params.image) }}
       <enclosure url="{{ .Permalink }}" length="{{ .Content | len }}" type="{{ .MediaType }}" />
