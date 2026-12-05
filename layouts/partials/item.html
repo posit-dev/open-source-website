@@ -521,7 +521,7 @@
   {{ if and $hero_media.media $hero_image_show (not $nohero) }}
   <div class="w-full {{ with $card_settings.hero_image_container_class }}{{ . }}{{ else }}h-40 @grande:h-64 @venti:h-80 @trenta:h-96{{ end }}">
     {{ if eq $hero_media.type "video" }}
-      <video class="mx-auto h-full w-full object-cover" autoplay muted playsinline preload="auto">
+      <video class="mx-auto h-full w-full object-cover" autoplay loop muted playsinline preload="auto"{{ with $hero_media.poster }} poster="{{ .RelPermalink }}"{{ end }}>
         <source src="{{ $hero_media.media.RelPermalink }}" type="{{ $hero_media.media.MediaType }}">
       </video>
     {{ else }}
