@@ -39,10 +39,9 @@ In 1.0, dozens of libraries get those workarounds built in, and the failure mode
 
 Integrations are the bulk of this release, but not all of it. Here are the highlights:
 
-- [Added support for 40+ libraries](#40-integrations), all documented on a new website, [shinywidgets.org](#a-new-website).
+- [Support for 40+ libraries](#40-integrations), documented on a [new website](#a-new-website) and in an [agent skill](#for-your-coding-agent).
 - [Reactive accessors](#reactive-accessors) that turn common interactions, from a click to a map pan, into reactive values.
 - [Many fixes and improvements](#many-improvements), especially for widgets in deployed, multi-user apps.
-- An [agent skill](#build-one-with-a-coding-agent) that teaches coding assistants to build widget apps.
 
 If you're upgrading an existing app, see [Upgrading](#upgrading) for the few things to check.
 
@@ -87,36 +86,32 @@ I can't test every widget out there --- if yours doesn't work, please [let me kn
 
 ### Gallery
 
-The [gallery](https://shinywidgets.org/gallery/) has 18 complete apps and 17 smaller templates, all with source code.
-Here's a tour of the six apps featured on its home page:
+The site has a [gallery](https://shinywidgets.org/gallery/) of complete apps, and its [home page](https://shinywidgets.org) features six of them.
+This video steps through each one, showing the app as it loads and then after a click, lasso, or brush:
 
 <script src="https://fast.wistia.com/player.js" async></script>
-<script src="https://fast.wistia.com/embed/1mxnrpwcrg.js" async type="module"></script>
-<style>wistia-player[media-id='1mxnrpwcrg']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/1mxnrpwcrg/swatch'); display: block; filter: blur(5px); padding-top:61.46%; }</style>
-<wistia-player media-id="1mxnrpwcrg" aspect="1.627119"></wistia-player>
+<script src="https://fast.wistia.com/embed/pyl50gk95j.js" async type="module"></script>
+<style>wistia-player[media-id='pyl50gk95j']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/pyl50gk95j/swatch'); display: block; filter: blur(5px); padding-top:50.95%; }</style>
 
-- [Which US counties are alike?](https://shinywidgets.org/gallery/showcases/county-clusters/)
-- [Lending Club loans, in plain English](https://shinywidgets.org/gallery/showcases/loan-chat/)
-- [Ships slow down for whales](https://shinywidgets.org/gallery/showcases/whale-slowdown/)
-- [Every star within 330 light-years](https://shinywidgets.org/gallery/showcases/nearby-stars/)
-- [The Shiny issue atlas](https://shinywidgets.org/gallery/showcases/issue-atlas/)
-- [Live trading desk](https://shinywidgets.org/gallery/showcases/trading-desk/)
+<wistia-player media-id="pyl50gk95j" aspect="1.9627749576988156"></wistia-player>
+
+Those are just the highlights --- visit the [gallery](https://shinywidgets.org/gallery/) for all 18 complete apps and 17 smaller templates, each with source code.
 
 ### Guides
 
-- **New to shinywidgets?** [Why shinywidgets?](https://shinywidgets.org/guide/why/) covers what an app adds to the widgets you use in notebooks, and how it compares to Voilà, Streamlit, and Dash. [Your first widget app](https://shinywidgets.org/guide/first-app/) builds one step by step, and each step opens in [Shinylive](https://shiny.posit.co/py/get-started/shinylive.html) so you can try it without installing anything.
-- **[Choosing a widget](https://shinywidgets.org/guide/choosing-a-widget/)** compares the libraries by task and data size.
-- **[Linking widgets](https://shinywidgets.org/guide/linked-views/)** walks through eight patterns for making widgets react to each other, from click-to-detail cards to crossfilter, with 20 runnable examples.
-- **[Updating in place](https://shinywidgets.org/guide/updating-in-place/)** shows how to change a widget that's already on screen rather than rebuilding it. That keeps the user's zoom, and it's much cheaper. Recoloring a plotly chart's points this way sends 36 KB, versus 5.5 MB for a re-render.
-- **[Large data & performance](https://shinywidgets.org/guide/performance/)** benchmarks three ways to scale, which are drawing on the GPU in the browser, summarizing on the server, and sending only what's visible. With datashader, for example, the payload stays around 2.2-2.5 MB whether you plot ten thousand points or ten million.
-- **[AI exploration](https://shinywidgets.org/guide/ai-exploration/)** pairs widgets with an LLM chat that can both read and drive them.
-- **[Any widget](https://shinywidgets.org/guide/any-widget/)** covers libraries without their own decorator, and how to write a widget of your own.
+- **New to shinywidgets?** Start with [Why shinywidgets?](https://shinywidgets.org/guide/why/) and [Your first widget app](https://shinywidgets.org/guide/first-app/), which runs in your browser via [Shinylive](https://shiny.posit.co/py/get-started/shinylive.html).
+- **[Choosing a widget](https://shinywidgets.org/guide/choosing-a-widget/)** compares libraries by task and data size.
+- **[Linking widgets](https://shinywidgets.org/guide/linked-views/)** covers eight patterns for making widgets react to each other.
+- **[Updating in place](https://shinywidgets.org/guide/updating-in-place/)** changes a widget without re-rendering it, keeping the user's zoom and shrinking a plotly recolor from 5.5 MB to 36 KB.
+- **[Large data & performance](https://shinywidgets.org/guide/performance/)** benchmarks three ways to scale to millions of points.
+- **[AI exploration](https://shinywidgets.org/guide/ai-exploration/)** pairs widgets with an LLM chat that can read and drive them.
+- **[Any widget](https://shinywidgets.org/guide/any-widget/)** covers libraries without their own decorator, and writing your own.
 
-## Build one with a coding agent
+### For your coding agent
 
-If you use a coding agent, you can let it do the building.
-shinywidgets ships an [Agent Skill](https://agentskills.io) that teaches coding agents its decorators, accessors, and what each library is good for.
-To try it on your own data, paste this into your coding agent:
+Most of shinywidgets 1.0 is newer than what coding agents were trained on.
+So the package ships an [Agent Skill](https://agentskills.io): the guides and widget pages above, condensed for agents and matched to the version you have installed.
+To try it, paste this into your coding agent. It sets up a project, installs the skill, brainstorms app ideas with you, then builds one:
 
 ``` text
 Help me build a Shiny for Python app with linked, interactive widgets
