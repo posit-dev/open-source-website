@@ -79,6 +79,8 @@ with sync_playwright() as p:
     browser.close()
 
 print(f"frames in {FRAMES}")
+# 1280px is plenty for the hero banner (at most 384px tall, cropped), and keeps
+# the 40s loop near 2 MB instead of ~7 MB at 1920px.
 print("encode: ffmpeg -y -framerate 24 -i /tmp/feature-frames/%04d.png "
-      "-vf scale=1920:1080:flags=lanczos -an -c:v libx264 -pix_fmt yuv420p "
-      "-crf 21 -preset slow -movflags +faststart featured.mp4")
+      "-vf scale=1280:720:flags=lanczos -an -c:v libx264 -pix_fmt yuv420p "
+      "-crf 28 -preset slow -movflags +faststart featured.mp4")
