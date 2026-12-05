@@ -1086,11 +1086,11 @@ view_count = 302
 like_count = 10
 comment_count = 1
 thumbnail = "https://i.ytimg.com/vi/Ss-xCQlp2jM/maxresdefault.jpg"
-language = "en"
+language = ""
 has_captions = false
 definition = "hd"
 publish = true
-last_updated = "2026-12-03T09:21:40.886335+00:00"
+last_updated = "2026-12-05T05:08:35.203785+00:00"
 
 [[videos]]
 url = "https://www.youtube.com/watch?v=WhpHBDiR10Q"
@@ -59633,11 +59633,11 @@ view_count = 6955
 like_count = 0
 comment_count = 0
 thumbnail = "https://i.ytimg.com/vi/ES1LTlnpLMk/maxresdefault.jpg"
-language = "en"
+language = ""
 has_captions = false
 definition = "hd"
 publish = true
-last_updated = "2026-12-02T05:12:47.704049+00:00"
+last_updated = "2026-12-05T05:08:35.203785+00:00"
 
 [[videos]]
 url = "https://www.youtube.com/watch?v=uWDKc4iCP5c"
@@ -67958,3 +67958,103 @@ has_captions = false
 definition = "hd"
 publish = true
 last_updated = "2026-12-02T05:12:47.704049+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=DuyXLYlZGbQ"
+title = "Building the Future of Data Science & AI with Posit + AWS | Jagjit Dhaliwal | posit::conf(2026)"
+slug = "2026-12-04_building-the-future-of-data-science-ai-with-posit-aws-jagjit-dhaliwal-positconf2026"
+date = "2026-12-04T20:45:14Z"
+description = "Building the Future of Data Science & AI with Posit + AWS\n\nSpeaker: Jagjit (JD) Dhaliwal, Head of Partnerships, GenAI, ISVs, Amazon Web Services (AWS)\n\nAbstract:\n\nAI is accelerating what’s possible in data science, but how do we move faster without sacrificing scientific rigor or human judgment? In this keynote, JD Dhaliwal explores how Posit and AWS are co-innovating to bridge the gap between what data scientists can build and what they can put into production. He highlights the latest innovations in the strategic partnership, including Positron on Amazon SageMaker, and shares how NASA is leveraging Posit and AWS to reduce infrastructure costs and support more informed decision-making. By reducing technology complexity, Posit and AWS are empowering data scientists to focus on what matters most: asking better questions, challenging assumptions, and turning data into trusted decisions.\nposit::conf(2026)\n\nKeywords: #AI #AWS #Posit \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management"
+duration = 827
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 200
+like_count = 3
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/DuyXLYlZGbQ/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-05T05:08:35.203785+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=OLnLiTqemKE"
+title = "How to Be Clear When You Can’t Be Certain | Christine Zhang | posit::conf(2026)"
+slug = "2026-12-03_how-to-be-clear-when-you-cant-be-certain-christine-zhang-positconf2026"
+date = "2026-12-03T14:00:16Z"
+description = "How to Be Clear When You Can’t Be Certain\n\n💬 Speaker(s): Christine Zhang, New York Times\n\n📝 Abstract:\n\n Sometimes, data visualization is about using charts to illustrate a key point or conclusion gleaned from analyzing the data. But what if you’re not sure what the conclusion is? Presenting examples from news reporting on the topics of elections, polling and economics, I will talk about how I have grappled with uncertainty and how to communicate it to the public.\n\nTimestamps:\n0:00 Introduction\n2:00 Squaring the circle\n6:27 Visualizing election poll results\n21:33 Election night results and forecast\n28:37 Needle dial versus time series chart\n39:23 Jobs report and data revisions\n46:11 Lessons on showing uncertainty\n48:30 Q&A \n\nposit::conf(2026)\n\nKeywords: #Positron #Rstats #ggplot2 \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How do you communicate uncertainty in data visualization? In this posit::conf(2026) keynote, Christine Zhang (The New York Times) uses examples from election polls, election-night forecasts and jobs report revisions to share practical lessons for showing uncertain results clearly to a broad audience."
+duration = 3574
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 957
+like_count = 13
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/OLnLiTqemKE/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-05T05:08:35.203785+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=IeGGdMRDv9A"
+title = "Navigating the Agentic Future | Wes McKinney | posit::conf(2026)"
+slug = "2026-12-03_navigating-the-agentic-future-wes-mckinney-positconf2026"
+date = "2026-12-03T14:00:03Z"
+description = "Navigating the Agentic Future \n\n 💬 Speaker(s): Wes McKinney, Posit \n\n 📝 Abstract: \n Agents are taking over a growing share of day to day coding work. As models and harnesses continue to improve, where are we still needed? What skills must we develop to be effective and successful in this agent-powered future? In this talk I'll share my perspective after more than a year of using agents to create many large new codebases for software engineering and data work. I'll make the case that the things that have always mattered—human agency, good taste, and architectural thinking—are still what will determine whether we succeed or fail.\n\nTimestamps:\n0:00 Introduction\n3:00 Early life and career\n9:37 Reaction to AI and Claude Code\n18:36 Judgment, taste and agency\n20:04 The Mythical Man-Month\n33:31 Taste\n43:41 Agency\n47:46 Centaurs and reverse centaurs \n\nposit::conf(2026)\n\nKeywords: #claude \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: What does more than a year of building large codebases with AI coding agents teach you? In this posit::conf(2026) keynote, Wes McKinney, creator of pandas, shares which skills matter more as agents improve, why human agency, taste and architectural thinking still decide success, and what The Mythical Man-Month teaches about the AI era."
+duration = 3505
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 1269
+like_count = 17
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/IeGGdMRDv9A/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-05T05:08:35.203785+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=RaGVJf44_oo"
+title = "Pint Sized Presentations from Posit People | posit::conf(2026)"
+slug = "2026-12-03_pint-sized-presentations-from-posit-people-positconf2026"
+date = "2026-12-03T14:00:03Z"
+description = "Lightning talks from the Posit team close out posit::conf(2026), covering file naming conventions, the btw R package for AI agents, SQL in the Positron IDE, publishing Quarto slides to GitHub, data connection security, the Hephaestus rendering engine and more. The session ends with closing remarks and the announcement of posit::conf(2027) in Seattle, September 13 to 15, 2027.\n\nTimestamps:\n\n0:00 Welcome and introduction to the lightning talks\n1:10 Jenny Bryan – How to name files\n6:21 Karan Gathani – What termites can teach us about resilient products\n11:11 Garrick Aden-Buie  – The btw R package for AI coding agents\n15:42 Julia Silge – SQL in Positron and the SQL agent harness\n21:17 Amy Rossi – Breath and movement break\n25:51 James Blair – Growing like a houseplant named Fred\n30:26 Max Kuhn – Tabular foundational neural networks\n35:40 Katie Massiello – Connecting to your data securely\n41:02 Thomas Lin Pedersen – Hephaestus, the rendering engine for ggsql\n46:22 Isabel Zimmerman – Deploying Quarto slides to GitHub\n49:12 Emil Hvitfeldt – Children's musical theater\n54:22 Joe Cheng – Bike shedding, onion in the varnish, and rubber ducking\n59:39 Closing remarks and posit::conf(2027) announcement\n\nposit::conf(2026)\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management"
+duration = 3808
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 1019
+like_count = 12
+comment_count = 2
+thumbnail = "https://i.ytimg.com/vi/RaGVJf44_oo/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-05T05:08:35.203785+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=QhWhz2V1jaw"
+title = "Correct, reproducible, and transparent data agents | Sara Altman & Simon Couch | posit::conf(2026)"
+slug = "2026-12-03_correct-reproducible-and-transparent-data-agents-sara-altman-simon-couch-positconf2026"
+date = "2026-12-03T14:00:00Z"
+description = "Correct, reproducible, and transparent data agents\n\n💬 Speaker(s): Sara Altman & Simon Couch, Posit\n \n📝 Abstract:\n \nHow do we build competent data analysis agents? Data analysis requires a willingness to pause, question conclusions, dig into subtleties, and sit with uncertainty. Frontier LLMs, however, are optimized to push tasks toward completion rather than refraining from answering unanswerable questions. Drawing on our experience building data analysis agents, we'll share evaluations that expose where LLM-driven analysis goes wrong and design patterns that keep analyses correct, transparent, and reproducible.\n \nTimestamps:\n0:00 Introduction of keynote speakers Sara Altman and Simon Couch\n1:08 Simon Couch – When AI analysis goes wrong: convenience vs. correctness\n8:28 Sara Altman – Why build AI for data science, and what has changed since Databot\n22:07 Simon Couch – Posit Assistant demo: a coding agent for data analysis\n31:16 Sara Altman – Commons: trustworthy data agents built on trusted code\n39:16 Simon Couch – Commons lessons learned and deploying agents on Connect\n40:05 Sara Altman – Who Commons is for, clinical trials demo, and what's next (Canvas)\n45:01 Host thanks the speakers and introduces AWS sponsor\n45:37 Jagjit Dhaliwal (AWS) – Gen AI partnerships and Posit + AWS\n \nposit::conf(2026)\n \nKeywords: #AWS #Rstats #Positron #Python #LLM #Databot #Shiny #RStudio\n \nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n \nDescription for search: How do you build data analysis agents that are correct, reproducible and transparent? In this posit::conf(2026) keynote, Sara Altman and Simon Couch (Posit) show where LLM-driven analysis goes wrong, the evaluations that expose it, and the design patterns behind Posit Assistant and Commons, with live demos."
+duration = 3532
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 663
+like_count = 11
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/QhWhz2V1jaw/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-05T05:08:35.203785+00:00"
