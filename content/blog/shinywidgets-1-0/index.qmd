@@ -259,6 +259,8 @@ With Shiny, one Python process can serve many visitors at once, user sessions co
   Returning a widget that belongs to another session now raises a clear error, and [`session_lifetime()` and `shared_lifetime()`](https://shinywidgets.org/guide/updating-in-place/#lifetimes) let you cache or share a widget when you mean to.
 - **Memory is freed sooner.** Re-rendering, hiding, or removing an output could leave the old widget, and the data it held, in memory until the session ended.
   Those cases are fixed on both the server and in the browser, so widgets are freed as soon as they're replaced or removed.
+- **Big widgets render and update faster.** Preparing a widget for the browser is about 10x faster, e.g., 8 ms instead of 83 ms for a plotly scatter with 100k points.
+  That work runs on the same thread that serves every visitor, so other visitors wait less while a big update goes out.
 - **One oversized message no longer disconnects a visitor.** It's dropped with a notification instead.
 - **Widgets that assumed a local machine work on a server.** localtileserver raster layers load on Posit Connect and shinyapps.io with no extra code, and widgets that run SQL from the browser (quak, Mosaic, Embedding Atlas) are blocked from reading the server's files by default.
   [Deployment](https://shinywidgets.org/guide/deployment/) covers the rest.
