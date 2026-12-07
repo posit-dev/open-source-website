@@ -24,11 +24,25 @@ hidesubscription: false
 <!--
 TODO:
 - [x] Add image (1920×1080 PNG or JPG) and image-alt
-- [ ] Open a PR against main for a Netlify preview
+- [x] Open a PR against main for a Netlify preview
 -->
 
 We enthusiastically announce the release of [ggsql](https://ggsql.org) 0.6.0, the second beta release in the series.
 The highlights for this release are a new main clause for tables and improvements of our dialect system.
+
+## But first
+
+The most breaking user-facing change is a reshuffle of clause names.
+We disliked the `SCALE ... RENAMING` clause and want to bring this closer to ggplot2, where `labels` is the argument for formatting the text belonging to breaks.
+Because `LABEL` was a separate clause that declared titles, we renamed it to `TITLE` and changed the keywords to mach.
+
+| New syntax | Old syntax |
+| --- | --- |
+| `SCALE ... LABEL` | `SCALE ... RENAMING` |
+| `TITLE` | `LABEL` |
+| `TITLE main => ...` | `LABEL title => ...` |
+| `TITLE sub => ...` | `LABEL subtitle => ...` |
+
 
 ## Bringing `TABULATE` to the table
 
@@ -107,7 +121,38 @@ SUMMARISE GRAND '{mean + 1:%.3f}' OF bill_len, bill_dep
 ### *Soon*
 
 In the future we want to include highlighting and style options.
+The current look of the tables are not definitive: we are still actively designing a theme system which will cover both plots and tables.
 We'd also want to reuse the `SCALE` clause to map data values to table cell characteristics, like the background colour.
 In addition to more features, we also want to include a writer for putting tables in graphics and use LaTeX or Typst writers for tables.
 
 <!-- Thomas, do you want to put the dialect stuff in here too? -->
+
+## Table scraps
+
+Before we bow out, there are a few items to show off as well.
+We have made `background` a new aesethetic for the `text` layer.
+You can use it to make textboxes, with `radius` to control corner rounding and `padding` for the space between text and the box.
+Both outlines and textboxes solve the problem of distinguishing text from the background in different ways.
+For that reason, the `stroke` aesthetic controls the border in textbox mode, not the outline.
+
+```{ggsql}
+VISUALISE bill_dep AS x, bill_len AS y, species AS label FROM ggsql:penguins
+DRAW text 
+  MAPPING island AS fill 
+  SETTING stroke => 'black', background => 'white', radius => 5
+```
+
+Another thing circling we're now exposing are the `linejoin` and `linecap` (known elsewhere as `lineend`) settings.
+You can use these to control the looks of your lines.
+
+```{ggsql}
+SELECT * FROM ggsql:airquality LIMIT 8
+
+VISUALISE Date AS x, Temp AS y
+DRAW line 
+  MAPPING 'mitre/square' AS colour 
+  SETTING linejoin => 'mitre', linecap => 'square', linewidth => 10
+DRAW line
+  MAPPING 'round' AS colour
+  SETTING linejoin => 'round', linecap => 'round', linewidth => 8
+```
