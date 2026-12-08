@@ -22,6 +22,7 @@ Every post must have:
 | `description` | 1-2 sentences; shown in card listings, under the post hero, and in social previews |
 | `image` | Thumbnail/hero image filename; 1920×1080 PNG or JPG recommended (16:9); GIF is supported and animation will play |
 | `image-alt` | Alt text for the image — describe what it shows, not just "screenshot" |
+| `image-video` | Optional hero video filename (mp4). On the post page the hero autoplays it muted (once, unless `image-video-loop: true`) with `image` as the poster; `image` is still what the listing card and social previews show |
 | `topics` | Fixed set — see below |
 | `software` | Projects the post is about; use folder names from `content/software/` |
 | `languages` | Programming languages (R, Python, etc.) |

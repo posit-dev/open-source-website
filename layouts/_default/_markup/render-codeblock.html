@@ -1,4 +1,6 @@
 {{- $filename := .Attributes.filename -}}
+{{- $shinylive := .Attributes.shinylive -}}
+{{- $header := or $filename $shinylive -}}
 {{- $id := printf "code-filename-%d" .Ordinal -}}
 {{- $opts := .Options -}}
 {{- with .Page -}}
@@ -6,9 +8,14 @@
     {{- $opts = merge $opts (dict "linenos" true) -}}
   {{- end -}}
 {{- end -}}
-<div class="code-block{{ if $filename }} code-with-filename{{ end }}"{{ if $filename }} role="group" aria-labelledby="{{ $id }}"{{ end }}>
-{{- if $filename }}
-  <div class="code-with-filename-label" id="{{ $id }}"><span class="font-mono text-sm">{{ $filename }}</span></div>
+<div class="code-block{{ if $header }} code-with-filename{{ end }}"{{ if $filename }} role="group" aria-labelledby="{{ $id }}"{{ end }}>
+{{- if $header }}
+  <div class="code-with-filename-label" id="{{ $id }}">
+    {{- with $filename }}<span class="font-mono text-sm">{{ . }}</span>{{ end -}}
+    {{- with $shinylive }}
+    <a class="code-shinylive-link" href="{{ . }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Run in Shinylive</a>
+    {{- end }}
+  </div>
 {{- end }}
   {{- highlight .Inner .Type $opts -}}
 </div>

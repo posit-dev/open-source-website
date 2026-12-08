@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Feature card for the shinywidgets 1.0 post, in the style of the
+     Shiny R 1.14 / Python 1.7 post's card. Fonts are the site's own. -->
+<style>
+  @font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 300 800;
+    src: url('../../../../static/fonts/open-sans-latin.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Source Code Pro';
+    font-style: normal;
+    font-weight: 300 900;
+    src: url('../../../../static/fonts/source-code-pro-latin.woff2') format('woff2');
+  }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 675px; overflow: hidden; }
+  body {
+    font-family: "Open Sans", sans-serif;
+    background:
+      radial-gradient(1100px 700px at 85% -10%, #10406B 0%, rgba(16,64,107,0) 60%),
+      linear-gradient(135deg, #0A2A47 0%, #0D3557 100%);
+    position: relative;
+    color: #fff;
+  }
+  .frame {
+    position: absolute; inset: 0;
+    border: 3px solid rgba(15, 46, 76, 0.5);
+    pointer-events: none;
+    z-index: 20;
+  }
+  .dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.05) 1.5px, transparent 1.5px);
+    background-size: 34px 34px;
+    mask-image: linear-gradient(to right, rgba(0,0,0,.9), rgba(0,0,0,0) 55%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.9), rgba(0,0,0,0) 55%);
+  }
+
+  .headline {
+    position: absolute;
+    left: 64px; top: 50%;
+    transform: translateY(-50%);
+    width: 480px;
+    z-index: 3;
+  }
+  .eyebrow {
+    font-family: "Source Code Pro", monospace;
+    font-size: 17px; font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #6FC1EE;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 54px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin-bottom: 18px;
+    white-space: nowrap;
+  }
+  h1 .ver {
+    font-family: "Source Code Pro", monospace;
+    font-weight: 600;
+    font-size: 0.82em;
+    color: #6FC1EE;
+  }
+  .tagline {
+    font-size: 23px;
+    line-height: 1.4;
+    color: #DCEEFB;
+    margin-bottom: 30px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    font-family: "Source Code Pro", monospace;
+    font-size: 17.5px; font-weight: 500;
+    color: #DCEEFB;
+    background: rgba(111,193,238,0.12);
+    border: 1px solid rgba(111,193,238,0.35);
+    border-radius: 8px;
+    padding: 7px 14px;
+  }
+
+  /* ---- wall of widgets ---- */
+  .wall {
+    position: absolute;
+    left: 556px; top: -70px;
+    display: flex; gap: 16px;
+    z-index: 2;
+  }
+  .col { display: flex; flex-direction: column; gap: 16px; }
+  .col:nth-child(2) { margin-top: -62px; }
+  .col:nth-child(3) { margin-top: -18px; }
+  .tile {
+    position: relative;
+    width: 208px; height: 150px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 18px 40px rgba(2, 16, 30, 0.5);
+  }
+  /* Taller than the tile and anchored to the bottom, which crops each
+     screenshot's page title and card header off the top. */
+  .tile img {
+    position: absolute; left: 0; bottom: 0;
+    width: 100%; height: 132%;
+    object-fit: cover;
+  }
+  /* Tiles cropped ahead of time by make_tiles.py fill the tile exactly. */
+  .tile.crop img { height: 100%; }
+  .fade {
+    position: absolute; top: 0; bottom: 0; left: 520px; width: 90px;
+    background: linear-gradient(to right, #0B2E4D, rgba(11,46,77,0));
+    z-index: 4;
+  }
+</style>
+</head>
+<body>
+  <div class="dots"></div>
+  <div class="frame"></div>
+
+  <div class="headline">
+    <div class="eyebrow">New release</div>
+    <h1>shinywidgets <span class="ver">1.0</span></h1>
+    <div class="tagline">Bring your Jupyter widgets<br>to Shiny.</div>
+    <div class="chips">
+      <span class="chip">40+ widget libraries</span>
+      <span class="chip">Reactive accessors</span>
+      <span class="chip">New docs &amp; gallery</span>
+      <span class="chip">Production-ready</span>
+      <span class="chip">Agent skill</span>
+      <span class="chip">&amp; more&hellip;</span>
+    </div>
+  </div>
+
+  <div class="wall">
+    <div class="col">
+      <div class="tile crop"><img src="img/trade.webp"></div>
+      <div class="tile"><img src="img/wall-nglview.webp"></div>
+      <div class="tile crop"><img src="img/whales-us.webp"></div>
+      <div class="tile crop"><img src="img/world.webp"></div>
+      <div class="tile crop"><img src="img/issues.webp"></div>
+    </div>
+    <div class="col">
+      <div class="tile"><img src="img/wall-maplibre.webp"></div>
+      <div class="tile crop"><img src="img/counties.webp"></div>
+      <div class="tile crop"><img src="img/terrain.webp"></div>
+      <div class="tile crop"><img src="img/brain.webp"></div>
+      <div class="tile"><img src="img/wall-datashader.webp"></div>
+    </div>
+    <div class="col">
+      <div class="tile crop"><img src="img/starshr.webp"></div>
+      <div class="tile crop"><img src="img/chat.webp"></div>
+      <div class="tile crop"><img src="img/cells.webp"></div>
+      <div class="tile"><img src="img/wall-mols2grid.webp"></div>
+      <div class="tile crop"><img src="img/stars3d.webp"></div>
+    </div>
+  </div>
+</body>
+</html>
