@@ -29,25 +29,25 @@ TODO:
 - [ ] Open a PR against main for a Netlify preview
 -->
 
-I am extremely exited to give, what may be a final update to my efforts in bringing R's font rendering capabilities into a global, modern, age. Why final? Well, the truth is I have no more items on my list as I write this blog post, the latest round of updates to systemfonts, textshaping, marquee, ragg, and svglite now provides everything I ever dreamed of when I started out on this long, winded, quest. 
+I am extremely excited to give what may be a final update to my efforts in bringing R's font rendering capabilities into a global, modern, age. Why final? Well, the truth is I have no more items on my list as I write this blog post, the latest round of updates to systemfonts, textshaping, marquee, ragg, and svglite now provides everything I ever dreamed of when I started out on this long-winded quest. 
 
-There are three main topics of this blog post: Vertical text layout, variable fonts, and equations, but before we dig into it, please allow me to indulge in some retrospection.
+There are three main topics of this blog post: Vertical text layout, variable fonts, and equations. But before we dig into them, please allow me to indulge in some retrospection.
 
 ## What is the purpose of open source?
-I know that heading is quite presumptuous, as if I can give a definitive answer to that. However, I can give *a* answer to it that at least align with my own ethos. Open source is a way of leveling the playing field and give everyone access to quality software tools irrespective of economic means. For data visualization, these tools are meant to allow everyone around the world to be able to communicate clearly with their audience about the data they expose. While the dataviz community have provided that in spades when it comes to putting dots and lines on a coordinate system, we have had a tremendous bias when it comes to the text we have allowed users to adorn their plots with. If you were not communicating in a western language it is quite possible that you have had to struggle at some point getting the text part of the plot to look correct. I feel viscerally that this is a failure of our dataviz community and it has driven my many years of trying to improve the situation in R.
+I know that heading is quite presumptuous, as if I can give a definitive answer to that. However, I can give *an* answer to it that at least aligns with my own ethos. Open source is a way of leveling the playing field and giving everyone access to quality software tools irrespective of economic means. For data visualization, these tools are meant to allow everyone around the world to be able to communicate clearly with their audience about the data they expose. While the dataviz community has provided that in spades when it comes to putting dots and lines on a coordinate system, we have had a tremendous bias when it comes to the text we have allowed users to adorn their plots with. If you were not communicating in a western language it is quite possible that you have had to struggle at some point getting the text part of the plot to look correct. I feel viscerally that this is a failure of our dataviz community and it has driven my many years of trying to improve the situation in R.
 
 Nothing embodies this more than finally being able to correctly lay out text for vertical scripts like the beautiful traditional Mongolian script, and support the intricacies of vertical Japanese writing with mixed latin text and digits. It's not about the number of users that will end up needing this, but about allowing every culture to communicate data natively and feel seen by our community.
 
 ## Vertical text writing
-With the lofty aspirations out of the way, let's dive into what supporting vertical text entails and where it can be used. I'll start with one large caveat: Vertical text is only supported through the new *glyph* API in the R graphics engine. That means that regular text elements cannot tap into the feature (that includes classic `text()` calls in base graphics as well as `textGrob()` calls in grid — which incidentally includes all ggplot2 uses). In fact, you can only use it — to my knowledge — through the intefaces provided by marquee; those are:
+With the lofty aspirations out of the way, let's dive into what supporting vertical text entails and where it can be used. I'll start with one large caveat: Vertical text is only supported through the new *glyph* API in the R graphics engine. That means that regular text elements cannot tap into the feature (that includes classic `text()` calls in base graphics as well as `textGrob()` calls in grid — which incidentally includes all ggplot2 uses). In fact, you can only use it — to my knowledge — through the interfaces provided by marquee; those are:
 
 * `marquee_grob()`
 * `geom_marquee()`
-* `element_marquee()``
+* `element_marquee()`
 
 This is not because I want to force-feed marquee into everything but because the classic text API in the graphics engine makes some very hard and fundamental assumptions about the horizontality of the text. That also means that the remainder of this section will focus on marquee.
 
-With the exception of the mongolian script family, vertical writing is an optional choice, thus only mongolian scripts will turn on vertical writing by their mere presence; for scripts such as the CJK family it is opt in:
+With the exception of the Mongolian script family, vertical writing is an optional choice, thus only Mongolian scripts will turn on vertical writing by their mere presence; for scripts such as the CJK family it is opt in:
 
 ```{r}
 #| fig-height: 2
@@ -63,7 +63,7 @@ grid.draw(marquee_grob(japanese_text, x = 0.4))
 grid.draw(marquee_grob(japanese_text, classic_style(text_direction = "ttb")))
 ```
 
-Most users will probably tend to use vertical text with either Chinese, Japanese, or Korean as these are the dominant languages to support vertical writing. However, the writing direction in itself is not the only thing that makes up a block of text. All the styling that we think of when picturing markdown text: italic for emphasis, bold for strong, arabic digits for ordered lists, etc., are all western conventions (this holds for both vertical and horizontal shaping of CJK text, btw). To support a more culturally accurate rendering of CJK I've added a number of new knobs and features to marquees rendering engine and added a `vertical_style()``
+Most users will probably tend to use vertical text with either Chinese, Japanese, or Korean as these are the dominant languages to support vertical writing. However, the writing direction in itself is not the only thing that makes up a block of text. All the styling that we think of when picturing markdown text: italic for emphasis, bold for strong, arabic digits for ordered lists, etc., are all western conventions (this holds for both vertical and horizontal shaping of CJK text, btw). To support a more culturally accurate rendering of CJK I've added a number of new knobs and features to marquee's rendering engine and added a `vertical_style()`
 
 ```{r}
 #| message: false
@@ -91,14 +91,14 @@ grid.draw(marquee_grob(japanese_demo, style = style,
                        width = unit(16, "cm"), height = unit(12, "cm")))
 ```
 
-What you see is vertical shaping using kenten marks for emphasis, along with an alternative sans-serif font for strong. Latin text is rotated (e.g. the code span) but digits are kept upright in runs up to 4 digits (tate-cho-yoko). It also showcases a new feature where numbered lists picks up their ordinal characters from the text they use directly. Here it uses the kanji characters for 1, 2, and 3.
+What you see is vertical shaping using kenten marks for emphasis, along with an alternative sans-serif font for strong. Latin text is rotated (e.g. the code span) but digits are kept upright in runs up to 4 digits (tate-cho-yoko). It also showcases a new feature where numbered lists pick up their ordinal characters from the text they use directly. Here it uses the kanji characters for 1, 2, and 3.
 
 There are many more subtleties to vertical layout and I hope I've done a good job at addressing them. Please let me know if there are any deficiencies and I'll do my best to fix them.
 
 ## Variable fonts
-Variable fonts are the last modern font technology to gain support in the text stack. Before going further, let's briefly describe what it is.
+Variable fonts are the last modern font technology to gain support in the text stack. Before going further, let's briefly describe what they are.
 
-Normally, a font file would contain a specific combination of a typeface, weight, width, and style (ignoring font file formats that stores collections). That means that the bold and normal weight version of a font are handled by two completely separated encodings. The idea behind variable fonts is to upend that. Rather than versions of typefaces existing as discrete and separate representations in different files, a single font specification should be able to encode it all and have e.g. the weight be specified along a continuous axis. While variable fonts are most often used to create font files with a continuous weight and/or width, it is important to stress that *anything* can be a variable axis in a variable font. The [*Climate Crisis*](https://fonts.google.com/specimen/Climate+Crisis) font erodes each letter along a year axis to encode climate change over time:
+Normally, a font file would contain a specific combination of a typeface, weight, width, and style (ignoring font file formats that store collections). That means that the bold and normal weight version of a font are handled by two completely separate encodings. The idea behind variable fonts is to upend that. Rather than versions of typefaces existing as discrete and separate representations in different files, a single font specification should be able to encode it all and have e.g. the weight be specified along a continuous axis. While variable fonts are most often used to create font files with a continuous weight and/or width, it is important to stress that *anything* can be a variable axis in a variable font. The [*Climate Crisis*](https://fonts.google.com/specimen/Climate+Crisis) font erodes each letter along a year axis to encode climate change over time:
 
 ```{r}
 #| fig-width: 7
@@ -128,7 +128,7 @@ grid.draw(marquee_grob("2050", style_2050, x = 0.5, y = 0.33, hjust = "center", 
 
 While the above is a powerful (and morbid) demo, you'll often see variable fonts used to select just the right weight and width, more than anything else.
 
-Variable fonts can be used in two ways: Through the marquee as we saw above, and by registering fonts with a specific variable coordinate in systemfonts and using the registered name as the font name in regular text API calls:
+Variable fonts can be used in two ways: Through marquee as we saw above, and by registering fonts with a specific variable coordinate in systemfonts and using the registered name as the font name in regular text API calls:
 
 ```{r}
 systemfonts::register_variant(
@@ -150,10 +150,10 @@ ggplot(mtcars) +
   )
 ```
 
-The former method only works with graphics devices that support the new modern glyph API, while the latter only works with graphics devices that uses systemfonts for font lookup. Shared for the two methods is that the graphics device also need to know how to deal with variable fonts. Stick to ragg and svglite (and a yet to be released pdf device that I'll have more to say about soon) and you'll live a happy life.
+The former method only works with graphics devices that support the new modern glyph API, while the latter only works with graphics devices that use systemfonts for font lookup. Shared for the two methods is that the graphics device also needs to know how to deal with variable fonts. Stick to ragg and svglite (and a yet-to-be-released PDF device that I'll have more to say about soon) and you'll live a happy life.
 
 ## Equations
-R has been able to render equations in plots for many years (forever?), through the `expression()` syntax. However, the syntax was rather limited compared to LaTeX math and also required you to learn a second mini-language. Efforts to support LaTeX math has focused on translating it into the `expression()` counterpart but this obviously inherited the limited syntax offered. Rather than continue down that path I decided to add a fully self-contained LaTeX (and Typst) math parser and shaper to textshaping, and expose that in marquee with the well-known single and double `$` markers (for inline and display formats).
+R has been able to render equations in plots for many years (forever?), through the `expression()` syntax. However, the syntax was rather limited compared to LaTeX math and also required you to learn a second mini-language. Efforts to support LaTeX math have focused on translating it into the `expression()` counterpart but this obviously inherited the limited syntax offered. Rather than continue down that path I decided to add a fully self-contained LaTeX (and Typst) math parser and shaper to textshaping, and expose that in marquee with the well-known single and double `$` markers (for inline and display formats).
 
 ```{r}
 # The Maxwell–Boltzmann speed distribution at three temperatures
@@ -186,8 +186,8 @@ ggplot(df, aes(v, f, colour = T)) +
 There are limits to the support since LaTeX math has a rich extension ecosystem and supporting everything would be overkill. If you find a need that is not yet supported, let me know and I'll add it — the infrastructure is now ready.
 
 ## Non-text improvements in the stack
-Apart from these three headline features, I've gone through the full graphic stack, fixing a large number of bugs at all levels. Very few of these fixes are user-visible so you'll remain blissfully unaware of my work. One thing that some of you may observe and enjoy is that systemfonts now much better finds default fonts on Linux. For a long time I've delegated this to the users font-config setup, but this has bitten many and I've decided to be pragmatic and implement some heuristics. This means that especially the symbol font on Linux should be much more capable.
+Apart from these three headline features, I've gone through the full graphic stack, fixing a large number of bugs at all levels. Very few of these fixes are user-visible so you'll remain blissfully unaware of my work. One thing that some of you may observe and enjoy is that systemfonts now much better finds default fonts on Linux. For a long time I've delegated this to the user's fontconfig setup, but this has bitten many and I've decided to be pragmatic and implement some heuristics. This means that especially the symbol font on Linux should be much more capable.
 
 Another addition, submitted by [@RestlessTail](https://github.com/RestlessTail), is a new output format for ragg. `agg_sixel()` allows you to render plots directly to the terminal if it supports the sixel bitmap protocol. The output will be shown right after the `dev.off()` call, inline in the terminal. Thanks for the PR!
 
-As hinted by a burrowed comment above I do have more to share in the avenue of PDF output, but that will get its own blog post in due time. Until then, happy text rendering.
+As hinted by a buried comment above I do have more to share in the avenue of PDF output, but that will get its own blog post in due time. Until then, happy text rendering.
