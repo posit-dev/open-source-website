@@ -1,6 +1,6 @@
 ---
 title: "shinywidgets 1.0: bring your Jupyter widgets to Shiny"
-date: 2026-12-08
+date: 2026-12-09
 people:
   - Carson Sievert
   - Shiny Team
