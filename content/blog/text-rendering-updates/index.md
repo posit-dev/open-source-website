@@ -23,16 +23,19 @@ languages:
   - R
 source: tidyverse
 hidesubscription: false
+knitr:
+  opts_chunk:
+    dev: ragg_png
 ---
 
 
 <!--
 TODO:
 - [x] Add image (1920×1080 PNG or JPG) and image-alt
-- [ ] Open a PR against main for a Netlify preview
+- [x] Open a PR against main for a Netlify preview
 -->
 
-I am extremely excited to give what may be a final update to my efforts in bringing R's font rendering capabilities into a global, modern, age. Why final? Well, the truth is I have no more items on my list as I write this blog post, the latest round of updates to systemfonts, textshaping, marquee, ragg, and svglite now provides everything I ever dreamed of when I started out on this long-winded quest.
+I am extremely excited to give what may be a final update to my efforts in bringing R's font rendering capabilities into a global, modern, age. Why final? Well, the truth is I have no more items on my list as I write this blog post. The latest round of updates to systemfonts, textshaping, marquee, ragg, and svglite now provides everything I ever dreamed of when I started out on this long-winded quest.
 
 There are three main topics of this blog post: Vertical text layout, variable fonts, and equations. But before we dig into them, please allow me to indulge in some retrospection.
 
@@ -50,7 +53,7 @@ With the lofty aspirations out of the way, let's dive into what supporting verti
 - `geom_marquee()`
 - `element_marquee()`
 
-This is not because I want to force-feed marquee into everything but because the classic text API in the graphics engine makes some very hard and fundamental assumptions about the horizontality of the text. That also means that the remainder of this section will focus on marquee.
+This is not because I want to force-feed marquee into everything, but because the classic text API in the graphics engine makes some very hard and fundamental assumptions about the horizontality of the text. That also means that the remainder of this section will focus on marquee.
 
 With the exception of the Mongolian script family, vertical writing is an optional choice, thus only Mongolian scripts will turn on vertical writing by their mere presence; for scripts such as the CJK family it is opt in:
 
@@ -155,93 +158,6 @@ ggplot(mtcars) +
     header_family = "Sloppy Shantell"
   )
 ```
-
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_stringMetric, as.graphicsAnnot(x$label)): no font could
-    be found for family "Sloppy Shantell"
-
-    Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no
-    font could be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no
-    font could be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no
-    font could be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no
-    font could be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no
-    font could be found for family "Sloppy Shantell"
-    Warning in grid.Call(C_textBounds, as.graphicsAnnot(x$label), x$x, x$y, : no
-    font could be found for family "Sloppy Shantell"
-
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no
-    font could be found for family "Sloppy Shantell"
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no
-    font could be found for family "Sloppy Shantell"
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no
-    font could be found for family "Sloppy Shantell"
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no
-    font could be found for family "Sloppy Shantell"
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no
-    font could be found for family "Sloppy Shantell"
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no
-    font could be found for family "Sloppy Shantell"
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no
-    font could be found for family "Sloppy Shantell"
-    Warning in grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y, : no
-    font could be found for family "Sloppy Shantell"
 
 <img src="index.markdown_strict_files/figure-markdown_strict/unnamed-chunk-4-1.png" width="768" />
 
