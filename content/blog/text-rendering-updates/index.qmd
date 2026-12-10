@@ -1,6 +1,6 @@
 ---
 title: "We can have it all: Updates on text rendering in R"
-date: 2026-11-16
+date: 2026-12-10
 people:
   - Thomas Lin Pedersen
 description: >
@@ -66,7 +66,7 @@ grid.draw(marquee_grob(japanese_text, x = 0.4))
 grid.draw(marquee_grob(japanese_text, classic_style(text_direction = "ttb")))
 ```
 
-Most users will probably tend to use vertical text with either Chinese, Japanese, or Korean as these are the dominant languages to support vertical writing. However, the writing direction in itself is not the only thing that makes up a block of text. All the styling that we think of when picturing markdown text: italic for emphasis, bold for strong, arabic digits for ordered lists, etc., are all western conventions (this holds for both vertical and horizontal shaping of CJK text, btw). To support a more culturally accurate rendering of CJK I've added a number of new knobs and features to marquee's rendering engine and added a `vertical_style()`
+Most users will probably tend to use vertical text with either Chinese, Japanese, or Korean as these are the dominant scripts to support vertical writing. However, the writing direction in itself is not the only thing that makes up a block of text. All the styling that we think of when picturing markdown text: italic for emphasis, bold for strong, arabic digits for ordered lists, etc., are all western conventions (this holds for both vertical and horizontal shaping of CJK text, btw). To support a more culturally accurate rendering of CJK I've added a number of new knobs and features to marquee's rendering engine and added a `vertical_style()`
 
 ```{r}
 #| message: false
@@ -159,19 +159,17 @@ R has been able to render equations in plots for many years (forever?), through 
 
 ```{r}
 # The Maxwell–Boltzmann speed distribution at three temperatures
-speeds <- seq(0, 2500, length.out = 500)
 m <- 4.65e-26  # mass of an N2 molecule (kg)
 k <- 1.381e-23 # Boltzmann constant (J/K)
-df <- data.frame(
-  v = rep(speeds, 3),
-  T = rep(c("100 K", "300 K", "700 K"), each = length(speeds))
-)
-temp_K <- as.numeric(sub(" K", "", df$T))
-df$f <- 4 * pi * (m / (2 * pi * k * temp_K))^1.5 * df$v^2 *
-  exp(-m * df$v^2 / (2 * k * temp_K))
+mb <- function(v, temp_K) {
+  4 * pi * (m / (2 * pi * k * temp_K))^1.5 * v^2 *
+    exp(-m * v^2 / (2 * k * temp_K))
+}
 
-ggplot(df, aes(v, f, colour = T)) +
-  geom_line(linewidth = 1) +
+ggplot(data.frame(v = c(0, 2500)), aes(v)) +
+  geom_function(fun = mb, args = list(temp_K = 100), aes(colour = "100 K"), linewidth = 1) +
+  geom_function(fun = mb, args = list(temp_K = 300), aes(colour = "300 K"), linewidth = 1) +
+  geom_function(fun = mb, args = list(temp_K = 700), aes(colour = "700 K"), linewidth = 1) +
   labs(
     x = "Speed $\\left(\\frac{m}{s}\\right)$",
     y = "Probability density",
@@ -190,6 +188,6 @@ There are limits to the support since LaTeX math has a rich extension ecosystem 
 ## Non-text improvements in the stack
 Apart from these three headline features, I've gone through the full graphic stack, fixing a large number of bugs at all levels. Very few of these fixes are user-visible so you'll remain blissfully unaware of my work. One thing that some of you may observe and enjoy is that systemfonts now much better finds default fonts on Linux. For a long time I've delegated this to the user's fontconfig setup, but this has bitten many and I've decided to be pragmatic and implement some heuristics. This means that especially the symbol font on Linux should be much more capable.
 
-Another addition, submitted by [@RestlessTail](https://github.com/RestlessTail), is a new output format for ragg. `agg_sixel()` allows you to render plots directly to the terminal if it supports the sixel bitmap protocol. The output will be shown right after the `dev.off()` call, inline in the terminal. Thanks for the PR!
+Apart from these three headline features, I've gone through the full graphic stack, fixing a large number of bugs at all levels. Very few of these fixes are user-visible so you'll remain blissfully unaware of my work. One thing that some of you may observe and enjoy is that systemfonts now finds default fonts on Linux much better. For a long time I've delegated this to the user's fontconfig setup, but this has bitten many and I've decided to be pragmatic and implement some heuristics. This means that especially the symbol font on Linux should be much more capable.
 
 As hinted by a buried comment above I do have more to share in the avenue of PDF output, but that will get its own blog post in due time. Until then, happy text rendering.
