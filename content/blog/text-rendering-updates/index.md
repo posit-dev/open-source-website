@@ -6,7 +6,7 @@ people:
 description: >
   A roundup of recent developments across the R graphics and text-rendering
   stack, including systemfonts, textshaping, marquee, svglite, and ragg.
-image: featured.png
+image: featured.jpeg
 image-alt: >-
   Collage of text from magazines with various fonts. By Heather Green at
   https://unsplash.com/photos/a-collage-of-black-and-white-letters-and-numbers-gUSgDLS1ua4
