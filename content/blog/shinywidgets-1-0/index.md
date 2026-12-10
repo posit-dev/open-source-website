@@ -159,7 +159,7 @@ To get a feel for them, here are a few examples, each turning an interaction int
 
 With selection reporting turned on via `@render_plotly(listen_to=)`, `plot.selected_rows(df)` returns the rows of your data frame that the user lassoed.
 
-``` python { filename="app.py" shinylive="https://shinylive.io/py/editor/#code=NobwRAdghgtgpmAXGKAHVA6VBPMAaMAYwHsIAXOcpMASxlWICcyACVAG2LPewzgA9UjOAGcRLKONT8AOhABmjYjBYiAFjQi8BQ0eLoNmLYRAAmcRnhYBXGnMXLVGrQHcapgOZwy++k1Ym5owA+hxcPHJypvIsALxs-BimUGRQGB5oMJpBABQAlBgAjtYW2DkyYNhwUIxx8QBMAAyNAOwVeZEQtlhQXsHEqD45ZDTccLEVADKSIsQsZHOpAEbscBVW8jTs7FAr4wAqjCUdEHJuZGo2NBg72MTWZMEk7NYwECI5z8FuphciscAWlYAKwAXTyiDkLGhLHOl26hBqphy8ms22CIkIwkosUOx0hEBhRKuGERjFMwTU1VyUxmc1m8BYJGs5EYNFE7U6xJhAAFAhZQpxuGV2DQRBQIMEFgCKiI4KtCBQKUoXCIKuCodyWOYYmEyPkCVriZsPHEEhhMSkKIwctErPwJmAPKZUAAFCyI1DrFjYR2i+RwACigm9nA8wQdeLgVkI1nFymCyVSAOiGGyAg1hKNMOEZGsjEJJow1lQSbgwVu931pkYvRgxHMfrpnNOWehcJJZORqPRmOxEFxRzgEM13IRSMp1Is5TAAGV5XBFXBTEz7qz2WqwCdR8S+ZQgkkUlBgopYGs28SdaoF0vkSOL0bc-nCXqLTelcEVR9oicwABfPBwGgeBqGEYoaGEeByBEDAyH4Mh8CIUgJQQ5B1E0bAfi8Hw5D1CIIFQKAzEkOR-1BIA" }
+``` python { filename="app.py" shinylive="https://shinylive.io/py/editor/#code=NobwRAdghgtgpmAXAAjFADugdOgnmAGlQGMB7CAFzkqVQEsZ1SAnC5dAG1Io9yzgAe6ZnADOo5FAnoBAHQgAzZqRjJRACzoQ+g4WIkMmrZCIgATOMyIBXOvKUq1m7QHc6ZgOZwKBxizamFswA+pzcvPLyZgrIALzsAlhmUBRQWB4YMFpBABQAlFgAjtaWuDmyYLhwUMxx8QBMAAyNAOwVeZEQtjhQXsGk6D45FHQ8cLEVADJSoqTIFHOpAEYccBVECnQcHFAr4wAqzCUdEPJuFOrI3Tu4pNYUwWQc1jAQojlPwW5mF6KxAIz1IjKFzBdRwOgedQ+WLACoAZgArI0ZOtkBV-koKgBdPKIeTIQnIc6XbrEGpmHIKazbYKiYgiaixQ7HfEQIkcq50LDk5hmMHVXJTGZzWbwZBkayUZh0MTtTqcokAAUCllCXB4ZQ4dFEVAgwQWsIqojgq2IVH5INEOJOisJFhiYQo+TZds5mw8cQSWHpKSozBy0SIAgmYA8ZnQAAVLOT0GjcKHtQo4ABRIRorgeYIhllwIjEay6lTBZKpWHRLDZQS4gluokiCjWZjsj1YazoUtwYI3O7OszMXowUgWRMi+WndlEklcnkUqk0jh0hlwJm5vG1xVkikCqBCsAAZVNcHNcDMEru0tl1rAJw3nJV1CCSRSUGCSlga0niodaiPJ8p65fnWDZNuyTo+n+FrBFagYKCcYAAL5EOA0DwLQYAiMUdAiPAlCiFgFACBQhAkOQerESgYAaFouDfF4PjyE6EQQOgUDmFI8iIdiQA" }
 from shiny.express import render
 
 @render_plotly(listen_to=["selected_rows"])
@@ -172,8 +172,11 @@ def selected():
     return plot.selected_rows(df)
 ```
 
-<img src="lasso.webp" alt="A Shiny app with two cards. On the left, a bubble chart of life expectancy against GDP per capita with a lasso drawn around the wealthier countries. On the right, a table listing the 72 selected countries." class="shadow rounded" />
+Try it below: drag a lasso around some countries to fill the table.
+The app runs in your browser via [Shinylive](https://shinylive.io), so it can take a moment to load.
 
+<iframe src="https://shinylive.io/py/app/#h=0&amp;code=NobwRAdghgtgpmAXAAjFADugdOgnmAGlQGMB7CAFzkqVQEsZ1SAnC5dAG1Io9yzgAe6ZnADOo5FAnoBAHQgAzZqRjJRACzoQ+g4WIkMmrZCIgATOMyIBXOvKUq1m7QHc6ZgOZwKBxizamFswA+pzcvPLyZgrIALzsAlhmUBRQWB4YMFpBABQAlFgAjtaWuDmyYLhwUMxx8QBMAAyNAOwVeZEQtjhQXsGk6D45FHQ8cLEVADJSoqTIFHOpAEYccBVECnQcHFAr4wAqzCUdEPJuFOrI3Tu4pNYUwWQc1jAQojlPwW5mF6KxAIz1IjKFzBdRwOgedQ+WLACoAZgArI0ZOtkBV-koKgBdPKIeTIQnIc6XbrEGpmHIKazbYKiYgiaixQ7HfEQIkcq50LDk5hmMHVXJTGZzWbwZBkayUZh0MTtTqcokAAUCllCXB4ZQ4dFEVAgwQWsIqojgq2IVH5INEOJOisJFhiYQo+TZds5mw8cQSWHpKSozBy0SIAgmYA8ZnQAAVLOT0GjcKHtQo4ABRIRorgeYIhllwIjEay6lTBZKpWHRLDZQS4gluokiCjWZjsj1YazoUtwYI3O7OszMXowUgWRMi+WndlEklcnkUqk0jh0hlwJm5vG1xVkikCqBCsAAZVNcHNcDMEru0tl1rAJw3nJV1CCSRSUGCSlga0niodaiPJ8p65fnWDZNuyTo+n+FrBFagYKCcYAAL5EOA0DwLQYAiMUdAiPAlCiFgFACBQhAkOQerESgYAaFouDfF4PjyE6EQQOgUDmFI8iIdiQA" title="Lasso to table: a live Shiny app with a scatter plot of life expectancy against GDP per capita and a table of the countries you lasso" loading="lazy" width="100%" height="800" class="shadow rounded" style="border: 0;">
+</iframe>
 <div class="callout callout-tip" role="note" aria-label="Tip">
 <div class="callout-header">
 <span class="callout-title">More plotly accessors</span>
