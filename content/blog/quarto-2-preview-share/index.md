@@ -5,9 +5,9 @@ people:
   - Charlie Gao
   - Carlos Scheidegger
 description: >
-  Share a live preview of your Quarto project with anyone — peer-to-peer,
-  end-to-end encrypted, no accounts or deploy step. A look at Quarto 2's
-  local-first preview share.
+  A look at Quarto 2's local-first preview share. This features lets you share a
+  live preview of your Quarto project with anyone. It's peer-to-peer, end-to-end
+  encrypted, and doesn't require logins or a deploy step.
 image: thumbnail.png
 image-alt: >
   The Quarto 2 shared editor: a file sidebar and Monaco source editor on the
@@ -29,7 +29,7 @@ hidesubscription: false
 ---
 
 
-This is the latest in a series of posts about the design and features of Quarto 2, the ground-up rewrite of the Quarto CLI in Rust (previously: [What's next: Quarto 2](../../blog/2026-04-06_whats-next-quarto-2/) and [Quarto 2: Parsing and Source Maps](../../blog/2026-05-07_quarto-2-parsing/)). This time: **preview share**, our peer-to-peer way of letting anyone, anywhere, collaborate or simply look over your shoulder as you work.
+This is the latest in a series of posts about the design and features of Quarto 2, the ground-up rewrite of the Quarto CLI in Rust (previously: [What's next: Quarto 2](../../blog/2026-04-06_whats-next-quarto-2/) and [Quarto 2: Parsing and Source Maps](../../blog/2026-05-07_quarto-2-parsing/)). You'll learn about **preview share**, Quarto 2's feature that lets anyone, anywhere, collaborate or simply look over your shoulder as you work.
 
 <div class="callout callout-important" role="note" aria-label="Important">
 <div class="callout-header">
@@ -37,20 +37,21 @@ This is the latest in a series of posts about the design and features of Quarto 
 </div>
 <div class="callout-body">
 
-Everything below describes Quarto 2 as it exists today (version 2.0.52). We're talking about it openly because we think it's genuinely exciting --- but commands, terminal output, and the visual appearance may all change between now and the official release, expected by January 2027. Once Quarto 2 is released, treat the [documentation](https://quarto-dev.github.io/q2/) as the source of truth rather than this post.
+This post describes Quarto 2 as it exists today (version 2.0.52). We want to give you an early chance to try it out, and we are genuinely excited about it! With that said, commands, terminal output, and the visual appearance may all change between now and the official release, expected by January 2027. Once Quarto 2 is released, treat the [documentation](https://quarto-dev.github.io/q2/) as the source of truth rather than this post.
 
 </div>
 </div>
 
 ## The thirty-second version
 
-You're working on a quarto project. To share this with someone else, to date this has meant committing, pushing, waiting for CI, or deploying to a server. With Quarto 2, you can have a colleague see it, rendered live and updating as you type, from your project directory with a single command:
+Let's say you're working on a Quarto 2 project and you want to get one of your colleague's opinion
+on a document or passage. To share this with someone else, today you probably need to use explicit version control of some kind: you commit, push, and perhaps wait for CI or a server deployment. With Quarto 2, you can have a colleague see it, rendered live and updating as you type, from your project directory with a single command:
 
 ``` sh
 q2 preview --share
 ```
 
-Your terminal prints a join string, and a ready-to-copy command for your guest:
+Quarto 2 will print a join string on the terminal, as well as a ready-to-copy command for your guest:
 
 ``` default
 Sharing this preview session (end-to-end encrypted via iroh).
@@ -60,7 +61,7 @@ code on this machine:
 q2 preview --join q2preview…
 ```
 
-Your colleague runs that command on their machine, a browser tab opens, and they're looking at your live session. No accounts, no sign-in, no deploy step, and no server. Once command is the entire workflow.
+When your colleague runs that command on their machine, a browser tab will opens, and they will be looking at your live session.
 
 ## Joining a session
 
@@ -102,16 +103,16 @@ q2 preview --share --ui editor --allow-edit
 
 ## Local-first, by design
 
-Preview share is local-first, not a hosted collaboration service with a sync layer on top. The project lives on the host's disk, and disk stays the source of truth: changes on disk flow into the session automatically, while session edits touch your files only if the host opted in with `--allow-edit`. Session state lives in a temporary directory that's deleted when the preview exits. And since the session exists only as long as the preview runs, there's nothing to revoke and nothing to clean up: stop the preview and the join string dies with it; start a new one and you get a fresh token.
+Preview share is local-first. It is not a hosted collaboration service with a sync layer on top. The project lives on the host's disk, and disk stays the source of truth: changes on disk flow into the session automatically, while session edits touch your files only if the host opted in with `--allow-edit`. Session state lives in a temporary directory that's deleted when the preview exits. And since the session exists only as long as the preview runs, there's nothing to revoke and nothing to clean up: stop the preview and the join string dies with it; start a new one and you get a fresh token.
 
-Changes merge via [Automerge](https://automerge.org), the same open-source CRDT we announced for Quarto 2's collaborative editor, so concurrent edits converge instead of conflicting. Guests connect over [iroh](https://www.iroh.computer) (QUIC): directly where possible, by opening a path through any routers and firewalls in between, or as a last resort via an encrypted relay. Even relayed traffic stays end-to-end encrypted --- the join string carries a 256-bit session token, and QUIC authenticates the host endpoint directly.
+Guests connect over [iroh](https://www.iroh.computer) (QUIC): directly where possible, by opening a path through any routers and firewalls in between, or as a last resort via an encrypted relay. Even relayed traffic stays end-to-end encrypted --- the join string carries a 256-bit session token, and QUIC authenticates the host endpoint directly.
 
 ## A note on trust
 
-Preview share is a **full-trust mode**, and we want to be direct about what that means. Treat the join string like a password: depending on your engine settings, guests may be able to re-run the project's code on your machine, and with `--allow-edit` they can modify your project files. There are no per-guest permission levels yet --- everyone with the join string shares the same capabilities. Share it with people you'd hand your keyboard to.
+Preview share is a **full-trust mode**, and we want to be direct about what that means. Treat the join string like a password: depending on your engine settings, guests may be able to re-run the project's code on your machine, and with `--allow-edit` they can modify your project files. There are no per-guest permission levels yet --- everyone with the join string shares the same capabilities. Only share the join string with people you'd hand your keyboard to.
 
 ## Where this is headed
 
 To say it once more: this is a look at where Quarto 2 is *heading*, from a codebase that's still moving. The exact commands and output above may change before the official release; when it lands, the [Quarto 2 docs](https://quarto-dev.github.io/q2/guides/projects/preview.html#sharing) will always describe the behavior you actually have.
 
-But collaboration is a built-in feature of Quarto 2. This doesn't mean moving your work into someone else's cloud --- it means your machine, your files, and a tunnel straight to the people you choose. We think that's what technical publishing should feel like in 2027, and we can't wait to hear what you think. Install `q2`, share a preview, and tell us how it goes on [GitHub](https://github.com/quarto-dev/q2).
+But collaboration is a built-in feature of Quarto 2. This doesn't mean moving your work into someone else's cloud --- it means your machine, and your files. We think that's what technical publishing should feel like in 2027, and we can't wait to hear what you think. Install `q2`, share a preview, and tell us how it goes on [GitHub](https://github.com/quarto-dev/q2).
