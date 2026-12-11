@@ -125,7 +125,25 @@ The current look of the tables are not definitive: we are still actively designi
 We'd also want to reuse the `SCALE` clause to map data values to table cell characteristics, like the background colour.
 In addition to more features, we also want to include a writer for putting tables in graphics and use LaTeX or Typst writers for tables.
 
-<!-- Thomas, do you want to put the dialect stuff in here too? -->
+## Meeting you were your data lives
+One of our core ethos for ggsql is that we do not want to force a new database on you in order to be able to use our tool. With the number of SQL engines in existence this will always be aspirational, but with the 0.6.0 release it is slightly less so. In this release we cash in on some of the foundational work in earlier releases and add a huge battery of database engines as first class citizens of ggsql. The new additions are:
+
+* BigQuery
+* ClickHouse
+* Databricks
+* DataFusion
+* Drill
+* Druid
+* Exasol
+* MonetDB
+* Microsoft SQL Server
+* MySQL/MariaDB
+* Oracle
+* PostgreSQL
+* Redshift
+* Trino
+
+The selection partly reflects requests we've gotten from users, how easy it was to set up connection from ggsql, and how much they are used in general (so, drop us an issue about your favorite database you'd like to use ggsql with and we will take note). While ensuring connections could be made to all of these were largely a breeze due to our support for ADBC (and to a lesser extent ODBC), the huge jump in syntax dialects we'd have to consider when generating the SQL for the visualizations made it abundantly clear that our current dialect abstraction was way too limited. A lot of work went in to ensuring that all generated SQL would run on each of these backends and hopefully the next set of backends to add will be even easier as the dialect surprises becomes less frequent.
 
 ## Table scraps
 
@@ -142,7 +160,7 @@ DRAW text
   SETTING stroke => 'black', background => 'white', radius => 5
 ```
 
-Another thing circling we're now exposing are the `linejoin` and `linecap` (known elsewhere as `lineend`) settings.
+Another thing we're now exposing are the `linejoin` and `linecap` (known elsewhere as `lineend`) settings.
 You can use these to control the looks of your lines.
 
 ```{ggsql}
@@ -156,3 +174,6 @@ DRAW line
   MAPPING 'round' AS colour
   SETTING linejoin => 'round', linecap => 'round', linewidth => 8
 ```
+
+## Wrapping up
+We are rapidly approaching our first full release, pending a couple of major features we want to add. A part of the 1.0 release will also be the full removal of the Vega-Lite writer. It served us well for quick iterations in the beginning but is already languishing behind all the features we are adding that it cannot ever support. If you are still depending on Vega-Lite output now is the time to start thinking about moving to our hephaestus-backed writers.
