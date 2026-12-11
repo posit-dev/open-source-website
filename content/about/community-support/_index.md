@@ -54,6 +54,7 @@ We support events through various partnerships, from major conference sponsorshi
 {{< insert-items hide-badge=true >}}
 - events/r-en-buenos-aires-2026/
 - events/ghana-r-users-2026/
+- events/kindlepath-meetup-2026/
 {{< /insert-items>}}
 
 ## Events
@@ -72,4 +73,10 @@ We support events through various partnerships, from major conference sponsorshi
 - events/pydata-london-2026/
 - events/ai-in-production-2026/
 - events/pycon-us-2026/
+- events/cascadiar-2027/
+- events/data-adventure-day-2026/
+- events/reproducible-transcriptomics-2026/
+- events/open-science-civic-engagement-2026/
+- events/rainbowr-2027/
+- events/peshawar-ai-builders-day-2026/
 {{< /insert-items>}}
