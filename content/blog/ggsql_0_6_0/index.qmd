@@ -28,13 +28,13 @@ TODO:
 -->
 
 We enthusiastically announce the release of [ggsql](https://ggsql.org) 0.6.0, the second beta release in the series.
-The highlights for this release are a new main clause for tables and improvements of our dialect system.
+The highlights for this release are a new main clause for tables and improvements to our dialect system.
 
 ## But first
 
-The most breaking user-facing change is a reshuffle of clause names.
-We disliked the `SCALE ... RENAMING` clause and want to bring this closer to ggplot2, where `labels` is the argument for formatting the text belonging to breaks.
-Because `LABEL` was a separate clause that declared titles, we renamed it to `TITLE` and changed the keywords to mach.
+The biggest breaking user-facing change is a reshuffle of clause names.
+We disliked the `SCALE ... RENAMING` clause and wanted to align it with ggplot2, where the `labels` argument formats the text shown at axis breaks.
+Since `LABEL` was already taken as the clause for declaring titles, we renamed it to `TITLE` and changed the keywords to match.
 
 | New syntax | Old syntax |
 | --- | --- |
@@ -48,9 +48,9 @@ Because `LABEL` was a separate clause that declared titles, we renamed it to `TI
 
 If you have worked with ggsql before, you might know the main clause `VISUALISE` to initiate a plot.
 We now introduce a second main clause to render tables: `TABULATE`.
-The tables it renders are *display tables*, to distinguish them from database tables as SQL knows it.
+The tables it renders are *display tables*, to distinguish them from database tables as SQL knows them.
 Display tables have been pioneered in R's [gt](https://gt.rstudio.com/) and Python's [Great Tables](https://posit-dev.github.io/great-tables/) by [Rich Iannone](/people/rich-iannone/).
-Our aim here is to have the grammar for display tables harmonise with the grammar for visualising a plot.
+Our aim here is to have the grammar for display tables harmonize with the grammar for visualizing a plot.
 Eventually, we hope to compose plots and display tables together in a figure or dashboard.
 
 ### To display a table
@@ -73,8 +73,8 @@ TABULATE * FROM penguins
 While there are big differences between plots and display tables, some syntax is shared.
 The `FACET` clause can be used in plots to divide groups into separate panels.
 In display tables, it is also used to divide groups, which display as different row chunks with group labels.
-The other returning character from plots is `TITLE` formerly known as `LABEL`.
-It controls the display table's main title, sub title, caption and column titles.
+Another clause carried over from plots is `TITLE` (formerly `LABEL`).
+It controls the display table's main title, subtitle, caption and column titles.
 
 ```{ggsql}
 TABULATE * FROM penguins
@@ -86,7 +86,7 @@ TITLE
 
 ### Spick and span
 
-Besides the reuse of antecedent vocabulary, `TABULATE` also introduces display table specific syntax.
+Besides the reuse of antecedent vocabulary, `TABULATE` also introduces display-table-specific syntax.
 The new `FORMAT` clause is in control of all things column.
 It can mark columns as row labels (`STUB`), or re-label text via literal replacement or a formatter function.
 The `SPAN` clause creates spanners: a column-spanning label for a group of columns.
@@ -103,30 +103,32 @@ SPAN Bill OVER bill_len, bill_dep
 
 ### In summary
 
-The last thing to highlight is the ability to summarise columns.
+The last thing to highlight is the ability to summarize columns.
 Both group summaries and grand summaries are supported.
 The group summaries are computed over each group declared in `FACET`.
 The grand summaries take all rows into account.
-In addition to plain keywords like 'median', we also allow expressions with limited arithmetic using the keywords.
+In addition to plain keywords like 'median', we also allow simple arithmetic combinations of summary keywords (e.g. `mean + 1`).
 These expressions can be suffixed by formatting cues like `%.3f` to use 3 decimals.
 
 ```{ggsql}
 TABULATE * FROM penguins
 FACET species
-SUMMARISE median OF bill_len, bill_dep, flipper_len, body_mass
-SUMMARISE GRAND '{mean + 1:%.3f}' OF bill_len, bill_dep
+SUMMARIZE median OF bill_len, bill_dep, flipper_len, body_mass
+SUMMARIZE GRAND '{mean + 1:%.3f}' OF bill_len, bill_dep
   SETTING rowlabel => 'grand mean + 1'
 ```
+
+Like the `VISUALIZE` clause both British and US spelling is supported.
 
 ### *Soon*
 
 In the future we want to include highlighting and style options.
-The current look of the tables are not definitive: we are still actively designing a theme system which will cover both plots and tables.
-We'd also want to reuse the `SCALE` clause to map data values to table cell characteristics, like the background colour.
-In addition to more features, we also want to include a writer for putting tables in graphics and use LaTeX or Typst writers for tables.
+The current look of the tables is not definitive: we are still actively designing a theme system which will cover both plots and tables.
+We'd also like to reuse the `SCALE` clause to map data values to table cell characteristics, like the background color.
+In addition to more features, we also want to include a writer that embeds tables in graphics output, plus LaTeX and Typst writers for tables.
 
-## Meeting you were your data lives
-One of our core ethos for ggsql is that we do not want to force a new database on you in order to be able to use our tool. With the number of SQL engines in existence this will always be aspirational, but with the 0.6.0 release it is slightly less so. In this release we cash in on some of the foundational work in earlier releases and add a huge battery of database engines as first class citizens of ggsql. The new additions are:
+## Meeting you where your data lives
+One of our core tenets for ggsql is that we do not want to force a new database on you in order to be able to use our tool. With the number of SQL engines in existence this will always be aspirational, but with the 0.6.0 release it is slightly less so. In this release we cash in on some of the foundational work in earlier releases and add a huge battery of database engines as first class citizens of ggsql. The new additions are:
 
 * BigQuery
 * ClickHouse
@@ -143,37 +145,37 @@ One of our core ethos for ggsql is that we do not want to force a new database o
 * Redshift
 * Trino
 
-The selection partly reflects requests we've gotten from users, how easy it was to set up connection from ggsql, and how much they are used in general (so, drop us an issue about your favorite database you'd like to use ggsql with and we will take note). While ensuring connections could be made to all of these were largely a breeze due to our support for ADBC (and to a lesser extent ODBC), the huge jump in syntax dialects we'd have to consider when generating the SQL for the visualizations made it abundantly clear that our current dialect abstraction was way too limited. A lot of work went in to ensuring that all generated SQL would run on each of these backends and hopefully the next set of backends to add will be even easier as the dialect surprises becomes less frequent.
+The selection partly reflects requests we've gotten from users, how easy it was to set up a connection from ggsql, and how much they are used in general (so, drop us an issue about your favorite database you'd like to use ggsql with and we will take note). While ensuring connections could be made to all of these was largely a breeze due to our support for ADBC (and to a lesser extent ODBC), the huge jump in syntax dialects we'd have to consider when generating the SQL for the visualizations made it abundantly clear that our current dialect abstraction was way too limited. A lot of work went into ensuring that all generated SQL would run on each of these backends and hopefully the next set of backends to add will be even easier as the dialect surprises become less frequent.
 
 ## Table scraps
 
 Before we bow out, there are a few items to show off as well.
-We have made `background` a new aesethetic for the `text` layer.
+We have made `background` a new aesthetic for the `text` layer.
 You can use it to make textboxes, with `radius` to control corner rounding and `padding` for the space between text and the box.
-Both outlines and textboxes solve the problem of distinguishing text from the background in different ways.
-For that reason, the `stroke` aesthetic controls the border in textbox mode, not the outline.
+Outlines and textboxes are two different solutions to the same problem of distinguishing text from the background.
+Because of this, the `stroke` aesthetic controls the border in textbox mode, not the outline.
 
 ```{ggsql}
-VISUALISE bill_dep AS x, bill_len AS y, species AS label FROM ggsql:penguins
+VISUALIZE bill_dep AS x, bill_len AS y, species AS label FROM ggsql:penguins
 DRAW text 
   MAPPING island AS fill 
   SETTING stroke => 'black', background => 'white', radius => 5
 ```
 
 Another thing we're now exposing are the `linejoin` and `linecap` (known elsewhere as `lineend`) settings.
-You can use these to control the looks of your lines.
+You can use these to control the look of your lines.
 
 ```{ggsql}
 SELECT * FROM ggsql:airquality LIMIT 8
 
-VISUALISE Date AS x, Temp AS y
+VISUALIZE Date AS x, Temp AS y
 DRAW line 
-  MAPPING 'mitre/square' AS colour 
+  MAPPING 'mitre/square' AS color 
   SETTING linejoin => 'mitre', linecap => 'square', linewidth => 10
 DRAW line
-  MAPPING 'round' AS colour
+  MAPPING 'round' AS color
   SETTING linejoin => 'round', linecap => 'round', linewidth => 8
 ```
 
 ## Wrapping up
-We are rapidly approaching our first full release, pending a couple of major features we want to add. A part of the 1.0 release will also be the full removal of the Vega-Lite writer. It served us well for quick iterations in the beginning but is already languishing behind all the features we are adding that it cannot ever support. If you are still depending on Vega-Lite output now is the time to start thinking about moving to our hephaestus-backed writers.
+We are rapidly approaching our first full release, pending a couple of major features we want to add. A part of the 1.0 release will also be the full removal of the Vega-Lite writer. It served us well for quick iterations in the beginning but is already lagging behind all the features we are adding that it cannot ever support. If you are still depending on Vega-Lite output, now is the time to start thinking about moving to our hephaestus-backed writers.
