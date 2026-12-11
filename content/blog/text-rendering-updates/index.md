@@ -199,8 +199,6 @@ There are limits to the support since LaTeX math has a rich extension ecosystem 
 
 ## Non-text improvements in the stack
 
-Apart from these three headline features, I've gone through the full graphic stack, fixing a large number of bugs at all levels. Very few of these fixes are user-visible so you'll remain blissfully unaware of my work. One thing that some of you may observe and enjoy is that systemfonts now much better finds default fonts on Linux. For a long time I've delegated this to the user's fontconfig setup, but this has bitten many and I've decided to be pragmatic and implement some heuristics. This means that especially the symbol font on Linux should be much more capable.
-
 Apart from these three headline features, I've gone through the full graphic stack, fixing a large number of bugs at all levels. Very few of these fixes are user-visible so you'll remain blissfully unaware of my work. One thing that some of you may observe and enjoy is that systemfonts now finds default fonts on Linux much better. For a long time I've delegated this to the user's fontconfig setup, but this has bitten many and I've decided to be pragmatic and implement some heuristics. This means that especially the symbol font on Linux should be much more capable.
 
 As hinted by a buried comment above I do have more to share in the avenue of PDF output, but that will get its own blog post in due time. Until then, happy text rendering.
