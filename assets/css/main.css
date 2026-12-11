@@ -1131,7 +1131,7 @@ div:has(> picture img[src*="quarto-2-preview-share/thumbnail"], > img[src*="quar
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/blog/2026-12-11_quarto-2-preview-share/thumbnail-dark.webp") center top / cover no-repeat;
+  background: url("/blog/2026-12-14_quarto-2-preview-share/thumbnail-dark.webp") center top / cover no-repeat;
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
