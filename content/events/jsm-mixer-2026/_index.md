@@ -11,4 +11,4 @@ build:
   list: never
 ---
 
-We're proud to sponsor the Ghana R User Group as part of our 2026 [Community Support Application](about/community-support/)! Excited to support their growing community of data enthusiasts and R users.
+We were proud to sponsor the Section on Statistical Computing and Statistical Graphics Mixer at JSM 2026 in Boston through our [Community Support Application](/about/community-support/)! We were excited to support an informal gathering that brings together the open-source statistical computing community.

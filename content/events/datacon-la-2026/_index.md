@@ -14,4 +14,4 @@ build:
   list: never
 ---
 
-Artificial intelligence and data technologies are evolving faster than ever. That’s why we’re proud to sponsor Data Con LA 2026 in Southern California through our [Community Support Application](/about/community-support/)!
+Artificial intelligence and data technologies are evolving faster than ever. That’s why we were proud to sponsor Data Con LA 2026 in Southern California through our [Community Support Application](/about/community-support/)!

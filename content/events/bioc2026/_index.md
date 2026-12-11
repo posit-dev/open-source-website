@@ -13,4 +13,4 @@ build:
   list: never
 ---
 
-We're proud to sponsor BioC 2026 through our [Community Support Application](/about/community-support/)! We look forward to partnering with the Bioconductor community in empowering researchers, bioinformaticians, and developers advancing genomic data science.
+We were proud to sponsor BioC 2026 through our [Community Support Application](/about/community-support/)! We enjoyed partnering with the Bioconductor community in empowering researchers, bioinformaticians, and developers advancing genomic data science.

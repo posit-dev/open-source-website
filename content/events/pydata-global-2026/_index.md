@@ -13,13 +13,16 @@ people:
   - Rich Iannone
 software:
   - Great Tables
+  - Quarto
 languages:
 - Python
 ---
 
-We are honored to sponsor PyData Global and engage with the vibrant Python data community! Our team has several great talks lined up. Check out where you can find us below:
+We were honored to sponsor PyData Global and engage with the vibrant Python data community! Our team gave several great talks. Check out where you could find us below:
 
-Emil Hvitfeldt will give a talk on "Preprocessing as a Contract: Selecting Columns by Role, Type, and Provenance."
+Emil Hvitfeldt gave a talk on "Preprocessing as a Contract: Selecting Columns by Role, Type, and Provenance."
+
+[View the presentation](https://emilhvitfeldt.com/talk/2026-12-10-mlfeatures-pydata-global/)
 
 <details><summary>Read the abstract here.</summary>
 Every preprocessing pipeline eventually contains a literal list of column names, and that list is the quietest bug in your codebase. It is a copy of the schema that drifts the moment someone adds a column upstream: the new feature is silently never imputed, never scaled, and the model trains anyway. It cannot name the columns your own steps create, because one-hot encoding produces however many indicators the training split happened to contain. It cannot express "whatever survived the variance filter", which differs by construction between cross-validation folds.
@@ -29,13 +32,15 @@ This talk works through a mixed-type housing dataset where the requirements are 
 You will leave able to spot which of your pipelines are one upstream column away from a silent bug, and with a vocabulary for fixing them.
 </details>
 
-Rich Iannone will give a talk on “How Your Docs Are Already Your API: Making Python Libraries AI-Readable."
+Rich Iannone gave a talk on “How Your Docs Are Already Your API: Making Python Libraries AI-Readable."
 
 <details><summary>Read the abstract here.</summary>
 AI coding agents are the fastest-growing consumers of your library's docs. However, most Python packages make them work far too hard to use documentation effectively. Indeed an agent can likely find your docs, but it has to: (1) scrape rendered HTML, (2) guess at page structure, (3) use extra tokens dealing with navigational elements, and (4) still piece together how your API fits together from those collected fragments. The risk here is hallucinated parameters, incorrect understanding of API patterns, and the generation of code that's of lower quality.
 </details>
 
-Isabella Velásquez will give a talk on "Automating Python data science reports with Quarto."
+Isabella Velásquez gave a talk on "Automating Python data science reports with Quarto."
+
+[View the presentation](https://ivelasq-pydata-global-26.share.connect.posit.cloud/)
 
 <details><summary>Read the abstract here.</summary>
 Data science teams lose countless hours manually updating presentation decks, copying charts into emails, and struggling to share notebook outputs with non-technical stakeholders. Quarto bridges this gap by turning raw Python code and Jupyter workflows into publication-ready, fully automated reports, dashboards, and presentations.

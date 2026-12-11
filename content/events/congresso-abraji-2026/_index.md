@@ -11,4 +11,4 @@ build:
   list: never
 ---
 
-We are proud to sponsor the 21º Congresso Internacional de Jornalismo Investigativo da Abraji through our [Community Support Application](about/community-support/)! By supporting Abraji’s flagship annual event, we hope to empower journalists, researchers, and media professionals with open-source tools.
+We were proud to sponsor the 21º Congresso Internacional de Jornalismo Investigativo da Abraji through our [Community Support Application](/about/community-support/)! By supporting Abraji’s flagship annual event, we hoped to empower journalists, researchers, and media professionals with open-source tools.

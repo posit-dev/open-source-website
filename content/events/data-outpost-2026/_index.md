@@ -17,7 +17,7 @@ Data Outpost is the next evolution of Small Data SF: still human, still builder-
 
 The room is for founders, engineers, product leaders, researchers, operators, and data architects making machine intelligence useful inside actual companies.
 
-Julia Silge, Senior Engineering Manager, will present on "The SQL Agent Harness We Didn’t Mean to Build."
+Julia Silge, Senior Engineering Manager, presented on "The SQL Agent Harness We Didn’t Mean to Build."
 
 <details><summary>Read the abstract here.</summary>
 
