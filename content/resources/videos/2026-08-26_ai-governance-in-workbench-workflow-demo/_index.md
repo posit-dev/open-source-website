@@ -1,6 +1,9 @@
 ---
 date: '2026-08-26'
-description: 'Join us for a live workflow demo built for IT admins responsible for governing AI in their data science environment. We''ll walk through how Posit Workbench lets you control which AI providers and models your team can access, enforce settings at the user and group level, and audit where AI contributed to an analysis versus where a person did the work.
+description: 'Access slides here: https://samedwardes-ai-governance-in-workbench-august-2026.share.connect.posit.cloud/
+
+
+  Join us for a live workflow demo built for IT admins responsible for governing AI in their data science environment. We''ll walk through how Posit Workbench lets you control which AI providers and models your team can access, enforce settings at the user and group level, and audit where AI contributed to an analysis versus where a person did the work.
 
 
   From there, we''ll show where that same governance extends further, into Package Manager for controlling which packages AI agents can reach, and into Connect for managing who can access and deploy AI-powered content.
@@ -64,7 +67,10 @@ external:  # updated automatically, do not edit
   comment_count: 0
   date: '2026-08-26T15:00:06Z'
   definition: hd
-  description: 'Join us for a live workflow demo built for IT admins responsible for governing AI in their data science environment. We''ll walk through how Posit Workbench lets you control which AI providers and models your team can access, enforce settings at the user and group level, and audit where AI contributed to an analysis versus where a person did the work.
+  description: 'Access slides here: https://samedwardes-ai-governance-in-workbench-august-2026.share.connect.posit.cloud/
+
+
+    Join us for a live workflow demo built for IT admins responsible for governing AI in their data science environment. We''ll walk through how Posit Workbench lets you control which AI providers and models your team can access, enforce settings at the user and group level, and audit where AI contributed to an analysis versus where a person did the work.
 
 
     From there, we''ll show where that same governance extends further, into Package Manager for controlling which packages AI agents can reach, and into Connect for managing who can access and deploy AI-powered content.
@@ -74,7 +80,7 @@ external:  # updated automatically, do not edit
   duration: 1483
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.406231+00:00'
+  last_updated: '2026-12-12T05:10:11.041313+00:00'
   like_count: 8
   playlist: ''
   tags:
