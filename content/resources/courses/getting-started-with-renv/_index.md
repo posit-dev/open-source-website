@@ -18,7 +18,7 @@ external:  # updated automatically, do not edit
   id: 1o4qitzht29th
   image_url: https://everpath-course-content.s3.amazonaws.com/instructor/dfepv3avie8n-posit-academy/courses/1jkspjxdw9m14/promo-image.1791470765.svg
   kind: course
-  modified_at: '2026-11-20T12:23:16.943474Z'
+  modified_at: '2026-12-11T14:16:06.109839Z'
   order: 5
   slug: getting-started-with-renv
   software:
