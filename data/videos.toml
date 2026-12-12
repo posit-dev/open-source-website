@@ -1086,11 +1086,11 @@ view_count = 302
 like_count = 10
 comment_count = 1
 thumbnail = "https://i.ytimg.com/vi/Ss-xCQlp2jM/maxresdefault.jpg"
-language = "en"
+language = ""
 has_captions = false
 definition = "hd"
 publish = true
-last_updated = "2026-12-03T09:21:40.886335+00:00"
+last_updated = "2026-12-12T05:10:11.041313+00:00"
 
 [[videos]]
 url = "https://www.youtube.com/watch?v=WhpHBDiR10Q"
@@ -59633,11 +59633,11 @@ view_count = 6955
 like_count = 0
 comment_count = 0
 thumbnail = "https://i.ytimg.com/vi/ES1LTlnpLMk/maxresdefault.jpg"
-language = "en"
+language = ""
 has_captions = false
 definition = "hd"
 publish = true
-last_updated = "2026-12-02T05:12:47.704049+00:00"
+last_updated = "2026-12-12T05:10:11.041313+00:00"
 
 [[videos]]
 url = "https://www.youtube.com/watch?v=uWDKc4iCP5c"
@@ -65215,7 +65215,7 @@ url = "https://www.youtube.com/watch?v=i4DcsVHQQOY"
 title = "AI Governance in Workbench: Workflow Demo"
 slug = "2026-08-26_ai-governance-in-workbench-workflow-demo"
 date = "2026-08-26T15:00:06Z"
-description = "Join us for a live workflow demo built for IT admins responsible for governing AI in their data science environment. We'll walk through how Posit Workbench lets you control which AI providers and models your team can access, enforce settings at the user and group level, and audit where AI contributed to an analysis versus where a person did the work.\n\nFrom there, we'll show where that same governance extends further, into Package Manager for controlling which packages AI agents can reach, and into Connect for managing who can access and deploy AI-powered content.\n\nThroughout the session, our speakers won't just show you how each feature works. They'll walk through the practical value it delivers: what it means for your compliance posture, what it saves your team from building in-house, and what questions it lets you answer the next time an auditor or security team asks how AI is being used."
+description = "Access slides here: https://samedwardes-ai-governance-in-workbench-august-2026.share.connect.posit.cloud/\n\nJoin us for a live workflow demo built for IT admins responsible for governing AI in their data science environment. We'll walk through how Posit Workbench lets you control which AI providers and models your team can access, enforce settings at the user and group level, and audit where AI contributed to an analysis versus where a person did the work.\n\nFrom there, we'll show where that same governance extends further, into Package Manager for controlling which packages AI agents can reach, and into Connect for managing who can access and deploy AI-powered content.\n\nThroughout the session, our speakers won't just show you how each feature works. They'll walk through the practical value it delivers: what it means for your compliance posture, what it saves your team from building in-house, and what questions it lets you answer the next time an auditor or security team asks how AI is being used."
 duration = 1483
 channel = "Posit PBC"
 playlist = ""
@@ -65273,7 +65273,7 @@ language = "en"
 has_captions = false
 definition = "hd"
 publish = true
-last_updated = "2026-09-18T13:58:06.406231+00:00"
+last_updated = "2026-12-12T05:10:11.041313+00:00"
 
 [[videos]]
 url = "https://www.youtube.com/watch?v=6mhkvUcodl0"
@@ -67958,3 +67958,466 @@ has_captions = false
 definition = "hd"
 publish = true
 last_updated = "2026-12-02T05:12:47.704049+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=pKkFdzqRakE"
+title = "The Shiny AI Stack: shinychat, querychat, and the LLM Plumbing | Garrick Aden-Buie & Carson Sievert"
+slug = "2026-12-10_the-shiny-ai-stack-shinychat-querychat-and-the-llm-plumbing-garrick-aden-buie-carson-sievert"
+date = "2026-12-10T14:00:32Z"
+description = "The Shiny AI Stack: shinychat, querychat, and the LLM Plumbing Beneath\n\n💬 Speaker(s): Garrick Aden-Buie &amp; Carson Sievert, Posit \n\n📝 Abstract: \n\nLLM-powered chat is becoming a core pattern in modern Shiny apps, but building a good chat experience (i.e., streaming, history, file attachments, editing, cancellation, etc) — is harder than it looks. In this talk, we'll tour the Shiny AI stack: shinychat's new getting-started API, which gives you a polished chat UI with all of these niceties out of the box, and the lower-level plumbing beneath it (ellmer and chatlas) that handles the connection to the LLM. We'll also see how these building blocks power domain-specific applications like querychat, and why they're designed to be general enough for essentially any LLM-powered Shiny app. Examples in R, with Python equivalents available for everything we'll cover.\n\nTimestamps:\n\n0:00 Introduction to the Shiny AI stack\n1:48 Building a chat app with shinychat\n2:57 Demo: conference schedule app\n6:49 Citations and slash commands\n8:15 Chat history and file attachments\n10:27 querychat\n14:06 Handoff slash command\n17:01 Custom dashboard and design choices\n\n 📁 Materials: https://talks.cpsievert.me/20260914/\n\n posit::conf(2026)\n\n Keywords: #shinychat #LLM #querychat #Shiny #Python #ellmer #SQL #Rstats\n\n Subscribe to posit::conf updates: https://posit.co/about/subscription-management \n Description for search: A tour of the Shiny AI stack for building LLM chat apps in R and Python. Garrick Aden-Buie and Carson Sievert (Posit) show how shinychat's getting-started API gives you a polished chat UI with streaming, chat history, file attachments, citations and slash commands; how ellmer and chatlas connect your Shiny app to an LLM; and how querychat lets users explore data in plain language. Every R example has a Python equivalent."
+duration = 1171
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 484
+like_count = 4
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/pKkFdzqRakE/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=8G3UL5mhbdA"
+title = "I Didn't Abandon R—I Added Python: Growing Without Starting Over | Bilikisu Wunmi Olatunji"
+slug = "2026-12-10_i-didnt-abandon-ri-added-python-growing-without-starting-over-bilikisu-wunmi-olatunji"
+date = "2026-12-10T14:00:31Z"
+description = "I Didn't Abandon R—I Added Python: My Story of Growing Without Starting Over\n\n💬 Speaker(s): Bilikisu Wunmi Olatunji, R-Ladies Global/ R-Ladies Abuja\n\n📝 Abstract:\n\nI built my consulting career with R. It helped me deliver analyses, dashboards, reports, and models that clients trusted. Then I started seeing opportunities that were a perfect fit for my experience—but they expected Python. Like many people, I told myself I wasn't ready. This talk is the story of how I stopped letting a programming language define my professional identity and started building on what I already knew. Through a real consulting project—not a code walkthrough—I’ll share the practical playbook that helped me transition confidently: Wrap → Validate → Swap. Along the way, I'll show how lightweight metric contracts and golden datasets helped me keep results consistent while working across R and Python. You'll leave with practical ideas for expanding your opportunities, navigating mixed-language environments with confidence, and growing your career without feeling like you have to start over.\n\nTimestamps:\n\n0:00 Introduction\n0:55 Pressure to learn Python\n2:39 Starting with one project\n4:55 Wrap, validate and swap playbook\n5:16 Scenario one: reproducible annual reports\n8:02 Scenario two: translating R to Python with AI\n10:59 Scenario three: machine learning project\n14:41 Closing takeaways\n\nposit::conf(2026)\n\nKeywords: #Python #Rstats\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: How can an R consultant add Python to her skill set without starting over? Bilikisu Wunmi Olatunji (R-Ladies Abuja) shares her Wrap, Validate, Swap playbook, how metric contracts and golden datasets keep R and Python results consistent, and how she used AI to translate R to Python across three real projects. Practical career advice for anyone weighing the difference between Python and R."
+duration = 934
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 466
+like_count = 4
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/8G3UL5mhbdA/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=7A30QYjtkJo"
+title = "The Unreasonable Effectiveness of Quarto | John Paul Helveston | posit::conf(2026)"
+slug = "2026-12-10_the-unreasonable-effectiveness-of-quarto-john-paul-helveston-positconf2026"
+date = "2026-12-10T14:00:28Z"
+description = "The Unreasonable Effectiveness of Quarto\n\n💬 Speaker(s): John Paul Helveston, George Washington University\n\n📝 Abstract: \n\nQuarto markets itself as a publishing framework. But at its core, Quarto is an abstraction layer separating *content* from *format* — a distinction that turns out to be remarkably powerful in the era of AI agents. When an LLM generates a document, content and structure emerge together in a single probabilistic pass, but nothing in that output is guaranteed. Quarto's code-at-render-time model solves this by letting the LLM build the structure while allowing the content that must be exact to be rendered deterministically from data files. The result is reproducible and auditable output that stays correct as your content changes, without needing to re-prompt models. This talk brings the agent + Quarto workflow to life with concrete examples, from a simple one-page PDF to a fully interactive multi-page dashboard integrating JavaScript libraries, Shinylive, and React, showing how asking an LLM for a qmd file instead of a finished document dramatically reduces token overhead while producing more dynamic, trustworthy, and maintainable output.\n\nTimestamps:\n\n0:00 Introduction\n0:20 Handwriting sheets with Quarto\n3:49 Vehicle trends dashboard\n6:08 Modularity\n9:23 Token efficiency\n12:32 Correctness\n15:35 Why Quarto works with agents\n16:52 Q&A\n\n📁 Materials: https://jhelvy.github.io/2026-posit-conf-quarto/#/ https://github.com/jhelvy/2026-posit-conf-quarto\n\nvehicletrends: https://github.com/vehicletrends/dashboard penguins dashboard: https://github.com/jhelvy/quarto-dashboard\n\nposit::conf(2026) \n\nKeywords: #Quarto #LLM #Shiny #Shinylive #Rstats #Claude\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Why asking an AI agent for a Quarto .qmd file beats asking for a finished document. John Paul Helveston (George Washington University) explains how Quarto separates content from format so exact numbers render from your data and how this cuts token use, with examples from a one-page PDF to a multi-page dashboard with Shinylive."
+duration = 1159
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 1296
+like_count = 25
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/7A30QYjtkJo/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=iSZzO4YhHo4"
+title = "From dplyr to Polars: Migrating Tools & Languages While Maintaining the Tidy Model | Tyler Riccio"
+slug = "2026-12-10_from-dplyr-to-polars-migrating-tools-languages-while-maintaining-the-tidy-model-tyler-riccio"
+date = "2026-12-10T14:00:14Z"
+description = "From dplyr to Polars: Migrating Tools & Languages While Maintaining the Tidy Model\n\n💬 Speaker(s): Tyler Riccio\n\n📝 Abstract: \n\nMany data practitioners who learned analysis through R’s dplyr, discover that moving to Python can feel like losing a native language. I certainly felt that way, and my colleagues tend to echo the same sentiments. Learning new syntax is easy, but porting the mental model the tidyverse provides was the real challenge. In this talk I describe my personal migration from dplyr to Polars and how I rebuilt the mental model in a new ecosystem. I draw on my personal opinions and experience, the thoughts of colleagues, and the objective differences in technical goals and specifications. The goal of this talk is to show data practitioners how to preserve the workflows they loved in dplyr with the execution model of polars in python.\n\nTimestamps:\n\n0:00 Introduction\n2:24 Stakeholders in a migration\n6:55 Thesis: easiest option for the coder\n8:50 Pillar one: productive on day one\n10:40 dplyr and polars code comparison\n12:36 Pillar two: don't change your thinking\n18:36 Q&A\n\nposit::conf(2026) \n\nKeywords: #Python #dplyr #Polars #Rstats #tidyverse \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Move from dplyr in R to Polars in Python without losing the tidyverse way of thinking about data. Tyler Riccio shows side-by-side dplyr and Polars code, how to be productive in Python from day one, and how to make a language migration easier for everyone on the team."
+duration = 1173
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 1062
+like_count = 14
+comment_count = 1
+thumbnail = "https://i.ytimg.com/vi/iSZzO4YhHo4/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=mQtkfm5Ba3g"
+title = "Roll for Wisdom: What AI Gets Wrong About Data Analysis | Max Kuhn | posit::conf(2026)"
+slug = "2026-12-10_roll-for-wisdom-what-ai-gets-wrong-about-data-analysis-max-kuhn-positconf2026"
+date = "2026-12-10T14:00:12Z"
+description = "Roll for Wisdom: What AI Gets Wrong About Data Analysis\n\n💬 Speaker(s): Max Kuhn, Posit\n\n📝 Abstract: \n\nAI tools have been excellent for writing software. We can turn an agent loose and feel relatively confident that we can achieve a good result since we can verify changes via unit tests.  \n\nHowever, it often falls flat for some types of data analysis. I think the reason is a lack of understanding of what a bad idea is and other aspects of common sense. The situation is similar to D&D's conceptions of intelligence versus wisdom: raw facts versus reason.  \n I'll give some examples of: poor data analysis choices, information leakage, and overfitting to its training set.\n\nTimestamps:\n\n0:00 Introduction\n0:16 Intelligence versus wisdom\n2:27 Wisdom in software and coding with an agent\n6:07 Wisdom in data analysis\n10:21 Consequences of analysis errors\n11:26 Databot and the test set example\n13:14 Ways to increase wisdom\n16:42 Closing thoughts\n18:22 Q&A\n\nposit::conf(2026) \n\nKeywords: #tidymodels \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Why can AI agents that write good software still make poor data analysis choices? Using a Dungeons and Dragons idea of intelligence versus wisdom, Max Kuhn (Posit) shows examples of information leakage and overfitting, including a Databot test-set example, and practical ways to add wisdom to AI-assisted statistical analysis."
+duration = 1173
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 2556
+like_count = 32
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/mQtkfm5Ba3g/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=NIpOSsMxgp8"
+title = "Another one writes the code | Mine Cetinkaya-Rundel | posit::conf(2026)"
+slug = "2026-12-10_another-one-writes-the-code-mine-cetinkaya-rundel-positconf2026"
+date = "2026-12-10T14:00:10Z"
+description = "Another one writes the code\n\n💬 Speaker(s): Mine Cetinkaya-Rundel, Duke University + Posit\n📝 Abstract: \n\nGenerative AI can now write code across the data science lifecycle and produce plausible interpretations, challenging core assumptions about what beginners should learn and how they should be assessed. This talk examines the redesign of an introductory data science course at Duke University in response to these shifts. Some changes were made because of AI, including new in-class assessments; others were made thanks to AI, such as integrating just-in-time feedback in the IDE. I will discuss what changed, what failed, what improved, and how student feedback—ranging from enthusiasm to skepticism—is shaping an evolving approach to teaching data science in the age of generative AI.\n\nTimestamps:\n\n0:00 Introduction\n2:06 Demo: Posit Assistant does the assignment\n4:18 Should students still learn to code\n5:32 Prompt 1: joining data frames\n9:09 Prompt 2: regression line and filtering\n11:54 Prompt 3: fitting a model\n13:43 Pedagogical approaches\n18:07 Closing and Q&A\n\nposit::conf(2026) \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How do you teach introductory data science now that AI can write the code? Mine Cetinkaya-Rundel (Duke University and Posit) shows how she redesigned her course, with a live demo of Posit Assistant completing assignments, what changed in assessments and feedback, and what students thought about learning data science with AI."
+duration = 1163
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 930
+like_count = 16
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/NIpOSsMxgp8/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=zmPbHcxuTSI"
+title = "AI Governance in Posit Team"
+slug = "2026-12-08_ai-governance-in-posit-team"
+date = "2026-12-08T20:45:05Z"
+description = "Access slides here: https://samedwardes-ai-governance-in-posit-team-december-2026.share.connect.posit.cloud/\n\nYour data scientists want AI in their daily work, and every week without an approved option sends more of that work to tools you don't manage. If your staff already use AI tools you don't manage, these controls give you a governed option inside the IDEs they already use. New controls in Workbench, Connect, and Package Manager let you approve AI one team at a time, keep your data with the providers your contracts cover, and show auditors how AI was used. Each team that needs a say can approve it on its own terms, so AI reaches more of your staff sooner.\n\nIn AI Governance in Posit Team, Sam will show how to:\n\nControl who can use AI: Turn on AI one team at a time, using the groups you already have in your identity provider.\n\nControl model providers: Limit Posit Assistant to the providers your contracts cover.\n\nControl models: Offer only the models your organization has reviewed and approved.\n\nControl skills, MCP servers, and hooks (Agent Plugins): Decide which tools and data sources Posit Assistant can reach, the same way you govern packages\n\nMonitor AI usage: See who used which model, when, and how much with Posit’s built-in LLM Gateway.\n\nSet and enforce budgets: Use the LLM Gateway to help keep AI spending within the amount you planned."
+duration = 3519
+channel = "Posit PBC"
+playlist = ""
+tags = [
+    "rstudio",
+    "data science",
+    "machine learning",
+    "python",
+    "stats",
+    "tidyverse",
+    "data visualization",
+    "data viz",
+    "ggplot",
+    "technology",
+    "coding",
+    "connect",
+    "server pro",
+    "shiny",
+    "rmarkdown",
+    "package manager",
+    "CRAN",
+    "interoperability",
+    "serious data science",
+    "dplyr",
+    "forcats",
+    "ggplot2",
+    "tibble",
+    "readr",
+    "stringr",
+    "tidyr",
+    "purrr",
+    "github",
+    "data wrangling",
+    "tidy data",
+    "odbc",
+    "rayshader",
+    "plumber",
+    "blogdown",
+    "gt",
+    "lazy evaluation",
+    "tidymodels",
+    "statistics",
+    "debugging",
+    "programming education",
+    "rstats",
+    "open source",
+    "OSS",
+    "reticulate",
+]
+view_count = 815
+like_count = 4
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/zmPbHcxuTSI/maxresdefault.jpg"
+language = "en"
+has_captions = false
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=KcjzCG9B2UY"
+title = "data-dict & data-diff: two tools supporting AI-human data science collaboration | Hadley Wickham"
+slug = "2026-12-08_data-dict-data-diff-two-tools-supporting-ai-human-data-science-collaboration-hadley-wickham"
+date = "2026-12-08T14:00:39Z"
+description = "data-dict & data-diff: two tools supporting AI-human data science collaboration\n\n💬 Speaker(s): Hadley Wickham, Posit \n\nTimestamps:\n\n0:00 Introduction\n0:10 Motivation: AI and programming\n3:18 Challenges for data science\n4:14 data-dict\n9:11 Data cleaning workflow\n11:56 data-diff\n14:11 Building the tools in Rust\n16:57 Q&A \n\nposit::conf(2026) \n\nKeywords: #Python #SQL \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Meet data-dict and data-diff, two new tools that help people and AI agents work together on data cleaning. Hadley Wickham, Chief Scientist at Posit, explains which challenges AI creates for data science work, how data-dict documents what each column in a dataset means, how data-diff makes data changes easy to review, and why both tools are built in Rust."
+duration = 1122
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 7673
+like_count = 139
+comment_count = 4
+thumbnail = "https://i.ytimg.com/vi/KcjzCG9B2UY/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=AXgak98jOvI"
+title = "AI Agents for Data Science: Posit Assistant, Commons, and Beyond | Joe Cheng | posit::conf(2026)"
+slug = "2026-12-08_ai-agents-for-data-science-posit-assistant-commons-and-beyond-joe-cheng-positconf2026"
+date = "2026-12-08T14:00:33Z"
+description = "AI Agents for Data Science: Posit Assistant, Commons, and Beyond\n\n💬 Speaker(s): Joe Cheng, Posit \n\n📝 Abstract: \n\nLast year at posit::conf, we at Posit unveiled two new data science agents: Positron Assistant and Databot. Your feedback was loud and clear: having two Posit agents was confusing. So this year we’re back with three new Posit agents! In all seriousness, last year’s two agents merged their strengths to become Posit Assistant, which is now available in both Positron and RStudio, on the desktop and in Posit Workbench, and supports lots of different LLM providers and models. I’ll explain why we think the design choices we made in Posit Assistant make it the best agent for both data work and for coding. I’ll give you an up close look at Commons, which lets you create data-oriented AI agents for others in your organization to use, and includes our latest ideas for making data agents as trustworthy as possible, even for non-experts. And finally, I’ll give you a sneak peek at [REDACTED], our most AI-forward data science tool yet. \n\nTimestamps:\n\n0:00 Introduction\n0:17 Posit Assistant\n1:58 Token cost and cache timer\n4:14 Modes in Posit Assistant\n6:54 Canvas prototype\n14:15 Commons agents\n18:12 Trajectory reviewer\n19:46 Q&A \n\nposit::conf(2026) \n\nKeywords: #Positron #LLM #Rstats #RStudio #Databot #Shiny #Quarto #PositWorkbench \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Meet Posit Assistant, the AI agent for data science now in Positron and RStudio on desktop and in Posit Workbench, and Commons, which lets teams build trustworthy data agents for others in their organization. Joe Cheng, CTO of Posit, explains the design choices behind Posit Assistant and how to manage token costs and modes, and gives a first look at what is coming next."
+duration = 1224
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 1154
+like_count = 15
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/AXgak98jOvI/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=2tiWQm6sjIw"
+title = "Positron Everywhere All At Once | Isabel Zimmerman | posit::conf(2026)"
+slug = "2026-12-08_positron-everywhere-all-at-once-isabel-zimmerman-positconf2026"
+date = "2026-12-08T14:00:31Z"
+description = "Positron Everywhere All At Once\n\n💬 Speaker(s): Isabel Zimmerman, Posit\n\n📝 Abstract:\n\nA modern data science IDE has to feel the same wherever someone opens it. Data scientists move constantly between personal laptops, shared servers, containerized workflows, and the mix of cloud and on-prem environments that shape day-to-day work. The tools they rely on need to travel with them. \n\nPositron, a next-generation data science IDE, is one of those tools. Deploying it means meeting people on the platforms they already use. In this talk, I'll share strategies for bringing Positron to academic settings, where instructors and students juggle personal machines, course JupyterHub deployments, and department servers. I'll walk through real examples of running Positron Server through JupyterHub via jupyter-server-proxy, configuring it for classroom use, and weighing the tradeoffs of each approach. You'll leave with practical techniques for common academic deployment scenarios and a clearer sense of where Positron fits today. \n\nTimestamps:\n\n0:00 Introduction\n1:41 Positron as one tool with several configurations\n2:42 Desktop Positron\n5:59 Browser-based Positron and Workbench\n8:41 Positron on JupyterHub\n10:33 Posit Cloud and SageMaker\n12:28 Remote SSH\n16:35 Q&A \n\nposit::conf(2026) \n\nKeywords: #Positron #Jupyter #Python #PositCloud #AWS \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Run the Positron IDE wherever people work: on the desktop, in the browser through Posit Workbench, on JupyterHub, in Posit Cloud, on Amazon SageMaker and over remote SSH. Isabel Zimmerman (Posit) shows how to run Positron Server through JupyterHub with jupyter-server-proxy, configure it for classrooms, and weigh the tradeoffs of each option."
+duration = 1081
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 838
+like_count = 9
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/2tiWQm6sjIw/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=F2lp7maYelA"
+title = "Why is AI costing me so much money? | Winston Chang | posit::conf(2026)"
+slug = "2026-12-08_why-is-ai-costing-me-so-much-money-winston-chang-positconf2026"
+date = "2026-12-08T14:00:25Z"
+description = "Why is AI costing me so much money?\n\n💬 Speaker(s): Winston Chang, Posit \n\n📝 Abstract:\nA year ago, the bill for your AI usage may have been low tens of dollars in a month. Today it may be several hundred, or even several thousand dollars a month. What happened? I’ll explain tokens and caching, and why the use of coding agents can increase your token use and bills by a hundred times or more. I’ll also show you tools and techniques you can use to increase your awareness of costs and reduce them, while still getting the same or more of work done with AI. \n\nTimestamps:\n\n0:00 Introduction\n1:05 LLMs are stateless\n3:15 Tokens and context length\n6:34 Agentic loop and tool calls\n8:45 Caching\n10:08 Keeping costs under control\n13:19 Starting a new conversation\n14:36 Choosing a different model\n15:58 Keeping documents, handoff and compact\n17:18 Q&A \n\nposit::conf(2026) \n\nKeywords: #LLM #OpenAI #Anthropic #Claude \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Why can AI coding agents raise LLM bills by 100x or more? Winston Chang (Posit) explains how tokens, context length and caching drive cost, why agent loops use so many tokens, and practical ways to cut AI costs, from starting new conversations to choosing a different model and compacting context."
+duration = 1250
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 931
+like_count = 13
+comment_count = 1
+thumbnail = "https://i.ytimg.com/vi/F2lp7maYelA/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=SXHbFk3ZXWc"
+title = "Quarto Notebooks and Literate Programming in Positron | Jonathan McPherson | posit::conf(2026)"
+slug = "2026-12-08_quarto-notebooks-and-literate-programming-in-positron-jonathan-mcpherson-positconf2026"
+date = "2026-12-08T14:00:23Z"
+description = "Quarto Notebooks and Literate Programming in Positron\n\n💬 Speaker(s): Jonathan McPherson, Posit \n\n📝 Abstract: \n\nQuarto Notebooks, a new Positron feature, give you access to Jupyter's literate programming features without losing any of the benefits of working with plain text for editing, versioning, and collaborating. They are a natural evolution of the R Markdown Notebooks feature in RStudio into the modern, multi-lingual environment of Quarto and Positron. In this talk, I'll introduce this new way of working, and describe both its similarities and differences to its predecessor in RStudio. Finally, we'll spend some time comparing the different tools for literate programming in Positron, their tradeoffs, and how to choose the right one.\n\nTimestamps:\n\n0:00 Introduction\n0:54 Telling stories with code\n5:54 Quarto notebooks for Quarto users\n8:41 Quarto notebooks compared with Jupyter\n12:44 Turning on inline output in Positron\n13:51 How inline outputs work\n16:00 Session model and differences from RStudio\n18:36 Q&A\n\nposit::conf(2026) \n \nKeywords: #Quarto #Positron #RStudio #Jupyter #Rstats #Python #Git \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Quarto Notebooks in Positron bring Jupyter-style inline output to plain-text .qmd files that are easy to version and share. Jonathan McPherson (Posit) compares Quarto notebooks with Jupyter notebooks and R Markdown notebooks in RStudio, shows how to turn on inline output in Positron, and explains how to choose the right literate programming tool for R and Python."
+duration = 1206
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 1558
+like_count = 30
+comment_count = 2
+thumbnail = "https://i.ytimg.com/vi/SXHbFk3ZXWc/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=8tQEtBmdQPY"
+title = "ADBC: A Faster Foundation for Database Connectivity | Ian Cook & Bryce Mecum | posit::conf(2026)"
+slug = "2026-12-08_adbc-a-faster-foundation-for-database-connectivity-ian-cook-bryce-mecum-positconf2026"
+date = "2026-12-08T14:00:22Z"
+description = "ADBC: A Faster Foundation for Database Connectivity in R, Python, and Beyond\n\n💬 Speaker(s): Ian Cook & Bryce Mecum, Columnar \n\n📝 Abstract: \n\ndplyr was a revolution for R, and dbplyr was a smaller but important revolution for those of us who wanted to use databases without leaving behind the powerful and familiar syntax of dplyr. The arrow R package was another revolution of its own, letting us work with larger-than-memory data while still using dplyr syntax. Apache Arrow, the larger project of which the arrow R package is a part, also has a standard for database access: ADBC. In this talk, I’ll introduce ADBC, which works with R, Python, and other languages and is coming to dbplyr. I’ll give an intro to Arrow and ADBC, and show how to use a new command line tool, dbc, along with dbplyr, for fast, larger-than-memory database access that works seamlessly across R and Python. \n\nTimestamps:\n\n0:00 Introduction\n0:34 Row-oriented and column-oriented data\n2:08 Legacy database connectivity APIs\n5:02 ADBC and Apache Arrow\n7:32 Using ADBC in R\n9:29 Pandas, Polars and DuckDB\n13:25 ADBC Driver Foundry and DBC\n16:59 Q&A \n\n📁 Materials:\n\nKeynote (original): https://github.com/amoeba/positconf2026/blob/b752d6ccd74f6b3563c35356df3144c4ae74d5e9/slides.key\nPDF (exported from Keynote): https://github.com/amoeba/positconf2026/blob/b752d6ccd74f6b3563c35356df3144c4ae74d5e9/slides.pdf \n\nposit::conf(2026) \n\nKeywords: #Rstats #Python #DuckDB #SQL #dplyr #pandas #Snowflake #GitHub \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: ADBC is Apache Arrow's standard for fast, column-oriented database connectivity in R, Python and beyond. Ian Cook and Bryce Mecum (Columnar) explain why columnar database access is faster than legacy row-based APIs, how to use ADBC with dbplyr, pandas, Polars and DuckDB, and how to install drivers with the new dbc command line tool."
+duration = 1158
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 386
+like_count = 9
+comment_count = 1
+thumbnail = "https://i.ytimg.com/vi/8tQEtBmdQPY/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=1588ST2Ew5E"
+title = "SQL as a first-class language in your data science IDE | Julia Silge & Brian Lambert"
+slug = "2026-12-08_sql-as-a-first-class-language-in-your-data-science-ide-julia-silge-brian-lambert"
+date = "2026-12-08T14:00:11Z"
+description = "SQL as a first-class language in your data science IDE\n\n 💬 Speaker(s): Julia Silge & Brian Lambert, Posit\n\n 📝 Abstract:\n\n Data scientists spend a lot of time and effort writing SQL, yet most data science environments treat it as an afterthought or a separate workflow, forcing you to switch tools, copy results between windows, and lose context along the way. In this talk, learn how Positron brings SQL into the same environment where you write Python and R code. We’ll walk through connecting to databases, writing queries with intelligent code completion, executing SQL in a dedicated console, and exploring results in the Data Explorer. You’ll see how keeping SQL alongside your other data science work reduces friction and errors. This talk is for data scientists and analysts who regularly query databases and want to stop context-switching between tools.\n\nTimestamps:\n\n0:00 Introduction\n0:25 Why SQL has lasted\n2:15 Workflow across multiple tools\n5:17 Data connections\n7:11 Exploring data with the data explorer\n8:55 Console and ggsql\n11:41 Agents and SQL\n15:24 Wrap up \n\n📁 Materials: https://juliasilge.github.io/posit-conf-2026-sql-in-positron/ \n\nposit::conf(2026) \n\nKeywords: #SQL #Positron #Python #Rstats #DuckDB \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Positron makes SQL a first-class language next to R and Python. Julia Silge and Brian Lambert (Posit) show how to set up database connections, write SQL with code completion, run queries in a dedicated SQL console, explore results in the Data Explorer, and work with ggsql and AI agents, all without copying results between tools. Built for data scientists and analysts who query databases every day."
+duration = 991
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 1010
+like_count = 25
+comment_count = 8
+thumbnail = "https://i.ytimg.com/vi/1588ST2Ew5E/maxresdefault.jpg"
+language = "en-US"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=DuyXLYlZGbQ"
+title = "Building the Future of Data Science & AI with Posit + AWS | Jagjit Dhaliwal | posit::conf(2026)"
+slug = "2026-12-04_building-the-future-of-data-science-ai-with-posit-aws-jagjit-dhaliwal-positconf2026"
+date = "2026-12-04T20:45:14Z"
+description = "Building the Future of Data Science & AI with Posit + AWS\n\nSpeaker: Jagjit (JD) Dhaliwal, Head of Partnerships, GenAI, ISVs, Amazon Web Services (AWS)\n\nAbstract:\n\nAI is accelerating what’s possible in data science, but how do we move faster without sacrificing scientific rigor or human judgment? In this keynote, JD Dhaliwal explores how Posit and AWS are co-innovating to bridge the gap between what data scientists can build and what they can put into production. He highlights the latest innovations in the strategic partnership, including Positron on Amazon SageMaker, and shares how NASA is leveraging Posit and AWS to reduce infrastructure costs and support more informed decision-making. By reducing technology complexity, Posit and AWS are empowering data scientists to focus on what matters most: asking better questions, challenging assumptions, and turning data into trusted decisions.\nposit::conf(2026)\n\nKeywords: #AI #AWS #Posit \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management"
+duration = 827
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 802
+like_count = 7
+comment_count = 2
+thumbnail = "https://i.ytimg.com/vi/DuyXLYlZGbQ/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=OLnLiTqemKE"
+title = "How to Be Clear When You Can’t Be Certain | Christine Zhang | posit::conf(2026)"
+slug = "2026-12-03_how-to-be-clear-when-you-cant-be-certain-christine-zhang-positconf2026"
+date = "2026-12-03T14:00:16Z"
+description = "How to Be Clear When You Can’t Be Certain\n\n💬 Speaker(s): Christine Zhang, New York Times\n\n📝 Abstract:\n\n Sometimes, data visualization is about using charts to illustrate a key point or conclusion gleaned from analyzing the data. But what if you’re not sure what the conclusion is? Presenting examples from news reporting on the topics of elections, polling and economics, I will talk about how I have grappled with uncertainty and how to communicate it to the public.\n\nTimestamps:\n0:00 Introduction\n2:00 Squaring the circle\n6:27 Visualizing election poll results\n21:33 Election night results and forecast\n28:37 Needle dial versus time series chart\n39:23 Jobs report and data revisions\n46:11 Lessons on showing uncertainty\n48:30 Q&A \n\nposit::conf(2026)\n\nKeywords: #Positron #Rstats #ggplot2 \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How do you communicate uncertainty in data visualization? In this posit::conf(2026) keynote, Christine Zhang (The New York Times) uses examples from election polls, election-night forecasts and jobs report revisions to share practical lessons for showing uncertain results clearly to a broad audience."
+duration = 3574
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 2130
+like_count = 23
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/OLnLiTqemKE/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=IeGGdMRDv9A"
+title = "Navigating the Agentic Future | Wes McKinney | posit::conf(2026)"
+slug = "2026-12-03_navigating-the-agentic-future-wes-mckinney-positconf2026"
+date = "2026-12-03T14:00:03Z"
+description = "Navigating the Agentic Future \n\n 💬 Speaker(s): Wes McKinney, Posit \n\n 📝 Abstract: \n Agents are taking over a growing share of day to day coding work. As models and harnesses continue to improve, where are we still needed? What skills must we develop to be effective and successful in this agent-powered future? In this talk I'll share my perspective after more than a year of using agents to create many large new codebases for software engineering and data work. I'll make the case that the things that have always mattered—human agency, good taste, and architectural thinking—are still what will determine whether we succeed or fail.\n\nTimestamps:\n0:00 Introduction\n3:00 Early life and career\n9:37 Reaction to AI and Claude Code\n18:36 Judgment, taste and agency\n20:04 The Mythical Man-Month\n33:31 Taste\n43:41 Agency\n47:46 Centaurs and reverse centaurs \n\nposit::conf(2026)\n\nKeywords: #claude \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: What does more than a year of building large codebases with AI coding agents teach you? In this posit::conf(2026) keynote, Wes McKinney, creator of pandas, shares which skills matter more as agents improve, why human agency, taste and architectural thinking still decide success, and what The Mythical Man-Month teaches about the AI era."
+duration = 3505
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 4260
+like_count = 76
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/IeGGdMRDv9A/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=RaGVJf44_oo"
+title = "Pint Sized Presentations from Posit People | posit::conf(2026)"
+slug = "2026-12-03_pint-sized-presentations-from-posit-people-positconf2026"
+date = "2026-12-03T14:00:03Z"
+description = "Lightning talks from the Posit team close out posit::conf(2026), covering file naming conventions, the btw R package for AI agents, SQL in the Positron IDE, publishing Quarto slides to GitHub, data connection security, the Hephaestus rendering engine and more. The session ends with closing remarks and the announcement of posit::conf(2027) in Seattle, September 13 to 15, 2027.\n\nTimestamps:\n\n0:00 Welcome and introduction to the lightning talks\n1:10 Jenny Bryan – How to name files\n6:21 Karan Gathani – What termites can teach us about resilient products\n11:11 Garrick Aden-Buie  – The btw R package for AI coding agents\n15:42 Julia Silge – SQL in Positron and the SQL agent harness\n21:17 Amy Rossi – Breath and movement break\n25:51 James Blair – Growing like a houseplant named Fred\n30:26 Max Kuhn – Tabular foundational neural networks\n35:40 Katie Massiello – Connecting to your data securely\n41:02 Thomas Lin Pedersen – Hephaestus, the rendering engine for ggsql\n46:22 Isabel Zimmerman – Deploying Quarto slides to GitHub\n49:12 Emil Hvitfeldt – Children's musical theater\n54:22 Joe Cheng – Bike shedding, onion in the varnish, and rubber ducking\n59:39 Closing remarks and posit::conf(2027) announcement\n\nposit::conf(2026)\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management"
+duration = 3808
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 2150
+like_count = 21
+comment_count = 5
+thumbnail = "https://i.ytimg.com/vi/RaGVJf44_oo/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=QhWhz2V1jaw"
+title = "Correct, reproducible, and transparent data agents | Sara Altman & Simon Couch | posit::conf(2026)"
+slug = "2026-12-03_correct-reproducible-and-transparent-data-agents-sara-altman-simon-couch-positconf2026"
+date = "2026-12-03T14:00:00Z"
+description = "Correct, reproducible, and transparent data agents\n\n💬 Speaker(s): Sara Altman & Simon Couch, Posit\n \n📝 Abstract:\n \nHow do we build competent data analysis agents? Data analysis requires a willingness to pause, question conclusions, dig into subtleties, and sit with uncertainty. Frontier LLMs, however, are optimized to push tasks toward completion rather than refraining from answering unanswerable questions. Drawing on our experience building data analysis agents, we'll share evaluations that expose where LLM-driven analysis goes wrong and design patterns that keep analyses correct, transparent, and reproducible.\n \nTimestamps:\n0:00 Introduction of keynote speakers Sara Altman and Simon Couch\n1:08 Simon Couch – When AI analysis goes wrong: convenience vs. correctness\n8:28 Sara Altman – Why build AI for data science, and what has changed since Databot\n22:07 Simon Couch – Posit Assistant demo: a coding agent for data analysis\n31:16 Sara Altman – Commons: trustworthy data agents built on trusted code\n39:16 Simon Couch – Commons lessons learned and deploying agents on Connect\n40:05 Sara Altman – Who Commons is for, clinical trials demo, and what's next (Canvas)\n45:01 Host thanks the speakers and introduces AWS sponsor\n45:37 Jagjit Dhaliwal (AWS) – Gen AI partnerships and Posit + AWS\n \nposit::conf(2026)\n \nKeywords: #AWS #Rstats #Positron #Python #LLM #Databot #Shiny #RStudio\n \nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n \nDescription for search: How do you build data analysis agents that are correct, reproducible and transparent? In this posit::conf(2026) keynote, Sara Altman and Simon Couch (Posit) show where LLM-driven analysis goes wrong, the evaluations that expose it, and the design patterns behind Posit Assistant and Commons, with live demos."
+duration = 3532
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 1726
+like_count = 16
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/QhWhz2V1jaw/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=6Lr1a90Awno"
+title = "Exploring Positron: Data Science Focused IDE | Real Python Podcast #321"
+slug = "2026-12-04_exploring-positron-data-science-focused-ide-real-python-podcast-321"
+date = "2026-12-04T18:00:31Z"
+description = "What tools can help a data scientist explore data, manage plots, and write Python code? This week on the show, Isabel Zimmerman, Senior Software Engineer at Posit, shares how Positron brings those tasks together in a single IDE.\n\n👉 Links from the show: https://realpython.com/podcasts/rpp/321/\n\nWe discuss how Positron builds on the open-source foundation of Code OSS, the engine behind VS Code.  We explore how a data science workflow is augmented by having a multi-pane interface. We dig into the Data Explorer and Variables pane, looking at how they let you inspect large datasets, apply visual filters, and can translate those steps into reproducible Python code for your project. \n\nWe also talk about how Positron integrates AI tools like Posit Assistant and Claude Code to keep your data analysis grounded and auditable. Isabel shares a couple of useful open-source packages: the `pins` package helps you to publish and share Python objects like data, models, and other artifacts across projects and with colleagues , and the `commons` framework builds self-service data analysis agents in Python.\n\nTopics:\n\n- 00:00:00 -- Introduction\n- 00:02:38 -- What do you do at Posit?\n- 00:04:01 -- What is Posit?\n- 00:07:10 -- Positron and building an IDE for Data Science\n- 00:14:51 -- Features around exploring data\n- 00:18:20 -- Virtual environments and managing Python versions\n- 00:23:32 -- Working with visualizations and the plot pane\n- 00:28:01 -- TypeScript foundation for Code - OSS\n- 00:29:08 -- Data exploration generating usable code\n- 00:33:09 -- Video Course Spotlight\n- 00:34:38 -- Platform agnostic as an Electron app\n- 00:37:04 -- Using AI tools in Positron\n- 00:42:33 -- Working with notebooks\n- 00:47:39 -- What is Quarto?\n- 00:49:26 -- What are the latest Positron features?\n- 00:50:42 -- Tools to make projects portable and repeatable\n- 00:53:05 -- How to Setup a Project for Agentic Coding - article\n- 00:56:22 -- Data Science packages from Posit\n- 01:01:02 -- What are you excited about in the world of Python?\n- 01:02:11 -- What do you want to learn next?\n- 01:04:27 -- What's the best way to follow your work online?\n- 01:05:04 -- Thanks and goodbye\n\n👉 Links from the show: https://realpython.com/podcasts/rpp/321/\n\nDownload your free Python Cheat Sheet here: https://realpython.com/cheatsheet\nFree Python Skill Test with instant level + learning plan: https://realpython.com/skill-test\nWant to learn faster? Become a Python Expert with unlimited access to 5,000+ tutorials, videos, and exercises: https://realpython.com/start\n\n🐍 Become a Python expert with real-world tutorials, on-demand courses, interactive quizzes, and 24/7 access to a community of experts at https://realpython.com\n\n▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰\n🐍 Start Here → https://realpython.com/start\n🗺️ Guided Learning Paths → https://realpython.com/learning-paths\n🎧 Real Python Podcast → https://realpython.com/podcast\n\n📚 Python Books → https://realpython.com/books\n📖 Python Reference → https://realpython.com/ref\n🧑‍💻 Quizzes & Exercises → https://realpython.com/quizzes\n\n🎓 Live Courses: https://realpython.com/live\n⭐️ Reviews & Learner Stories: https://realpython.com/learner-stories\n▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰"
+duration = 3965
+channel = "Real Python"
+playlist = "PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati"
+tags = [
+    "python",
+    "realpython",
+    "python programming",
+    "learn python",
+    "python coding",
+    "ai",
+    "quarto",
+    "positron",
+    "virtual environments",
+    "data science",
+    "EDA",
+    "Data Exploration",
+    "pins",
+    "commons",
+    "posit",
+    "uv",
+    "posit assistant",
+]
+view_count = 1560
+like_count = 9
+comment_count = 2
+thumbnail = "https://i.ytimg.com/vi/6Lr1a90Awno/maxresdefault.jpg"
+language = "en"
+has_captions = false
+definition = "hd"
+publish = true
+last_updated = "2026-12-12T05:10:11.041313+00:00"
