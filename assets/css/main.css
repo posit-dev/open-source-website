@@ -1117,3 +1117,26 @@ details.callout[open] summary.callout-header::after {
 .terminal-frame a:hover {
   color: var(--color-gray-800);
 }
+
+/* quarto-2-preview-share post: crossfade thumbnail to its dark-mode capture on hover */
+div:has(> picture img[src*="quarto-2-preview-share/thumbnail"], > img[src*="quarto-2-preview-share/thumbnail"]) {
+  position: relative;
+}
+
+div:has(> picture img[src*="quarto-2-preview-share/thumbnail"], > img[src*="quarto-2-preview-share/thumbnail"]) img {
+  object-position: center top;
+}
+
+div:has(> picture img[src*="quarto-2-preview-share/thumbnail"], > img[src*="quarto-2-preview-share/thumbnail"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/blog/2026-12-14_quarto-2-preview-share/thumbnail-dark.webp") center top / cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+div:has(> picture img[src*="quarto-2-preview-share/thumbnail"], > img[src*="quarto-2-preview-share/thumbnail"]):hover::after {
+  opacity: 1;
+}
