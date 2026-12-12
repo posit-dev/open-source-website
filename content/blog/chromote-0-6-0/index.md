@@ -1,6 +1,6 @@
 ---
 title: "chromote 0.6.0"
-date: 2026-12-11
+date: 2026-12-12
 people:
   - Garrick Aden-Buie
 description: >
