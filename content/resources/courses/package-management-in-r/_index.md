@@ -18,7 +18,7 @@ external:  # updated automatically, do not edit
   id: 2xsw779st3ner
   image_url: https://everpath-course-content.s3.amazonaws.com/instructor/dfepv3avie8n-posit-academy/courses/33pmt6bd2bg0q/promo-image.1791515198.svg
   kind: course
-  modified_at: '2026-11-20T12:31:43.587692Z'
+  modified_at: '2026-12-11T14:16:20.254721Z'
   order: 15
   slug: package-management-in-r
   software:

@@ -18,7 +18,7 @@ external:  # updated automatically, do not edit
   id: 3i3w1amyzoj1y
   image_url: https://everpath-course-content.s3.amazonaws.com/instructor/dfepv3avie8n-posit-academy/courses/1wldf1g3a6obi/promo-image.1791515046.svg
   kind: course
-  modified_at: '2026-11-20T12:32:36.251964Z'
+  modified_at: '2026-12-11T21:57:37.574893Z'
   order: 26
   slug: getting-started-with-posit-ai-in-positron
   software:

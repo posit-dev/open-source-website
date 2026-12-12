@@ -18,7 +18,7 @@ external:  # updated automatically, do not edit
   id: zmaich0jdxc5
   image_url: https://everpath-course-content.s3.amazonaws.com/instructor/dfepv3avie8n-posit-academy/courses/2rwh947umf2le/promo-image.1791469226.svg
   kind: course
-  modified_at: '2026-11-20T12:35:47.417114Z'
+  modified_at: '2026-12-11T21:58:46.330017Z'
   order: 3
   slug: what-is-posit-package-manager
   software:
