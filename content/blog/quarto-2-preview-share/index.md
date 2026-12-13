@@ -137,5 +137,5 @@ The exact commands and output above may change before the official release; when
 
 But collaboration is a built-in feature of Quarto 2.
 Preview share lets this happen from files on your own machine, without moving your work into someone else's cloud.
-We're excited to enable this for technical publishing going in to 2027, and we can't wait to hear what you think.
+We're excited to enable this for technical publishing going into 2027, and we can't wait to hear what you think.
 Install `q2`, share a preview, and tell us how it goes on [GitHub](https://github.com/quarto-dev/q2).
