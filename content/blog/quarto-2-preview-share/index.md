@@ -6,8 +6,8 @@ people:
   - Carlos Scheidegger
 description: >
   A look at Quarto 2's local-first preview share. This feature lets you host a
-  Quarto collaborative editing session with anyone. It's peer-to-peer,
-  end-to-end encrypted, and doesn't require logins or a deploy step.
+  live Quarto collaborative editing session. It's peer-to-peer, end-to-end
+  encrypted, and doesn't require logins or a deploy step.
 image: thumbnail.png
 image-alt: >
   The Quarto 2 shared editor: a file sidebar and Monaco source editor on the
@@ -30,7 +30,7 @@ hidesubscription: false
 
 
 This is the latest in a series of posts about the design and features of Quarto 2, the ground-up rewrite of the Quarto CLI in Rust (previously: [What's next: Quarto 2](../../blog/2026-04-06_whats-next-quarto-2/) and [Quarto 2: Parsing and Source Maps](../../blog/2026-05-07_quarto-2-parsing/)).
-You'll learn about **preview share**, Quarto 2's feature that lets you collaborate with anyone, anywhere in the world, or for them to simply look over your shoulder as you work.
+You'll learn about **preview share**, Quarto 2's feature that lets you work collaboratively with anyone, anywhere, or for them to simply look over your shoulder as you work.
 
 <div class="callout callout-important" role="note" aria-label="Important">
 <div class="callout-header">
@@ -65,12 +65,13 @@ code on this machine:
 q2 preview --join q2preview…
 ```
 
-When your colleague runs that command on their machine, a browser tab will opens, and they will be looking at your live session.
+When your colleague runs that command on their machine, a browser tab opens, and they will be looking at your live session.
 
 ## Joining a session
 
 Guests need the `q2` CLI.
-Homebrew users can `brew install quarto-dev/tap/q2`, with installer scripts for Linux, macOS, and Windows.
+We have installer scripts for Linux, macOS, and Windows from our [latest GitHub release](https://github.com/quarto-dev/q2/releases/latest).
+Homebrew users can `brew install quarto-dev/tap/q2`.
 Python users can run it without installing anything:
 
 ``` sh
@@ -94,8 +95,8 @@ For a working session, the host can instead share the full **editor**:
 q2 preview --share --ui editor
 ```
 
-That gives everyone a source editor, a file sidebar, and a live preview pane, complete with presence --- each collaborator gets a named, coloured cursor, so you can see exactly where everyone is and what they're selecting.
-Multiple guests can join the same session, and the host's choice of UI is what every guest sees.
+That gives everyone a source editor, a files sidebar, and a live preview pane, complete with presence --- each collaborator has a named, coloured cursor, so you can see exactly where everyone is and what they're selecting.
+Multiple guests can join the same session, and they all see the host's choice of UI.
 
 <figure>
 <img src="preview-editor.png" data-fig-alt="The Quarto 2 shared editor with a file sidebar and outline on the left, a Monaco source editor showing index.qmd in the center with a collaborator&#39;s named cursor, and a live preview on the right where a paragraph is open for rich-text editing with a floating formatting toolbar." alt="The editor: Monaco, a file sidebar, and a live preview — a guest’s cursor in the source, the host editing rich text in the preview" />
