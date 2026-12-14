@@ -9,12 +9,18 @@
   (avoids regenerating all images on the first build). WebP-only output: no JPG
   or PNG copies are produced or linked.
 
+  The "short" breakpoint serves 2×$wShort for both 1x and 2x displays: tiny
+  screens don't need separate DPI variants, and 2×short always equals a width
+  already produced by the tall or grande breakpoint, so no extra files are
+  generated. The "tall" and "grande" breakpoints serve $w for 1x and 2×$w for 2x.
+
   Parameters:
   - image:   Hugo resource object (required)
   - alt:     Alt text (required)
   - class:   CSS classes for each <img> element (optional)
   - caption: Optional caption text; when set, output is wrapped in <figure>/<figcaption>
-  - short:   1x pixel width for containers < @tall  (320px)  (optional, default 320)
+  - short:   nominal 1x pixel width for containers < @tall (actual file = 2×short)
+             (optional, default 160; callers typically pass 40–160)
   - tall:    1x pixel width for @tall–@grande        (optional, default 320)
   - grande:  1x pixel width for @grande+             (optional, default 640)
 */}}
@@ -22,7 +28,7 @@
 {{ $alt := .alt }}
 {{ $class := .class }}
 {{ $caption := .caption }}
-{{ $wShort  := default 320 .short }}
+{{ $wShort  := default 160 .short }}
 {{ $wTall   := default 320 .tall }}
 {{ $wGrande := default 640 .grande }}
 
@@ -32,13 +38,14 @@
     <img src="{{ $image.RelPermalink }}" alt="{{ $alt }}" class="{{ $class }}" loading="lazy">
   {{ else if eq (getenv "HUGO_PROCESS_IMAGES") "true" }}
     {{/* Build a slice of (breakpoint-name, visibility-classes, 1x-width, 2x-width) tuples.
-         short uses the same width for 1x and 2x so only one WebP file is needed there. */}}
+         short serves 2×$wShort for both 1x and 2x (a single file; already generated
+         by tall/grande breakpoints so no extra files). tall/grande use $w / 2×$w. */}}
     {{ $sourceWidth := $image.Width }}
 
     {{ $breakpoints := slice
-      (dict "name" "short"  "vis" "hidden @max-tall:block"         "w1" $wShort "w2" $wShort)
-      (dict "name" "tall"   "vis" "hidden @tall:@max-grande:block" "w1" $wTall  "w2" (mul $wTall 2))
-      (dict "name" "grande" "vis" "hidden @grande:block"           "w1" $wGrande "w2" (mul $wGrande 2))
+      (dict "name" "short"  "vis" "hidden @max-tall:block"         "w1" (mul $wShort 2) "w2" (mul $wShort 2))
+      (dict "name" "tall"   "vis" "hidden @tall:@max-grande:block" "w1" $wTall          "w2" (mul $wTall 2))
+      (dict "name" "grande" "vis" "hidden @grande:block"           "w1" $wGrande        "w2" (mul $wGrande 2))
     }}
 
     {{ range $breakpoints }}
