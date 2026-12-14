@@ -1,6 +1,6 @@
 ---
 title: 'Quarto 2: Preview Share'
-date: 2026-12-14T00:00:00.000Z
+date: 2026-12-15T00:00:00.000Z
 people:
   - Charlie Gao
   - Carlos Scheidegger
