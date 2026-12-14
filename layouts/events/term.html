@@ -5,7 +5,7 @@
   {{- with $img_result.image -}}
     {{- if ne .MediaType.SubType "svg" -}}
       {{- if eq (getenv "HUGO_PROCESS_IMAGES") "true" -}}
-        {{- $pagefindImg := .Resize "320x webp" -}}
+        {{- $r := .Resize "320x" -}}{{- $pagefindImg := $r.Process "webp" -}}
         <img src="{{ $pagefindImg.RelPermalink }}" alt="{{ $img_result.alt }}" class="hidden" data-pagefind-meta="image[src]">
       {{- else -}}
         <img src="{{ .RelPermalink }}" alt="{{ $img_result.alt }}" class="hidden" data-pagefind-meta="image[src]">

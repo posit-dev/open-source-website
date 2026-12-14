@@ -29,28 +29,32 @@
     {{ $size2x := mul $baseHeight 2 }}
     {{ $img1x := "" }}
     {{ $img2x := "" }}
+    {{ $img1xWebp := "" }}
+    {{ $img2xWebp := "" }}
     {{ if $baseWidth }}
       {{ $width1x := $baseWidth }}
       {{ $width2x := mul $baseWidth 2 }}
-      {{ $dimensions1x := printf "%dx%d %s webp" $width1x $size1x $method }}
-      {{ $dimensions2x := printf "%dx%d %s webp" $width2x $size2x $method }}
-      {{ $img1x = $image.Process $dimensions1x }}
-      {{ $img2x = $image.Process $dimensions2x }}
+      {{/* Two-step: matches cache entries from original two-step builds */}}
+      {{ $img1x = $image.Process (printf "%dx%d %s" $width1x $size1x $method) }}
+      {{ $img2x = $image.Process (printf "%dx%d %s" $width2x $size2x $method) }}
+      {{ $img1xWebp = $img1x.Process "webp" }}
+      {{ $img2xWebp = $img2x.Process "webp" }}
     {{ else }}
-      {{ $dimensions1x := printf "x%d webp" $size1x }}
-      {{ $dimensions2x := printf "x%d webp" $size2x }}
-      {{ $img1x = $image.Resize $dimensions1x }}
-      {{ $img2x = $image.Resize $dimensions2x }}
+      {{/* Two-step: matches cache entries from original two-step builds */}}
+      {{ $img1x = $image.Resize (printf "x%d" $size1x) }}
+      {{ $img2x = $image.Resize (printf "x%d" $size2x) }}
+      {{ $img1xWebp = $img1x.Process "webp" }}
+      {{ $img2xWebp = $img2x.Process "webp" }}
     {{ end }}
     <picture class="block w-full h-full">
       <source
         type="image/webp"
-        srcset="{{ $img1x.RelPermalink }} 1x,
-                {{ $img2x.RelPermalink }} 2x" />
+        srcset="{{ $img1xWebp.RelPermalink }} 1x,
+                {{ $img2xWebp.RelPermalink }} 2x" />
       <img
-        src="{{ $img1x.RelPermalink }}"
-        srcset="{{ $img1x.RelPermalink }} 1x,
-                {{ $img2x.RelPermalink }} 2x"
+        src="{{ $img1xWebp.RelPermalink }}"
+        srcset="{{ $img1xWebp.RelPermalink }} 1x,
+                {{ $img2xWebp.RelPermalink }} 2x"
         alt="{{ $alt }}"
         class="{{ $class }}"
         loading="lazy" />

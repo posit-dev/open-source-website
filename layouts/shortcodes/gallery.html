@@ -30,7 +30,9 @@
 
     {{ $resource := $.Page.Resources.Get $file }}
     {{ with $resource }}
-      {{ $thumb := .Fill "400x300 webp" }}
+      {{/* Two-step: Fill JPG (cache HIT) then convert to WebP (small 400x300 input) */}}
+      {{ $thumbJpg := .Fill "400x300" }}
+      {{ $thumb := $thumbJpg.Process "webp" }}
       {{/* Build responsive WebP srcset for lightbox (production only) */}}
       {{ $srcsetWebp := "" }}
       {{ if and (eq $lightbox "true") (eq (getenv "HUGO_PROCESS_IMAGES") "true") (ne .MediaType.SubType "svg") }}

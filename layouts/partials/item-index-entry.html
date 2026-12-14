@@ -128,8 +128,9 @@
     {{ if gt $w $image.Width }}
       {{ $w = $image.Width }}
     {{ end }}
-    {{/* Use same spec as responsive_image_container.html grande 1x to reuse Hugo's cached file */}}
-    {{ $processed := $image.Resize (printf "%dx webp" $w) }}
+    {{/* Two-step resize matches responsive_image_container.html grande 1x cache entries */}}
+    {{ $resized := $image.Resize (printf "%dx" $w) }}
+    {{ $processed := $resized.Process "webp" }}
     {{ $imageData = dict "src" $processed.RelPermalink "alt" $imageAlt "width" $processed.Width "height" $processed.Height }}
   {{ else }}
     {{ $imageData = dict "src" $image.RelPermalink "alt" $imageAlt "width" $image.Width "height" $image.Height }}

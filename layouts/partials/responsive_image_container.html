@@ -5,9 +5,9 @@
   each shown/hidden via Tailwind container-query classes. WebP only; no JPG/PNG
   fallback copies are generated (pre-2020 Safari is not supported).
 
-  Hugo reuses cached files when multiple breakpoints share the same pixel width,
-  so the three breakpoints effectively produce at most 3 distinct WebP files:
-  wShort, wTall×2 (= wGrande), wGrande×2 — often fewer after upscale clamping.
+  Uses a two-step Resize→Process pipeline to match Hugo's existing cache entries
+  (avoids regenerating all images on the first build). WebP-only output: no JPG
+  or PNG copies are produced or linked.
 
   Parameters:
   - image:   Hugo resource object (required)
@@ -53,9 +53,11 @@
         {{ $w2x = $sourceWidth }}
       {{ end }}
 
-      {{/* Direct WebP resize — same spec as item-index-entry.html so Hugo reuses files */}}
-      {{ $img1x := $image.Resize (printf "%dx webp" $w1x) }}
-      {{ $img2x := $image.Resize (printf "%dx webp" $w2x) }}
+      {{/* Two-step resize — matches cache entries from prior builds (Resize "Nx" then Process "webp"). */}}
+      {{ $resized1x := $image.Resize (printf "%dx" $w1x) }}
+      {{ $resized2x := $image.Resize (printf "%dx" $w2x) }}
+      {{ $img1x := $resized1x.Process "webp" }}
+      {{ $img2x := $resized2x.Process "webp" }}
 
       <picture class="{{ .vis }} w-full h-full">
         <source
