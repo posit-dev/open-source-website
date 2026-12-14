@@ -13,6 +13,8 @@ ignoreFiles = ['\.qmd$', '\.ipynb$', '\.Rmd$', '\.Rmarkdown$', 'CLAUDE\.md$', '_
 
 [pagination]
 pagerSize = 60
+# Step 7: drop the auto-generated /page/1/ redirect pages; _redirects covers them.
+disableAliases = true
 
 # ── Cascade defaults ─────────────────────────────────────────────────────────
 # Step 3 (video pages): suppress transcription.txt publication (templates access
