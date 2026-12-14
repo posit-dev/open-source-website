@@ -56,7 +56,6 @@ tags:
 - reticulate
 - rich iannone
 - jesse mostipak
-- table battles
 title: '{gt} Table Battles || Eurovision || RStudio'
 
 external:  # updated automatically, do not edit

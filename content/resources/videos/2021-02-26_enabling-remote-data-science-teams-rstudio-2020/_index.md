@@ -85,11 +85,8 @@ tags:
 - open source
 - OSS
 - reticulate
-- version control
-- scrum
 - rstudio connect
 - dashboards
-- remote work
 title: Enabling Remote Data Science Teams | RStudio (2020)
 
 external:  # updated automatically, do not edit

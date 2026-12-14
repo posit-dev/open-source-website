@@ -13,7 +13,6 @@ tags:
 - RStudio
 - Rstudio Webinar
 - R Programming
-- Covr
 title: Covr Test Coverage | RStudio Webinar - 2016
 
 external:  # updated automatically, do not edit

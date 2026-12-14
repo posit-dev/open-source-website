@@ -58,7 +58,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Pamela E. Pairo
 title: Pamela E. Pairo | An easy and friendly way to build your multilingual website | RStudio
 
 external:  # updated automatically, do not edit

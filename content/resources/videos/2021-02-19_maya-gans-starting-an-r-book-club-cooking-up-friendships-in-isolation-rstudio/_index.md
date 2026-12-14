@@ -58,9 +58,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Maya Gans
-- book club
-- advanced R
 title: 'Maya Gans | Starting an R Book Club: Cooking Up Friendships in Isolation | RStudio'
 
 external:  # updated automatically, do not edit

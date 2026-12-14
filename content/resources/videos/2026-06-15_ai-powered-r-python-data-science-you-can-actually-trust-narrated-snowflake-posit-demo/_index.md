@@ -104,7 +104,6 @@ tags:
 - OSS
 - reticulate
 - Snowflake
-- Snowflake Summit
 - Snowflake Cortex
 - Enterprise Data Science
 - Posit Team Native App

@@ -15,12 +15,9 @@ software:
 - shiny-r
 tags:
 - RStudio
-- RProgramming
 - Databases
 - dplyr
 - odbc
-- DBI
-- pool
 - shiny
 title: Interacting with Databases by Bárbara Borges from Shiny from useR! Brussels 2017
 

@@ -79,7 +79,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- testthat
 - hadley wickham
 title: Hadley Wickham | testthat 3.0.0 | RStudio (2020)
 

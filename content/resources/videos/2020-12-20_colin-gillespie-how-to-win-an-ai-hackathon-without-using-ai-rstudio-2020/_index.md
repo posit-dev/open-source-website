@@ -11,7 +11,6 @@ software:
 - tidyverse
 tags:
 - rstudio::conf(2020)
-- Colin Gillespie
 - rstudio
 - data science
 - machine learning

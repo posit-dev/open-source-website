@@ -10,35 +10,13 @@ resources: []
 software:
 - great-tables
 tags:
-- 'Python Polars: The Definitive Guide'
-- Super Data Science Podcast
-- SuperDataScience
 - Jon Krohn
-- Jeroen Janssens
-- Python Polars
 - data science
-- expertise development
 - Michael Chow
 - data visualization
-- data presentation
-- styled tables
-- DF style accessor
-- make data presentable
-- data science tools
-- Deep Learning Illustrated
-- publishing a book
 - Pandas
-- AI tools
 - Polars
-- Richie Fink
-- Rust programming language
-- Alliander
 - Great Tables
-- NVIDIA
-- Dell
-- uv package manager
-- Kurzgesagt
-- ODSC
 title: '885: Python Polars: The Definitive Guide — with Jeroen Janssens and Thijs Nieuwdorp'
 
 external:  # updated automatically, do not edit

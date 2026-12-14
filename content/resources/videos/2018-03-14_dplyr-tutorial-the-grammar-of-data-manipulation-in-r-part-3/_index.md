@@ -79,17 +79,9 @@ software:
 - tidyverse.org
 tags:
 - dplyr
-- dplyr in r
-- dplyr tutorial
-- mutate dplyr
-- group_by summarise
-- select filter r
-- rowwise
-- grammar of data manipulation
 - data manipulation in r
 - tidyverse
 - pipe operator r
-- r data wrangling
 - posit
 title: 'dplyr Tutorial: The Grammar of Data Manipulation in R (Part 3)'
 

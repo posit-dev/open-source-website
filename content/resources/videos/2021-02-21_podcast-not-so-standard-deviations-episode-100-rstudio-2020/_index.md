@@ -66,7 +66,6 @@ tags:
 - OSS
 - reticulate
 - hilary parker
-- roger peng
 title: Podcast | Not So Standard Deviations Episode 100 | RStudio (2020)
 
 external:  # updated automatically, do not edit

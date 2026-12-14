@@ -60,8 +60,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- k12
-- charter schools
 - education
 title: 'Eric Cronstrom | How we made the switch: a case study on automating a complex report | RStudio'
 

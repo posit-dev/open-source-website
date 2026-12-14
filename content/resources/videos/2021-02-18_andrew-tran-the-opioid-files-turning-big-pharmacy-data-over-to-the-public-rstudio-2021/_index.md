@@ -58,8 +58,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- andrew tran
-- wapo
 title: 'Andrew Tran | The Opioid Files: Turning big pharmacy data over to the public | RStudio (2021)'
 
 external:  # updated automatically, do not edit

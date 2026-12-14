@@ -71,18 +71,10 @@ software:
 - tidyverse
 - tidyverse.org
 tags:
-- exploratory data analysis in r
-- eda in r
-- how to use r for data analysis
-- r data analysis tutorial
-- data analysis in r
 - tidyverse tutorial
 - ggplot2 tutorial
 - import data in r
-- clean data in r
 - positron
-- data explorer
-- r tutorial
 - posit
 title: 'Exploratory Data Analysis in R, Step by Step: Clean, Filter and Visualize with ggplot2'
 

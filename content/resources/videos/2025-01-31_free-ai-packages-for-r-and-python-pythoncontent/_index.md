@@ -54,7 +54,6 @@ tags:
 - reticulate
 - artificial intelligence
 - python packages
-- free python tools
 title: 'Free AI packages for R and Python #pythoncontent'
 
 external:  # updated automatically, do not edit

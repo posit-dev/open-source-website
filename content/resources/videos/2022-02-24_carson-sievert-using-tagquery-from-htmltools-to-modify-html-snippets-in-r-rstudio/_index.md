@@ -90,7 +90,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- htmltools
 - carson sievert
 - tagquery
 - tagquery()

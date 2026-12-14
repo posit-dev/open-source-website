@@ -13,7 +13,6 @@ software:
 - tidyverse
 tags:
 - rstudio::conf(2020)
-- Tyson Barrett
 - rstudio
 - data science
 - machine learning

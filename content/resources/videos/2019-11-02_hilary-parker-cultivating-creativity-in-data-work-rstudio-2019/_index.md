@@ -9,7 +9,6 @@ software:
 - rstudio
 tags:
 - Hilary Parker
-- Stitch Fix
 - rstudio
 - data science
 - machine learning

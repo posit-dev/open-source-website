@@ -60,9 +60,7 @@ tags:
 - OSS
 - reticulate
 - Mine Çetinkaya-Rundel
-- feedback
 - learnr
-- learnrhash
 title: Mine Çetinkaya-Rundel  | Feedback at scale | RStudio
 
 external:  # updated automatically, do not edit

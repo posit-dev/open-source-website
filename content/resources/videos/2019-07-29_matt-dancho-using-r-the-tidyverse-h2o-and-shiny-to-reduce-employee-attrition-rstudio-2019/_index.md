@@ -10,7 +10,6 @@ software:
 - shiny-r
 - tidyverse
 tags:
-- Matt Dancho
 - rstudio
 - data science
 - machine learning

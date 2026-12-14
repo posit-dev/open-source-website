@@ -56,10 +56,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- pim bongaerts
-- california academy of sciences
-- coral reefs
-- ocean conservation
 title: 'Posit Presents: Saving the Coral Reefs'
 
 external:  # updated automatically, do not edit

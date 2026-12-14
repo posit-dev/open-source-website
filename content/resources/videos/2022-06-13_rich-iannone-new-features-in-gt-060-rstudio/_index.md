@@ -49,13 +49,7 @@ tags:
 - open source
 - OSS
 - reticulate
-- gt 0.6.0
 - rich iannone
-- gt update
-- sub_missing
-- sub_small_vals
-- sub_large_vals
-- sub_zero
 - tables
 title: Rich Iannone || New features in {gt} 0.6.0! || RStudio
 

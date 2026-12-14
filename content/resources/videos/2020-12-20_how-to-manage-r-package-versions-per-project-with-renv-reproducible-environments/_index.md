@@ -74,17 +74,6 @@ software:
 - rstudio
 tags:
 - renv
-- renv r
-- r package versions
-- reproducible environment r
-- r project environment
-- renv lockfile
-- renv snapshot
-- renv restore
-- package management r
-- packrat
-- reproducibility in r
-- kevin ushey
 - posit
 title: 'How to Manage R Package Versions per Project with renv: Reproducible Environments'
 

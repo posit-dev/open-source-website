@@ -82,10 +82,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- eventReactive
-- isolate
-- reactive
-- bindEvent
 - barret schloerke
 - jesse mostipak
 title: Programming Games with Shiny || Roll the Dice || RStudio

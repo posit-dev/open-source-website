@@ -8,7 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Mark Sellors
 - rstudio
 - data science
 - machine learning

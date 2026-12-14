@@ -50,7 +50,6 @@ tags:
 - debugging
 - programming education
 - rstats
-- Jeffrey Arnold
 title: Jeffrey Arnold | Solving R for data science | RStudio (2019)
 
 external:  # updated automatically, do not edit

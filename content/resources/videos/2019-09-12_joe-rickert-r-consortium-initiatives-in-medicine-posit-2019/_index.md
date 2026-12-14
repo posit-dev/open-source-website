@@ -7,9 +7,7 @@ resource_type: video
 resources: []
 software: []
 tags:
-- Joe Rickert
 - pharma
-- medicine
 - rstudio
 - data science
 - machine learning

@@ -56,7 +56,6 @@ tags:
 - rich iannone
 - jesse mostipak
 - TidyTuesday
-- table battle
 title: '{gt} Table Battles || Digital Publications || RStudio'
 
 external:  # updated automatically, do not edit

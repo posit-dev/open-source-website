@@ -11,7 +11,6 @@ software:
 tags:
 - RStudio Webinar
 - RStudio
-- R Modules
 - R Programming
 title: Understand Modules with R & RStudio | RStudio Webinar - 2016
 

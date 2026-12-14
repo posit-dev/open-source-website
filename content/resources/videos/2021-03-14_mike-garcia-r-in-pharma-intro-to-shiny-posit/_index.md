@@ -75,9 +75,7 @@ tags:
 - open source
 - OSS
 - reticulate
-- mike garcia
 - pharma
-- how to
 title: 'Mike Garcia | R in Pharma: Intro to Shiny | Posit'
 
 external:  # updated automatically, do not edit

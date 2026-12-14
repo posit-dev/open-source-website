@@ -8,8 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Kevin Kuo
-- MLFlow
 - rstudio
 - data science
 - machine learning

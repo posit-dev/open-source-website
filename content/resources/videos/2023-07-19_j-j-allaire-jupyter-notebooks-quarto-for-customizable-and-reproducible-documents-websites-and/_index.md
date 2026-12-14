@@ -12,21 +12,7 @@ software:
 - quarto
 - shiny-r
 tags:
-- JupyterCon2023
-- DataScienceInnovation
-- JupyterCommunity
-- PythonProgramming
-- OpenSourceTools
-- DataVisualization
-- InteractiveComputing
-- DataAnalysis
-- NotebookWorkflow
-- JupyterLove
-- DataDrivenInsights
 - MachineLearning
-- AIinAction
-- ResearchTools
-- CodingInJupyter
 title: J j  Allaire   Jupyter Notebooks + Quarto for customizable and reproducible documents, websites and
 
 external:  # updated automatically, do not edit

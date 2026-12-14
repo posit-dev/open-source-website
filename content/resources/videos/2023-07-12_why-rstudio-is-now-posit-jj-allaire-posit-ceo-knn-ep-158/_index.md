@@ -24,21 +24,13 @@ tags:
 - knn podcast
 - ken's nearest neighbors podcast
 - jj allaire
-- jj allaire interview
 - rstudio
 - posit
-- coding languages
-- programming language wars
-- founder
 - r markdown
 - quarto
 - jupyter
 - open source
 - llms
-- open ai
-- sports data
-- bill james
-- open source software
 title: Why RStudio is now Posit (J.J. Allaire | Posit CEO) - KNN Ep. 158
 
 external:  # updated automatically, do not edit

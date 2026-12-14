@@ -11,7 +11,6 @@ software:
 - shiny-r
 tags:
 - rstudio::conf(2020)
-- Nima Safaian
 - rstudio
 - data science
 - machine learning

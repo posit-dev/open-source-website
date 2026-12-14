@@ -11,7 +11,6 @@ software:
 - shiny-r
 tags:
 - rstudio
-- collaboration
 - rstudio connect
 title: Collaboration with RStudio Connect - Push Button Publishing + Github.
 

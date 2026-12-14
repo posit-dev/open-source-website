@@ -10,8 +10,6 @@ software:
 tags:
 - RStudio
 - R Programming
-- IDE
-- Integrated Development Environment (Software Genre)
 title: RStudio IDE Pro Overview
 
 external:  # updated automatically, do not edit

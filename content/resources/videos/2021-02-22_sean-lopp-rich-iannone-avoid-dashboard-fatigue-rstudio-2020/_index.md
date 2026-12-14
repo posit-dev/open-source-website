@@ -74,8 +74,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- dynamic emails
-- reporting
 - sean lopp
 - rich iannone
 title: Sean Lopp & Rich Iannone | Avoid Dashboard Fatigue | RStudio (2020)

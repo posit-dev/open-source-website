@@ -10,7 +10,6 @@ software:
 - tensorflow
 tags:
 - rstudio::conf(2020)
-- Dr. Sydeaka Watson
 - rstudio
 - data science
 - machine learning

@@ -9,7 +9,6 @@ software:
 - rstudio
 - shiny-r
 tags:
-- Eric Nantz
 - rstudio
 - data science
 - machine learning

@@ -52,7 +52,6 @@ tags:
 - debugging
 - programming education
 - rstats
-- amelia mcnamara
 title: Amelia McNamara | Working with categorical data in R without losing your mind | RStudio (2019)
 
 external:  # updated automatically, do not edit

@@ -60,10 +60,8 @@ tags:
 - OSS
 - reticulate
 - kevin bolger
-- oisin bates
 - cloud
 - cloud-based data science
-- data science cloud
 title: Kevin Bolger & Oisin Bates | Architecting RStudio Products in the Cloud | RStudio (2020)
 
 external:  # updated automatically, do not edit

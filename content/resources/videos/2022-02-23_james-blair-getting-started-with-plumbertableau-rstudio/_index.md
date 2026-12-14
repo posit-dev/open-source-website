@@ -56,7 +56,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- plumbertableau
 - james blair
 title: James Blair || Getting Started with {plumbertableau} || RStudio
 

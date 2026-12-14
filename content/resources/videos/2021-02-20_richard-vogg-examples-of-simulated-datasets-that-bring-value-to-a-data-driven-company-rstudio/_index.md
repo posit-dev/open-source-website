@@ -60,8 +60,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Richard Vogg
-- simulated data
 title: Richard Vogg | Examples of simulated datasets that bring value to a data-driven company | RStudio
 
 external:  # updated automatically, do not edit

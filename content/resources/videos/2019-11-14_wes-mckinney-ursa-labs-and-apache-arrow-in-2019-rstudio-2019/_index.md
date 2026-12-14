@@ -8,7 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Wes McKinney
 - rstudio
 - data science
 - machine learning

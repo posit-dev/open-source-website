@@ -9,7 +9,6 @@ resources: []
 software:
 - gt
 tags:
-- word
 - data science
 - quarto
 - databricks

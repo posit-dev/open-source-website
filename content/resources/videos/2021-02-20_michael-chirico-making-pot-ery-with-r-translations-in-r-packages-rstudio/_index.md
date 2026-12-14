@@ -60,7 +60,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Michael Chirico
 title: 'Michael Chirico | Making .pot-ery with R: Translations in R Packages | RStudio'
 
 external:  # updated automatically, do not edit

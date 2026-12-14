@@ -51,7 +51,6 @@ tags:
 - debugging
 - programming education
 - rstats
-- Jonathan McPherson
 title: Jonathan McPherson | New language features in RStudio | RStudio (2019)
 
 external:  # updated automatically, do not edit

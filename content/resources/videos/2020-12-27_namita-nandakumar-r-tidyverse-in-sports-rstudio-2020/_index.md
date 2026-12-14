@@ -10,7 +10,6 @@ software:
 - tidyverse
 tags:
 - rstudio::conf(2020)
-- Namita Nandakumar
 - rstudio
 - data science
 - machine learning
@@ -54,7 +53,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- sports
 title: Namita Nandakumar | R + Tidyverse in Sports | RStudio (2020)
 
 external:  # updated automatically, do not edit

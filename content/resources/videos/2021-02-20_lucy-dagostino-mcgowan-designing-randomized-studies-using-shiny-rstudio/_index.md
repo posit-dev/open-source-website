@@ -59,7 +59,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Lucy D'Agostino McGowan
 title: Lucy D'Agostino McGowan | Designing Randomized Studies using Shiny | RStudio
 
 external:  # updated automatically, do not edit

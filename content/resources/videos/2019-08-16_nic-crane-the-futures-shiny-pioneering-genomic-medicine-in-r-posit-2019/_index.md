@@ -10,8 +10,6 @@ software:
 - rstudio-conf
 - shiny-r
 tags:
-- Nic Crane
-- human genome project
 - rstudio
 - data science
 - machine learning

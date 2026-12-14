@@ -58,7 +58,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Malcolm Barrett
 - package development
 title: 'Malcolm Barrett | You''re Already Ready: Zen and the Art of R Package Development | RStudio'
 

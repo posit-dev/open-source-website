@@ -9,7 +9,6 @@ software:
 - rstudio
 - shiny-r
 tags:
-- Ian Fellows
 - rstudio
 - data science
 - machine learning

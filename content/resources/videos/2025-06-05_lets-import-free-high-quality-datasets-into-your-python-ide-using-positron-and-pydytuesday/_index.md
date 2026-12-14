@@ -43,11 +43,9 @@ tags:
 - open source
 - OSS
 - reticulate
-- python datasets
 - python for beginners
 - positron ide
 - pydytuesday
-- python tutorials
 - python tutorial
 title: Let's Import Free, High-Quality Datasets into your Python IDE (using Positron and PydyTuesday)
 

@@ -54,7 +54,6 @@ tags:
 - OSS
 - reticulate
 - kelly bodwin
-- beginner
 title: 'Kelly Nicole Bodwin | Intro stats with R: Easing the transition to software for beginners | RStudio'
 
 external:  # updated automatically, do not edit

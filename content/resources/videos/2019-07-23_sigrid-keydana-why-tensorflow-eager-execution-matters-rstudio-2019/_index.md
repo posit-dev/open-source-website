@@ -53,9 +53,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Sigrid Keydana
-- GAN
-- VAE
 - Deep Learning
 title: Sigrid Keydana | Why TensorFlow eager execution matters | RStudio (2019)
 

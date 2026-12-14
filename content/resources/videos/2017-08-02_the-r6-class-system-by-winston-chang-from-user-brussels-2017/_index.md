@@ -13,11 +13,7 @@ resources: []
 software:
 - r6
 tags:
-- R6
 - RStudio
-- Classes
-- Object-oriented programming
-- Reference classes
 title: The R6 Class System by Winston Chang from useR! Brussels 2017
 
 external:  # updated automatically, do not edit

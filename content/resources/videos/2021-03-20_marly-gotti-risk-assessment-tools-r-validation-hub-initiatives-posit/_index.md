@@ -61,9 +61,7 @@ tags:
 - open source
 - OSS
 - reticulate
-- riskmetric
 - pharma
-- marly gotti
 title: 'Marly Gotti | Risk Assessment Tools: R Validation Hub Initiatives | Posit'
 
 external:  # updated automatically, do not edit

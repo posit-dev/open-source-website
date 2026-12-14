@@ -52,12 +52,7 @@ tags:
 - open source
 - OSS
 - reticulate
-- quosures
-- embrace
-- metaprogramming
-- tidy evaluation
 - reactlog
-- rlang
 - jesse mostipak
 - barret schloerke
 title: 'Programming Games with Shiny || Roll the Dice: with Quosures! || RStudio'

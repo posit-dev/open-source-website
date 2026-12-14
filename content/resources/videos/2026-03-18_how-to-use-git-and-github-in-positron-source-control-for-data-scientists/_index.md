@@ -92,18 +92,6 @@ software:
 - positron
 - quarto
 tags:
-- git for data scientists
-- github for data science
-- git source control
-- positron git
-- positron github
-- how to use git
-- pull request tutorial
-- merge conflict
-- git branches
-- gitignore
-- version control r
-- quarto book
 - posit
 title: 'How to Use Git and GitHub in Positron: Source Control for Data Scientists'
 

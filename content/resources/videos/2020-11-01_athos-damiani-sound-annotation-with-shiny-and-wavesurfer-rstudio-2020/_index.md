@@ -10,7 +10,6 @@ software:
 - shiny-r
 tags:
 - rstudio::conf(2020)
-- Athos Damiani
 - rstudio
 - data science
 - machine learning

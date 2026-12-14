@@ -8,11 +8,7 @@ resource_type: video
 resources: []
 software:
 - rstudio
-tags:
-- EMERGING VOICES
-- MINDSET SHIFT
-- JUST GETTING STARTED
-- NAVIGATE YOUR CAREER
+tags: []
 title: The accidental analytics engineer
 
 external:  # updated automatically, do not edit

@@ -50,16 +50,9 @@ software:
 - rmarkdown
 - rstudio
 tags:
-- what is r markdown
 - r markdown
-- rmd file
-- r markdown tutorial
-- r markdown file
-- dynamic documents r
-- reproducible reports
 - knitr
 - rstudio
-- r markdown template
 - quarto vs r markdown
 - jeff allen
 - posit

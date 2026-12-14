@@ -9,7 +9,6 @@ software:
 - dplyr
 - rstudio
 tags:
-- Ian Cook
 - rstudio::conf(2020)
 - SQL
 - rstudio

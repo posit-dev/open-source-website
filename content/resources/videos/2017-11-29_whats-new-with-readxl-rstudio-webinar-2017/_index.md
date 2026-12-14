@@ -12,9 +12,6 @@ software:
 tags:
 - RStudio
 - Rstudio Webinar
-- RStudio Readxl
-- R Progrmaming
-- Readxl
 title: What's New With Readxl | RStudio Webinar - 2017
 
 external:  # updated automatically, do not edit

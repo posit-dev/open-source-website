@@ -8,7 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Mel Gregory
 - rstudio
 - data science
 - machine learning

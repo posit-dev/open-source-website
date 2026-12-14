@@ -11,8 +11,6 @@ software:
 tags:
 - Rstudio
 - Rstudio Webinar
-- Rstudio Reporting
-- R Reporting
 - Reporting with R
 title: Reproducible Reporting with R & RStudio | RStudio Webinar - 2016
 

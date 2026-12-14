@@ -73,17 +73,10 @@ software:
 - tidyverse.org
 tags:
 - r snowflake
-- connect r to snowflake
-- sql and r
-- r sql
 - dbplyr
-- databases with r
 - snowpark container services
 - posit workbench
-- r data warehouse
-- dplyr sql
 - enterprise data science
-- snowflake marketplace
 - posit
 title: How to Connect R to Snowflake and Analyze Data with dbplyr
 

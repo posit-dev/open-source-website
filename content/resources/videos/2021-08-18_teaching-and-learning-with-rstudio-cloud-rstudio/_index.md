@@ -54,7 +54,6 @@ tags:
 - cloud
 - rstudio cloud
 - teaching
-- remote teaching
 - online education
 title: Teaching and learning with RStudio Cloud | RStudio
 

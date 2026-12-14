@@ -55,10 +55,8 @@ tags:
 - open source
 - OSS
 - GSK
-- pharma SAS
 - pharma
 - clinical reporting
-- statistial programming
 title: Open Source in Clinical Reporting | A Conversation with Ben Arancibia at GSK
 
 external:  # updated automatically, do not edit

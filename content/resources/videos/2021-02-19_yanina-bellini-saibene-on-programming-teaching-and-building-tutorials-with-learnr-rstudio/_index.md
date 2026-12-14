@@ -61,7 +61,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Yanina Bellina Saibene
 - learnr
 title: Yanina Bellini Saibene | On programming, teaching, and building tutorials with learnr | RStudio
 

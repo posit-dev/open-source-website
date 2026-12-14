@@ -62,7 +62,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Athanasia M. Mowinckel
 - package development
 title: Athanasia M. Mowinckel | Make a package - Make some friends | RStudio
 

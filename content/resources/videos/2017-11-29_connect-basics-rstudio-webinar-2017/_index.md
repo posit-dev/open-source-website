@@ -12,7 +12,6 @@ tags:
 - RStudio
 - R Programming
 - RStudio Connect
-- R Connect
 title: Connect Basics | RStudio Webinar - 2017
 
 external:  # updated automatically, do not edit

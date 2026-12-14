@@ -58,8 +58,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- ethics
-- propublica
 - tech
 title: 'Grant Fleming | Fairness and Data Science: Failures, Factors, and Futures | RStudio'
 

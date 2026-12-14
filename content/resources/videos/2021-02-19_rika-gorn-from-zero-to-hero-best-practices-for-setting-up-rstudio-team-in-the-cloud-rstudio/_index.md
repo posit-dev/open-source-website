@@ -62,7 +62,6 @@ tags:
 - OSS
 - reticulate
 - devops
-- Rika Gorn
 title: 'Rika Gorn | From Zero to Hero: Best practices for setting up Rstudio Team in the Cloud | RStudio'
 
 external:  # updated automatically, do not edit

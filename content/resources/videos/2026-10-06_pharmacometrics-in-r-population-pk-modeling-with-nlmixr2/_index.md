@@ -148,14 +148,6 @@ tags:
 - rstats
 - open source
 - OSS
-- pharmacometrics
-- nlmixr2
-- poppk
-- pk modeling in r
-- pediatric dosing
-- r for pharma
-- pharmacokinetic modeling
-- pharmacometrics in r
 title: 'Pharmacometrics in R: Population PK Modeling with nlmixr2'
 
 external:  # updated automatically, do not edit

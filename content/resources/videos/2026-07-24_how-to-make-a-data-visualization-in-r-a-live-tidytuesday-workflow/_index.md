@@ -78,18 +78,9 @@ software:
 - tidyverse
 - tidyverse.org
 tags:
-- r data visualization
-- data visualization in r
 - ggplot2 tutorial
 - tidytuesday
 - ggtext
-- ggiraph
-- rcartocolor
-- coord_radial
-- sunburst chart r
-- r charts
-- ggplot2 workflow
-- data viz tutorial
 - posit
 title: 'How to Make a Data Visualization in R: A Live TidyTuesday Workflow'
 

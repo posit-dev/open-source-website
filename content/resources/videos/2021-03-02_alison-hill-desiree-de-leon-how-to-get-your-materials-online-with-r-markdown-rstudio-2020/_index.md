@@ -65,7 +65,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- alison hill
 - desiree de leon
 - reproducibility
 title: Alison Hill & Desirée De Leon | How to Get Your Materials Online With R Markdown | RStudio (2020)

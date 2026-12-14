@@ -9,7 +9,6 @@ software: []
 tags:
 - Winston Chang
 - Shiny
-- Shiny Dashboards
 - R Programming
 title: Interactive Graphics
 

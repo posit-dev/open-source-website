@@ -77,18 +77,7 @@ software:
 - tidyverse
 - tidyverse.org
 tags:
-- r and ai
-- ai in r
-- llm api
-- ellmer r
-- chatlas python
-- llm from code
-- tool calling llm
-- querychat
-- shiny chatbot
-- data analysis with ai
 - joe cheng
-- llm for data analysis
 - posit
 title: How to Use LLM APIs for Data Analysis in R and Python, from Zero to Deployed App
 

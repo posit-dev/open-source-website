@@ -8,7 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Tyler Morgan-Wall
 - rstudio
 - data science
 - machine learning

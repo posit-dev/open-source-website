@@ -77,7 +77,6 @@ tags:
 - reticulate
 - lou bajuk
 - sean lopp
-- webinar
 title: 'Lou Bajuk & Sean Lopp | RStudio: A Single Home for R & Python| RStudio'
 
 external:  # updated automatically, do not edit

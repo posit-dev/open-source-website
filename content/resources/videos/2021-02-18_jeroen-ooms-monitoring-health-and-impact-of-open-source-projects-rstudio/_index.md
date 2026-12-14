@@ -65,7 +65,6 @@ tags:
 - OSS
 - reticulate
 - Jeroen Ooms
-- ropensci
 title: Jeroen Ooms | Monitoring health and impact of open-source projects | RStudio
 
 external:  # updated automatically, do not edit
