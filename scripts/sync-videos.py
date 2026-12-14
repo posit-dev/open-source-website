@@ -230,6 +230,143 @@ def load_software_match_ignore(ignore_toml: Path) -> set[str]:
     return set(data.get("names", []))
 
 
+def hugo_urlize(s: str) -> str:
+    """Return Hugo's URL slug for a taxonomy term (without ``removePathAccents``).
+
+    Hugo lowercases the term, converts each run of spaces to a single hyphen,
+    removes non-word characters that are not hyphens (so ``posit::conf(2025)``
+    becomes ``positconf2025``, not ``posit-conf-2025``), and keeps underscores
+    unchanged (``bs_theme()`` → ``bs_theme``).
+    """
+    s = s.lower()
+    s = re.sub(r"\s+", "-", s)                      # spaces → hyphen
+    s = re.sub(r"[^\w-]", "", s, flags=re.UNICODE)  # remove other special chars
+    s = re.sub(r"-+", "-", s)                        # collapse hyphens
+    return s.strip("-")
+
+
+# Regexes from hugo.toml ``ignoreFiles`` that Hugo skips when scanning content.
+_IGNORE_PATTERNS: list[re.Pattern[str]] = [
+    re.compile(p)
+    for p in [
+        r"\.qmd$",
+        r"\.ipynb$",
+        r"\.Rmd$",
+        r"\.Rmarkdown$",
+        r"CLAUDE\.md$",
+        r"_porting-notes\.md$",
+        r"_editing-ported-posts\.md$",
+        r"_link-checks\.md$",
+        r"_authoring-guide\.md$",
+        r"_external-sources",
+        r"blog/.*/renv/",
+        r"renv\.lock$",
+        r"\.Rprofile$",
+        r"_metadata\.yml$",
+        r"\.bib$",
+        r"shinychat-tool-ui/feature/",
+        r"_feature-src/",
+        r"_screenshot-src/",
+        r"_gif-src/",
+        r"\.venv/",
+        r"uv\.lock$",
+        r"pyproject\.toml$",
+        r"\.quarto/",
+        r"_extensions/",
+        r"_quarto\.yml$",
+        r"_lychee/",
+        r"\.original$",
+        r"resources/cheatsheets/.*\.(key|pptx|ai)$",
+        r"resources/cheatsheets/[^/]+/source/",
+    ]
+]
+
+
+def _hugo_ignores(path: Path) -> bool:
+    """Return True if Hugo would skip this file due to ignoreFiles."""
+    s = str(path)
+    return any(p.search(s) for p in _IGNORE_PATTERNS)
+
+
+def collect_tag_counts(all_videos: list[dict[str, Any]], content_dir: Path) -> dict[str, int]:
+    """Count how many site items use each tag, keyed by Hugo's URL slug.
+
+    Videos are counted by their *effective* tags — raw ``external.tags`` from
+    ``videos.toml`` after applying any ``include``, ``exclude``, or ``override``
+    block found in the existing ``_index.md`` for that video.  Blog posts and all
+    other non-video content files (``*.md``, ``*.html``, ``*.markdown``) are
+    counted from their published frontmatter ``tags`` field.  Files that match
+    Hugo's ``ignoreFiles`` patterns are skipped.  Video ``_index.md`` files are
+    excluded so that already-filtered page content is never double-counted.
+
+    All tags are normalised with ``hugo_urlize`` before counting so that
+    case variants ("Shiny" / "shiny") and punctuation differences that map to
+    the same tag page are treated as a single item.
+    """
+    counts: dict[str, int] = {}
+    videos_path = content_dir / "resources" / "videos"
+
+    for video in all_videos:
+        if video.get("publish") is False:
+            continue
+
+        # Build the same external dict that build_external would produce (tags only).
+        raw_tags = video.get("tags") or []
+        cleaned_ext_tags = [
+            re.sub(r"[#?/]", "", t) for t in raw_tags if re.sub(r"[#?/]", "", t)
+        ]
+        external_for_count: dict[str, Any] = {"tags": cleaned_ext_tags}
+
+        # Load include/exclude/override from the existing _index.md (if present).
+        slug = video.get("slug", "")
+        index_file = videos_path / slug / "_index.md"
+        include: dict[str, Any] = {}
+        exclude: dict[str, Any] = {}
+        override: dict[str, Any] = {}
+        if index_file.exists():
+            try:
+                text = index_file.read_text(encoding="utf-8")
+                existing_fm, _, _ = parse_frontmatter(text)
+                include = existing_fm.get("include") or {}
+                exclude = existing_fm.get("exclude") or {}
+                override = existing_fm.get("override") or {}
+            except Exception as exc:  # noqa: BLE001
+                log.warning("collect_tag_counts: failed to parse %s: %s", index_file, exc)
+
+        effective_tags = compute_top_level_keys(external_for_count, include, exclude, override).get("tags") or []
+        for tag in effective_tags:
+            key = hugo_urlize(tag)
+            if key:
+                counts[key] = counts.get(key, 0) + 1
+
+    # Count from non-video content (blog posts, software pages, etc.).
+    content_extensions = {".md", ".html", ".markdown"}
+    for content_file in sorted(content_dir.rglob("*")):
+        if content_file.suffix.lower() not in content_extensions:
+            continue
+        if _hugo_ignores(content_file):
+            continue
+        try:
+            if content_file.is_relative_to(videos_path):
+                continue
+        except ValueError:
+            pass
+        try:
+            text = content_file.read_text(encoding="utf-8")
+            if not text.startswith("---"):
+                continue
+            frontmatter, _, _ = parse_frontmatter(text)
+            for tag in frontmatter.get("tags") or []:
+                if isinstance(tag, str):
+                    key = hugo_urlize(tag)
+                    if key:
+                        counts[key] = counts.get(key, 0) + 1
+        except Exception as exc:  # noqa: BLE001
+            log.warning("collect_tag_counts: failed to parse %s: %s", content_file, exc)
+
+    return counts
+
+
 def should_process(video: dict[str, Any]) -> tuple[bool, str]:
     if video.get("publish") is False:
         return False, "publish=false"
@@ -310,8 +447,14 @@ def build_frontmatter(
     frontmatter: dict[str, Any],
     people_names: list[str],
     software_titles: dict[str, str],
+    tag_counts: dict[str, int] | None = None,
 ) -> dict[str, Any]:
-    """Return the new frontmatter for ``video``, given the current one."""
+    """Return the new frontmatter for ``video``, given the current one.
+
+    When ``tag_counts`` is supplied, YouTube-derived tags that appear in fewer
+    than two items across the site are dropped.  Tags added via ``include.tags``
+    or set by ``override.tags`` are always kept regardless of their count.
+    """
     frontmatter = dict(frontmatter)
     external = build_external(
         video, detect_people(video, people_names), detect_software(video, software_titles)
@@ -322,6 +465,17 @@ def build_frontmatter(
     exclude = frontmatter.get("exclude", {})
     override = frontmatter.get("override", {})
     top_level = compute_top_level_keys(external, include, exclude, override)
+
+    # Drop YouTube-derived tags used by fewer than 2 items.  Tags that were
+    # explicitly added via include.tags or replaced via override.tags are kept.
+    # Threshold comparison uses Hugo's URL slug so that case/punctuation
+    # variants ("Shiny"/"shiny") are treated as one tag page.
+    if tag_counts is not None and "tags" not in override:
+        explicit_tags = set(include.get("tags") or [])
+        top_level["tags"] = [
+            t for t in (top_level.get("tags") or [])
+            if t in explicit_tags or tag_counts.get(hugo_urlize(t), 0) >= 2
+        ]
 
     if "date" in override:
         date_str = str(override["date"])[:10]
@@ -481,6 +635,7 @@ def process_video(
     http_get: Callable[..., Any],
     dry_run: bool = False,
     retry_delay: float = 2.0,
+    tag_counts: dict[str, int] | None = None,
 ) -> dict[str, Any]:
     """Create or update one video directory; return a summary item."""
     slug = video["slug"]
@@ -496,7 +651,7 @@ def process_video(
         old_text = index_file.read_text(encoding="utf-8")
         old_frontmatter, _, remaining_content = parse_frontmatter(old_text)
 
-    frontmatter = build_frontmatter(video, old_frontmatter, people_names, software_titles)
+    frontmatter = build_frontmatter(video, old_frontmatter, people_names, software_titles, tag_counts)
     new_text = render_index(frontmatter, remaining_content)
 
     result: dict[str, Any] = {"slug": slug, "url": video.get("url"), "video_id": videolib.youtube_id(video.get("url"))}
@@ -583,6 +738,14 @@ def main(argv: list[str] | None = None, http_get: Callable[..., Any] | None = No
             len(ignore_slugs),
         )
 
+        tag_counts = collect_tag_counts(all_videos, root / "content")
+        log.info(
+            "Tag counts: %d unique tags across videos.toml and content; "
+            "%d appear in 2+ items",
+            len(tag_counts),
+            sum(1 for c in tag_counts.values() if c >= 2),
+        )
+
         published = [v for v in all_videos if should_process(v)[0]]
         summary.tally("unpublished", len(all_videos) - len(published))
 
@@ -595,7 +758,8 @@ def main(argv: list[str] | None = None, http_get: Callable[..., Any] | None = No
                 progress.update(task, description=video.get("slug", "?"))
                 try:
                     result = process_video(
-                        video, videos_dir, people_names, software_titles, http_get=http_get, dry_run=args.dry_run
+                        video, videos_dir, people_names, software_titles,
+                        http_get=http_get, dry_run=args.dry_run, tag_counts=tag_counts,
                     )
                 except Exception as e:  # noqa: BLE001 - recorded as an item error
                     log.exception("Failed to process %s", video.get("slug", "?"))
