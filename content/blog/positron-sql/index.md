@@ -6,7 +6,7 @@ people:
 description: >
   Positron now completes, checks, and runs SQL against the database you wrote it for, in SQL files and Quarto cells. It's on by default as of the 2026.12 release.
 image: "featured.png"
-image-alt: "Positron on a dark blue background, with a SQLite database open in the Data Connections pane, a .sql file showing column completions for a products table, and the query's results in a ggsql console below"
+image-alt: "The Positron logo with '+ SQL' stacked below it, beside two screenshots on a dark blue background: a Quarto {sql} cell with a '-- @connect: sqlite://coffee_shop.sqlite' line and its results table, and a SQL editor showing column completions for a customers table"
 topics:
   - Data Wrangling
 software:
