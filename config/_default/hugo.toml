@@ -72,6 +72,28 @@ pagerSize = 60
   [cascade._target]
     path = "/resources/courses/**"
 
+# Step 6: suppress empty item-index.json for taxonomy term pages.
+# Individual software and people pages are kind=term (they are taxonomy terms
+# for the software/person taxonomies). The /software/ and /people/ taxonomy
+# listing pages are kind=taxonomy and are unaffected by this kind=term cascade.
+[[cascade]]
+  outputs = ["html"]
+  [cascade._target]
+    path = "/software/**"
+    kind = "term"
+
+[[cascade]]
+  outputs = ["html"]
+  [cascade._target]
+    path = "/people/**"
+    kind = "term"
+
+# Step 6: suppress empty item-index.json for blog/q query pages.
+[[cascade]]
+  outputs = ["html"]
+  [cascade._target]
+    path = "/blog/q/**"
+
 [params]
 subtitle = ""
 showReadingTime = false
