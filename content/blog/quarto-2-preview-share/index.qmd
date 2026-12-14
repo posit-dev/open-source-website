@@ -29,6 +29,30 @@ tags:
 hidesubscription: false
 ---
 
+<style>
+div:has(> picture img[src*="quarto-2-preview-share/thumbnail"], > img[src*="quarto-2-preview-share/thumbnail"]) {
+  position: relative;
+}
+
+div:has(> picture img[src*="quarto-2-preview-share/thumbnail"], > img[src*="quarto-2-preview-share/thumbnail"]) img {
+  object-position: center top;
+}
+
+div:has(> picture img[src*="quarto-2-preview-share/thumbnail"], > img[src*="quarto-2-preview-share/thumbnail"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/blog/2026-12-15_quarto-2-preview-share/thumbnail-dark.webp") center top / cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+div:has(> picture img[src*="quarto-2-preview-share/thumbnail"], > img[src*="quarto-2-preview-share/thumbnail"]):hover::after {
+  opacity: 1;
+}
+</style>
+
 This is the latest in a series of posts about the design and features of Quarto 2, the ground-up rewrite of the Quarto CLI in Rust (previously: [What's next: Quarto 2](/blog/2026-04-06_whats-next-quarto-2/) and [Quarto 2: Parsing and Source Maps](/blog/2026-05-07_quarto-2-parsing/)).
 You'll learn about **preview share**, Quarto 2's feature that lets you work collaboratively with anyone, anywhere, or for them to simply look over your shoulder as you work.
 
