@@ -8,7 +8,7 @@ description: >
   mode, and support for brand.yml.
 people:
   - Rich Iannone
-date: '2026-12-16'
+date: '2026-12-14'
 image: assets/great-tables-v-1-3-0-release.png
 image-alt: The Great Tables wordmark above the text "The v1.2.0 and v1.3.0 releases" and a smiling table illustration with hearts for eyes
 software:
