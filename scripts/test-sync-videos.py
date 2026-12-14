@@ -193,6 +193,19 @@ class TestMain:
         assert fm["software"] == ["quarto"]
         assert "Some body text." in body
 
+    def test_stray_image_body_line_stripped(self, repo):
+        """A stray 'image: thumbnail.jpg' body line left by a past edit is removed."""
+        write_videos(repo, [video()])
+        run(repo)
+        index = next((repo / "content/resources/videos").glob("*/_index.md"))
+        # Inject the stray body line right after the closing "---"
+        text = index.read_text()
+        last_sep = text.rfind("---\n")
+        index.write_text(text[:last_sep + 4] + "image: thumbnail.jpg\n")
+        run(repo)
+        _, _, body = s.parse_frontmatter(index.read_text())
+        assert "image: thumbnail.jpg" not in body
+
     def test_override_date(self, repo):
         write_videos(repo, [video()])
         run(repo)
