@@ -1,6 +1,6 @@
 ---
 title: "SQL support in Positron"
-date: 2026-12-14
+date: 2026-12-17
 people:
   - Sam Clark
 description: >
