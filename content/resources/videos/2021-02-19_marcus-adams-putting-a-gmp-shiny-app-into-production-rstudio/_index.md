@@ -53,8 +53,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Marcus Adams
-- GMP
 title: Marcus Adams | Putting a GMP Shiny App into Production | RStudio
 
 external:  # updated automatically, do not edit

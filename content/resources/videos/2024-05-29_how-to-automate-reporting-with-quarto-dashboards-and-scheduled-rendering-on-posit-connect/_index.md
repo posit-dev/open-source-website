@@ -82,18 +82,11 @@ software:
 - quarto
 - rstudio
 tags:
-- automate reporting
 - quarto dashboard
-- scheduled reports
 - posit connect
 - rstudio connect
 - dashboards in python
 - dashboard in r
-- pins r
-- publish quarto
-- quarto deployment
-- recurring report automation
-- bls data
 - posit
 title: How to Automate Reporting with Quarto Dashboards and Scheduled Rendering on Posit Connect
 

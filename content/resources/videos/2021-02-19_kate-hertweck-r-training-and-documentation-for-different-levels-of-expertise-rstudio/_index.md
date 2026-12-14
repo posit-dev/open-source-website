@@ -66,7 +66,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Kate Hertweck
 title: Kate Hertweck | R training and documentation for different levels of expertise | RStudio
 
 external:  # updated automatically, do not edit

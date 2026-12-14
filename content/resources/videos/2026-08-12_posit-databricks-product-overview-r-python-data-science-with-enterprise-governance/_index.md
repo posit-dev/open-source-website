@@ -43,30 +43,15 @@ software:
 tags:
 - Posit
 - Databricks
-- Posit Databricks
-- Posit and Databricks
-- RStudio Databricks
 - Databricks R
-- Databricks Python
-- R on Databricks
-- Python on Databricks
-- data science Databricks
-- Databricks data science
 - Posit Workbench
 - Positron
 - Posit Connect
-- Unity Catalog
-- Databricks Unity Catalog
 - RStudio
 - Shiny
 - Quarto
 - R programming
-- Python data science
-- Databricks AI
 - enterprise data science
-- data science governance
-- Databricks governance
-- Databricks integration
 title: 'Posit + Databricks Product Overview: R & Python Data Science with Enterprise Governance'
 
 external:  # updated automatically, do not edit

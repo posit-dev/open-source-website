@@ -11,7 +11,6 @@ resources: []
 software:
 - rstudio
 tags:
-- George Kastrinakis
 - rstudio::conf(2020)
 - rstudio
 - data science

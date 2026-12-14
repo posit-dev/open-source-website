@@ -60,7 +60,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- JD Long
 title: 'JD Long | Empathy in action: Building community of practice for analytics in a global corp | RStudio'
 
 external:  # updated automatically, do not edit

@@ -67,7 +67,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Marie Vendettuoli
 title: Marie Vendettuoli | Lessons learned developing a library of validated packages | RStudio
 
 external:  # updated automatically, do not edit

@@ -10,7 +10,6 @@ software:
 - shiny-r
 tags:
 - Shiny Server Pro
-- Proxied Authentication
 title: proxied auth example
 
 external:  # updated automatically, do not edit

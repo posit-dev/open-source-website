@@ -10,7 +10,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Ian Lyttle
 - rstudio
 - data science
 - machine learning

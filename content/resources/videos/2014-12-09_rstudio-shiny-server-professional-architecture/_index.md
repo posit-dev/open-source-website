@@ -13,8 +13,6 @@ tags:
 - RStudio
 - r programming
 - Visualization (Website Category)
-- r packages
-- Architecture (Industry)
 title: RStudio Shiny Server Professional Architecture
 
 external:  # updated automatically, do not edit

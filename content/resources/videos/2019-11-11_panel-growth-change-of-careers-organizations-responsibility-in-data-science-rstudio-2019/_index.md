@@ -8,9 +8,7 @@ resources: []
 software:
 - rstudio
 tags:
-- Eduardo Arino de la Rubia
 - Data Scientist
-- Director of Data Science
 - Hilary Parker
 - Karthik Ram
 - Angela Bassa

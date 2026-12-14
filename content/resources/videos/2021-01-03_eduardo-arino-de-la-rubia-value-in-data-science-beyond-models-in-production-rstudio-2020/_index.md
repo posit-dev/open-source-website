@@ -9,7 +9,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Eduardo Ariño de la Rubia
 - rstudio
 - data science
 - machine learning

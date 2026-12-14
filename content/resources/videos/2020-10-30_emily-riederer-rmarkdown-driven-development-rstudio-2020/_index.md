@@ -10,7 +10,6 @@ software:
 - rstudio
 - testthat
 tags:
-- Emily Riederer
 - rstudio::conf(2020)
 - rstudio
 - data science

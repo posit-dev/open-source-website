@@ -12,7 +12,6 @@ software:
 - tfdatasets
 tags:
 - rstudio::conf(2020)
-- Daniel Falbel
 - rstudio
 - data science
 - machine learning

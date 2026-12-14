@@ -67,17 +67,14 @@ software:
 - tidyverse
 - tidyverse.org
 tags:
-- what is data wrangling
 - data wrangling in r
 - tibbles
 - tidyverse
 - tidyr
 - dplyr
 - pipe operator r
-- r for data science
 - data manipulation in r
 - tidyverse tutorial
-- r tutorial for data science
 - garrett grolemund
 - posit
 title: What Is Data Wrangling? An Intro to tidyr and dplyr in R (Part 1)

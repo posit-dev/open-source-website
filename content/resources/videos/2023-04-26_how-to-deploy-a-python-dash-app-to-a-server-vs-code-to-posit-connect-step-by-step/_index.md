@@ -80,18 +80,13 @@ software:
 - rstudio
 - shiny-r
 tags:
-- what is posit connect
 - posit connect
 - rstudio connect
-- deploy dash app
 - dashboards in python
-- python dashboard deployment
 - posit workbench
 - posit package manager
-- vs code deployment
 - posit team
 - enterprise data science
-- dash python
 - posit
 title: 'How to Deploy a Python Dash App to a Server: VS Code to Posit Connect, Step by Step'
 

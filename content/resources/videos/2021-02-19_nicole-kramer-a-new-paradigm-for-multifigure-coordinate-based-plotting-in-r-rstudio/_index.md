@@ -58,7 +58,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- nicole kramer
 title: Nicole Kramer | A New Paradigm for Multifigure Coordinate-Based Plotting in R | RStudio
 
 external:  # updated automatically, do not edit

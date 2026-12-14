@@ -52,10 +52,8 @@ tags:
 - open source
 - OSS
 - regeneron
-- atorus
 - r shiny
 - positron
-- r data science
 - pharma
 title: Accelerating Study Insights with Shiny and Posit | Regeneron x Atorus
 

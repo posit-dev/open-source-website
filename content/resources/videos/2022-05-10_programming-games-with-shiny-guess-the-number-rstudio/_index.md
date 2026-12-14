@@ -82,8 +82,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- pgws
-- programming games with shiny
 - barret schloerke
 - jesse mostipak
 title: Programming Games with Shiny || Guess the Number || RStudio

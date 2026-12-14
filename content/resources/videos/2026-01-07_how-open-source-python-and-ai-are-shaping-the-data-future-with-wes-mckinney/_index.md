@@ -123,7 +123,6 @@ software: []
 tags:
 - big data
 - data science
-- data analytics
 - machine learning
 - ai
 title: How Open Source, Python and AI Are Shaping the Data Future with Wes McKinney

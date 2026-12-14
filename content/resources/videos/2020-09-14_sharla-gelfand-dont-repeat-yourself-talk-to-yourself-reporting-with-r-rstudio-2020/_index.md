@@ -9,7 +9,6 @@ software:
 - rmarkdown
 - rstudio
 tags:
-- Sharla Gelfand
 - rstudio::conf(2020)
 - rstudio
 - data science

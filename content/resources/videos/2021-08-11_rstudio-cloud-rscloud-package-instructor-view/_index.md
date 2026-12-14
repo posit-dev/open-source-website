@@ -53,7 +53,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- rscloud
 - rstudio cloud
 - api
 - teaching

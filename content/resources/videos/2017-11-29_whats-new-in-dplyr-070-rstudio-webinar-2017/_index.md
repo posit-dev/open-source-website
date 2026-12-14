@@ -13,7 +13,6 @@ tags:
 - RStudio
 - RStudio Webinar
 - Dplyr
-- Dplyr 0.7.0
 title: What's New in Dplyr (0.7.0) | RStudio Webinar - 2017
 
 external:  # updated automatically, do not edit

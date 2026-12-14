@@ -79,7 +79,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Wolfram King
 title: Wolfram King | Lifelong Learning with R Weekly | RStudio
 
 external:  # updated automatically, do not edit

@@ -9,8 +9,6 @@ software:
 - rstudio
 - tidyverse
 tags:
-- Brooke Watson
-- ACLU
 - rstudio
 - data science
 - machine learning

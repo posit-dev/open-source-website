@@ -9,8 +9,6 @@ software:
 - rstudio
 tags:
 - Angela Bassa
-- Ange Bassa
-- iRobot
 - rstudio
 - data science
 - machine learning

@@ -72,7 +72,6 @@ tags:
 - open source
 - OSS
 - quarto
-- quarto slides
 - quarto presentation
 title: Create slideshows with Markdown & Python Code! (Quarto Tutorial)
 

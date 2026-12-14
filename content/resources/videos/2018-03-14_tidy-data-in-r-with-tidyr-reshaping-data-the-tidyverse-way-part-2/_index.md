@@ -88,15 +88,9 @@ software:
 tags:
 - tidy data
 - tidyr
-- what is tidy data
-- gather and spread r
-- pivot_longer
-- pivot_wider
-- reshape data in r
 - tidyverse
 - data wrangling in r
 - tibbles
-- r data manipulation
 - garrett grolemund
 - posit
 title: 'Tidy Data in R with tidyr: Reshaping Data the Tidyverse Way (Part 2)'

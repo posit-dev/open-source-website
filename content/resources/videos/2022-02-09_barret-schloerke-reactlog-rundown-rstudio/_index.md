@@ -139,7 +139,6 @@ tags:
 - OSS
 - reticulate
 - reactlog
-- reactivity
 title: Barret Schloerke || {reactlog} Rundown || RStudio
 
 external:  # updated automatically, do not edit

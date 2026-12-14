@@ -8,7 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Miles McBain
 - rstudio
 - data science
 - machine learning

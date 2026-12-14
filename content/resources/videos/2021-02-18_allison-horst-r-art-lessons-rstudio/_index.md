@@ -66,7 +66,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- allison horst
 title: Allison Horst | R Art Lessons | RStudio
 
 external:  # updated automatically, do not edit

@@ -13,7 +13,6 @@ software:
 - ggplot2
 - tidyverse
 tags:
-- Hadley Wickham on R vs Python
 - The Tidyverse of Essential R Libraries and their Python Analogues
 - tidyverse
 - essential r libraries

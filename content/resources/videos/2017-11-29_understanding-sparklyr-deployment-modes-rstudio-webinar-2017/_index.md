@@ -15,7 +15,6 @@ tags:
 - R Programming
 - Sparklyr
 - RStudio Sparklyr
-- Sparklyr Deployment
 title: Understanding Sparklyr Deployment Modes | RStudio Webinar - 2017
 
 external:  # updated automatically, do not edit

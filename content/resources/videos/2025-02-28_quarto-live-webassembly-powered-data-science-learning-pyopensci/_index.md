@@ -9,28 +9,13 @@ resources: []
 software:
 - quarto
 tags:
-- pyOpenSci
-- pyOS
 - python
-- python programming
 - open source
-- open science
 - data science
 - machine learning
 - quarto
-- python libraries for data science
 - data science career
-- data science software tools
-- data science notebooks
-- how to make a data science portfolio
-- software for data science
-- reproducible data science workflows
-- get started with r
-- analytics dashboard with python
-- science education
-- quarto python
 - quarto dashboard
-- pyodide
 title: 'Quarto Live: WebAssembly powered data science learning | pyOpenSci'
 
 external:  # updated automatically, do not edit

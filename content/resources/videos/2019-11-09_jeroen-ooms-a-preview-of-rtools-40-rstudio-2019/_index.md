@@ -11,7 +11,6 @@ software:
 - rstudio-conf
 tags:
 - Jeroen Ooms
-- rtools
 - rstudio
 - data science
 - machine learning

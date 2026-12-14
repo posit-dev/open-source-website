@@ -90,17 +90,8 @@ software:
 - shinyapps
 - shinydashboard
 tags:
-- r shiny tutorial
 - r shiny
-- shiny app
-- shiny dashboard
 - r shiny app
-- shiny tutorial
-- shinydashboard
-- interactive dashboard r
-- leaflet r
-- reactivity shiny
-- shinyapps io
 - winston chang
 - posit
 title: 'R Shiny Tutorial: How to Build Interactive Data Dashboards in R'

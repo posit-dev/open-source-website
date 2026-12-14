@@ -12,10 +12,6 @@ software:
 - tidyverse
 tags:
 - reprex
-- reproducible examples
-- r-coding
-- r-software
-- r-stats
 - statistics
 - coding
 - data science

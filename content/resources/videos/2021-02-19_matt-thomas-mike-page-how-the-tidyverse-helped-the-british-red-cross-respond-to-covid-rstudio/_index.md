@@ -66,12 +66,9 @@ tags:
 - open source
 - OSS
 - reticulate
-- matt thomas
-- mike page
 - covid
 - covid-19
 - pandemic
-- red cross
 title: Matt Thomas & Mike Page | How the Tidyverse helped the British Red Cross respond to COVID | RStudio
 
 external:  # updated automatically, do not edit

@@ -66,7 +66,6 @@ tags:
 - OSS
 - reticulate
 - shiny for python
-- getting started
 - carson sievert
 - tony pelleriti
 - posit

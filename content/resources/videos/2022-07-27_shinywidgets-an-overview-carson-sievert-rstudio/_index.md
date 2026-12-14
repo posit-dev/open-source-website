@@ -70,7 +70,6 @@ tags:
 - reticulate
 - shiny for python
 - pyshiny
-- ipyshiny
 - carson sievert
 - tony pelleriti
 - posit

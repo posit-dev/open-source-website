@@ -59,7 +59,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Mike Smith
 title: Mike K Smith | Using rmarkdown and parameterised reports | RStudio
 
 external:  # updated automatically, do not edit

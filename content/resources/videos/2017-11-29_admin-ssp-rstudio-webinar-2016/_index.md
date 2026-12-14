@@ -13,7 +13,6 @@ tags:
 - Rstudio Webinar
 - R Programming
 - SSP
-- Rstudio Admin
 title: Admin SSP | RStudio Webinar - 2016
 
 external:  # updated automatically, do not edit

@@ -58,7 +58,6 @@ tags:
 - OSS
 - reticulate
 - Neal Richardson
-- Apache
 - Apache Arrow
 - big data
 title: Neal Richardson | Bigger Data With Ease Using Apache Arrow | RStudio

@@ -66,7 +66,6 @@ tags:
 - reticulate
 - greg wilson
 - teaching
-- remote learning
 title: Greg Wilson | Teaching Online at Short Notice | RStudio (2020)
 
 external:  # updated automatically, do not edit

@@ -10,7 +10,6 @@ software:
 tags:
 - AI
 - ML
-- .odelling
 - modelling
 - databricks
 - data science

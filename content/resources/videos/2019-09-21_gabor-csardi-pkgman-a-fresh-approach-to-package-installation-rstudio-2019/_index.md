@@ -9,8 +9,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Gabor Csardi
-- pkgman
 - rstudio
 - data science
 - machine learning

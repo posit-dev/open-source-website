@@ -10,7 +10,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Frank Harrell
 - rstudio
 - data science
 - machine learning

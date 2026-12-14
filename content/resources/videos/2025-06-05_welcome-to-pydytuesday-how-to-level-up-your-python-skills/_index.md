@@ -43,8 +43,6 @@ tags:
 - OSS
 - reticulate
 - pydytuesday
-- python projects
-- python projects for beginners
 - python tutorial
 - positron
 - positron ide

@@ -10,10 +10,7 @@ software:
 - air
 - shiny-python
 - shiny-r
-tags:
-- JoeCheng
-- pybay23
-- sfpy
+tags: []
 title: '"Shiny: Data-centric web applications in Python" - Joe Cheng (PyBay 2023)'
 
 external:  # updated automatically, do not edit

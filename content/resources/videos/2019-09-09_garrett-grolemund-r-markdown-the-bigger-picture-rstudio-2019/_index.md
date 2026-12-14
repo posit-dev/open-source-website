@@ -11,7 +11,6 @@ software:
 - rstudio
 tags:
 - Garrett Grolemund
-- pvalues
 - rstudio
 - data science
 - machine learning

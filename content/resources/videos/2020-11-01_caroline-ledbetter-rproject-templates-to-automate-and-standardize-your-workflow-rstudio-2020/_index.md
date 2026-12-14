@@ -10,7 +10,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Caroline Ledbetter
 - rstudio
 - data science
 - machine learning

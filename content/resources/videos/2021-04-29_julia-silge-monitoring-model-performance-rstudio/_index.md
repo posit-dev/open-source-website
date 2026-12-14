@@ -91,9 +91,7 @@ tags:
 - open source
 - OSS
 - reticulate
-- modelops
 - julia silge
-- model performance
 - pins
 title: Julia Silge | Monitoring Model Performance | RStudio
 

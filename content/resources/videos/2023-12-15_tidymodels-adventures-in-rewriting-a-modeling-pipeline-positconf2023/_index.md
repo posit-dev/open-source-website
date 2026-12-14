@@ -9,7 +9,6 @@ software:
 - rstudio
 - tidymodels
 tags:
-- AIMLmodelling
 - automation
 - humans
 - databricks

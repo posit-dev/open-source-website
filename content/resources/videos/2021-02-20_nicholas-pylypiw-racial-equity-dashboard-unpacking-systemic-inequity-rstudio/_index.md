@@ -57,8 +57,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Nicholas Pylypiw
-- dashboard
 title: 'Nicholas Pylypiw | Racial Equity Dashboard: Unpacking Systemic Inequity | RStudio'
 
 external:  # updated automatically, do not edit

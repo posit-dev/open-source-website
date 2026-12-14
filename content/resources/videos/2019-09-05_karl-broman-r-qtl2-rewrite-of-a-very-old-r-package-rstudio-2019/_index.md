@@ -51,8 +51,6 @@ tags:
 - debugging
 - programming education
 - rstats
-- qtl2
-- Karl Broman
 title: Karl Broman | R qtl2 Rewrite of a very old R package | RStudio (2019)
 
 external:  # updated automatically, do not edit

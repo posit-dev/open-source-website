@@ -10,7 +10,6 @@ software:
 - rmarkdown
 tags:
 - rstudio::conf(2020)
-- Brendan Graham
 - rstudio
 - data science
 - machine learning

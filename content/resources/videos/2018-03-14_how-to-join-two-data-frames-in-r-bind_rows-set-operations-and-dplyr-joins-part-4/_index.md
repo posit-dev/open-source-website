@@ -68,15 +68,6 @@ software:
 - tidyverse
 - tidyverse.org
 tags:
-- left join in r
-- inner join r
-- dplyr join
-- rbind in r
-- bind_rows
-- how to join two data frames in r
-- merge data in r
-- semi join anti join
-- set operations r
 - dplyr
 - tidyverse
 - data wrangling in r

@@ -62,11 +62,8 @@ tags:
 - open source
 - OSS
 - reticulate
-- Megan Beckett
-- publishing
 - automation
 - reproducibility
-- data driven
 title: Megan Beckett | Aesthetically automated figure production | RStudio
 
 external:  # updated automatically, do not edit

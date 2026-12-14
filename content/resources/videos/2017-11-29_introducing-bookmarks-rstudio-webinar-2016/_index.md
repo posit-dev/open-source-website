@@ -12,8 +12,6 @@ tags:
 - Rstudio
 - Rstudio Webinar
 - R Programming
-- R BookMarks
-- RStudio Bookmarks
 title: Introducing Bookmarks | RStudio Webinar - 2016
 
 external:  # updated automatically, do not edit

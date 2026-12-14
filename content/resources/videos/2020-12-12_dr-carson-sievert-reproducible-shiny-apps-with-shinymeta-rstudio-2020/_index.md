@@ -12,7 +12,6 @@ software:
 - shinymeta
 tags:
 - rstudio::conf(2020)
-- Dr. Carson Sievert
 - rstudio
 - data science
 - machine learning

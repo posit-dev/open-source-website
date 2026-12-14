@@ -96,7 +96,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- dragon realm
 - barret schloerke
 - jesse mostipak
 title: Programming Games with Shiny || Dragon Realm || RStudio

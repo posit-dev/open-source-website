@@ -14,9 +14,7 @@ tags:
 - dplyr
 - blogdown
 - Packages
-- Notebooks
 - Sparklyr
-- useR!
 - Tareef Kawaf
 title: Tareef Kawaf | Posit useR! 2017 Presentation, Brussels
 

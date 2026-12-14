@@ -9,7 +9,6 @@ software:
 - quarto
 tags:
 - quarto
-- rmd
 - rmarkdown
 - rstudio
 - data science

@@ -64,8 +64,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- ZJ
-- disk.frame
 title: ZJ | Easy larger-than-RAM data manipulation with {disk.frame} | RStudio
 
 external:  # updated automatically, do not edit

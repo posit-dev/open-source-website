@@ -10,7 +10,6 @@ software:
 - positron
 tags:
 - Python
-- PyLadies
 title: Isabel Zimmerman - Making GUI Data Exploration Reproducible with Python
 
 external:  # updated automatically, do not edit

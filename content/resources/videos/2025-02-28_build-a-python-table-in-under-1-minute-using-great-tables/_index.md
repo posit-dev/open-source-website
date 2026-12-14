@@ -52,8 +52,6 @@ tags:
 - OSS
 - reticulate
 - great tables
-- polars dataframe
-- polars dataframes
 title: Build a Python table in under 1 minute using Great Tables
 
 external:  # updated automatically, do not edit

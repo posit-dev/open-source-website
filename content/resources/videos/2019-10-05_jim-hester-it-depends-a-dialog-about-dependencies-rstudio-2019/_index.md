@@ -13,8 +13,6 @@ software:
 - tidyverse
 tags:
 - Jim Hester
-- software dependencies
-- dependencies
 - rstudio
 - data science
 - machine learning

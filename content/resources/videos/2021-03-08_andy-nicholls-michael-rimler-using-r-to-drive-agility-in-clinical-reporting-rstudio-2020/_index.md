@@ -71,8 +71,6 @@ tags:
 - clinical reporting
 - GSK
 - pharma
-- andy nicholls
-- michael rimler
 title: Andy Nicholls & Michael Rimler | Using R to Drive Agility in Clinical Reporting | RStudio (2020)
 
 external:  # updated automatically, do not edit

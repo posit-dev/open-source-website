@@ -52,7 +52,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Vicki Boykis
 title: Vicki Boykis | Your public garden | RStudio
 
 external:  # updated automatically, do not edit

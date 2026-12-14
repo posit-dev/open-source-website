@@ -13,8 +13,6 @@ tags:
 - RStudio Webinar
 - R Programming
 - Data Wrangling
-- Data Wrangling R
-- RStudio Data Wrangling
 title: Data Wrangling R | RStudio Webinar - 2016
 
 external:  # updated automatically, do not edit

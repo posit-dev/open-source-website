@@ -66,7 +66,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Shirbi Ish-Shalom
 title: Shirbi Ish-Shalom | Using R to Up Your Experimentation Game | RStudio
 
 external:  # updated automatically, do not edit

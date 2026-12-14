@@ -11,7 +11,6 @@ software:
 tags:
 - RStudio
 - RStudio Connect
-- Rstudio Connect Production
 - R Programming
 - RStudio Webinar
 title: Connect Production | RStudio Webinar - 2017
