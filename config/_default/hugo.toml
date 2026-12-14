@@ -6,7 +6,7 @@ title = 'Posit Open Source'
 # Requires full git history at build time (fetch-depth: 0 in CI); a shallow
 # clone would stamp every page with the same commit date.
 enableGitInfo = true
-ignoreFiles = ['\.qmd$', '\.ipynb$', '\.Rmd$', '\.Rmarkdown$', 'CLAUDE\.md$', '_porting-notes\.md$', '_editing-ported-posts\.md$', '_link-checks\.md$', '_authoring-guide\.md$', '_external-sources', 'blog/.*/renv/', 'renv\.lock$', '\.Rprofile$', '_metadata\.yml$', '\.bib$', 'shinychat-tool-ui/feature/', '_feature-src/', '_screenshot-src/', '_gif-src/', '\.venv/', 'uv\.lock$', 'pyproject\.toml$', '\.quarto/', '_extensions/', '_quarto\.yml$', '_lychee/', '\.original$', 'resources/cheatsheets/.*\.(key|pptx|ai)$', 'resources/cheatsheets/[^/]+/source/', '\.vtt$']
+ignoreFiles = ['\.qmd$', '\.ipynb$', '\.Rmd$', '\.Rmarkdown$', 'CLAUDE\.md$', '_porting-notes\.md$', '_editing-ported-posts\.md$', '_link-checks\.md$', '_authoring-guide\.md$', '_external-sources', 'blog/.*/renv/', 'renv\.lock$', '\.Rprofile$', '_metadata\.yml$', '\.bib$', 'shinychat-tool-ui/feature/', '_feature-src/', '_screenshot-src/', '_gif-src/', '\.venv/', 'uv\.lock$', 'pyproject\.toml$', '\.quarto/', '_extensions/', '_quarto\.yml$', '_lychee/', '\.original$', 'resources/cheatsheets/.*\.(key|pptx|ai)$', 'resources/cheatsheets/[^/]+/source/', '\.vtt$', '/_freeze/', 'software/[^/]+/readme$']
 
 [permalinks.page]
   blog = "/blog/:year-:month-:day{}_:slugorcontentbasename/"
@@ -25,6 +25,52 @@ pagerSize = 60
     publishResources = false
   [cascade._target]
     path = "/resources/videos/**"
+
+# Step 5: suppress publication of unlinkable page-bundle files.
+# Resources that templates reference via .RelPermalink (logos, PDFs, photos)
+# are still published; only files that nothing links to are suppressed.
+[[cascade]]
+  [cascade.build]
+    publishResources = false
+  [cascade._target]
+    path = "/software/**"
+
+[[cascade]]
+  [cascade.build]
+    publishResources = false
+  [cascade._target]
+    path = "/people/**"
+
+[[cascade]]
+  [cascade.build]
+    publishResources = false
+  [cascade._target]
+    path = "/events/**"
+
+# Step 5+6 combined for resource sub-sections: suppress unlinkable resources
+# AND the empty item-index.json. The section listing pages (books.md,
+# cheatsheets.md, courses.md) have explicit outputs = [html, ItemIndex] in
+# their frontmatter, which overrides this cascade for those pages.
+[[cascade]]
+  outputs = ["html"]
+  [cascade.build]
+    publishResources = false
+  [cascade._target]
+    path = "/resources/books/**"
+
+[[cascade]]
+  outputs = ["html"]
+  [cascade.build]
+    publishResources = false
+  [cascade._target]
+    path = "/resources/cheatsheets/**"
+
+[[cascade]]
+  outputs = ["html"]
+  [cascade.build]
+    publishResources = false
+  [cascade._target]
+    path = "/resources/courses/**"
 
 [params]
 subtitle = ""
