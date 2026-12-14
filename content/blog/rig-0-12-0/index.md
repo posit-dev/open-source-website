@@ -34,15 +34,28 @@ photo:
 }
 </style>
 
-We're excited to announce rig 0.12.0. Starting with this release, `rig pkg`,
-`rig proj` and `rig ppm` are no longer experimental and we are committed to
-keep rig compatible with current `rproj.toml` manifest files and `rproj.lock`
-lock files.
+We're excited to announce rig 0.12.0. [rig](https://rig.r-lib.org) started
+as a tool to install and switch between R versions, but it does a lot more
+now. It also installs and manages R packages, manages the dependencies of R
+projects, and talks to Posit Package Manager.
+
+Starting with this release, the `rig pkg`, `rig proj` and `rig ppm` commands
+are no longer experimental:
+
+- `rig pkg` installs, updates and queries R packages,
+- `rig proj` creates, locks and syncs R projects, using an `rproj.toml`
+  manifest file and an `rproj.lock` lock file,
+- `rig ppm` queries Posit Package Manager: its repositories, snapshots,
+  packages, etc.
+
+We are committed to keep rig compatible with current `rproj.toml` and
+`rproj.lock` files.
 
 rig 0.12.0 also has `rig audit` for security audits, `rig proj scan` to find
 a project's dependencies, user-mode support for RHEL 8 and compatible Linux
 distros, much better support for private Posit Package Manager users and
-revamped logging and messaging.
+revamped logging and messaging. We go through all of these in more detail
+below.
 
 Install the new version from the [rig web site](https://rig.r-lib.org), or
 update an existing install with `rig self update`.
@@ -197,7 +210,12 @@ need to add package sources for packages not on CRAN or Bioconductor.
 
 ## Improvements for Projects
 
-rig 0.12.0 has many small improvements for `rproj.toml` projects.
+rig 0.12.0 has many small improvements for `rproj.toml` projects. As a
+reminder, `rproj.toml` is the manifest file of a rig project. It lists the
+R version and the packages the project depends on, and optionally the
+package repositories to use.
+`rig proj lock` resolves it into an `rproj.lock` lock file with exact package
+versions, and `rig proj sync` installs those into the project's library.
 
 When importing an renv project, `rig proj renv import` now imports
 repositories and GitHub, GitLab and git packages correctly.
