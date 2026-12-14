@@ -7,6 +7,8 @@
 */ -}}
 {{- $page := .page -}}
 {{- $result := partial "get-image.html" (dict "page" $page "fallback" true) -}}
-{{- with $result.image -}}
-      <vr:image>{{ .RelPermalink | strings.TrimPrefix "/" }}</vr:image>
+{{- if $result.image -}}
+      <vr:image>{{ $result.image.RelPermalink | strings.TrimPrefix "/" }}</vr:image>
+{{ else if $result.url_full -}}
+      <vr:image>{{ $result.url_full }}</vr:image>
 {{ end -}}

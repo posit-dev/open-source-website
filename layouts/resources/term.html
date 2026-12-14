@@ -1,19 +1,21 @@
 {{ define "main" }}
 <article class="flex flex-col w-full relative">
   <!-- Hidden Pagefind Image -->
-  {{ if .Params.image }}
+  {{ if eq .Params.resource_type "video" }}
+  {{- /* Video pages: use the YouTube thumbnail URL directly (no local image processing) */}}
+  {{ with .Params.external.thumbnail }}
+  <img src="{{ . }}" alt="{{ $.Title }}" class="hidden" data-pagefind-meta="image[src]">
+  {{ end }}
+  {{ else if .Params.image }}
   {{ $image := .Resources.Get .Params.image }}
   {{ if $image }}
   {{ if ne $image.MediaType.SubType "svg" }}
-  {{ if eq (getenv "HUGO_PROCESS_IMAGES") "true" }}{{ $pagefindImg := $image.Fit "128x128" }}
+  {{ if eq (getenv "HUGO_PROCESS_IMAGES") "true" }}
+  {{- $pagefindImg := $image.Resize "320x webp" -}}
   <img src="{{ $pagefindImg.RelPermalink }}" alt="{{ .Title }}" class="hidden" data-pagefind-meta="image[src]">{{ else }}<img src="{{ $image.RelPermalink }}" alt="{{ .Title }}" class="hidden" data-pagefind-meta="image[src]">{{ end }}
   {{ else }}
   <img src="{{ $image.RelPermalink }}" alt="{{ .Title }}" class="hidden" data-pagefind-meta="image[src]">
   {{ end }}
-  {{ end }}
-  {{ else }}
-  {{ with .Params.external.thumbnail }}
-  <img src="{{ . }}" alt="{{ $.Title }}" class="hidden" data-pagefind-meta="image[src]">
   {{ end }}
   {{ end }}
 

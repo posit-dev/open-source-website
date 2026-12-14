@@ -128,11 +128,15 @@
     {{ if gt $w $image.Width }}
       {{ $w = $image.Width }}
     {{ end }}
+    {{/* Use same spec as responsive_image_container.html grande 1x to reuse Hugo's cached file */}}
     {{ $processed := $image.Resize (printf "%dx webp" $w) }}
     {{ $imageData = dict "src" $processed.RelPermalink "alt" $imageAlt "width" $processed.Width "height" $processed.Height }}
   {{ else }}
     {{ $imageData = dict "src" $image.RelPermalink "alt" $imageAlt "width" $image.Width "height" $image.Height }}
   {{ end }}
+{{ else if $img_result.url }}
+  {{/* Video page: use the card-size thumbnail (mqdefault, 320×180) */}}
+  {{ $imageData = dict "src" $img_result.url "alt" $imageAlt "width" 320 "height" 180 }}
 {{ end }}
 
 {{/* Color */}}
