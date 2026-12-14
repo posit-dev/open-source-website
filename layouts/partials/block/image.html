@@ -3,7 +3,7 @@
   {{- $alt = .Params.image_alt -}}
 {{- end -}}
 
-{{- $respSizes := slice "640" "960" "1280" "1920" "2560" -}}
+{{- $respSizes := slice "640" "1280" "1920" -}}
 {{- $hint := "photo" -}}
 {{- $filter := "box" -}}
 {{- if .Params.image -}}
@@ -34,7 +34,7 @@
   {{- $src := . -}}
   {{- if eq (getenv "HUGO_PROCESS_IMAGES") "true" -}}
   {{- $dataSzes := "(min-width: 1024px) 100vw, 50vw" -}}
-  {{- $actualImg := $src.Resize (print "640x jpg " $filter) -}}
+  {{- $actualImg := $src.Resize (print "1280x webp " $hint " " $filter) -}}
   <figure>
     <picture>
       <source type="image/webp" srcset="
@@ -42,14 +42,6 @@
         {{- range $i, $e := . -}}
           {{- if ge $src.Width . -}}
             {{- if $i }}, {{ end -}}{{- ($src.Resize (print . "x webp " $hint " " $filter) ).RelPermalink }} {{ . }}w
-          {{- end -}}
-        {{- end -}}
-      {{- end -}}" sizes="{{ $dataSzes }}" />
-      <source type="image/jpeg" srcset="
-      {{- with $respSizes -}}
-        {{- range $i, $e := . -}}
-          {{- if ge $src.Width . -}}
-            {{- if $i }}, {{ end -}}{{- ($src.Resize (print . "x jpg " $filter) ).RelPermalink }} {{ . }}w
           {{- end -}}
         {{- end -}}
       {{- end -}}" sizes="{{ $dataSzes }}" />
