@@ -61,5 +61,4 @@ external:  # updated automatically, do not edit
   url: https://www.youtube.com/watch?v=Zid-0-aSEGY
   view_count: 2755
 ---
-image: thumbnail.jpg
 

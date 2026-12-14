@@ -137,5 +137,4 @@ external:  # updated automatically, do not edit
   url: https://www.youtube.com/watch?v=6ytv0Or7aW0
   view_count: 234
 ---
-image: thumbnail.jpg
 

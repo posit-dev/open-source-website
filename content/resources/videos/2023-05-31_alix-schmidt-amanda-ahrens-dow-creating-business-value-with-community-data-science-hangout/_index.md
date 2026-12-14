@@ -27,5 +27,4 @@ external:  # updated automatically, do not edit
   url: https://www.youtube.com/watch?v=SNneEKmSyyU
   view_count: 344
 ---
-image: thumbnail.jpg
 
