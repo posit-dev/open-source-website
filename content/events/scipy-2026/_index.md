@@ -40,6 +40,6 @@ A crew of Posit team members attended SciPy 2026, a cornerstone event for the sc
   caption: "Sara presenting on LLMs in data analysis"
 - file: photos/scipy3.jpeg
   caption: "Hadley presenting on lessons learned from the Grammar of Graphics"
-- file: photos/scipy4.png
+- file: photos/scipy4.jpg
   caption: "Carlos and Josh at the booth"
 {{< /gallery >}}
