@@ -115,7 +115,7 @@
   {{ end }}
 {{ end }}
 
-{{/* Image — process at 640px wide for JS rendering */}}
+{{/* Image — process at 640px (1x) and 1280px (2x) wide for JS rendering */}}
 {{ $imageData := dict }}
 {{ $img_result := partial "get-image.html" (dict "page" $page "fallback" true) }}
 {{ $image := $img_result.image }}
@@ -124,6 +124,7 @@
   {{ if or (eq $image.MediaType.SubType "svg") (eq $image.MediaType.SubType "gif") }}
     {{ $imageData = dict "src" $image.RelPermalink "alt" $imageAlt "width" 0 "height" 0 }}
   {{ else if eq (getenv "HUGO_PROCESS_IMAGES") "true" }}
+    {{/* 1x: 640px — clamp to source */}}
     {{ $w := 640 }}
     {{ if gt $w $image.Width }}
       {{ $w = $image.Width }}
@@ -131,13 +132,21 @@
     {{/* Two-step resize matches responsive_image_container.html grande 1x cache entries */}}
     {{ $resized := $image.Resize (printf "%dx" $w) }}
     {{ $processed := $resized.Process "webp" }}
-    {{ $imageData = dict "src" $processed.RelPermalink "alt" $imageAlt "width" $processed.Width "height" $processed.Height }}
+    {{/* 2x: 1280px — matches grande 2x cache entries (Resize "1280x" → Process "webp"),
+         so Hugo reuses existing files and adds no new _hu_ files */}}
+    {{ $w2x := 1280 }}
+    {{ if gt $w2x $image.Width }}
+      {{ $w2x = $image.Width }}
+    {{ end }}
+    {{ $resized2x := $image.Resize (printf "%dx" $w2x) }}
+    {{ $processed2x := $resized2x.Process "webp" }}
+    {{ $imageData = dict "src" $processed.RelPermalink "src2x" $processed2x.RelPermalink "alt" $imageAlt "width" $processed.Width "height" $processed.Height }}
   {{ else }}
     {{ $imageData = dict "src" $image.RelPermalink "alt" $imageAlt "width" $image.Width "height" $image.Height }}
   {{ end }}
 {{ else if $img_result.url }}
-  {{/* Video page: use the card-size thumbnail (mqdefault, 320×180) */}}
-  {{ $imageData = dict "src" $img_result.url "alt" $imageAlt "width" 320 "height" 180 }}
+  {{/* Video page: mqdefault (320×180) for 1x, external.thumbnail for 2x */}}
+  {{ $imageData = dict "src" $img_result.url "src2x" $img_result.url_full "alt" $imageAlt "width" 320 "height" 180 }}
 {{ end }}
 
 {{/* Color */}}

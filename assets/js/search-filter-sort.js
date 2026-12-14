@@ -646,6 +646,7 @@
         const img = slot('image');
         if (img) {
           img.src = entry.image.src;
+          if (entry.image.src2x) img.srcset = entry.image.src + ' 1x, ' + entry.image.src2x + ' 2x';
           img.alt = entry.image.alt || '';
           if (entry.image.width) img.width = entry.image.width;
           if (entry.image.height) img.height = entry.image.height;
