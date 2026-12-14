@@ -5,7 +5,7 @@ location: "Houston, TX, USA"
 start_date: 2026-09-17
 end_date: 2026-09-17
 image: tidy-dev-day-2026.png
-description: "Tidy Dev Day (TDD) is a community event where R developers and open source contributors gather to collaboratively tackle real issues across the tidyverse ecosystem."
+description: "A community event where R developers tackle real issues across the tidyverse."
 languages:
 - R
 ---

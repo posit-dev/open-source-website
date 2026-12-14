@@ -6,7 +6,7 @@ start_date: 2026-10-14
 end_date: 2026-10-15
 image: r-exchange-2026.jpeg
 website: https://epi.group/events/r-exchange-perth-2026
-description: "Established in 2020, R Exchange provides an opportunity for open-source data science enthusiasts from a variety of disciplines to connect and learn from each other."
+description: "A gathering for open-source data science enthusiasts across disciplines."
 people:
 - François Michonneau
 software:

@@ -7,7 +7,7 @@ end_date: 2026-09-16
 image: posit-conf-2026.png
 website: https://posit.co/conference
 organizer: "Posit Software, PBC"
-description: "Our annual event brought together data enthusiasts, professionals, developers, and innovators for an unforgettable three days of learning, connection, and inspiration."
+description: "Posit's annual conference for data enthusiasts, professionals, and developers."
 languages:
 - R
 - Python

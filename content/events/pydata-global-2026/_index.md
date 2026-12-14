@@ -6,7 +6,7 @@ start_date: 2026-12-09
 end_date: 2026-12-10
 image: pydata-global-2026.jpg
 website: https://pydata.org/global2026/
-description: "PyData Global 2026 is a 2-day virtual event for the international community of data scientists, data engineers, and developers of data analysis tools to share ideas and learn from each other."
+description: "A 2-day virtual event for the international community of data analysis tool users and developers."
 people:
   - Emil Hvitfeldt
   - Isabella Velásquez

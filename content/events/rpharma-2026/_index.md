@@ -6,7 +6,7 @@ start_date: 2026-09-28
 end_date: 2026-10-21
 image: rpharma-2026.jpg
 website: https://rinpharma.com/
-description: "R/Pharma is a scientifically & industry oriented online conference focused on the use of R in the development of pharmaceuticals."
+description: "An online conference on using R in pharmaceutical development."
 people:
   - Garrett Grolemund
   - Isabella Velásquez

@@ -4,7 +4,7 @@ event_type: conference
 location: "Kampala, Uganda"
 image: pycon-africa-2026.jpg
 website: https://africa.pycon.org/
-description: "PyCon Africa 2026 is the continent's premier annual gathering of the Python community."
+description: "The Python community's premier annual gathering in Africa."
 start_date: 2026-10-07
 end_date: 2026-10-11
 people:

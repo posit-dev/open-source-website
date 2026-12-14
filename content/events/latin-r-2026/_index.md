@@ -4,7 +4,7 @@ event_type: conference
 location: "Medellín, Colombia"
 image: latin-r-2026.jpg
 website: https://latinr.org/en/
-description: Latinamerican Conference About the Use of R in R&D
+description: "A Latin American conference on using R in R&D."
 start_date: 2026-11-11
 end_date: 2026-11-13
 people:

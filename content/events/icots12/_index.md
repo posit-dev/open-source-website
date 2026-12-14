@@ -6,7 +6,7 @@ start_date: 2026-07-12
 end_date: 2026-07-17
 image: icots12.png
 website: https://communities.isi-web.org/event-icots12
-description: "The International Conference on Teaching Statistics (ICOTS) is the most important event in the statistics and data education calendar. "
+description: "The International Conference on Teaching Statistics, a leading event in statistics and data education."
 people:
   - Mine Çetinkaya-Rundel
 ---

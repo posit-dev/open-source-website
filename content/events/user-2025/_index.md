@@ -6,7 +6,7 @@ start_date: 2025-08-08
 end_date: 2025-08-10
 image: user-2025.jpeg
 website: https://user2025.r-project.org/
-description: "useR! 2025 brings together R users, developers, and enthusiasts from around the world for three days of tutorials, presentations, and networking."
+description: "A conference for R users, developers, and enthusiasts, with tutorials and talks."
 people:
 - Mine Çetinkaya-Rundel
 - Simon Couch

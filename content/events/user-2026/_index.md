@@ -6,7 +6,7 @@ start_date: 2026-07-06
 end_date: 2026-07-09
 image: user-2026.jpeg
 website: https://user2026.r-project.org/
-description: "useR! conferences have been the premier global venue for the R community since 2004, bringing together R developers, users, and enthusiasts from around the world."
+description: "The premier global conference for the R community since 2004."
 people:
 - Charlie Gao
 - Tomasz Kalinowski
