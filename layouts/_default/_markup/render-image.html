@@ -24,25 +24,17 @@
   {{- if and (.Page.Resources.Get $dest) (ne (.Page.Resources.Get $dest).MediaType.SubType "svg") -}}
     {{- $src := .Page.Resources.Get $dest -}}
     {{- if eq (getenv "HUGO_PROCESS_IMAGES") "true" -}}
-    {{- $respSizes := slice "320" "640" "960" "1280" "1600" "1920" -}}
+    {{- $respSizes := slice "640" "1280" "1920" -}}
     {{- $hint := "photo" -}}
     {{- $filter := "box" -}}
     {{- $dataSzes := "(min-width: 1024px) 100vw, 50vw" -}}
-    {{- $actualImg := $src.Resize (print "640x jpg " $filter) -}}
+    {{- $actualImg := $src.Resize (print "1280x webp " $hint " " $filter) -}}
     <picture>
       <source type="image/webp" srcset="
       {{- with $respSizes -}}
         {{- range $i, $e := . -}}
           {{- if ge $src.Width . -}}
             {{- if $i }}, {{ end -}}{{- ($src.Resize (print . "x webp " $hint " " $filter) ).RelPermalink }} {{ . }}w
-          {{- end -}}
-        {{- end -}}
-      {{- end -}}" sizes="{{ $dataSzes }}" />
-      <source type="image/jpeg" srcset="
-      {{- with $respSizes -}}
-        {{- range $i, $e := . -}}
-          {{- if ge $src.Width . -}}
-            {{- if $i }}, {{ end -}}{{- ($src.Resize (print . "x jpg " $filter) ).RelPermalink }} {{ . }}w
           {{- end -}}
         {{- end -}}
       {{- end -}}" sizes="{{ $dataSzes }}" />

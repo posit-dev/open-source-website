@@ -1,5 +1,5 @@
 {{/*
-  Renders a responsive image with fixed dimensions (1x/2x/3x DPI variants)
+  Renders a responsive image with fixed dimensions (1x/2x DPI variants, WebP only).
 
   Parameters:
   - image: Hugo resource object OR imagePath string (required)
@@ -27,42 +27,30 @@
   {{ else if eq (getenv "HUGO_PROCESS_IMAGES") "true" }}
     {{ $size1x := $baseHeight }}
     {{ $size2x := mul $baseHeight 2 }}
-    {{ $size3x := mul $baseHeight 3 }}
     {{ $img1x := "" }}
     {{ $img2x := "" }}
-    {{ $img3x := "" }}
     {{ if $baseWidth }}
       {{ $width1x := $baseWidth }}
       {{ $width2x := mul $baseWidth 2 }}
-      {{ $width3x := mul $baseWidth 3 }}
-      {{ $dimensions1x := printf "%dx%d %s" $width1x $size1x $method }}
-      {{ $dimensions2x := printf "%dx%d %s" $width2x $size2x $method }}
-      {{ $dimensions3x := printf "%dx%d %s" $width3x $size3x $method }}
+      {{ $dimensions1x := printf "%dx%d %s webp" $width1x $size1x $method }}
+      {{ $dimensions2x := printf "%dx%d %s webp" $width2x $size2x $method }}
       {{ $img1x = $image.Process $dimensions1x }}
       {{ $img2x = $image.Process $dimensions2x }}
-      {{ $img3x = $image.Process $dimensions3x }}
     {{ else }}
-      {{ $dimensions1x := printf "x%d" $size1x }}
-      {{ $dimensions2x := printf "x%d" $size2x }}
-      {{ $dimensions3x := printf "x%d" $size3x }}
+      {{ $dimensions1x := printf "x%d webp" $size1x }}
+      {{ $dimensions2x := printf "x%d webp" $size2x }}
       {{ $img1x = $image.Resize $dimensions1x }}
       {{ $img2x = $image.Resize $dimensions2x }}
-      {{ $img3x = $image.Resize $dimensions3x }}
     {{ end }}
-    {{ $img1xWebp := $img1x.Process "webp" }}
-    {{ $img2xWebp := $img2x.Process "webp" }}
-    {{ $img3xWebp := $img3x.Process "webp" }}
     <picture class="block w-full h-full">
       <source
         type="image/webp"
-        srcset="{{ $img1xWebp.RelPermalink }} 1x,
-                {{ $img2xWebp.RelPermalink }} 2x,
-                {{ $img3xWebp.RelPermalink }} 3x" />
+        srcset="{{ $img1x.RelPermalink }} 1x,
+                {{ $img2x.RelPermalink }} 2x" />
       <img
         src="{{ $img1x.RelPermalink }}"
         srcset="{{ $img1x.RelPermalink }} 1x,
-                {{ $img2x.RelPermalink }} 2x,
-                {{ $img3x.RelPermalink }} 3x"
+                {{ $img2x.RelPermalink }} 2x"
         alt="{{ $alt }}"
         class="{{ $class }}"
         loading="lazy" />

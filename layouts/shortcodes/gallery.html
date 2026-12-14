@@ -30,23 +30,19 @@
 
     {{ $resource := $.Page.Resources.Get $file }}
     {{ with $resource }}
-      {{ $thumb := .Fill "400x300" }}
-      {{/* Build responsive srcset for lightbox (production only) */}}
+      {{ $thumb := .Fill "400x300 webp" }}
+      {{/* Build responsive WebP srcset for lightbox (production only) */}}
       {{ $srcsetWebp := "" }}
-      {{ $srcsetJpeg := "" }}
       {{ if and (eq $lightbox "true") (eq (getenv "HUGO_PROCESS_IMAGES") "true") (ne .MediaType.SubType "svg") }}
         {{ $sizes := slice "640" "960" "1280" "1920" }}
         {{ $filter := "box" }}
         {{ range $i, $size := $sizes }}
           {{ if ge $resource.Width $size }}
             {{ $webp := $resource.Resize (print $size "x webp photo " $filter) }}
-            {{ $jpeg := $resource.Resize (print $size "x jpg " $filter) }}
             {{ if $i }}
               {{ $srcsetWebp = print $srcsetWebp ", " }}
-              {{ $srcsetJpeg = print $srcsetJpeg ", " }}
             {{ end }}
             {{ $srcsetWebp = print $srcsetWebp $webp.RelPermalink " " $size "w" }}
-            {{ $srcsetJpeg = print $srcsetJpeg $jpeg.RelPermalink " " $size "w" }}
           {{ end }}
         {{ end }}
       {{ end }}
@@ -63,7 +59,6 @@
           data-gallery-caption="{{ $caption }}"
           {{/* Attribute names must not contain "src"/"url"/"uri", or Go templates URL-encode the srcset */}}
           {{ with $srcsetWebp }}data-gallery-webp="{{ . }}"{{ end }}
-          {{ with $srcsetJpeg }}data-gallery-jpeg="{{ . }}"{{ end }}
           role="button"
           tabindex="0"
           {{ end }}
