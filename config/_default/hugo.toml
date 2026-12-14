@@ -6,13 +6,25 @@ title = 'Posit Open Source'
 # Requires full git history at build time (fetch-depth: 0 in CI); a shallow
 # clone would stamp every page with the same commit date.
 enableGitInfo = true
-ignoreFiles = ['\.qmd$', '\.ipynb$', '\.Rmd$', '\.Rmarkdown$', 'CLAUDE\.md$', '_porting-notes\.md$', '_editing-ported-posts\.md$', '_link-checks\.md$', '_authoring-guide\.md$', '_external-sources', 'blog/.*/renv/', 'renv\.lock$', '\.Rprofile$', '_metadata\.yml$', '\.bib$', 'shinychat-tool-ui/feature/', '_feature-src/', '_screenshot-src/', '_gif-src/', '\.venv/', 'uv\.lock$', 'pyproject\.toml$', '\.quarto/', '_extensions/', '_quarto\.yml$', '_lychee/', '\.original$', 'resources/cheatsheets/.*\.(key|pptx|ai)$', 'resources/cheatsheets/[^/]+/source/']
+ignoreFiles = ['\.qmd$', '\.ipynb$', '\.Rmd$', '\.Rmarkdown$', 'CLAUDE\.md$', '_porting-notes\.md$', '_editing-ported-posts\.md$', '_link-checks\.md$', '_authoring-guide\.md$', '_external-sources', 'blog/.*/renv/', 'renv\.lock$', '\.Rprofile$', '_metadata\.yml$', '\.bib$', 'shinychat-tool-ui/feature/', '_feature-src/', '_screenshot-src/', '_gif-src/', '\.venv/', 'uv\.lock$', 'pyproject\.toml$', '\.quarto/', '_extensions/', '_quarto\.yml$', '_lychee/', '\.original$', 'resources/cheatsheets/.*\.(key|pptx|ai)$', 'resources/cheatsheets/[^/]+/source/', '\.vtt$']
 
 [permalinks.page]
   blog = "/blog/:year-:month-:day{}_:slugorcontentbasename/"
 
 [pagination]
 pagerSize = 60
+
+# ── Cascade defaults ─────────────────────────────────────────────────────────
+# Step 3 (video pages): suppress transcription.txt publication (templates access
+# it via .Content only, not .RelPermalink) and drop the empty item-index.json.
+# The videos.md section index sets outputs = [html, ItemIndex] explicitly, so
+# the listing page is unaffected by this cascade.
+[[cascade]]
+  outputs = ["html"]
+  [cascade.build]
+    publishResources = false
+  [cascade._target]
+    path = "/resources/videos/**"
 
 [params]
 subtitle = ""
