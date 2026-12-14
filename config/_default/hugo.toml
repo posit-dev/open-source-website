@@ -17,20 +17,22 @@ pagerSize = 60
 disableAliases = true
 
 # ── Cascade defaults ─────────────────────────────────────────────────────────
-# Step 3 (video pages): suppress transcription.txt publication (templates access
-# it via .Content only, not .RelPermalink) and drop the empty item-index.json.
-# The videos.md section index sets outputs = [html, ItemIndex] explicitly, so
-# the listing page is unaffected by this cascade.
+# Step 3 (video pages): drop the empty item-index.json from each video page.
+# transcription.txt is suppressed via ignoreFiles + readFile in term.html
+# (Hugo does not support cascading the build key, and calling .Content on a
+# page resource forces publication regardless of publishResources).
+# The videos.md listing page sets outputs = [html, ItemIndex] in its own
+# frontmatter, so it is unaffected by this cascade.
 [[cascade]]
   outputs = ["html"]
-  [cascade.build]
-    publishResources = false
   [cascade._target]
     path = "/resources/videos/**"
 
-# Step 5: suppress publication of unlinkable page-bundle files.
-# Resources that templates reference via .RelPermalink (logos, PDFs, photos)
-# are still published; only files that nothing links to are suppressed.
+# Step 5: suppress page-bundle resources that nothing links to.
+# Hugo's cascade mechanism does not support the build key per its documentation,
+# but in practice it suppresses resources on pages where no template calls
+# .RelPermalink/.Permalink on them (21 files in total: unlinked logos, photos).
+# Resources that templates do reference remain published regardless.
 [[cascade]]
   [cascade.build]
     publishResources = false
@@ -49,28 +51,21 @@ disableAliases = true
   [cascade._target]
     path = "/events/**"
 
-# Step 5+6 combined for resource sub-sections: suppress unlinkable resources
-# AND the empty item-index.json. The section listing pages (books.md,
-# cheatsheets.md, courses.md) have explicit outputs = [html, ItemIndex] in
-# their frontmatter, which overrides this cascade for those pages.
+# Step 6: suppress empty item-index.json from individual resource pages.
+# The section listing pages (books.md, cheatsheets.md, courses.md) set
+# outputs = [html, ItemIndex] in their own frontmatter, overriding this.
 [[cascade]]
   outputs = ["html"]
-  [cascade.build]
-    publishResources = false
   [cascade._target]
     path = "/resources/books/**"
 
 [[cascade]]
   outputs = ["html"]
-  [cascade.build]
-    publishResources = false
   [cascade._target]
     path = "/resources/cheatsheets/**"
 
 [[cascade]]
   outputs = ["html"]
-  [cascade.build]
-    publishResources = false
   [cascade._target]
     path = "/resources/courses/**"
 
