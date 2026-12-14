@@ -6,7 +6,7 @@ start_date: 2026-04-25
 end_date: 2026-04-26
 image: bsides-charm-2026.jpeg
 website: https://www.bsidescharm.org/
-description: "BSidesCharm is a regional Security BSides held in the Baltimore region of Maryland."
+description: "A regional Security BSides in the Baltimore area of Maryland."
 people:
   - Caleb Kinney
 software:

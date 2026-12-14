@@ -6,7 +6,7 @@ start_date: 2025-12-05
 end_date: 2025-12-07
 image: pyladiescon-2025.jpg
 website: https://2025.conference.pyladies.com/en/
-description: "PyLadiesCon is the online conference of the PyLadies communities around the globe."
+description: "The online conference of the PyLadies communities worldwide."
 people:
   - Isabel Zimmerman
 software:

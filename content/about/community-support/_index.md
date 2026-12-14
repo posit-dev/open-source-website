@@ -54,12 +54,17 @@ We support events through various partnerships, from major conference sponsorshi
 {{< insert-items hide-badge=true >}}
 - events/r-en-buenos-aires-2026/
 - events/ghana-r-users-2026/
-- events/kindlepath-meetup-2026/
+- events/open-science-civic-engagement-2026/
 {{< /insert-items>}}
 
 ## Events
 
 {{< insert-items hide-badge=true >}}
+- events/cascadiar-2027/
+- events/rainbowr-2027/
+- events/kindlepath-meetup-2026/
+- events/data-adventure-day-2026/
+- events/peshawar-ai-builders-day-2026/
 - events/pycon-africa-2026/
 - events/pydata-amsterdam-2026/
 - events/datacon-la-2026/
@@ -67,16 +72,10 @@ We support events through various partnerships, from major conference sponsorshi
 - events/jsm-mixer-2026/
 - events/congresso-abraji-2026/
 - events/scipy-2026/
-- events/user-2026/
 - events/bioinformatics-community-pl-2026/
+- events/user-2026/
 - events/recontres-r-2026/
 - events/pydata-london-2026/
 - events/ai-in-production-2026/
 - events/pycon-us-2026/
-- events/cascadiar-2027/
-- events/data-adventure-day-2026/
-- events/reproducible-transcriptomics-2026/
-- events/open-science-civic-engagement-2026/
-- events/rainbowr-2027/
-- events/peshawar-ai-builders-day-2026/
 {{< /insert-items>}}

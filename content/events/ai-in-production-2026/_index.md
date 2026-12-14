@@ -6,7 +6,7 @@ start_date: 2026-06-04
 end_date: 2026-06-05
 image: ai-in-production-2026.jpeg
 website: https://ai-in-production.jumpingrivers.com/
-description: "The first Jumping Rivers AI in Production will delve into the world of AI and Machine Learning."
+description: "A Jumping Rivers conference on AI and machine learning in production."
 languages:
 - R
 people:

@@ -6,7 +6,7 @@ start_date: 2026-06-16
 end_date: 2026-06-16
 image: genai-day-2026.jpg
 website: https://rinpharma.com/docs/ai-day/
-description: "This free single day event will focus on examples of using generative and agentic artificial intelligence with an emphasis in the drug development space and clinical domain."
+description: "A free one-day event on generative and agentic AI in drug development and clinical work."
 people:
   - Garret Grolemund
   - Isabella Velásquez

@@ -6,7 +6,7 @@ start_date: 2026-02-25
 end_date: 2026-02-26
 image: rainbowr-2026.jpg
 website: https://conference.rainbowr.org/
-description: "The inaugural rainbowR virtual conference brought together LGBTQIA+ users of R, and their allies, to promote their work. "
+description: "The inaugural virtual conference for LGBTQIA+ R users and their allies."
 people:
   - Hannah Frick
   - Kristin Bott
