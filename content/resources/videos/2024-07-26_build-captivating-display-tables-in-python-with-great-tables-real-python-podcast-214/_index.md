@@ -83,6 +83,7 @@ software:
 - great-tables
 tags:
 - python
+- realpython
 - posit
 - michael chow
 - great tables
