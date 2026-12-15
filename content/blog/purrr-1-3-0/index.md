@@ -85,7 +85,7 @@ bench::mark(
 
 That's more than twice as fast in both cases.
 
-Thanks to [@ErdaradunGaztea](https://github.com/ErdaradunGaztea) for help with this work! We've also rewritten `detect()`, `detect_index()`, `head_while()`, and `tail_while()` in C, making them considerably faster.
+Thanks to [@ErdaradunGaztea](https://github.com/ErdaradunGaztea) for help with this work!
 
 The speed-up comes with one small change in behaviour: `.f` is now called as `.f(.x_i, ...)` rather than `.f(.x[[i]], ...)`. This only affects functions that inspect their own call with `substitute()`, `match.call()`, or `sys.call()`.
 
