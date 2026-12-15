@@ -1,6 +1,6 @@
 ---
 title: rvest 1.1.0
-date: 2026-12-01T00:00:00.000Z
+date: 2026-12-15T00:00:00.000Z
 people:
   - Hadley Wickham
 description: >
@@ -100,8 +100,6 @@ sess$save_html("page.html")
 - rvest no longer re-exports the magrittr pipe. We recommend using the base pipe (`|>`) instead, but if you still need `%>%`, load magrittr yourself.
 
 - httr is now a suggested package rather than a dependency. If you use `status_code()`, `headers()`, or `cookies()` with a session, you'll need to load httr yourself.
-
-- `html_table()` now always warns if you supply `fill`. Previously, `fill = TRUE` was silently accepted.
 
 ## Acknowledgements
 
