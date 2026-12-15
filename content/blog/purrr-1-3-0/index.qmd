@@ -82,7 +82,7 @@ You can also now use parallel predicates with `keep()`, `discard()`, `compact()`
 
 ```{r}
 #| eval: false
-keep(models, in_parallel(\(m) expensive_check(m)))
+keep(potentially_malformed_objects, in_parallel(\(m) expensive_sanity_check(m)))
 ```
 
 Finally, parallel maps now share a single progress bar across all tasks, so `.progress = TRUE` behaves just as it does with a sequential map.
