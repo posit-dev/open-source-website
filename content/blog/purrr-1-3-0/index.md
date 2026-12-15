@@ -1,11 +1,11 @@
 ---
 title: purrr 1.3.0
-date: 2026-12-01T00:00:00.000Z
+date: 2026-12-15T00:00:00.000Z
 people:
   - Hadley Wickham
 description: >
-  purrr 1.3.0 makes the functions deprecated in purrr 1.0.0 defunct, promotes
-  parallel maps out of experimental status, and makes `map()` faster.
+  purrr 1.3.0 promotes parallel maps out of experimental status, makes `map()`
+  faster, and makes defunct the functions deprecated in purrr 1.0.0.
 image: featured.jpg
 image-alt: >-
   A black and white cat with green eyes resting its paws on a bamboo chair in
@@ -18,7 +18,6 @@ source: tidyverse
 topics:
   - Data Wrangling
 software:
-  - tidyverse
   - purrr
 languages:
   - R
@@ -34,36 +33,11 @@ You can install it from CRAN with:
 install.packages("purrr")
 ```
 
-This release completes the clean-up that began all the way back in purrr 1.0.0, in December 2022: all the functions deprecated then are now defunct. It also makes parallel maps a stable part of purrr and makes `map()` noticeably faster. You can see a full list of changes in the [release notes](https://github.com/tidyverse/purrr/releases/tag/v1.3.0).
+This release makes parallel maps a stable part of purrr and makes `map()` noticeably faster. It also completes the clean-up that began all the way back in purrr 1.0.0, in December 2022: all the functions deprecated then are now defunct. You can see a full list of changes in the [release notes](https://github.com/tidyverse/purrr/releases/tag/v1.3.0).
 
 ``` r
 library(purrr)
 ```
-
-## Deprecated functions are now defunct
-
-All functions and arguments deprecated in purrr 1.0.0 are now defunct. These functions have been deprecated for almost four years, and removing them keeps purrr focused on its core purpose: functional programming with vectors and functions.
-
-| Defunct                    | Replacement                      |
-|----------------------------|----------------------------------|
-| `cross()` and friends      | `tidyr::expand_grid()`           |
-| `invoke()`                 | `exec()`                         |
-| `invoke_map()` and friends | `map()` + `exec()`               |
-| `lift_*()`                 | Write a small wrapper function   |
-| `map_raw()` and friends    | `map_vec()`                      |
-| `flatten_raw()`            | `list_c()`                       |
-| `prepend()`                | `append(after = 0)`              |
-| `rbernoulli()`             | `runif(n) < p`                   |
-| `rdunif()`                 | `sample(a:b, n, replace = TRUE)` |
-| `rerun()`                  | `map(1:n, \(i) ...)`             |
-| `splice()`                 | `list_flatten()`                 |
-| `update_list()`            | `list_modify()`                  |
-| `vec_depth()`              | `pluck_depth()`                  |
-| `when()`                   | `if`                             |
-
-A few remaining deprecated features now warn every time you use them: `list_along()`, `invoke_map_df()`, `invoke_map_dfc()`, and passing pairlists, calls, or expressions to `map()` and friends.
-
-If you haven't seen a deprecation warning from purrr in the last few years, you're probably all good. Otherwise, the quickest way to check is to run your code (or your package's tests) and look for errors.
 
 ## Parallel maps are stable
 
@@ -84,7 +58,7 @@ map(1:8, in_parallel(slow_square))
 You can also now use parallel predicates with `keep()`, `discard()`, `compact()`, `map_if()`, and `modify_if()`:
 
 ``` r
-keep(models, in_parallel(\(m) expensive_check(m)))
+keep(potentially_malformed_objects, in_parallel(\(m) expensive_sanity_check(m)))
 ```
 
 Finally, parallel maps now share a single progress bar across all tasks, so `.progress = TRUE` behaves just as it does with a sequential map.
@@ -114,6 +88,31 @@ That's more than twice as fast in both cases.
 Thanks to [@ErdaradunGaztea](https://github.com/ErdaradunGaztea) for help with this work! We've also rewritten `detect()`, `detect_index()`, `head_while()`, and `tail_while()` in C, making them considerably faster.
 
 The speed-up comes with one small change in behaviour: `.f` is now called as `.f(.x_i, ...)` rather than `.f(.x[[i]], ...)`. This only affects functions that inspect their own call with `substitute()`, `match.call()`, or `sys.call()`.
+
+## Deprecated functions are now defunct
+
+All functions and arguments deprecated in purrr 1.0.0 are now defunct. These functions have been deprecated for almost four years, and removing them keeps purrr focused on its core purpose: functional programming with vectors and functions.
+
+| Defunct                    | Replacement                      |
+|----------------------------|----------------------------------|
+| `cross()` and friends      | `tidyr::expand_grid()`           |
+| `invoke()`                 | `exec()`                         |
+| `invoke_map()` and friends | `map()` + `exec()`               |
+| `lift_*()`                 | Write a small wrapper function   |
+| `map_raw()` and friends    | `map_vec()`                      |
+| `flatten_raw()`            | `list_c()`                       |
+| `prepend()`                | `append(after = 0)`              |
+| `rbernoulli()`             | `runif(n) < p`                   |
+| `rdunif()`                 | `sample(a:b, n, replace = TRUE)` |
+| `rerun()`                  | `map(1:n, \(i) ...)`             |
+| `splice()`                 | `list_flatten()`                 |
+| `update_list()`            | `list_modify()`                  |
+| `vec_depth()`              | `pluck_depth()`                  |
+| `when()`                   | `if`                             |
+
+A few remaining deprecated features now warn every time you use them: `list_along()`, `invoke_map_df()`, `invoke_map_dfc()`, and passing pairlists, calls, or expressions to `map()` and friends.
+
+If you haven't seen a deprecation warning from purrr in the last few years, you're probably all good. Otherwise, the quickest way to check is to run your code (or your package's tests) and look for errors.
 
 ## Acknowledgements
 
