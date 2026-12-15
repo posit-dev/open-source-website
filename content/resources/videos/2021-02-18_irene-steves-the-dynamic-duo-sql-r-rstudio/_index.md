@@ -58,6 +58,7 @@ tags:
 - OSS
 - reticulate
 - sql
+- EDA
 title: 'Irene Steves | The dynamic duo: SQL & R | RStudio'
 
 external:  # updated automatically, do not edit

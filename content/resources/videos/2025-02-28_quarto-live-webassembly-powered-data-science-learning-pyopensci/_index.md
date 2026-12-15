@@ -10,6 +10,7 @@ software:
 - quarto
 tags:
 - python
+- python programming
 - open source
 - data science
 - machine learning
