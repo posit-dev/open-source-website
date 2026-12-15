@@ -1,0 +1,491 @@
+---
+title: A fresh look at Pointblank
+description: >
+  Pointblank v1.4.0 is out, the fifth release since v1.0.0 in October. This post
+  is a tour of what the library does today, from a first look at a table to
+  tracking data quality over many runs and checking the data that trains a
+  model, along with where it's headed next, starting with checks for
+  geospatial data.
+people:
+  - Rich Iannone
+date: '2026-12-15'
+image: assets/pointblank-v-1-4-0-banner.png
+image-alt: The Pointblank wordmark over a dot map of the world, with the text "From v1.0.0 to v1.4.0, and what comes next"
+image-video: assets/pointblank-v-1-4-0-banner.mp4
+image-video-loop: true
+source: pointblank
+software:
+  - pointblank
+languages:
+  - Python
+topics:
+  - Best Practices
+tags:
+  - Pointblank
+  - Data Validation
+  - Data Quality
+  - Python Packages
+jupyter: posts-blog
+---
+
+```{python}
+#| include: false
+import functools
+
+import great_tables.quarto
+import pointblank as pb
+from great_tables import GT
+
+# Write the tables' HTML as for an HTML page, with Quarto's table processing turned off so that
+# the tables stay HTML in the .md output; each table goes in a `pb-wide` div, which lets a wide
+# table use the space to the right of the text on a large screen
+great_tables.quarto._kernel_format = "html"
+
+
+def _repr_html_(self):
+    html = self.tab_options(quarto_disable_processing=True).as_raw_html(runtime="none")
+    return f'<div class="pb-wide">\n{html}\n</div>'
+
+
+GT._repr_html_ = _repr_html_
+
+# Comparisons and ablations write their own HTML, so they're sent through the GT method above
+pb.Comparison._repr_html_ = lambda self: self.get_tabular_report()._repr_html_()
+pb.Ablation._repr_html_ = lambda self: self.get_tabular_report()._repr_html_()
+
+# Keep the CSV downloads of failing rows in the reports small (100 rows rather than 500)
+pb.Validate.interrogate = functools.partialmethod(pb.Validate.interrogate, extract_limit=100)
+
+pb.config(report_incl_footer_timings=False)
+```
+
+```{=html}
+<style>
+@media (min-width: 1024px) {
+  .post-content .pb-wide { width: max-content; min-width: 100%; max-width: min(60rem, calc(100vw - 5rem)); }
+}
+.post-content .pb-wide img { display: block; margin: 2em auto; }
+</style>
+```
+
+Many data problems are found late. A column of IDs slowly fills with nulls, a quantity picks up an extra digit, or a model is trained on rows where a duration was recorded in hours rather than minutes. Nothing breaks when this happens, and the trouble tends to surface weeks later as a dashboard that looks wrong or a model that underperforms.
+
+[Pointblank](https://posit-dev.github.io/pointblank/) is a Python library for catching these problems early. You write down what the data should look like, Pointblank checks the table against that description, and the results come back as a report that can be read by the people who own the data as well as by the people who wrote the checks.
+
+Pointblank reached `v1.0.0` at the start of October, and four releases have followed, the latest being `v1.4.0`. We haven't written much about Pointblank on this blog, so this post is a reintroduction as much as a release note. It covers:
+
+1. taking a first look at a table, and then checking it against a plan
+2. following failures down to the rows behind them, and comparing two tables
+3. running validation plans on a schedule, and tracking data quality over many runs
+4. checking the data that trains a model
+5. where the library is headed, with geospatial data first
+
+The examples use datasets that ship with Pointblank, so most of them can be run as written after installing it.
+
+## Looking at a table before checking it
+
+Before writing any checks, it helps to see what a table holds. The `global_sales` dataset has 50,000 orders from an online store, and `preview()` shows the first and last few rows.
+
+```{python}
+import pointblank as pb
+import polars as pl
+
+sales = pb.load_dataset("global_sales", tbl_type="polars")
+
+columns = [
+    "product_id", "customer_id", "country", "price",
+    "quantity", "status", "email",
+]
+
+pb.preview(sales, columns_subset=columns)
+```
+
+A preview only shows a handful of rows. To see a whole table at once, `col_summary_tbl()` gives each column a row of its own, with its type, its missing values, and a summary of its values.
+
+```{python}
+pb.col_summary_tbl(sales.select(columns))
+```
+
+Some things already stand out. A few hundred product and customer IDs are missing, and the largest quantity is 2,000, which seems like a lot for one order. The missing values table covers every column, and shows where in the table the gaps fall, from the first row to the last.
+
+```{python}
+pb.missing_vals_tbl(sales)
+```
+
+The IDs aren't the only gaps. About 150 cities and 320 timestamps are missing as well, and the quarter, month, and year columns (which come from the timestamp) are missing in the same rows. In every column, the gaps are spread across the whole table rather than bunched in one part of it.
+
+## A plan of checks and a report anyone can read
+
+Once we know what the table should look like, we can write that down as a validation plan. Each step of the plan is a single check, such as "no customer IDs are missing" or "quantities are between 1 and 100". Calling `interrogate()` runs all of the steps.
+
+```{python}
+validation = (
+    pb.Validate(
+        data=sales,
+        tbl_name="global_sales",
+        label="Checks on the sales data",
+        thresholds=pb.Thresholds(
+            warning=0.01, error=0.05, critical=0.10
+        ),
+        brief=True,
+    )
+    .col_vals_not_null(columns=["product_id", "customer_id"])
+    .col_vals_between(columns="quantity", left=1, right=100)
+    .col_vals_regex(
+        columns="email", pattern=r"^[\w.+-]+@[\w-]+\.[\w.]+$"
+    )
+    .col_vals_in_set(
+        columns="status",
+        set=[
+            "pending", "processing", "shipped",
+            "delivered", "cancelled", "returned",
+        ],
+    )
+    .rows_distinct()
+    .interrogate()
+)
+
+validation
+```
+
+Each row of the report is one step, with the number of rows that passed and failed. The thresholds are fractions of failing rows (1% for a warning, 5% for an error, and 10% for a critical failure), and the circles on the right show which of them a step reached. With `brief=True`, each step also gets a short description in plain language, so the report can be read without knowing the method names.
+
+Two steps reached the warning level. About 1.4% of quantities fall outside the range of 1 to 100, and 2.6% of email addresses don't look like addresses. The missing IDs are there too, but at under 1% of rows they stay below the warning threshold.
+
+The same plan works on other kinds of tables. Pointblank checks Polars and Pandas DataFrames, and through [Narwhals](https://narwhals-dev.github.io/narwhals/) and [Ibis](https://ibis-project.org) it checks tables in DuckDB, PostgreSQL, Snowflake, BigQuery, Databricks, and other databases, where the work is done by the database. Reports can be produced in 40 languages, which is useful when the people reading them don't all work in English.
+
+## Following a failure down to its rows
+
+A report shows how many rows failed a step. The next question is usually which rows, and why. A step report answers it for a single step, showing the failing rows with the checked column highlighted.
+
+```{python}
+validation.get_step_report(
+    i=4,
+    columns_subset=[
+        "product_id", "customer_id", "country", "email"
+    ],
+    limit=6,
+)
+```
+
+The bad addresses aren't random typos. They are missing their `@`, have two of them, or end before the domain, which points to a fault in how addresses are entered or exported. The quantities have a pattern of their own: every failing value is between 1,001 and 2,000, as though a digit had been added.
+
+When a pipeline needs to carry on with only the good rows, `get_sundered_data()` splits the table in two: the rows that passed every row-level step, and the rows that failed at least one.
+
+```{python}
+passed = validation.get_sundered_data(type="pass")
+failed = validation.get_sundered_data(type="fail")
+
+passed.height, failed.height
+```
+
+The failing rows can be set aside for someone to look at, while the rest go on to the next stage. For checks on a whole table, such as a check of its schema, the step reports (available since `v1.2.0`) show how the expected and actual tables differ.
+
+## When two tables should agree
+
+Some of the most important checks involve two tables rather than one: a table before and after a migration, the output of a pipeline before and after a refactor, or last month's extract of a data feed and this month's. `compare()`, added in `v1.1.0`, lines up the rows of two tables on a key and reports what changed.
+
+```{python}
+source = pl.DataFrame({
+    "order_id": [1001, 1002, 1003, 1004, 1005],
+    "customer": ["Ana", "Ben", "Cho", "Dev", "Eli"],
+    "amount": [25.00, 40.50, 12.75, 99.99, 5.00],
+    "status": ["paid", "paid", "pending", "paid", "cancelled"],
+})
+target = pl.DataFrame({
+    "order_id": [1001, 1002, 1004, 1005, 1006],
+    "customer": ["Ana", "Ben", "Dev", "Eli", "Fay"],
+    "amount": [25.00, 45.50, 99.99, 5.00, 18.25],
+    "status": ["paid", "paid", "paid", "cancelled", "pending"],
+})
+
+pb.compare(source, target, keys="order_id")
+```
+
+The report counts the rows that match, the rows whose values changed, and the rows found in only one of the tables. Order 1002 has a new amount, order 1003 is missing from the target, and order 1006 is new. The `pb compare` command does the same from the terminal, for files or database tables.
+
+A related step works on a single column. `col_vals_in_table()` checks that each value in a column appears in a column of another table, which is how you'd check that every order points to a customer who exists.
+
+## Validation plans that outlive the notebook
+
+A plan written in a notebook is easy to lose. For checks that should run every night, Pointblank can read the plan from a YAML file, which can be kept in version control and read by people who don't write Python. Here is a nightly version of the sales plan, in a file named `sales_checks.yaml`:
+
+```yaml
+tbl: exports/global_sales.parquet
+tbl_name: global_sales
+label: Nightly checks on the sales data
+owner: sales-analytics
+thresholds:
+  warning: 0.01
+  error: 0.05
+  critical: 0.10
+steps:
+  - col_vals_not_null:
+      columns: [product_id, customer_id]
+  - col_vals_between:
+      columns: quantity
+      left: 1
+      right: 100
+  - col_vals_gt:
+      columns: price
+      value: 0
+  - rows_distinct
+```
+
+The first line says where the data is. Here it's a Parquet file that the store's nightly export writes, but it could as well be a CSV file, or a table in a database given by a connection string (such as `duckdb:///warehouse.ddb::sales`). The rest of the file is the plan: the thresholds, and one entry for each step.
+
+The `pb` command-line tool runs a YAML plan and prints its report in the terminal. With `--write-results`, it also saves the results to a file, which we'll come back to in the next section.
+
+```{=html}
+<div class="pb-wide"><img src="assets/pb-run-terminal.png" alt="The output of pb run in a terminal: a validation report with five steps, the third of which (the quantity check) reached the warning level, followed by the message 'Validation failed with warning severity' and the path of the saved results file" style="width: 900px; max-width: 100%;"></div>
+```
+
+The exit code can depend on how serious the failures are (with `--fail-on error`, for example), so a scheduled job or a CI pipeline can stop when the data isn't fit to use. In Python, `pb.yaml_interrogate("sales_checks.yaml")` runs the same file and returns a validation like the one above. Since `v1.2.0`, a YAML plan can only run Python code if you allow it, so a plan from someone else can be run without that risk.
+
+Plans can also be shared between tables. `Steps`, from `v1.0.0`, is a set of steps that can be added to any validation. A `Standard`, new in `v1.4.0`, is a plan for a kind of table rather than one table, and applying it to a database or a folder of files validates each table it selects.
+
+```python
+email_standard = pb.Standard(
+    name="email-fields",
+    steps=[
+        pb.Step("col_vals_not_null", columns=pb.matches("email")),
+        pb.Step(
+            "col_vals_regex",
+            columns=pb.matches("email"),
+            pattern=r"^[^@\s]+@[^@\s]+\.\w+$",
+        ),
+    ],
+)
+
+result = email_standard.apply("duckdb:///warehouse.ddb")
+```
+
+The `matches()` selector finds the email columns of each table, whatever they're called, and the standard validates the tables in the database that are there when it's applied, including ones added since it was written.
+
+## Data quality across many runs
+
+A single validation describes a table as it is today. Some problems only show up over time. A check that fails on 0.2% of rows one week and 3% the next points to a change upstream, even if neither number crosses a threshold.
+
+```{python}
+#| include: false
+# Two weeks of nightly runs of the YAML plan, each on a night's extract of 4,000 orders; over
+# the last four nights, customer IDs go missing from a growing share of the rows
+import datetime
+import os
+import tempfile
+
+post_dir = os.getcwd()
+clean = sales.drop_nulls(["product_id", "customer_id"])
+null_rate = [0] * 10 + [0.004, 0.012, 0.03, 0.06]
+
+os.chdir(tempfile.mkdtemp())
+os.makedirs("results")
+for k, rate in enumerate(null_rate):
+    extract = (
+        clean.sample(n=4000, seed=k)
+        .with_row_index("r")
+        .with_columns(
+            customer_id=pl.when(pl.col("r") * 7919 % 1000 < rate * 1000)
+            .then(None)
+            .otherwise(pl.col("customer_id"))
+        )
+        .drop("r")
+    )
+    night = pb.yaml_interrogate(os.path.join(post_dir, "sales_checks.yaml"), set_tbl=extract)
+    night.time_end = datetime.datetime(2026, 12, 1 + k, 2, 0, 4, tzinfo=datetime.timezone.utc)
+    pb.write_results(night, f"2026-12-{1 + k:02d}", path="results")
+```
+
+Pointblank `v1.4.0` adds tools for looking at many runs together. Suppose the YAML plan has run each night for two weeks, writing a results file each time. `MultiValidate.from_files()` reads them all, and its wide report lines up the steps of the most recent runs, with a trend line for each step across all fourteen nights.
+
+```{python}
+multi = pb.MultiValidate.from_files("results/")
+
+multi.get_tabular_report(mode="wide", max_runs=4)
+```
+
+Most of the steps are steady. The quantity check fails on about 1% of rows every night, which is a known issue rather than a new one. The customer ID check is different: it was clean for ten nights, then began to slip, and on the last night it reached the error level. The `pb report results/` command gives the same report in the terminal or as an HTML page.
+
+Steps can also be grouped by the dimension of data quality they measure, such as completeness, validity, or uniqueness. The scorecard shows how each dimension has moved over the same two weeks.
+
+```{python}
+multi.get_scorecard()
+```
+
+```{python}
+#| include: false
+os.chdir(post_dir)
+```
+
+The history can also feed back into the checks. A warning that's reached every night (as the quantity check's is) soon stops being read. With a trend threshold, a step reaches a level when its failure rate rises above its own usual rate, measured over earlier runs given by `history=`.
+
+```python
+pb.Validate(
+    data=tonight,
+    tbl_name="global_sales",
+    thresholds=pb.Thresholds(
+        error=0.05, critical=0.10, trend=pb.trend(warning=0.01)
+    ),
+    history="results/",
+)
+```
+
+Here a step gives a warning when its failure rate is a percentage point above its median over the last seven runs. The quantity check, steady at about 1%, stays quiet, while the customer ID check would have given a warning on December 12, two nights before it reached the error level.
+
+## Checking the data that trains a model
+
+Validation usually asks whether data is correct. For data that trains a model, there's a second question: does a check make the model better? A rule that looks sensible can remove rows that the model needs.
+
+```{python}
+#| include: false
+# A sample of flights for training and a holdout set for evaluation; in the training rows, some
+# air times are in hours instead of minutes and some distances are zero
+flights = (
+    pb.load_dataset(dataset="nycflights", tbl_type="polars")
+    .drop_nulls("air_time")
+    .select("month", "hour", "origin", "distance", "air_time")
+    .sample(n=6000, seed=23)
+)
+holdout = flights.tail(2000)
+train = (
+    flights.head(4000)
+    .with_row_index("row")
+    .with_columns(
+        air_time=pl.when(pl.col("row") % 50 == 7)
+        .then(pl.col("air_time") / 60)
+        .otherwise(pl.col("air_time")),
+        distance=pl.when(pl.col("row") % 33 == 4).then(0).otherwise(pl.col("distance")),
+    )
+    .drop("row")
+)
+```
+
+To see this, we'll train a model to predict the air time of flights out of New York. Some of the training rows have air times recorded in hours instead of minutes, and some have a distance of zero. Here is a plan with three checks for these rows. The third, which limits distances to 2,500 miles, looks reasonable but turns out to be a mistake.
+
+```{python}
+validation = (
+    pb.Validate(data=train, tbl_name="flights_train")
+    .col_vals_between(
+        columns="air_time", left=20, right=700,
+        brief="Air time is between 20 and 700 minutes",
+    )
+    .col_vals_gt(
+        columns="distance", value=0,
+        brief="Distance is greater than zero",
+    )
+    .col_vals_le(
+        columns="distance", value=2500,
+        brief="Distance is at most 2,500 miles",
+    )
+    .interrogate()
+)
+```
+
+`Ablation`, added in `v1.3.0`, measures what each check is worth. It trains the model again without the rows that fail each step, and it compares the result with removing the same number of rows at random. All it needs is a function that trains the model and returns a score.
+
+```{python}
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_absolute_error
+
+features = ["month", "hour", "distance"]
+
+
+def evaluate(train, *, seed):
+    model = RandomForestRegressor(
+        n_estimators=50, min_samples_leaf=5, random_state=seed
+    )
+    model.fit(train.select(features), train["air_time"])
+    predicted = model.predict(holdout.select(features))
+    return mean_absolute_error(holdout["air_time"], predicted)
+
+
+(
+    pb.Ablation(
+        validation,
+        evaluate=evaluate,
+        metric="mae",
+        higher_is_better=False,
+        label="Air time model",
+    )
+    .drop_each()
+    .drop_all()
+    .run()
+)
+```
+
+Removing the air times recorded in hours makes the model's errors smaller, as we'd hope. Removing the zero distances makes no measurable difference. The third check does harm: the flights it removes are the long ones (to San Francisco, Honolulu, and other cities in the West), and the model predicts worse without them.
+
+Two other additions in `v1.3.0` look at the data around a model. `check_splits()` looks for rows that the training, validation, and test sets share (including near duplicates), which can make a model seem better than it is. And a set of checks for text, such as `col_vals_text_quality()`, extends validation to the inputs and outputs of language models, including those of retrieval-augmented generation (RAG) pipelines.
+
+## Help from language models
+
+Writing a plan from scratch takes some knowledge of the data. `DraftValidation` sends a summary of a table (not its rows) to a language model and gets back a draft plan that can be run and edited. `EditValidation` revises an existing plan from a request in plain language, and shows the change as a diff to accept or reject.
+
+```python
+pb.DraftValidation(data=sales, model="anthropic:claude-sonnet-5")
+```
+
+Some rules are hard to write as code, such as whether a product review is about the product it's attached to. The `prompt()` step checks rows against a rule written in plain language, with a model doing the judging, and its results appear in the report with those of the other steps.
+
+```python
+(
+    pb.Validate(data=reviews)
+    .prompt(
+        prompt="The review is about the product it's attached to",
+        columns_subset=["product_name", "review"],
+        model="anthropic:claude-sonnet-5",
+    )
+    .interrogate()
+)
+```
+
+Pointblank also has an MCP server, so that an AI assistant can explore tables and run validations through it.
+
+## Where Pointblank is headed
+
+Much of the data that organizations depend on has a location attached: customer addresses, stores and warehouses, delivery routes, sensor readings, parcels of land, and the boundaries of the regions that sales and services are organized around. Decisions about where to build, where to send a truck, or where an outbreak is spreading rest on these locations being right. Geospatial data goes wrong in ways of its own, though, and many of its faults pass ordinary checks.
+
+The map below shows a few common ones. When a city's latitude and longitude are swapped, it lands in another part of the world, often in the ocean. When a longitude loses its minus sign, Chicago moves to western China, and when a latitude loses its sign, Sydney ends up in the Pacific east of Japan.
+
+```{=html}
+<div class="pb-wide"><img src="assets/geo-coordinates.png" alt="A dot map of the world with five cities moved to where a coordinate error puts them: London, Mumbai, and São Paulo with their latitude and longitude swapped, Chicago with its longitude missing its minus sign, and Sydney with its latitude missing its minus sign. Dashed arrows lead from each city's true location to its recorded location." style="width: 900px; max-width: 100%;"></div>
+```
+
+Range checks are the usual defense, and they aren't enough. Every one of these coordinates is a valid latitude and longitude, so a plan that checks the ranges passes them all.
+
+```{python}
+cities = pl.DataFrame({
+    "city": ["London", "Mumbai", "São Paulo", "Chicago", "Sydney"],
+    "lat": [-0.1275, 72.8333, -46.6339, 41.8373, 33.865],
+    "lon": [51.5072, 18.9667, -23.5504, 87.6862, 151.2094],
+})
+
+(
+    pb.Validate(
+        data=cities,
+        tbl_name="cities",
+        label="Coordinates of five cities",
+    )
+    .col_vals_between(columns="lat", left=-90, right=90)
+    .col_vals_between(columns="lon", left=-180, right=180)
+    .interrogate()
+)
+```
+
+Checks that understand geometry could catch what range checks miss: a point in the sea that should be on land, a point outside the country named in the same row, a boundary that crosses itself, or a table that mixes coordinates recorded in different coordinate reference systems (some in degrees and others in meters, for instance). Faults like these are cheap to catch when the data arrives and expensive to find after a map, a route, or a model has been built on them.
+
+We're planning to bring checks like these to Pointblank in the near future, working with the geometry columns of [GeoPandas](https://geopandas.org) and [GeoPolars](https://geopolars.org) as well as with plain latitude and longitude columns. We'd also like the reports for these checks to show the failing rows on a map, since that's where geographic faults are easiest to see.
+
+Geospatial checks are one of several directions on the [roadmap](https://github.com/posit-dev/pointblank/blob/main/ROADMAP.md). Others include checks on the relationships between tables (that keys match up, with the expected number of matches on each side), checks on distributions and correlations, more ways to send notifications (by email or webhook, and to services such as PagerDuty and Datadog), and adapters for Dagster and dbt.
+
+## Getting started
+
+Pointblank started as a way to check one table at a time. The releases covered here extend that to pairs of tables, to tables over many runs, and to the data that trains models, while the basic idea stays the same: write down what the data should look like, and get a report that shows where it doesn't. There's more in the library than fits here, too, including `generate_dataset()` for realistic test data and validation of clinical trial data against CDISC standards.
+
+Pointblank can be installed from PyPI or conda-forge:
+
+```bash
+pip install pointblank
+```
+
+The [documentation](https://posit-dev.github.io/pointblank/) has a user guide and a reference for every function. We're also writing a free book, [*Pointblank: The Complete Guide*](https://rich-iannone.github.io/pointblank-the-complete-guide/), which is about half finished and covers the library from first steps to AI-assisted workflows. If you run into a problem or have an idea for a check, please open an issue on [GitHub](https://github.com/posit-dev/pointblank/issues).
