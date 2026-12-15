@@ -2989,7 +2989,7 @@ map, a route, or a model has been built on them.
 We're planning to bring checks like these to Pointblank in the near
 future, working with the geometry columns of
 [GeoPandas](https://geopandas.org) and
-[GeoPolars](https://geopolars.org) as well as with plain latitude and
+[GeoPolars](https://github.com/pola-rs/geopolars) as well as with plain latitude and
 longitude columns. We'd also like the reports for these checks to show
 the failing rows on a map, since that's where geographic faults are
 easiest to see.

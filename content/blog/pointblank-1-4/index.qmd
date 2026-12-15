@@ -474,7 +474,7 @@ cities = pl.DataFrame({
 
 Checks that understand geometry could catch what range checks miss: a point in the sea that should be on land, a point outside the country named in the same row, a boundary that crosses itself, or a table that mixes coordinates recorded in different coordinate reference systems (some in degrees and others in meters, for instance). Faults like these are cheap to catch when the data arrives and expensive to find after a map, a route, or a model has been built on them.
 
-We're planning to bring checks like these to Pointblank in the near future, working with the geometry columns of [GeoPandas](https://geopandas.org) and [GeoPolars](https://geopolars.org) as well as with plain latitude and longitude columns. We'd also like the reports for these checks to show the failing rows on a map, since that's where geographic faults are easiest to see.
+We're planning to bring checks like these to Pointblank in the near future, working with the geometry columns of [GeoPandas](https://geopandas.org) and [GeoPolars](https://github.com/pola-rs/geopolars) as well as with plain latitude and longitude columns. We'd also like the reports for these checks to show the failing rows on a map, since that's where geographic faults are easiest to see.
 
 Geospatial checks are one of several directions on the [roadmap](https://github.com/posit-dev/pointblank/blob/main/ROADMAP.md). Others include checks on the relationships between tables (that keys match up, with the expected number of matches on each side), checks on distributions and correlations, more ways to send notifications (by email or webhook, and to services such as PagerDuty and Datadog), and adapters for Dagster and dbt.
 
