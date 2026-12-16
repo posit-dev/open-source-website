@@ -1923,9 +1923,7 @@ The exit code can depend on how serious the failures are (with
 `--fail-on error`, for example), so a scheduled job or a CI pipeline can
 stop when the data isn't fit to use. In Python,
 `pb.yaml_interrogate("sales_checks.yaml")` runs the same file and
-returns a validation like the one above. Since `v1.2.0`, a YAML plan can
-only run Python code if you allow it, so a plan from someone else can be
-run without that risk.
+returns a validation like the one above.
 
 Plans can also be shared between tables. `Steps`, from `v1.0.0`, is a
 set of steps that can be added to any validation. A `Standard`, new in
@@ -1962,10 +1960,18 @@ the next points to a change upstream, even if neither number crosses a
 threshold.
 
 Pointblank `v1.4.0` adds tools for looking at many runs together.
-Suppose the YAML plan has run each night for two weeks, writing a
-results file each time. `MultiValidate.from_files()` reads them all, and
-its wide report lines up the steps of the most recent runs, with a trend
-line for each step across all fourteen nights.
+Suppose the `pb run` command above has been scheduled to run each night
+for two weeks. Each run adds one results file to the `results/` folder,
+like the one named at the end of the terminal output. A results file is
+a small JSON file that records how each step of the plan did on that
+night, and it holds none of the table's data.
+
+<div class="pb-wide"><img src="assets/results-history.svg" alt="A diagram in three parts. On the left, one plan, sales_checks.yaml, which pb run runs each night. In the middle, a results folder holding fourteen numbered results files, one for each night, with the last four (nights 11 to 14) highlighted. On the right, a sketch of the wide report that from_files() makes from them, with a column for each of nights 11 to 14 and, for each step, a trend drawn from all fourteen nights." style="width: 900px; max-width: 100%;"></div>
+
+The folder then holds fourteen of these files, one for each night.
+`MultiValidate.from_files()` reads them all, and its wide report gives
+the four most recent nights a column each (labeled with the date of the
+run), with a trend line for each step across all fourteen.
 
 ```python
 multi = pb.MultiValidate.from_files("results/")
@@ -2468,6 +2474,8 @@ above its median over the last seven runs. The quantity check, steady at
 about 1%, stays quiet, while the customer ID check would have given a
 warning on December 12, two nights before it reached the error level.
 
+<div class="pb-wide"><img src="assets/trend-threshold.svg" alt="A line chart of the share of rows failing two steps on each night from December 1 to 14. The quantity step fails on about 1% of rows each night and is never above its shaded band, which runs from its usual rate to one percentage point above it. The customer ID step is at 0% for ten nights and then rises to 0.4%, 1.2%, 3%, and 6%. Its band runs from 0% to 1%, so it gives a warning on December 12 at 1.2%, and on December 14 it is above the dashed error level at 5%." style="width: 900px; max-width: 100%;"></div>
+
 ## Checking the data that trains a model
 
 Validation usually asks whether data is correct. For data that trains a
@@ -2501,8 +2509,16 @@ validation = (
 
 `Ablation`, added in `v1.3.0`, measures what each check is worth. It
 trains the model again without the rows that fail each step, and it
-compares the result with removing the same number of rows at random. All
-it needs is a function that trains the model and returns a score.
+compares the result with removing the same number of rows at random. The
+comparison separates the effect of the failing rows from the effect of
+having less data to train on.
+
+<div class="pb-wide"><img src="assets/ablation-control.svg" alt="A diagram that follows step 1 through the ablation. The training table has 4,000 rows, and 80 of them fail step 1. Two versions of the table are made, one without those 80 rows and one without 80 rows chosen at random, which keeps most of the failing rows. A model trained on each version has a mean absolute error on the holdout of 7.946 and 9.163, each the mean of five trainings with different seeds. The difference, −1.217, is the step's Δ vs random in the report, and the step helps." style="width: 900px; max-width: 100%;"></div>
+
+All it needs is a function that trains the model and returns a score,
+here the mean absolute error (MAE) of its predictions on a holdout set
+of 2,000 flights. The model is trained five times on each version of the
+table, with different seeds, and the scores are averaged.
 
 ```python
 from sklearn.ensemble import RandomForestRegressor
