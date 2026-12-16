@@ -174,6 +174,13 @@ A step's `id` and `columns` are not tunable,
 but its other arguments are,
 including things like `StepOther(threshold=...)` or `StepDropCorr(threshold=...)`.
 
+None of this changes if the recipe contains a step that uses the target during training, 
+such as `StepPls()` and `StepClassDistance()`.
+You build the pipeline, 
+cross-validate it, 
+and tune it with exactly the same code as above,
+and `y` is passed to the recipe at fit time for you.
+
 ## Feature names and `set_output`
 
 `RecipeTransformer` implements `get_feature_names_out()`,
@@ -201,6 +208,11 @@ because it needs the target at fit time and nothing at transform time.
 `StepPls` (partial least squares) and `StepClassDistance` are the two examples:
 they learn from the target,
 but the columns they produce are computed from the features alone.
+You don't need to do anything extra to use them.
+Drop one into the recipe and `pipe.fit(X_train, y_train)`, `cross_val_score()`, and `GridSearchCV` all work as shown above.
+During cross-validation each fold's `y` is used only for that fold's training portion,
+they aren't even passed during `transform()`,
+so nothing leaks into the held-out data.
 
 A step that takes the target column as one of its inputs, such as `StepNormalize(["target"])`, can't work,
 because the target would be missing at transform time.
