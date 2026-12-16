@@ -8,7 +8,7 @@ description: >
   geospatial data.
 people:
   - Rich Iannone
-date: '2026-12-15'
+date: '2026-12-16'
 image: assets/pointblank-v-1-4-0-banner.png
 image-alt: The Pointblank wordmark over a dot map of the world, with the text "From v1.0.0 to v1.4.0, and what comes next"
 image-video: assets/pointblank-v-1-4-0-banner.mp4
