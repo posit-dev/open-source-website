@@ -1,11 +1,11 @@
 ---
-title: 'conflicted 1.3.0: which filter() did you mean?'
+title: 'conflicted 1.3.0: Which filter() did you mean?'
 date: 2026-12-16T00:00:00.000Z
 people:
   - Hadley Wickham
 description: >
   Learn how conflicted lets you choose which `filter()` to use and how
-  conflicted resolves ambiguous function names and what’s new in 1.3.0..
+  conflicted resolves ambiguous function names and what's new in 1.3.0.
 image: featured.jpg
 image-alt: Two great egrets fighting in midair with their wings outstretched.
 photo:
@@ -90,8 +90,7 @@ Now that you've told conflicted which `filter()` you want, what should happen wh
 Previously, R would show you a list of help pages and you'd have to make the same choice all over again.
 Now `?filter` and `help(filter)` take you straight to the documentation for `dplyr::filter()`.
 
-You'll also find out sooner if you've made a typo like `conflicts_prefer(dplyr::fliter)`.
-conflicted now checks that the package exports the function.
+You'll also find out sooner if you've made a typo like `conflicts_prefer(dplyr::fliter)`, because conflicted now checks that the package exports the function.
 And if you haven't attached the package yet, conflicted tells you that your preference will take effect when you do.
 
 Finally, if you always want the same preferences, you can put them in your `.Rprofile`:
