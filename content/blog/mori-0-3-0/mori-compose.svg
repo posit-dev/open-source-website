@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" font-family="system-ui, -apple-system, sans-serif" font-size="14">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a7cbf"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#bf4a4a"/>
+    </marker>
+  </defs>
+
+  <!-- Panel titles and divider -->
+  <text x="180" y="24" text-anchor="middle" font-weight="600" fill="#888">Before</text>
+  <text x="540" y="24" text-anchor="middle" font-weight="600" fill="#1a3a5c">mori 0.3.0</text>
+  <line x1="362" y1="14" x2="362" y2="396" stroke="#dddddd" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <!-- Left panel: the object being shared -->
+  <rect x="105" y="40" width="150" height="36" rx="8" fill="#f0f4e8" stroke="#6a9a3a" stroke-width="1.2"/>
+  <text x="180" y="63" text-anchor="middle" fill="#3a5c1a" font-size="13" font-family="monospace">list(data = x)</text>
+  <line x1="180" y1="76" x2="180" y2="110" stroke="#4a7cbf" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="192" y="98" fill="#888" font-size="11" font-family="monospace">share()</text>
+
+  <!-- Left: new region holds a copy of x -->
+  <rect x="70" y="116" width="220" height="110" rx="10" fill="#e8f0fe" stroke="#4a7cbf" stroke-width="1.5"/>
+  <text x="180" y="140" text-anchor="middle" font-weight="600" fill="#1a3a5c" font-size="13" font-family="monospace">/mori_b2</text>
+  <rect x="100" y="152" width="160" height="52" rx="6" fill="#ffffff" stroke="#bf4a4a" stroke-width="1.2"/>
+  <text x="180" y="174" text-anchor="middle" fill="#bf4a4a" font-size="12">copy of x</text>
+  <text x="180" y="192" text-anchor="middle" fill="#bf4a4a" font-size="10">data duplicated</text>
+
+  <!-- Left: copy arrow up from the existing region -->
+  <line x1="180" y1="262" x2="180" y2="232" stroke="#bf4a4a" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <text x="194" y="250" fill="#bf4a4a" font-size="11">copied</text>
+
+  <!-- Left: existing region below -->
+  <rect x="110" y="262" width="140" height="96" rx="10" fill="#e8f0fe" stroke="#4a7cbf" stroke-width="1.5"/>
+  <text x="180" y="286" text-anchor="middle" font-weight="600" fill="#1a3a5c" font-size="13" font-family="monospace">/mori_a1</text>
+  <rect x="147" y="298" width="66" height="40" rx="6" fill="#ffffff" stroke="#4a7cbf" stroke-width="1.2"/>
+  <text x="180" y="324" text-anchor="middle" font-weight="600" fill="#1a3a5c">x</text>
+
+  <text x="180" y="392" text-anchor="middle" fill="#bf4a4a" font-size="12" font-style="italic">two copies of x in memory</text>
+
+  <!-- Right panel: the object being shared -->
+  <rect x="465" y="40" width="150" height="36" rx="8" fill="#f0f4e8" stroke="#6a9a3a" stroke-width="1.2"/>
+  <text x="540" y="63" text-anchor="middle" fill="#3a5c1a" font-size="13" font-family="monospace">list(data = x)</text>
+  <line x1="540" y1="76" x2="540" y2="110" stroke="#4a7cbf" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="552" y="98" fill="#888" font-size="11" font-family="monospace">share()</text>
+
+  <!-- Right: new region holds a reference -->
+  <rect x="430" y="116" width="220" height="110" rx="10" fill="#e8f0fe" stroke="#4a7cbf" stroke-width="1.5"/>
+  <text x="540" y="140" text-anchor="middle" font-weight="600" fill="#1a3a5c" font-size="13" font-family="monospace">/mori_b2</text>
+  <rect x="460" y="152" width="160" height="52" rx="6" fill="#ffffff" stroke="#4a7cbf" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="540" y="174" text-anchor="middle" fill="#888" font-size="10">reference to</text>
+  <text x="540" y="192" text-anchor="middle" fill="#1a3a5c" font-size="12" font-family="monospace">/mori_a1</text>
+
+  <!-- Right: reference arrow down to the existing region -->
+  <line x1="540" y1="226" x2="540" y2="256" stroke="#4a7cbf" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="552" y="250" fill="#4a7cbf" font-size="11">reference</text>
+
+  <!-- Right: existing region below -->
+  <rect x="470" y="262" width="140" height="96" rx="10" fill="#e8f0fe" stroke="#4a7cbf" stroke-width="1.5"/>
+  <text x="540" y="286" text-anchor="middle" font-weight="600" fill="#1a3a5c" font-size="13" font-family="monospace">/mori_a1</text>
+  <rect x="507" y="298" width="66" height="40" rx="6" fill="#ffffff" stroke="#4a7cbf" stroke-width="1.2"/>
+  <text x="540" y="324" text-anchor="middle" font-weight="600" fill="#1a3a5c">x</text>
+
+  <text x="540" y="392" text-anchor="middle" fill="#3a5c1a" font-size="12" font-style="italic">one copy — x keeps its shared name</text>
+</svg>
