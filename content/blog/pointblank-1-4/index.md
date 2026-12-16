@@ -52,8 +52,7 @@ Pointblank on this blog, so this post is a reintroduction as much as a
 release note. It covers:
 
 1.  taking a first look at a table, and then checking it against a plan
-2.  following failures down to the rows behind them, and comparing two
-    tables
+2.  finding the rows behind failures, and comparing two tables
 3.  running validation plans on a schedule, and tracking data quality
     over many runs
 4.  checking the data that trains a model
@@ -62,7 +61,7 @@ release note. It covers:
 The examples use datasets that ship with Pointblank, so most of them can
 be run as written after installing it.
 
-## Looking at a table before checking it
+## Exploring a table
 
 Before writing any checks, it helps to see what a table holds. The
 `global_sales` dataset has 50,000 orders from an online store, and
@@ -1040,7 +1039,7 @@ from the timestamp) are missing in the same rows. In every column, the
 gaps are spread across the whole table rather than bunched in one part
 of it.
 
-## A plan of checks and a report anyone can read
+## Validating a table
 
 Once we know what the table should look like, we can write that down as
 a validation plan. Each step of the plan is a single check, such as "no
@@ -1496,7 +1495,7 @@ Snowflake, BigQuery, Databricks, and other databases, where the work is
 done by the database. Reports can be produced in 40 languages, which is
 useful when the people reading them don't all work in English.
 
-## Following a failure down to its rows
+## Finding the failing rows
 
 A report shows how many rows failed a step. The next question is usually
 which rows, and why. A step report answers it for a single step, showing
@@ -1698,7 +1697,7 @@ go on to the next stage. For checks on a whole table, such as a check of
 its schema, the step reports (available since `v1.2.0`) show how the
 expected and actual tables differ.
 
-## When two tables should agree
+## Comparing two tables
 
 Some of the most important checks involve two tables rather than one: a
 table before and after a migration, the output of a pipeline before and
@@ -1877,7 +1876,7 @@ A related step works on a single column. `col_vals_in_table()` checks
 that each value in a column appears in a column of another table, which
 is how you'd check that every order points to a customer who exists.
 
-## Validation plans that outlive the notebook
+## Running validations on a schedule
 
 A plan written in a notebook is easy to lose. For checks that should run
 every night, Pointblank can read the plan from a YAML file, which can be
