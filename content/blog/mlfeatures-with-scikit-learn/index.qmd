@@ -98,7 +98,6 @@ and that happens on each fold's training portion alone.
 Now that the recipe is inside the pipeline, cross-validation just works.
 
 ```{python}
-#| warning: false
 from sklearn.model_selection import cross_val_score
 
 cross_val_score(pipe, X_train, y_train, cv=3)
@@ -160,7 +159,6 @@ such as `RandomizedSearchCV`.
 Here is the grid:
 
 ```{python}
-#| warning: false
 from sklearn.model_selection import GridSearchCV
 
 grid = {
