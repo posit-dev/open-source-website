@@ -1,6 +1,6 @@
 ---
 title: "mori 0.3.0: faster, composable, and built on project mizu"
-date: 2026-12-14
+date: 2026-12-16
 people:
   - Charlie Gao
 description: >
@@ -66,7 +66,6 @@ Subsetting a 400 MB shared numeric vector, compared with its plain copy (on an A
 | 1 element | <1 µs | <1 µs |
 | 10,000 elements | 9.9 µs | 8.9 µs |
 | 1,000,000 elements | 954 µs | 841 µs |
-| 10,000,000 elements | 9.8 ms | 8.7 ms |
 
 Speed is at parity throughout, and actually the shared vector is slightly faster, as its pages are faulted in already.
 

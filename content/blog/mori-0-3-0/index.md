@@ -1,6 +1,6 @@
 ---
 title: 'mori 0.3.0: faster, composable, and built on project mizu'
-date: 2026-12-14T00:00:00.000Z
+date: 2026-12-16T00:00:00.000Z
 people:
   - Charlie Gao
 description: >
@@ -67,12 +67,11 @@ These bugs were found by Michael Mayer, one of Posit's excellent Solutions Engin
 
 Subsetting a 400 MB shared numeric vector, compared with its plain copy (on an Apple M4 Pro):
 
-| Slice               | Plain  | Shared |
-|---------------------|--------|--------|
-| 1 element           | \<1 µs | \<1 µs |
-| 10,000 elements     | 9.9 µs | 8.9 µs |
-| 1,000,000 elements  | 954 µs | 841 µs |
-| 10,000,000 elements | 9.8 ms | 8.7 ms |
+| Slice              | Plain  | Shared |
+|--------------------|--------|--------|
+| 1 element          | \<1 µs | \<1 µs |
+| 10,000 elements    | 9.9 µs | 8.9 µs |
+| 1,000,000 elements | 954 µs | 841 µs |
 
 Speed is at parity throughout, and actually the shared vector is slightly faster, as its pages are faulted in already.
 
