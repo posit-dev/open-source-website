@@ -35,7 +35,7 @@ hidesubscription: false
 </div>
 
 Positron used to treat a `.sql` file as plain text.
-There were no completions or diagnostics, and to run a query you had to go through R or Python, with a package like dbplyr or SQLAlchemy. Native SQL support has been [one of our most requested features since 2024](https://github.com/posit-dev/positron/issues/7233), and Positron now knows which database a SQL file is written against, and uses it to complete, check, and run your queries.
+There were no completions or diagnostics, and to run a query you had to go through R or Python with a package like dbplyr or SQLAlchemy. Native SQL support has been [one of our most requested features since 2024](https://github.com/posit-dev/positron/issues/7233), and Positron now knows which database a SQL file is written against, and uses it to complete, check, and run your queries.
 We [shipped this as a preview feature](https://github.com/posit-dev/positron/discussions/17156) in 2026.11, and as of [Positron 2026.12](/blog/2026-12-15_positron-2026-12-release/) it's on by default, in `.sql` files and in Quarto documents.
 
 ## Each file has a connection
