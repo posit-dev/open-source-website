@@ -1,6 +1,6 @@
 ---
 title: 'mlfeatures and scikit-learn: pipelines, cross-validation, and tuning'
-date: 2026-12-09T00:00:00.000Z
+date: 2026-12-17T00:00:00.000Z
 people:
   - Emil Hvitfeldt
 description: >
