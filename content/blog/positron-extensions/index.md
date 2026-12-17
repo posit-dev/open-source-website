@@ -5,20 +5,32 @@ people:
   - Jon Vanausdeln
   - Isabel Zimmerman
 description: |
-  tktk
+  Learn to build and test an extension to add custom functionality to Positron.
+image: thumbnail.jpg
+image-alt: >-
+  Three plant cuttings propagating in round glass bulbs of water, held in a
+  wooden stand on a table.
+photo:
+  url: >-
+    https://unsplash.com/photos/a-wooden-shelf-with-vases-and-plants-on-it-gKC8tAdlBQU
+  author: Pricilla Parras
 topics:
   - Best Practices
 software:
   - positron
+  - shiny-vscode
 languages:
   - R
   - Python
+  - Julia
+  - TypeScript
+  - JavaScript
 source: positron
 hidesubscription: false
 ---
 
 
-Positron ships with strong defaults for data science, but "one editor, one workflow" was never really the goal.
+[Positron](https://positron.posit.co/) ships with strong defaults for data science, but "one editor, one workflow" was never really the goal.
 Extensions allow Positron to be flexible for workflows that benefit from support inside the IDE.
 Some people are building web apps.
 Some work entirely in Julia.
@@ -150,7 +162,7 @@ jobs:
 Both extensions from the top of this post now test this way: see the Positron tests in [shiny-vscode](https://github.com/posit-dev/shiny-vscode/tree/main/src/test/positron) and [positron-julia](https://github.com/TidierOrg/positron-julia/tree/main/src/test/positron).
 So do Quarto, Publisher, and Posit Assistant.
 It paid off right away.
-The first CI run in shiny-vscode failed because the extension's copy of the Positron types described a value as a number that Positron had been sending as a string for months.
+The first CI run in `shiny-vscode` failed because the extension's copy of the Positron types described a value as a number that Positron had been sending as a string for months.
 Nothing was broken yet, but a fallback path would have sent Positron a value it didn't understand.
 That kind of drift is invisible until you run against the real thing.
 
