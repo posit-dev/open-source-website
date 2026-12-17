@@ -52,14 +52,14 @@ external:  # updated automatically, do not edit
   duration: 1529
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:47.704975+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 22
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/cCcpe25edxE/hqdefault.jpg
   title: Real World Applications of Open Source in Public Health
   url: https://www.youtube.com/watch?v=cCcpe25edxE
-  view_count: 1210
+  view_count: 1220
 ---
 image: thumbnail.jpg
 

@@ -8,9 +8,8 @@ resource_type: video
 resources: []
 software:
 - rstudio
-- Shiny
+- shiny-r
 tags:
-- Alan Dipert
 - reactjs
 - react.js
 - javascript
@@ -66,14 +65,14 @@ external:  # updated automatically, do not edit
   duration: 1302
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.149006+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 107
   people:
   - Shiny Team
   playlist: ''
   software:
   - rstudio
-  - Shiny
+  - shiny-r
   tags:
   - Alan Dipert
   - reactjs
@@ -123,7 +122,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ohUZNk5WCGQ/maxresdefault.jpg
   title: Alan Dipert | Integrating React.js and Shiny | RStudio (2019)
   url: https://www.youtube.com/watch?v=ohUZNk5WCGQ
-  view_count: 5164
+  view_count: 5169
 ---
 image: thumbnail.jpg
 

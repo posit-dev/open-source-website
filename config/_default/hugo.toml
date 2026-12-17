@@ -6,13 +6,90 @@ title = 'Posit Open Source'
 # Requires full git history at build time (fetch-depth: 0 in CI); a shallow
 # clone would stamp every page with the same commit date.
 enableGitInfo = true
-ignoreFiles = ['\.qmd$', '\.ipynb$', '\.Rmd$', '\.Rmarkdown$', 'CLAUDE\.md$', '_porting-notes\.md$', '_editing-ported-posts\.md$', '_link-checks\.md$', '_authoring-guide\.md$', '_external-sources', 'blog/.*/renv/', 'renv\.lock$', '\.Rprofile$', '_metadata\.yml$', '\.bib$', 'shinychat-tool-ui/feature/', '\.venv/', 'uv\.lock$', 'pyproject\.toml$', '\.quarto/', '_extensions/', '_quarto\.yml$', '_lychee/', '\.original$']
+ignoreFiles = ['\.qmd$', '\.ipynb$', '\.Rmd$', '\.Rmarkdown$', 'CLAUDE\.md$', '_porting-notes\.md$', '_editing-ported-posts\.md$', '_link-checks\.md$', '_authoring-guide\.md$', '_external-sources', 'blog/.*/renv/', 'renv\.lock$', '\.Rprofile$', '_metadata\.yml$', '\.bib$', 'shinychat-tool-ui/feature/', '_feature-src/', '_screenshot-src/', '_gif-src/', '\.venv/', 'uv\.lock$', 'pyproject\.toml$', '\.quarto/', '_extensions/', '_quarto\.yml$', '_lychee/', '\.original$', 'resources/cheatsheets/.*\.(key|pptx|ai)$', 'resources/cheatsheets/[^/]+/source/', '\.vtt$', 'transcription\.txt$', '/_freeze/', 'software/[^/]+/readme$']
 
 [permalinks.page]
   blog = "/blog/:year-:month-:day{}_:slugorcontentbasename/"
 
 [pagination]
 pagerSize = 60
+# Step 7: drop the auto-generated /page/1/ redirect pages; _redirects covers them.
+disableAliases = true
+
+# ── Cascade defaults ─────────────────────────────────────────────────────────
+# Step 3 (video pages): drop the empty item-index.json from each video page.
+# transcription.txt is suppressed via ignoreFiles + readFile in term.html
+# (Hugo does not support cascading the build key, and calling .Content on a
+# page resource forces publication regardless of publishResources).
+# The videos.md listing page sets outputs = [html, ItemIndex] in its own
+# frontmatter, so it is unaffected by this cascade.
+[[cascade]]
+  outputs = ["html"]
+  [cascade._target]
+    path = "/resources/videos/**"
+
+# Step 5: suppress page-bundle resources that nothing links to.
+# Hugo's cascade mechanism does not support the build key per its documentation,
+# but in practice it suppresses resources on pages where no template calls
+# .RelPermalink/.Permalink on them (21 files in total: unlinked logos, photos).
+# Resources that templates do reference remain published regardless.
+[[cascade]]
+  [cascade.build]
+    publishResources = false
+  [cascade._target]
+    path = "/software/**"
+
+[[cascade]]
+  [cascade.build]
+    publishResources = false
+  [cascade._target]
+    path = "/people/**"
+
+[[cascade]]
+  [cascade.build]
+    publishResources = false
+  [cascade._target]
+    path = "/events/**"
+
+# Step 6: suppress empty item-index.json from individual resource pages.
+# The section listing pages (books.md, cheatsheets.md, courses.md) set
+# outputs = [html, ItemIndex] in their own frontmatter, overriding this.
+[[cascade]]
+  outputs = ["html"]
+  [cascade._target]
+    path = "/resources/books/**"
+
+[[cascade]]
+  outputs = ["html"]
+  [cascade._target]
+    path = "/resources/cheatsheets/**"
+
+[[cascade]]
+  outputs = ["html"]
+  [cascade._target]
+    path = "/resources/courses/**"
+
+# Step 6: suppress empty item-index.json for taxonomy term pages.
+# Individual software and people pages are kind=term (they are taxonomy terms
+# for the software/person taxonomies). The /software/ and /people/ taxonomy
+# listing pages are kind=taxonomy and are unaffected by this kind=term cascade.
+[[cascade]]
+  outputs = ["html"]
+  [cascade._target]
+    path = "/software/**"
+    kind = "term"
+
+[[cascade]]
+  outputs = ["html"]
+  [cascade._target]
+    path = "/people/**"
+    kind = "term"
+
+# Step 6: suppress empty item-index.json for blog/q query pages.
+[[cascade]]
+  outputs = ["html"]
+  [cascade._target]
+    path = "/blog/q/**"
 
 [params]
 subtitle = ""
@@ -25,9 +102,9 @@ images = ["/images/pos-og.png"]
 # - message: supports markdown and raw HTML with Tailwind classes
 # - icon: optional icon name from assets/icons/ (e.g., "calendar", "rss", "world")
 [params.alert]
-enabled = true
-id = "positconf-2026-07-15"
-message = "**posit::conf is September 14-16 in Houston, TX!**  <span class='block sm:block md:inline ml-0 md:ml-2'>[Register now](https://conf.posit.co/2026/) to attend in person or virtually.</span>"
+enabled = false
+id = "commons-webinar-2026-10-28"
+message = "**🚀 Prove It With Posit: A Deep Dive into Commons 🚀** <span class='block sm:block md:inline ml-0 md:ml-2'>Join Sara Altman and Simon Couch on Oct 28 at 11 AM EDT to see how Posit’s new open-source package brings verifiable, reproducible answers to AI data analysis. [Register here](https://events.zoom.us/ev/Ajss5j9VeRMe0zw-AtFKf7AUAsthzYhaYjYPeEIu1uYAQe1K0ud1~Agb_hSt1UGxd9fUyIDC32e6jAdEtbl7G_AaLZUYhRvyZR5cGpY5Kp_A0-w).</span>"
 icon = ""
 
 [taxonomies]
@@ -120,14 +197,24 @@ inline = [['$', '$']]
     weight = 5
     identifier = 'resources'
   [[menu.main]]
+    name = 'Books'
+    url = '/resources/books/'
+    weight = 1
+    parent = 'resources'
+  [[menu.main]]
     name = 'Cheatsheets'
     url = '/resources/cheatsheets/'
-    weight = 1
+    weight = 2
+    parent = 'resources'
+  [[menu.main]]
+    name = 'Courses'
+    url = '/resources/courses/'
+    weight = 3
     parent = 'resources'
   [[menu.main]]
     name = 'Videos'
     url = '/resources/videos/'
-    weight = 2
+    weight = 4
     parent = 'resources'
   [[menu.main]]
     name = 'Blog'

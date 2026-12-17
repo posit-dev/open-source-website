@@ -1,4 +1,5 @@
 ---
+color: '#0F1333'
 description: A Python framework for building RAG (Retrieval-Augmented Generation)
   systems with smart chunking, hybrid retrieval, and multiple storage backends.
 github: posit-dev/raghilda

@@ -1,0 +1,2239 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:14.760
+And I'm also joined by our featured lab manager today, Barret Schloerke, from Posit as well.
+
+00:00:14.760 --> 00:00:16.559
+Barret, would you like to say hello?
+
+00:00:16.559 --> 00:00:17.559
+Hello.
+
+00:00:17.559 --> 00:00:18.559
+Hi, everyone.
+
+00:00:18.559 --> 00:00:20.760
+It's been a long time, like almost a week.
+
+00:00:20.760 --> 00:00:21.760
+Ha ha.
+
+00:00:21.760 --> 00:00:22.760
+It's been a week.
+
+00:00:22.760 --> 00:00:28.400
+Barret joined us last week to talk about testing Shiny for R, and he's back for the end of
+
+00:00:28.400 --> 00:00:29.400
+Testober.
+
+00:00:29.400 --> 00:00:31.680
+Testober was Barret's whole idea, which we love.
+
+00:00:31.680 --> 00:00:35.320
+He inspired this to talk about testing in Shiny for Python.
+
+00:00:35.320 --> 00:00:39.360
+And just like last week, this is not a, we're going to take you from zero to 60, and you're
+
+00:00:39.360 --> 00:00:41.759
+going to become an expert in this thing.
+
+00:00:41.759 --> 00:00:45.720
+We are going to give you a taste of what Shiny for Python looks like.
+
+00:00:45.720 --> 00:00:51.400
+We are going to give you a taste of what testing can look like as a concept inside Shiny for
+
+00:00:51.400 --> 00:00:52.400
+Python.
+
+00:00:52.400 --> 00:00:55.480
+And you have the chance to ask all kinds of questions.
+
+00:00:55.560 --> 00:01:01.680
+Barret, I would love it if you could go ahead and share your screen and take it away.
+
+00:01:01.680 --> 00:01:06.680
+And I am very excited to just get a glimpse at first of like what Shiny for Python looks
+
+00:01:06.680 --> 00:01:12.959
+like, because I have built precisely one Shiny for Python app.
+
+00:01:12.959 --> 00:01:15.360
+That is a good amount.
+
+00:01:15.360 --> 00:01:17.440
+Hopefully we can double that today.
+
+00:01:17.440 --> 00:01:20.160
+Hey, let's do it.
+
+00:01:20.559 --> 00:01:21.559
+All right.
+
+00:01:21.559 --> 00:01:27.440
+Before we do that, I would love to ask some quick polls in Discord.
+
+00:01:27.440 --> 00:01:34.680
+One, have you used, written, done anything with Shiny before, familiar with?
+
+00:01:34.680 --> 00:01:39.800
+I just, you know, trying to make sure the terms and things that I talk about today are
+
+00:01:39.800 --> 00:01:40.800
+appropriate.
+
+00:01:40.800 --> 00:01:43.639
+All right.
+
+00:01:43.639 --> 00:01:45.959
+We have some votes happening.
+
+00:01:45.959 --> 00:01:47.620
+Things are shifting.
+
+00:01:47.620 --> 00:01:53.459
+We have about 15 people in and about 80% yes.
+
+00:01:53.459 --> 00:02:02.620
+I'm betting that a lot of this I have used Shiny before is Shiny for R. So, we'll see.
+
+00:02:02.620 --> 00:02:03.900
+That's okay.
+
+00:02:03.900 --> 00:02:06.500
+The concepts all transfer.
+
+00:02:06.500 --> 00:02:11.419
+And then the other one that I have for today is have you used Playwright before?
+
+00:02:11.419 --> 00:02:14.899
+Oh, so much more specific.
+
+00:02:14.899 --> 00:02:15.899
+Your girl's a no.
+
+00:02:16.740 --> 00:02:18.779
+I'm seeing lots and lots of no's.
+
+00:02:18.779 --> 00:02:19.779
+Okay.
+
+00:02:19.779 --> 00:02:24.539
+We are about the same amount of votes, 20 in, and seeing about 90% no.
+
+00:02:24.539 --> 00:02:28.059
+Oh, I see a couple of maybes.
+
+00:02:28.059 --> 00:02:29.059
+Maybe.
+
+00:02:29.059 --> 00:02:30.940
+Maybe I've used Playwright.
+
+00:02:30.940 --> 00:02:32.259
+I sure like the word Playwright.
+
+00:02:32.259 --> 00:02:33.259
+Playwright, Cypress.
+
+00:02:33.259 --> 00:02:38.300
+Like, there's a bunch of different similar testing frameworks, but they're a very different
+
+00:02:38.300 --> 00:02:43.220
+approach than what we do on the R side.
+
+00:02:43.220 --> 00:02:44.220
+This is great.
+
+00:02:44.220 --> 00:02:45.220
+Awesome.
+
+00:02:45.539 --> 00:02:46.539
+This is great.
+
+00:02:46.539 --> 00:02:47.539
+We'll get to it.
+
+00:02:47.539 --> 00:02:52.940
+But to me, Playwright was like discovering one of those new things of sliced bread, kind
+
+00:02:52.940 --> 00:02:54.820
+of like when R got the pipe operator.
+
+00:02:54.820 --> 00:02:58.979
+It's like, oh, boy, this is going to change what I do.
+
+00:02:58.979 --> 00:03:01.100
+Connor says Claude has used Playwright for me.
+
+00:03:01.100 --> 00:03:02.100
+That counts.
+
+00:03:02.100 --> 00:03:03.100
+That works.
+
+00:03:03.100 --> 00:03:04.100
+That works.
+
+00:03:04.100 --> 00:03:05.100
+Yeah.
+
+00:03:05.100 --> 00:03:08.220
+We'll get into some of the reasons why Claude probably picked it.
+
+00:03:08.220 --> 00:03:10.619
+I think it's a great program.
+
+00:03:10.619 --> 00:03:11.619
+Perfect.
+
+00:03:11.619 --> 00:03:12.619
+Okay.
+
+00:03:12.619 --> 00:03:13.619
+All right.
+
+00:03:13.699 --> 00:03:14.699
+All right.
+
+00:03:14.699 --> 00:03:16.699
+So let's dive into this.
+
+00:03:16.699 --> 00:03:17.699
+All right.
+
+00:03:17.699 --> 00:03:18.699
+More officially, hi.
+
+00:03:18.699 --> 00:03:19.699
+I'm Barrett Schlurke.
+
+00:03:19.699 --> 00:03:21.899
+I am a Shiny software engineer.
+
+00:03:21.899 --> 00:03:26.020
+I've been on the Shiny team since 2018.
+
+00:03:26.020 --> 00:03:31.059
+I think that's like three technical lifetimes now.
+
+00:03:31.059 --> 00:03:32.059
+And I love it.
+
+00:03:32.059 --> 00:03:33.820
+And my days are always different.
+
+00:03:33.820 --> 00:03:39.619
+So let's share.
+
+00:03:39.619 --> 00:03:46.460
+And just for context, I will be asking any and all dumb questions that come to my mind.
+
+00:03:46.460 --> 00:03:51.100
+So if you have a question that you think is dumb, don't think it's dumb.
+
+00:03:51.100 --> 00:03:52.100
+Just ask it.
+
+00:03:52.100 --> 00:03:53.100
+And we'll get it into Barrett.
+
+00:03:53.100 --> 00:03:54.100
+Yeah.
+
+00:03:54.100 --> 00:03:55.100
+No questions are dumb questions.
+
+00:03:55.100 --> 00:03:56.100
+Absolutely.
+
+00:03:56.100 --> 00:03:57.100
+That's Kristen.
+
+00:03:57.100 --> 00:03:58.100
+Agreed.
+
+00:03:58.100 --> 00:04:00.220
+You only think they are.
+
+00:04:00.220 --> 00:04:02.899
+So this is Shiny for Python.
+
+00:04:02.899 --> 00:04:06.460
+And I want to think of it as express mode.
+
+00:04:06.460 --> 00:04:13.580
+I love express mode in Shiny for Python because it removes some of the coupling that's required
+
+00:04:13.580 --> 00:04:15.139
+in R Shiny.
+
+00:04:15.139 --> 00:04:22.380
+And instead now in PyShiny, when you have a renderer, in this case, it's not we didn't
+
+00:04:22.380 --> 00:04:28.619
+have to say something like UI.output.
+
+00:04:28.619 --> 00:04:29.619
+It's not going to show up.
+
+00:04:29.619 --> 00:04:31.980
+But it will be something like output code.
+
+00:04:31.980 --> 00:04:35.679
+And then if we had this as render code instead.
+
+00:04:35.899 --> 00:04:42.399
+And then we would do something like my this would be what the ID of output value.
+
+00:04:42.399 --> 00:04:43.399
+Yeah.
+
+00:04:43.399 --> 00:04:47.239
+And then here it would say output value.
+
+00:04:47.239 --> 00:04:51.880
+So this would be very much closer to regular oh, I have the core code.
+
+00:04:51.880 --> 00:04:52.880
+There.
+
+00:04:52.880 --> 00:04:53.880
+Okay.
+
+00:04:53.880 --> 00:04:59.480
+So in core mode, very similar to R, we would have a app that's just over here.
+
+00:04:59.480 --> 00:05:01.959
+And it will show a checkbox.
+
+00:05:01.959 --> 00:05:06.880
+And it will say some ID, a title, and your default value.
+
+00:05:06.880 --> 00:05:09.279
+And then it'll have a single output value.
+
+00:05:09.279 --> 00:05:12.440
+In this case, some UI, which happens just to be text.
+
+00:05:12.440 --> 00:05:17.679
+We can say code just to have it print a little bit differently.
+
+00:05:17.679 --> 00:05:22.959
+Code and I could change this to code because I like code better.
+
+00:05:22.959 --> 00:05:31.679
+And if I run this app, sometimes my apps take a little time to load too many things.
+
+00:05:31.679 --> 00:05:36.239
+We'll see if we've lit enough candles in the chat for everything to work.
+
+00:05:36.239 --> 00:05:37.239
+There we go.
+
+00:05:37.239 --> 00:05:38.239
+There we go.
+
+00:05:38.239 --> 00:05:39.239
+Yeah.
+
+00:05:39.239 --> 00:05:44.000
+And so if I check the value, it'll be like, oh, it's true.
+
+00:05:44.000 --> 00:05:45.000
+It's false.
+
+00:05:45.000 --> 00:05:46.000
+It's true.
+
+00:05:46.000 --> 00:05:47.000
+It's false.
+
+00:05:47.000 --> 00:05:48.000
+True.
+
+00:05:48.000 --> 00:05:49.000
+It's false.
+
+00:05:49.000 --> 00:05:50.239
+So this is a great app because there's just a single input.
+
+00:05:50.239 --> 00:05:51.920
+We declare the output.
+
+00:05:51.920 --> 00:05:56.839
+And then inside our server, we have how we're going to handle some of this reactivity.
+
+00:05:56.839 --> 00:06:00.760
+And Shiny is awesome in that, you know, as you're all aware.
+
+00:06:00.839 --> 00:06:04.239
+They'll only recalculate the necessary outputs.
+
+00:06:04.239 --> 00:06:09.679
+And so if you have some calculations that don't need to be performed yet, they won't
+
+00:06:09.679 --> 00:06:10.679
+be.
+
+00:06:10.679 --> 00:06:15.940
+And then as you only make some updates to your inputs, only the affected outputs will
+
+00:06:15.940 --> 00:06:16.940
+be re-rendered.
+
+00:06:16.940 --> 00:06:25.200
+And I find this mental model to be very appealing because it doesn't just blast and rerun over
+
+00:06:25.200 --> 00:06:26.720
+and over and over.
+
+00:06:26.720 --> 00:06:31.279
+If you've done UI framework development with React, it's a very different concept where
+
+00:06:31.279 --> 00:06:35.000
+React loves to go so often.
+
+00:06:35.000 --> 00:06:38.359
+And with Shiny, it's very surgical in what is performed.
+
+00:06:38.359 --> 00:06:39.359
+Okay.
+
+00:06:39.359 --> 00:06:42.320
+So moving on.
+
+00:06:42.320 --> 00:06:47.880
+So in express mode, we can get rid of that matching output value item because we just
+
+00:06:47.880 --> 00:06:49.500
+go, oh, this is being printed.
+
+00:06:49.500 --> 00:06:50.959
+You probably want to print it here.
+
+00:06:50.959 --> 00:06:53.920
+So now your code looks very similar.
+
+00:06:53.920 --> 00:06:56.119
+Anyways.
+
+00:06:56.119 --> 00:06:57.519
+So back to testing.
+
+00:06:57.519 --> 00:07:01.359
+Oh, how do we know when to reach for core or express?
+
+00:07:01.359 --> 00:07:03.720
+Should I just start with express generally?
+
+00:07:03.720 --> 00:07:04.720
+Absolutely.
+
+00:07:04.720 --> 00:07:08.320
+Personally, if you're starting a Shiny journey, just start with express.
+
+00:07:08.320 --> 00:07:16.040
+I think core is useful for people who transfer from R. Because it's going to be very similarly
+
+00:07:16.040 --> 00:07:17.040
+shaped.
+
+00:07:17.040 --> 00:07:23.600
+But I find that how do you know that some value isn't a typo?
+
+00:07:23.600 --> 00:07:29.200
+How do you like the only time it shows up is on input some value and it's down there.
+
+00:07:29.200 --> 00:07:31.119
+And to me, that's a coincidence.
+
+00:07:31.119 --> 00:07:33.480
+And I don't appreciate it.
+
+00:07:33.480 --> 00:07:35.100
+We're here.
+
+00:07:35.100 --> 00:07:40.119
+At least what we can do now oh, this isn't needed anymore.
+
+00:07:40.119 --> 00:07:47.660
+At least what we can do now is you have some value and it's going to get better even later.
+
+00:07:47.660 --> 00:07:53.320
+But at least with the renders, now you've removed some of that duplication.
+
+00:07:53.320 --> 00:07:56.760
+And so it's just like, hey, print some code.
+
+00:07:56.760 --> 00:07:59.720
+Here's the calculation and do it right here.
+
+00:07:59.720 --> 00:08:03.679
+From the top down execution where you have checkbox, then code.
+
+00:08:03.679 --> 00:08:07.119
+So I like express mode.
+
+00:08:07.119 --> 00:08:11.480
+If you find a use case that you can't do something in express mode, let me know.
+
+00:08:11.480 --> 00:08:15.839
+And then I will make it so it's actually possible the first time.
+
+00:08:15.839 --> 00:08:18.559
+Let Barry know and he'll just fix Shiny for you.
+
+00:08:18.559 --> 00:08:21.559
+I have a quick question.
+
+00:08:21.559 --> 00:08:28.200
+Could you just look through the project structure in general on the left there and tell me what
+
+00:08:28.200 --> 00:08:34.559
+I would be looking for to match my brain to Shiny for R if I'm a Shiny for R person?
+
+00:08:34.559 --> 00:08:41.880
+How would this project file look different or similar?
+
+00:08:41.880 --> 00:08:50.679
+I am a little off here in that I'm actually in my Shiny for Python GitHub repo.
+
+00:08:50.840 --> 00:08:55.280
+I was noticing commit histories every time you hovered over something.
+
+00:08:55.280 --> 00:08:56.719
+And I was like, wait a minute.
+
+00:08:56.719 --> 00:08:57.719
+Yeah.
+
+00:08:57.719 --> 00:09:01.440
+No, I'm in my Shiny for Python GitHub project.
+
+00:09:01.440 --> 00:09:04.559
+So this is not your standard situation.
+
+00:09:04.559 --> 00:09:05.559
+Okay.
+
+00:09:05.559 --> 00:09:06.799
+I'm going to skip this for now.
+
+00:09:06.799 --> 00:09:08.719
+We can get some resources in the chat.
+
+00:09:08.719 --> 00:09:14.960
+But it'll just be like if we look at this folder here, it would be just app.py.
+
+00:09:14.960 --> 00:09:15.960
+Okay.
+
+00:09:15.960 --> 00:09:18.960
+Where normally you have your app.r, it'd just be app.py.
+
+00:09:19.440 --> 00:09:24.080
+And if it's Express, it doesn't need any special things.
+
+00:09:24.080 --> 00:09:30.000
+If it's core, you need to have some app defined app object.
+
+00:09:30.000 --> 00:09:31.880
+That's the requirement.
+
+00:09:31.880 --> 00:09:33.599
+But Express, we handle that for you.
+
+00:09:33.599 --> 00:09:35.599
+Like you don't need to do this boilerplate.
+
+00:09:35.599 --> 00:09:36.599
+Awesome.
+
+00:09:36.599 --> 00:09:37.599
+Yeah.
+
+00:09:37.599 --> 00:09:45.119
+I can see how the app core definitely looks more like boilerplate Shiny for R where you've
+
+00:09:45.119 --> 00:09:49.359
+got a server, you've got a UI, and then you've got your call for your app.
+
+00:09:49.359 --> 00:09:50.359
+All right.
+
+00:09:50.359 --> 00:09:52.359
+Let's keep going.
+
+00:09:52.359 --> 00:09:53.359
+Okay.
+
+00:09:53.359 --> 00:09:55.919
+So this is Shiny for Python.
+
+00:09:55.919 --> 00:10:04.599
+Now I want to take a step back and we're going to just totally shift gears to what is Playwright.
+
+00:10:04.599 --> 00:10:08.080
+So with Shiny, there's like a lot of moving parts.
+
+00:10:08.080 --> 00:10:15.799
+If I check this box, you know, the value updates, I think I can do this import.
+
+00:10:15.799 --> 00:10:20.559
+What is it if I do async?
+
+00:10:20.559 --> 00:10:21.559
+Let's try this live.
+
+00:10:21.559 --> 00:10:22.559
+Right?
+
+00:10:22.559 --> 00:10:23.559
+Import async.io.
+
+00:10:23.559 --> 00:10:24.559
+I saw it.
+
+00:10:24.559 --> 00:10:25.559
+Come on.
+
+00:10:25.559 --> 00:10:26.559
+There we go.
+
+00:10:26.559 --> 00:10:27.559
+Oh, wait.
+
+00:10:27.559 --> 00:10:28.559
+Async.io.
+
+00:10:28.559 --> 00:10:29.559
+Sleep.
+
+00:10:29.559 --> 00:10:30.559
+Right.
+
+00:10:30.559 --> 00:10:42.679
+So now if I say check, let's up this to three seconds because that's a better version.
+
+00:10:42.679 --> 00:10:44.119
+So I've checked it.
+
+00:10:44.119 --> 00:10:45.119
+Two.
+
+00:10:45.119 --> 00:10:46.119
+Three.
+
+00:10:46.119 --> 00:10:47.119
+Great.
+
+00:10:47.119 --> 00:10:48.119
+Now if I check it again.
+
+00:10:48.119 --> 00:10:49.119
+Two.
+
+00:10:49.119 --> 00:10:50.119
+Three.
+
+00:10:50.119 --> 00:10:51.119
+Boop.
+
+00:10:51.119 --> 00:10:52.119
+Great.
+
+00:10:52.119 --> 00:10:55.919
+So this is really nice because now there's a delay of computation.
+
+00:10:55.919 --> 00:10:57.359
+Your browser is slow.
+
+00:10:57.359 --> 00:10:58.880
+You're running things on CI.
+
+00:10:58.880 --> 00:11:00.679
+You don't really know.
+
+00:11:00.679 --> 00:11:05.679
+And with testing, timing is really important.
+
+00:11:05.679 --> 00:11:12.479
+If I say in my test, when I write this test, I could write it and I could do something
+
+00:11:12.479 --> 00:11:17.679
+like hey, just don't worry about the actual implementation of what it is.
+
+00:11:17.679 --> 00:11:25.239
+Just kind of read the names with me of like can you set the value to true?
+
+00:11:25.239 --> 00:11:29.640
+And then can you expect that that value is true?
+
+00:11:29.640 --> 00:11:34.760
+But what if you don't know how long it takes for that true, this true over here to show
+
+00:11:34.760 --> 00:11:35.919
+up?
+
+00:11:35.919 --> 00:11:41.960
+So if I uncheck it, two, three, it takes three seconds to turn into false.
+
+00:11:41.960 --> 00:11:46.039
+If I recheck it, it takes another three seconds to turn into true.
+
+00:11:46.039 --> 00:11:49.719
+So I can't just say, hey, browser, check the check box.
+
+00:11:49.719 --> 00:11:51.039
+Hey, browser, is it true?
+
+00:11:51.039 --> 00:11:52.280
+Hey, browser, is it true?
+
+00:11:52.280 --> 00:11:53.559
+Hey, browser, is it true?
+
+00:11:53.559 --> 00:11:54.799
+It's really fussy.
+
+00:11:54.799 --> 00:11:56.960
+It's really flaky, actually.
+
+00:11:56.960 --> 00:11:59.380
+And you'll most likely get it wrong.
+
+00:11:59.380 --> 00:12:02.520
+And so there's this timing issue.
+
+00:12:02.520 --> 00:12:10.200
+In ShinyTest2, I originally tried to get around this by having a function of wait until idle.
+
+00:12:10.200 --> 00:12:15.020
+You can see that it's thinking and it's working hard and then oh, it's got a value.
+
+00:12:15.020 --> 00:12:16.719
+It is now idle.
+
+00:12:16.719 --> 00:12:20.919
+And then we can move on.
+
+00:12:20.919 --> 00:12:25.119
+And so that works, but it's really annoying to have to write that.
+
+00:12:25.119 --> 00:12:28.979
+It's really annoying to have to say, OK, set the value.
+
+00:12:28.979 --> 00:12:33.200
+Now do your app, wait until idle.
+
+00:12:33.200 --> 00:12:35.280
+Now do it down here.
+
+00:12:35.280 --> 00:12:36.440
+Now do it down here.
+
+00:12:36.440 --> 00:12:37.440
+Now do it down here.
+
+00:12:37.440 --> 00:12:42.559
+Like you have to do it in a lot of places, and I find it very annoying.
+
+00:12:42.559 --> 00:12:51.520
+And so Playwright has this magical thing where it will replay some assertions for you.
+
+00:12:51.520 --> 00:13:08.000
+So it actually internally has a magical timeout equals, I think it defaults to five seconds.
+
+00:13:08.000 --> 00:13:13.640
+Something keeps taking over my mouse, and I don't like this.
+
+00:13:13.640 --> 00:13:22.320
+So I believe it's timeout is, timeout is, I think it's milliseconds.
+
+00:13:22.320 --> 00:13:24.640
+Don't hold me to it.
+
+00:13:24.640 --> 00:13:29.640
+So we can expect checked, and what it will do is it will actually retry that value for
+
+00:13:29.640 --> 00:13:30.640
+five seconds.
+
+00:13:30.640 --> 00:13:35.039
+And I think that is really powerful as to what can happen.
+
+00:13:35.039 --> 00:13:37.460
+Yeah, it is spooky season.
+
+00:13:37.460 --> 00:13:39.419
+Something is taking over my mouse.
+
+00:13:39.419 --> 00:13:42.700
+I swear it's Zoom.
+
+00:13:42.700 --> 00:13:43.700
+It's always Zoom.
+
+00:13:43.700 --> 00:13:44.700
+Blame Zoom for everything.
+
+00:13:44.700 --> 00:13:45.700
+I will.
+
+00:13:45.700 --> 00:13:56.979
+Yeah, so this, that little like extra bit of this timeout of like waiting until it's
+
+00:13:56.979 --> 00:14:01.059
+true is very, very powerful.
+
+00:14:01.059 --> 00:14:03.619
+So I'm going to go into that a little bit more.
+
+00:14:04.580 --> 00:14:07.299
+Anyways, backing up a little bit because I jumped the gun.
+
+00:14:08.020 --> 00:14:13.059
+Playwright, as they describe it, they enable reliable web automation testing and scripting.
+
+00:14:13.059 --> 00:14:14.340
+And AI agents, yes.
+
+00:14:14.340 --> 00:14:16.099
+But we're not using that right now.
+
+00:14:16.739 --> 00:14:22.500
+But it's automation, reliable automation for testing web apps.
+
+00:14:22.500 --> 00:14:25.859
+And I think that is just so awesome and so powerful.
+
+00:14:26.340 --> 00:14:35.299
+The magic part about this is that underneath the hood, it uses a item called a locator.
+
+00:14:35.299 --> 00:14:36.419
+And I'm going to find this.
+
+00:14:36.419 --> 00:14:43.380
+I'm going to see if they have the class first.
+
+00:14:43.380 --> 00:14:44.419
+See if I can describe it.
+
+00:14:46.419 --> 00:14:47.460
+I don't see it right away.
+
+00:14:47.460 --> 00:14:48.260
+Nope.
+
+00:14:48.260 --> 00:14:49.539
+I see locators over here.
+
+00:14:49.539 --> 00:14:50.340
+New tab.
+
+00:14:51.299 --> 00:14:51.859
+There we go.
+
+00:14:52.659 --> 00:14:54.020
+Okay, locators.
+
+00:14:54.020 --> 00:14:58.659
+So the magic part to me about Playwright is locators.
+
+00:14:59.299 --> 00:15:04.580
+And as they describe it, it's a central piece of Playwright's auto-weighting and retry ability.
+
+00:15:05.299 --> 00:15:09.380
+In a nutshell, locators represent a way to find elements on the page at any moment.
+
+00:15:10.260 --> 00:15:11.460
+And I think that's really important.
+
+00:15:11.460 --> 00:15:14.500
+It's not the elements found.
+
+00:15:14.500 --> 00:15:16.419
+It's a way to find the elements.
+
+00:15:17.219 --> 00:15:21.380
+The elements found, it's a way to find the elements on the page.
+
+00:15:22.979 --> 00:15:27.780
+This allows you to ask the locator, can you get the elements for me again?
+
+00:15:27.780 --> 00:15:31.539
+Can you get the elements for me again over and over in that five second timeout?
+
+00:15:35.380 --> 00:15:37.539
+If I think oops.
+
+00:15:39.059 --> 00:15:40.500
+I don't know what's happening.
+
+00:15:40.500 --> 00:15:40.739
+All right.
+
+00:15:41.380 --> 00:15:48.099
+So Playwright has built in this item called auto-weighting.
+
+00:15:48.979 --> 00:15:53.380
+And this is really nice for the example of check.
+
+00:15:54.099 --> 00:15:54.659
+Yeah.
+
+00:15:54.659 --> 00:15:59.700
+So that input, I was going to the checkbox and I'm saying, hey, can you set this?
+
+00:16:00.500 --> 00:16:06.820
+And what it does is underneath the hood, the Shiny team has defined a locator for that
+
+00:16:06.820 --> 00:16:08.020
+checkbox given the ID.
+
+00:16:08.979 --> 00:16:12.739
+And then what it will do is it will actually say, hey, is that checkbox visible?
+
+00:16:13.380 --> 00:16:14.419
+Is it stable?
+
+00:16:14.419 --> 00:16:17.940
+Meaning are the DOM elements moving it around on the screen?
+
+00:16:18.659 --> 00:16:21.539
+Can that and if that's stable, then we're good.
+
+00:16:21.539 --> 00:16:22.580
+Can it receive events?
+
+00:16:22.580 --> 00:16:26.260
+Like does it have disabled put on the input or not?
+
+00:16:27.219 --> 00:16:28.260
+Is it enabled?
+
+00:16:28.260 --> 00:16:29.539
+That would be the disabled one.
+
+00:16:29.539 --> 00:16:30.179
+Oops.
+
+00:16:30.179 --> 00:16:30.580
+Sorry.
+
+00:16:31.460 --> 00:16:32.340
+Can it receive events?
+
+00:16:32.340 --> 00:16:34.739
+Those are like JavaScript events, like a click event.
+
+00:16:35.700 --> 00:16:38.099
+And then checkboxes can't really be editable.
+
+00:16:38.739 --> 00:16:44.500
+But things like fill or yeah, they can be editable.
+
+00:16:44.500 --> 00:16:49.460
+So I think it's really neat that it's going to do all four of these checks every time
+
+00:16:49.460 --> 00:16:54.340
+I want to alter the state of my app or even perform an expectation.
+
+00:16:57.299 --> 00:16:59.700
+Jumping again back to the locator.
+
+00:16:59.700 --> 00:17:02.099
+The locators are defined using CSS selectors.
+
+00:17:05.540 --> 00:17:13.459
+And a CSS selector is something like this where you say, oh, I have an ID that's like,
+
+00:17:14.020 --> 00:17:19.540
+let me, I guess I'll put this one in Discord for you guys to go through later.
+
+00:17:21.699 --> 00:17:31.619
+But you can define a long list of elements to describe what is like your items that you
+
+00:17:31.619 --> 00:17:32.420
+want to select.
+
+00:17:32.420 --> 00:17:39.540
+In this case here, it says find all the P paragraph tags and it would match them.
+
+00:17:41.300 --> 00:17:43.380
+These aren't that complicated.
+
+00:17:43.380 --> 00:17:45.300
+So I'm going to move on.
+
+00:17:46.500 --> 00:17:53.619
+I wonder if they have a, nope.
+
+00:17:56.660 --> 00:17:56.900
+Yeah.
+
+00:17:57.780 --> 00:17:59.219
+So I don't have any examples here.
+
+00:17:59.219 --> 00:18:07.619
+But in Chinese testing, I'll just describe it as we've taken a lot of work to make these
+
+00:18:07.619 --> 00:18:13.380
+locators very, very descriptive so that we can do a single test in one shot.
+
+00:18:14.579 --> 00:18:19.699
+So I think for something like a checkbox group where there's multiple checkboxes, I think I
+
+00:18:19.699 --> 00:18:29.699
+have if we needed to let's say we had let's say we did something in Positron where we
+
+00:18:29.699 --> 00:18:31.459
+had the group.
+
+00:18:31.459 --> 00:18:32.739
+Let me open this one up.
+
+00:18:33.780 --> 00:18:36.660
+And let's run this app just so that we can see it.
+
+00:18:43.699 --> 00:18:44.739
+Waiting, waiting, waiting.
+
+00:18:45.380 --> 00:18:46.660
+This is my computer.
+
+00:18:46.660 --> 00:18:47.619
+That's really slow.
+
+00:18:47.859 --> 00:18:48.359
+Okay.
+
+00:18:49.859 --> 00:18:53.540
+So now we have a checkbox group of red, green, and blue.
+
+00:18:53.540 --> 00:18:56.020
+And then the output showing you what has been selected.
+
+00:18:56.579 --> 00:18:58.180
+In this case, it's just red and blue.
+
+00:19:00.020 --> 00:19:07.780
+The locator that we have defined when we say dear colors, expect that you have selected
+
+00:19:07.780 --> 00:19:08.500
+red and blue.
+
+00:19:09.380 --> 00:19:16.420
+We have to make sure that the that I think it's now a set so order doesn't matter.
+
+00:19:16.420 --> 00:19:27.219
+But we make sure that the colors ID has a child of an input whose value is red and is
+
+00:19:28.739 --> 00:19:29.380
+selected.
+
+00:19:29.380 --> 00:19:32.020
+We have a child whose value is blue is selected.
+
+00:19:32.020 --> 00:19:43.459
+And we have we also make sure that the colors and whose input values child is selected count
+
+00:19:43.459 --> 00:19:44.020
+is two.
+
+00:19:44.660 --> 00:19:46.660
+Because we know red and blue are unique.
+
+00:19:46.660 --> 00:19:50.260
+And we want to make sure that the count is two.
+
+00:19:50.260 --> 00:19:54.579
+So that way if there was like, you know, a purple color, we don't want to have that show
+
+00:19:54.579 --> 00:19:55.380
+up all of a sudden.
+
+00:19:55.939 --> 00:20:01.140
+So we define this really big long CSS locator selector.
+
+00:20:01.859 --> 00:20:05.780
+And then we just say, dear browser, is this true?
+
+00:20:06.339 --> 00:20:09.219
+Try it for the next five seconds and let me know until it's done.
+
+00:20:10.180 --> 00:20:22.099
+And all that happens inside the test file is it would say in this case, it's all that
+
+00:20:22.099 --> 00:20:28.819
+happens is we go, oh, expect choices this or expect selected red and blue.
+
+00:20:30.739 --> 00:20:33.140
+And so all the magic happens underneath the hood.
+
+00:20:33.140 --> 00:20:34.739
+And it's just absolutely beautiful.
+
+00:20:36.180 --> 00:20:37.060
+There's never a wait.
+
+00:20:37.140 --> 00:20:40.579
+There's never like, all I did was say set.
+
+00:20:40.579 --> 00:20:45.619
+And then I add I call the expect choices or labels are selected right away.
+
+00:20:46.339 --> 00:20:49.300
+And I didn't have to wait or do anything with timing.
+
+00:20:49.859 --> 00:20:54.500
+Because you can imagine your your server can move forward in time.
+
+00:20:55.380 --> 00:20:59.699
+And the browser hasn't received the set method yet or hasn't even performed the set method
+
+00:20:59.699 --> 00:21:00.420
+yet.
+
+00:21:00.420 --> 00:21:06.339
+So there's this like separation that is just so fussy, especially with like GitHub actions,
+
+00:21:06.339 --> 00:21:08.660
+those machines are much slower than your local one.
+
+00:21:10.579 --> 00:21:11.079
+Yeah.
+
+00:21:12.180 --> 00:21:15.219
+So this is some of the magic.
+
+00:21:17.619 --> 00:21:22.020
+Let's look at questions because I know I have kind of gone off the deep end here.
+
+00:21:23.060 --> 00:21:26.979
+I need a more concrete example of location.
+
+00:21:26.979 --> 00:21:32.579
+And I was wondering if you could open up a website, open up the DevTools pane in the
+
+00:21:32.579 --> 00:21:33.060
+browser.
+
+00:21:33.060 --> 00:21:34.500
+That's right.
+
+00:21:34.500 --> 00:21:42.579
+And give me a little like tour of what is actually happening to locate something.
+
+00:21:42.579 --> 00:21:47.300
+Because what we are testing, like I think about testing so much in the sense of hands
+
+00:21:47.300 --> 00:21:52.900
+on, like, let's test that the data is coming in, right?
+
+00:21:52.900 --> 00:21:55.699
+Let's test that this function that I wrote is doing the right thing.
+
+00:21:56.339 --> 00:22:01.459
+But we have sort of switched gears here at the end of test over to we are actually testing
+
+00:22:01.459 --> 00:22:02.420
+UI elements.
+
+00:22:03.060 --> 00:22:05.300
+And I'm a super visual person.
+
+00:22:06.579 --> 00:22:08.579
+I actually, fun fact, have aphantasia.
+
+00:22:08.579 --> 00:22:10.260
+I can't picture anything in my head at all.
+
+00:22:10.260 --> 00:22:11.459
+I've never been able to.
+
+00:22:11.459 --> 00:22:13.540
+I didn't even know people could do that until I was an adult.
+
+00:22:14.099 --> 00:22:15.699
+And so I need to see everything.
+
+00:22:16.579 --> 00:22:18.979
+Show me what this looks like.
+
+00:22:20.339 --> 00:22:22.900
+I am on the other end of the spectrum.
+
+00:22:22.900 --> 00:22:25.300
+I can visualize everything.
+
+00:22:25.300 --> 00:22:27.300
+And I can't articulate it to save my life.
+
+00:22:28.260 --> 00:22:29.540
+I think my husband can too.
+
+00:22:29.540 --> 00:22:31.780
+My mother and I both can't picture anything in our heads.
+
+00:22:31.780 --> 00:22:37.459
+And I didn't know that anyone could do that until somebody was doing a visualization exercise
+
+00:22:37.459 --> 00:22:37.780
+with me.
+
+00:22:37.780 --> 00:22:38.900
+And I was like, this is so dumb.
+
+00:22:38.900 --> 00:22:39.780
+Nobody can do this.
+
+00:22:39.780 --> 00:22:42.260
+And everybody was like, yeah, we can visualize things.
+
+00:22:42.260 --> 00:22:43.140
+And I'm like, oh, crap.
+
+00:22:43.780 --> 00:22:44.819
+I can't at all.
+
+00:22:46.979 --> 00:22:47.479
+Okay.
+
+00:22:48.099 --> 00:22:49.219
+I don't know what I'm looking at here.
+
+00:22:49.219 --> 00:22:53.459
+So these are this is jQuery's website.
+
+00:22:53.459 --> 00:22:55.300
+Just because I know they'll have jQuery on there.
+
+00:22:55.859 --> 00:22:57.780
+And it's nothing related to Shiny.
+
+00:22:58.180 --> 00:23:00.819
+This is how I learned CSS selectors.
+
+00:23:01.380 --> 00:23:04.339
+I wanted to find elements with jQuery way back in the day.
+
+00:23:05.540 --> 00:23:12.660
+And if one of the things that is neat with the jQuery is that they get all of the elements
+
+00:23:12.660 --> 00:23:13.219
+right now.
+
+00:23:15.780 --> 00:23:16.819
+Let me look at...
+
+00:23:21.780 --> 00:23:25.619
+And so I have right here, I have this says jQuery.
+
+00:23:26.500 --> 00:23:29.619
+This would be find all elements that are of type H3.
+
+00:23:29.619 --> 00:23:31.619
+Which are these little headers over there.
+
+00:23:32.180 --> 00:23:36.180
+So if we hover over them, a couple of them show up.
+
+00:23:36.180 --> 00:23:39.300
+And by default, I think there's nine H3s.
+
+00:23:41.939 --> 00:23:48.180
+So if I looked at some of the DOM, and I believe there was a parent item called section.
+
+00:23:48.900 --> 00:23:52.339
+So if I do that, it will remove four of them.
+
+00:23:52.420 --> 00:23:55.619
+Because these first few, I believe, are...
+
+00:23:56.979 --> 00:23:58.020
+I think maybe...
+
+00:23:59.859 --> 00:24:01.699
+Anyways, they're hidden away.
+
+00:24:02.739 --> 00:24:04.819
+So they're not something that we can easily see.
+
+00:24:04.819 --> 00:24:07.459
+What I'm looking for is the H3s over here.
+
+00:24:08.579 --> 00:24:13.780
+So we have one, two, three, four, five.
+
+00:24:13.780 --> 00:24:14.339
+Great.
+
+00:24:14.339 --> 00:24:16.900
+So each of these little like heading number threes.
+
+00:24:18.579 --> 00:24:19.380
+Wait.
+
+00:24:19.380 --> 00:24:20.339
+So wait, wait, wait.
+
+00:24:20.339 --> 00:24:20.579
+Yeah.
+
+00:24:20.579 --> 00:24:20.819
+Okay.
+
+00:24:21.060 --> 00:24:22.819
+So the event handling, Ajax.
+
+00:24:25.140 --> 00:24:26.180
+My brain didn't catch that.
+
+00:24:26.180 --> 00:24:28.500
+Like what you were hovering over and what was highlighted.
+
+00:24:28.500 --> 00:24:32.900
+So DOM traversal, event, Ajax.
+
+00:24:33.859 --> 00:24:34.180
+Oops.
+
+00:24:36.260 --> 00:24:37.219
+Ajax didn't get it.
+
+00:24:37.859 --> 00:24:40.819
+And then where my mouse hovering isn't working.
+
+00:24:40.819 --> 00:24:41.459
+There we go.
+
+00:24:41.459 --> 00:24:44.819
+H3, jQuery, and Ajax.
+
+00:24:44.819 --> 00:24:46.819
+Event handling, DOM traversal.
+
+00:24:47.380 --> 00:24:47.780
+Awesome.
+
+00:24:48.739 --> 00:24:53.859
+If I save this in JavaScript of items, okay.
+
+00:24:54.500 --> 00:24:55.300
+Great.
+
+00:24:55.300 --> 00:24:57.699
+Now, one little fact.
+
+00:24:58.660 --> 00:25:02.099
+You can mess with the DOM.
+
+00:25:03.060 --> 00:25:08.099
+And so I can come over here and I can just delete this because I feel like it.
+
+00:25:08.900 --> 00:25:10.099
+And it's great for the demo.
+
+00:25:10.979 --> 00:25:21.300
+If I were to ask jQuery now, what, how many elements, it will say that there are four.
+
+00:25:21.300 --> 00:25:21.939
+Length four.
+
+00:25:22.819 --> 00:25:24.020
+Because it didn't find it.
+
+00:25:25.459 --> 00:25:26.819
+It didn't find the one that I deleted.
+
+00:25:26.819 --> 00:25:31.459
+So now it's just event, Ajax, UI, and mobile.
+
+00:25:32.420 --> 00:25:33.140
+Done there.
+
+00:25:33.140 --> 00:25:33.459
+Awesome.
+
+00:25:35.459 --> 00:25:38.420
+Now, here's an interesting question.
+
+00:25:38.420 --> 00:25:40.579
+What do you think items represents?
+
+00:25:41.780 --> 00:25:44.180
+Earlier we got it and it had five items.
+
+00:25:44.180 --> 00:25:45.859
+I then manually deleted it.
+
+00:25:47.060 --> 00:25:49.140
+And now what do we think items has?
+
+00:25:49.140 --> 00:25:50.099
+Four or five?
+
+00:25:51.780 --> 00:25:53.540
+I think it still has five.
+
+00:25:54.099 --> 00:25:59.140
+Also, Hubert wants to know if the dollar sign that you're using is a search function here
+
+00:25:59.140 --> 00:26:00.819
+in our console in the dev pane.
+
+00:26:03.219 --> 00:26:07.459
+No, it is actually jQuery's item.
+
+00:26:09.219 --> 00:26:10.500
+It adds it in the JavaScript.
+
+00:26:11.780 --> 00:26:14.900
+So they like pioneered that they represent the dollar symbol.
+
+00:26:15.859 --> 00:26:16.099
+Okay.
+
+00:26:16.900 --> 00:26:19.619
+I think that was his question if it was just in jQuery.
+
+00:26:20.260 --> 00:26:20.739
+Yeah.
+
+00:26:20.739 --> 00:26:21.300
+Yeah.
+
+00:26:21.300 --> 00:26:24.500
+There is some Chrome DevTools things of like dollar zero.
+
+00:26:24.500 --> 00:26:31.140
+But like if you like highlight something, but that is, yeah, that was the item that
+
+00:26:31.140 --> 00:26:32.979
+I had highlighted up above.
+
+00:26:32.979 --> 00:26:37.060
+But no, this is jQuery's searching.
+
+00:26:38.020 --> 00:26:38.339
+Okay.
+
+00:26:40.020 --> 00:26:40.660
+Very good to know.
+
+00:26:40.660 --> 00:26:40.900
+All right.
+
+00:26:40.900 --> 00:26:45.780
+I still think that it's five because you defined it as five and that that won't change your
+
+00:26:45.780 --> 00:26:46.660
+definition.
+
+00:26:46.660 --> 00:26:47.219
+Am I right?
+
+00:26:48.420 --> 00:26:48.900
+Yes.
+
+00:26:48.900 --> 00:26:50.819
+So items still won't change it.
+
+00:26:51.859 --> 00:26:53.859
+Yes, it still has the five items.
+
+00:26:53.859 --> 00:26:58.180
+It still points to the I didn't cover.
+
+00:26:58.180 --> 00:26:58.579
+There we go.
+
+00:26:58.579 --> 00:26:59.300
+Event handling.
+
+00:26:59.300 --> 00:27:03.219
+And then this H3 is actually like not attached to the page.
+
+00:27:03.219 --> 00:27:04.979
+So it was captured.
+
+00:27:05.699 --> 00:27:10.260
+But I think the important thing here is that jQuery, whenever you search for something,
+
+00:27:10.260 --> 00:27:13.699
+it captures them right now.
+
+00:27:13.699 --> 00:27:20.819
+And so now if I make any assertions on items, it's possibly stale information.
+
+00:27:22.339 --> 00:27:28.500
+And so instead what locators does is it kind of like backs it out one level and it says,
+
+00:27:28.500 --> 00:27:30.819
+hey, what was the thing that you were trying to find?
+
+00:27:31.459 --> 00:27:34.099
+Oh, that was section H3.
+
+00:27:35.219 --> 00:27:38.020
+Let's define this as a locator on your page.
+
+00:27:38.660 --> 00:27:41.619
+And then now we have this section H3.
+
+00:27:41.619 --> 00:27:46.260
+And like underneath the hood, we could actually like use jQuery to grab the items and then
+
+00:27:46.260 --> 00:27:47.140
+make the assertions.
+
+00:27:47.939 --> 00:27:54.500
+But we're starting with the selector, the thing that we use to define the search, not
+
+00:27:54.500 --> 00:27:55.859
+actually perform the search.
+
+00:27:56.500 --> 00:28:00.900
+And I think that separation is really, really what makes Playwright so powerful.
+
+00:28:04.979 --> 00:28:11.380
+Sorry, I'm reading things in the chat here.
+
+00:28:13.060 --> 00:28:18.420
+Adam says, the dollar sign is jQuery itself and jQuery's default operation is query.
+
+00:28:20.180 --> 00:28:23.859
+Hubert says, this is what I liked about Shiny to start with.
+
+00:28:23.859 --> 00:28:26.579
+I could ignore most of the stuff happening in the web client level.
+
+00:28:28.020 --> 00:28:29.540
+Yes, absolutely.
+
+00:28:30.500 --> 00:28:34.900
+So, we actually want to take that, Hubert, and extend it to testing.
+
+00:28:35.540 --> 00:28:43.859
+So, Shiny has come out with all of the I want to back out one.
+
+00:28:45.619 --> 00:28:46.500
+There we go.
+
+00:28:46.500 --> 00:28:55.859
+We have Playwright helpers for every single input and output that is defined in Shiny
+
+00:28:55.859 --> 00:28:56.260
+UI.
+
+00:28:57.140 --> 00:29:04.099
+So, if we did, as we did in examples, a input checkbox or checkbox group, we have a
+
+00:29:04.099 --> 00:29:06.579
+controller for input checkbox or checkbox group.
+
+00:29:08.099 --> 00:29:12.979
+So, for the checkbox, we know there's a ID, a label.
+
+00:29:12.979 --> 00:29:13.859
+You can set it.
+
+00:29:13.859 --> 00:29:14.900
+You could get the value.
+
+00:29:15.699 --> 00:29:18.819
+You could, you know, that's about all you can kind of do with a checkbox.
+
+00:29:18.819 --> 00:29:19.380
+There's not much.
+
+00:29:19.380 --> 00:29:25.060
+So, if we define a input checkbox item in our tests,
+
+00:29:26.243 --> 00:29:33.683
+So if we define a input checkbox item in our tests, we need to provide the Playwright page
+
+00:29:33.683 --> 00:29:39.923
+that it exists on, and then the ID value that we want to go towards. Like, some value, I think,
+
+00:29:39.923 --> 00:29:46.963
+was the example that was used. And then I prefer just using the methods, and you can say is it
+
+00:29:46.963 --> 00:29:56.003
+expect-checked, expect-label, expect-width, and then you can also set. We tried to make it
+
+00:29:56.003 --> 00:30:05.202
+canonized so that every parameter that you supply to your UI function, there should be an expect
+
+00:30:05.202 --> 00:30:13.123
+method for that. It's not perfect, but that was what we're striving for. Because you have control
+
+00:30:13.123 --> 00:30:19.362
+over the label, you have control over whether it's checked or not, and then you have control
+
+00:30:19.362 --> 00:30:35.763
+over the width. And, yep. All right, so let's look at that in action. We have, okay, so this is your
+
+00:30:35.763 --> 00:30:45.763
+standard-style test file. Not CompTest, but at least you'll have Playwright. I use the sync API.
+
+00:30:45.763 --> 00:30:51.682
+I don't think we support async, but underneath the hood, we do test async shiny things,
+
+00:30:52.322 --> 00:31:03.443
+but I just use the synchronous API for testing Playwright. Then in shiny, you could import
+
+00:31:03.443 --> 00:31:10.803
+the controller module, or if you wanted to, you could do shiny Playwright controller import
+
+00:31:11.602 --> 00:31:19.602
+input checkbox. But it's also hard to remember these, so I preferably use controller, and then
+
+00:31:19.602 --> 00:31:27.123
+that way autocomplete works really well, because if you start typing, like, check, like, checkbox,
+
+00:31:27.123 --> 00:31:29.523
+and then it autocompletes for you. You don't need to think about it.
+
+00:31:30.243 --> 00:31:41.363
+And so, I liked a little bit of a lazy way. Then, normally, we would do, oh, this is,
+
+00:31:42.882 --> 00:31:50.003
+let me look at an accordion one. Just to be a little bit nicer. Normally, what would happen,
+
+00:31:50.003 --> 00:31:57.042
+then, is you would just say, hey, give me a local app, and this is a fixture that will start up your
+
+00:31:57.042 --> 00:32:01.522
+app and then shut down your app at the end of the test. So, you don't need to manage that for
+
+00:32:01.522 --> 00:32:10.483
+yourself. A fixture is a helper parameter that we can register behind the scenes, and so,
+
+00:32:11.682 --> 00:32:16.242
+a local app will look for any app.py that is a sibling to the test file.
+
+00:32:19.442 --> 00:32:24.563
+Then, once we've done that, we tell Playwright, hey, go to the app's URL,
+
+00:32:25.283 --> 00:32:31.522
+and then we can now make some assertions about those apps or actions or other things.
+
+00:32:33.522 --> 00:32:40.483
+So, for example, this is testing aspects of your accordion. Physical pixel widths,
+
+00:32:40.483 --> 00:32:46.242
+pixel heights, the expected class, and I'm guessing that's, like, an SCSS class,
+
+00:32:46.242 --> 00:32:53.522
+or well, a CSS class, should be the bg slash light, and then expect multiple is something,
+
+00:32:53.522 --> 00:32:57.203
+like, we only have one. You can only open one at a time, I believe.
+
+00:32:57.203 --> 00:33:00.563
+Right. And it's a parameter that you can supply.
+
+00:33:00.563 --> 00:33:02.723
+Yeah, when you open it. Okay, cool. Thank you.
+
+00:33:04.643 --> 00:33:11.203
+And then, yeah, similarly, then, if we're looking at the first panel of the accordion,
+
+00:33:11.203 --> 00:33:15.363
+ah, this hover is getting me. The first panel of the accordion, then, we're going to make
+
+00:33:15.363 --> 00:33:18.643
+sure that it's open, it's labeled as panel one, and there's no icon.
+
+00:33:22.083 --> 00:33:28.882
+Just to see the app, because, just for you, Libby, let's run the accordion app.
+
+00:33:29.522 --> 00:33:35.283
+I shamelessly love accordions, and I love, like, designing them and figuring them out and using
+
+00:33:35.283 --> 00:33:41.123
+different, like, JavaScript libraries to see what different accordion types I can get. So,
+
+00:33:41.123 --> 00:33:42.403
+I'm glad you picked accordions.
+
+00:33:43.122 --> 00:33:47.363
+Accordion is awesome. It's such a nice way to, like,
+
+00:33:47.363 --> 00:33:51.042
+containerize your inputs or components of your app.
+
+00:33:53.282 --> 00:34:00.963
+Karan had a really good demo where he had almost, like, a multi-step workflow that had, like,
+
+00:34:00.963 --> 00:34:05.282
+three or four inputs in each panel, and you couldn't go to the next one until you hit submit,
+
+00:34:05.282 --> 00:34:09.122
+and then we would automatically update the accordion positioning and opening
+
+00:34:10.083 --> 00:34:12.562
+and titles given the inputs that were given.
+
+00:34:14.083 --> 00:34:18.002
+I don't like that multiple false, though. I want to open all the accordions that I want.
+
+00:34:18.002 --> 00:34:19.923
+Don't tell me I can't do it, Barrett.
+
+00:34:20.722 --> 00:34:27.122
+True. But it was something that we had to opt into it. So, by default, multiple is true.
+
+00:34:32.162 --> 00:34:37.363
+But with multiple false, if I click panel two, panel one closes, panel one opens,
+
+00:34:38.322 --> 00:34:52.322
+and then panel two had a icon here. So, now, in our test,
+
+00:34:54.483 --> 00:35:03.122
+panel two, expect icon true, just to have something. Yeah.
+
+00:35:03.122 --> 00:35:08.562
+All right. We have a request from Sol. Sol says, would you mind sharing how you're using
+
+00:35:08.562 --> 00:35:14.243
+Playwright on larger scale apps? I'd love to learn about specific use cases or patterns that
+
+00:35:14.243 --> 00:35:19.763
+would become important as the complexity increases. Ooh, are we ready to move up in
+
+00:35:19.763 --> 00:35:24.643
+complexity, Sol? What does complexity mean to you?
+
+00:35:25.363 --> 00:35:26.483
+Yeah, that's a great question.
+
+00:35:30.403 --> 00:35:32.002
+Sol, we need a follow-up.
+
+00:35:34.083 --> 00:35:36.963
+We're laughing at GIFs in the Discord. Everybody should be in the Discord.
+
+00:35:39.122 --> 00:35:46.483
+Sol is following up with us, but I think that complexity might increase with number of pages,
+
+00:35:46.483 --> 00:35:50.162
+number of things that you have in your navigation, for me,
+
+00:35:52.322 --> 00:35:55.602
+and number of things that work together to influence each other.
+
+00:35:55.842 --> 00:36:02.562
+Like, as the React graph grows, right, to me, that's complexity increasing.
+
+00:36:06.002 --> 00:36:14.963
+To me, I like to have each test, in this case, it doesn't, I'm overreaching in this case,
+
+00:36:14.963 --> 00:36:21.763
+because I would argue maybe that is a good test. We go in, we make sure that the container is okay,
+
+00:36:22.083 --> 00:36:28.162
+we go in, we make sure that the container is okay, and I make sure that my first panel is all right.
+
+00:36:28.722 --> 00:36:35.763
+I mean, asking about the second panel is good, but it's very arguable that actually I think
+
+00:36:35.763 --> 00:36:43.203
+there's a there's a second accordion in here. It is very defensible that this should be another,
+
+00:36:43.203 --> 00:36:50.403
+a separate test, you know, accordion in Kitchen Sink 2, like it should be its own test over there
+
+00:36:50.403 --> 00:36:58.162
+instead. But because my purpose in this one is to test all of the knobs and whistles,
+
+00:36:59.442 --> 00:37:01.122
+you know, I'm putting them all in one.
+
+00:37:02.882 --> 00:37:07.602
+We talked a little bit about this with Rich Iannone as well, I think, where he was like,
+
+00:37:07.602 --> 00:37:13.203
+you know, don't do too many things in one test, right, like have one test, do one thing,
+
+00:37:13.203 --> 00:37:16.643
+and then it might feel like you're repeating yourself a lot when you are testing, but you
+
+00:37:16.643 --> 00:37:22.162
+want them isolated, because if one fails, you want to know what inside of that failed, you don't
+
+00:37:22.162 --> 00:37:25.683
+want to be guessing like, okay, well, which of my five accordions that I tested in this test
+
+00:37:25.683 --> 00:37:32.002
+file is the actual problem, right? So isolating is probably good.
+
+00:37:32.803 --> 00:37:38.882
+Isolating is good. A phrase that, you know, we came up with last week was a screenshot is worth
+
+00:37:38.882 --> 00:37:44.882
+a thousand tests. And this is one part where playwright is different, and playwright by
+
+00:37:44.882 --> 00:37:50.562
+default, all of this is assertion-based testing. We're not doing screenshot testing. We're not
+
+00:37:50.562 --> 00:37:57.922
+doing snapshot testing. They have it. You can do that. But if a screenshot is worth a thousand
+
+00:37:57.922 --> 00:38:03.283
+tests, things are brittle. Things do break. Chrome doesn't round things the way it wants to
+
+00:38:03.843 --> 00:38:10.002
+consistently. So even if you've done everything perfectly, the system is still going to fail you.
+
+00:38:10.083 --> 00:38:13.523
+Your font changes on GitHub Actions. Oh, man, I hate that one so much.
+
+00:38:15.442 --> 00:38:19.603
+It's nothing that you did. And now, you know, 30% of your tests are broken.
+
+00:38:21.843 --> 00:38:29.682
+So this is why I, like, lean towards doing playwright testing much more because of
+
+00:38:29.682 --> 00:38:36.083
+its assertion-based testing. I can target very specific things. And if I do need to check
+
+00:38:36.083 --> 00:38:43.603
+is, like, the background color, a certain, you know, a certain shade, you can do you can access,
+
+00:38:43.603 --> 00:38:55.362
+like, computed. Where is this one? Dot container. It's not perfect. But Git. No.
+
+00:38:56.083 --> 00:39:08.963
+Element. I've done, like, you're very kind about this. But I've also failed probably 10 more times
+
+00:39:08.963 --> 00:39:17.283
+than I think we've all, like, maybe collectively in this room have attempted. So I have the scars
+
+00:39:18.083 --> 00:39:24.242
+to know my way around. All right. So this would be my element. And then I could say my element dot
+
+00:39:24.643 --> 00:39:29.763
+I think it's Git computed. Yeah. Git properties. Or there's a Git
+
+00:39:32.963 --> 00:39:41.682
+there's a CSS. I can't remember it. But it's something towards the you can ask the element
+
+00:39:41.682 --> 00:39:45.603
+to get computed properties. And we do this for, like, checking a background color of a div to
+
+00:39:45.603 --> 00:39:52.802
+make sure the CSS class was applied properly. Not just not just confirming that the attribute
+
+00:39:52.802 --> 00:39:58.403
+exists, but we actually confirm that the computed background is a certain hex color.
+
+00:39:59.523 --> 00:40:06.242
+So that's even more targeted with that assertion testing. But any like a pitfall, though,
+
+00:40:06.242 --> 00:40:10.723
+any time you call Git elements or element handle or element handles,
+
+00:40:11.603 --> 00:40:17.203
+you pull a jQuery in that you extract the elements right now. Where as long as it's
+
+00:40:17.203 --> 00:40:29.843
+just a locator, then items are found on demand. So only call element handle if absolutely necessary
+
+00:40:29.843 --> 00:40:35.682
+or you've proven that your state is good enough to extract. Yeah. Git computed style. Thank you.
+
+00:40:36.242 --> 00:40:40.322
+There we go. Yeah. Spella found it. And I wanted to like we've said the word jQuery
+
+00:40:40.322 --> 00:40:45.203
+several times without defining jQuery. And I would like to just like give a little
+
+00:40:45.922 --> 00:40:51.362
+what is jQuery. I never had to use jQuery until I was getting deeper and deeper and deeper into
+
+00:40:51.362 --> 00:40:56.882
+Shiny development. And I needed to do things like listen for keystrokes and I needed to find things
+
+00:40:56.882 --> 00:41:07.043
+inside of HTML. And so I think of jQuery as like I am using JavaScript in a small containerized way
+
+00:41:07.043 --> 00:41:16.482
+or a small like little way to navigate HTML, to like figure out HTML, to listen to things that
+
+00:41:16.482 --> 00:41:21.843
+are happening to HTML. Am I right in any of that, Barrett? Or like is there a better way to describe
+
+00:41:21.843 --> 00:41:34.002
+jQuery? Yes. Yeah. So like your example of the listen to HTML, like here for this button that
+
+00:41:34.002 --> 00:41:40.322
+is defined or found at button container button, when a click happens, you know, let me run some
+
+00:41:40.322 --> 00:41:50.482
+JavaScript. Before jQuery, especially when we had IE and other browsers, you could like put the
+
+00:41:50.482 --> 00:41:57.283
+JavaScript in the event in the DOM structure itself. You could write it in. But not like
+
+00:41:57.283 --> 00:42:02.242
+sometimes Windows didn't work. You know, Firefox was a little different. IE was definitely different.
+
+00:42:02.802 --> 00:42:09.283
+And jQuery said Internet Explorer, which is end of life. Please don't revive it.
+
+00:42:11.603 --> 00:42:17.682
+But jQuery came along and said, hey, here's some JavaScript you can write once and it will work
+
+00:42:17.682 --> 00:42:25.283
+everywhere. You don't need to do special things. And like that as a selling point is just amazing.
+
+00:42:25.362 --> 00:42:34.242
+And so, you know, today's world, maybe it's not too useful. Because agents can and also JavaScript
+
+00:42:34.242 --> 00:42:45.043
+is, you know, conforming and becoming centrally uniform. But this was just a game changer 10 years
+
+00:42:45.043 --> 00:42:52.723
+ago. Yeah. And I feel like if you work in Shiny, you can recognize the concept of like an event
+
+00:42:52.723 --> 00:42:58.002
+or listening for an event. And like one of the things I've used jQuery for is listening
+
+00:42:58.002 --> 00:43:06.802
+for key clicks, key presses, right? Like, hey, I want you to listen in this login modal for an
+
+00:43:06.802 --> 00:43:13.283
+enter so that you can apply that enter to the login button. Otherwise, it's difficult to just
+
+00:43:13.283 --> 00:43:20.482
+like type in your password and hit enter. Not that I'm super, super successful using jQuery all the
+
+00:43:20.482 --> 00:43:24.482
+time. But that's one of the things that I feel like I've used it for in the past that I can
+
+00:43:24.482 --> 00:43:36.403
+relate to Shiny development. I find myself learning dev work just to work with Shiny so I know what's
+
+00:43:36.403 --> 00:43:42.403
+what. Absolutely. I feel like I only know enough about development to get the Shiny thing to work.
+
+00:43:42.403 --> 00:43:45.043
+And then I'm like, okay, I'm done. It's too overwhelming.
+
+00:43:46.002 --> 00:43:59.843
+Yes. Yes. Some of the phrases from last week as well. My dad, he was writing documents for work
+
+00:43:59.843 --> 00:44:06.562
+when computers first came out. And he worked on his document for three days. And then at the end
+
+00:44:06.562 --> 00:44:15.043
+of it, his computer crashed and he lost all of his work. And autosave was not a common feature.
+
+00:44:15.843 --> 00:44:23.603
+And, you know, it was gone. So he really instilled the fear into me of like, you know,
+
+00:44:24.482 --> 00:44:30.002
+if you have time to rest, you know, save your file. And, you know, that kind of goes towards
+
+00:44:30.083 --> 00:44:36.963
+doing things of like McDonald's does this. If you have time to rest, you have time to clean.
+
+00:44:37.922 --> 00:44:44.802
+And, you know, you work so hard on your Shiny applications that, like, if you have time to rest,
+
+00:44:44.802 --> 00:44:49.362
+you have time to write a test or even record a test. If you're using agents,
+
+00:44:51.523 --> 00:44:56.723
+agents are wonderful in that if you add a feature, just have the agent write the playwright
+
+00:44:56.723 --> 00:45:02.242
+test in parallel to confirm its behavior. And I think this is really important because
+
+00:45:03.122 --> 00:45:08.643
+six months from now, I'm not going to remember 100% of the features in my app. I'll remember
+
+00:45:08.643 --> 00:45:14.802
+the two main ones, but not the little finicky ones that took you two hours to figure out and get over.
+
+00:45:14.802 --> 00:45:19.922
+Like, no one wants to rediscover that. So, write a test to confirm that behavior that you want.
+
+00:45:20.562 --> 00:45:25.442
+And then that way teammates also can't bust your app because they didn't,
+
+00:45:25.442 --> 00:45:30.963
+they weren't aware of the feature that was only in your head. Six months. Yeah. Next week.
+
+00:45:31.603 --> 00:45:36.403
+Next week. More like, I was going to say, Andrew, I agree. Yeah. Anytime someone says,
+
+00:45:36.403 --> 00:45:39.843
+oh, you next year, you're going to need to remember what you did. I'm like, no, no, no.
+
+00:45:39.843 --> 00:45:44.083
+Like four days from now, I'm going to need to remember. I have a question with our last 10
+
+00:45:44.083 --> 00:45:51.362
+minutes left. To finish, though, the nice part, though, about these shiny controllers is that
+
+00:45:51.362 --> 00:45:56.882
+hopefully this code does not change. Maybe internally and underneath the hood. Who knows
+
+00:45:56.882 --> 00:46:02.723
+what happens. But these expectations should be stable over time. And I think that's the important
+
+00:46:02.723 --> 00:46:07.763
+part. So, even if your app gets adjusted or we update the styling of it or the structure looks
+
+00:46:07.763 --> 00:46:13.843
+a little bit different, here you can just say, hey, I know my accordion is titled this. Make
+
+00:46:13.843 --> 00:46:19.843
+sure it's with the 600 pixels because that's what I put in my UI definition. Thanks. Like,
+
+00:46:19.843 --> 00:46:25.843
+I think that's, that's just really powerful. Okay. Okay. That, that was actually my question
+
+00:46:25.843 --> 00:46:31.043
+was like, I'm so wishy-washy with like how I want my things to be in my app. I'm constantly
+
+00:46:31.043 --> 00:46:34.643
+changing things where I'm like, oh, this looks better. Or, oh, I need to, I need to add like
+
+00:46:35.202 --> 00:46:40.323
+dynamic sizing for the screen type. Right. And then I'm like, okay, well, I'm going to go in
+
+00:46:40.323 --> 00:46:46.163
+here and add like, if it's, if the screen is this many pixels wide, I want you to actually just show
+
+00:46:46.163 --> 00:46:51.283
+all of these stacked up like this. And if it's super wide, then I want you to like dynamically
+
+00:46:51.283 --> 00:46:56.563
+get bigger and like, let's let these accordions be side by side. And then I'm like, oh crap,
+
+00:46:56.563 --> 00:47:02.403
+I have to go back and manually change my expectations in my assertions for all of
+
+00:47:02.403 --> 00:47:08.082
+these tests. And like, how do I keep up with that? So, how do you think about that? How did you
+
+00:47:08.082 --> 00:47:12.882
+think about that before AI? And are you using AI for that now?
+
+00:47:15.763 --> 00:47:18.082
+Uh, the window is actually.
+
+00:47:20.403 --> 00:47:24.323
+Is that just like, we would test that completely independently and we would let those accordions
+
+00:47:24.323 --> 00:47:30.242
+stay the same size or? I don't have, this isn't what I want specifically.
+
+00:47:30.242 --> 00:47:35.362
+This is a specific question. I think the question is more like, how do you keep up with your own
+
+00:47:35.362 --> 00:47:38.563
+changes if you're a whirlwind of changes? Like I am.
+
+00:47:39.683 --> 00:47:50.163
+Um, at some point I'm going to imagine you will go, okay, I'm done. And like, that's like an
+
+00:47:50.163 --> 00:47:57.362
+hour later. That's fine. Like at worst, at worst you would lose an hour of work. That's not bad.
+
+00:47:58.323 --> 00:48:04.002
+Um, if it's something where you would go, okay, I can make a PR now if you're doing
+
+00:48:04.002 --> 00:48:11.122
+team development with pull requests on GitHub, like before you submit the PR or merge the PR
+
+00:48:11.122 --> 00:48:16.002
+more or less, um, make some tests. Like you don't need to do it at the very beginning.
+
+00:48:16.002 --> 00:48:21.362
+I know it's like standard software development is, uh, write your tests first and then build
+
+00:48:21.362 --> 00:48:27.043
+the feature out. But in this case, you don't know with Shiny UI, like what you want. So
+
+00:48:27.043 --> 00:48:30.403
+get it to where you want and then like solidify it with tests.
+
+00:48:31.362 --> 00:48:37.362
+Maybe this is a case of don't over optimize too early where you're like, maybe don't write your
+
+00:48:37.362 --> 00:48:44.082
+entire test suite test before you feel like you are really good with all of your changes. Cause
+
+00:48:44.082 --> 00:48:49.122
+I'm thinking of like being a shiny dove where you're like, I'm going to make this thing.
+
+00:48:49.122 --> 00:48:52.563
+I'm going to make it look pretty nice. I'm going to send it to my client. And then my client's
+
+00:48:52.563 --> 00:48:56.323
+going to send me revisions, right? Where they're like, Oh, I don't actually like this. I don't
+
+00:48:56.323 --> 00:49:00.002
+like the way this works. Can you make this work a little bit different? And if I've already written
+
+00:49:00.002 --> 00:49:07.202
+all the tests to my basically sketch or, or wireframe version of my app that I think is
+
+00:49:07.202 --> 00:49:11.362
+pretty great, I'm going to go back and have to redo all those, all those tests.
+
+00:49:13.043 --> 00:49:20.803
+Yeah, that's fair. Um, I think you could trim down as to what is important. Then in this case,
+
+00:49:20.803 --> 00:49:25.602
+I'm being very explicit to test all the things because I need to make sure that all the functions
+
+00:49:25.602 --> 00:49:31.283
+work for you. It does not mean that you need to do that. Oh, that's good context because you're
+
+00:49:31.842 --> 00:49:37.683
+actual shiny engineer. Yes. So I need to make sure all the functions work that way you can trust it.
+
+00:49:37.683 --> 00:49:46.323
+Um, but if I was doing this to me, I would make sure that like, I wouldn't care about the height
+
+00:49:46.323 --> 00:49:50.882
+or width. I don't care about that. Expect multiple false. That's an important feature of this
+
+00:49:50.882 --> 00:49:57.602
+accordion. And then personally, I would say, okay, the, I need to make sure that the first
+
+00:49:57.602 --> 00:50:04.722
+one is open by default. And then panel two, the important one to me is that there's an icon.
+
+00:50:05.923 --> 00:50:09.923
+I like this so much better. This is great context. My brain loves this. Cause I'm like,
+
+00:50:09.923 --> 00:50:14.882
+just test the essentials. Just test the essentials. Um, what is important to you?
+
+00:50:14.882 --> 00:50:21.523
+Like it's not like, it doesn't, does it ruin your day? If panel one has a different text,
+
+00:50:21.523 --> 00:50:26.722
+like if, if it said paneled or like paneled four or something, you know, it'd make a difference if,
+
+00:50:26.722 --> 00:50:31.842
+if one was dependent on data, but like, if it doesn't, if it wouldn't ruin your day, then
+
+00:50:31.842 --> 00:50:39.923
+it doesn't need an exact test. But, uh, for me testing the multiple, you could make sure that
+
+00:50:40.002 --> 00:50:46.242
+that works by setting panel two to true. Like I click it. And then now I know that panel two
+
+00:50:46.242 --> 00:50:52.722
+is open and panel one is not open. Um, right. That's makes me feel so much better. Cause when
+
+00:50:52.722 --> 00:50:58.803
+I saw all those tests, I was like, Oh no, y'all, I don't test depth. I don't, I'm bad at testing in
+
+00:50:58.803 --> 00:51:03.362
+general. So like, wow, seeing all these tests is making me feel like I'm not doing enough ever
+
+00:51:03.842 --> 00:51:10.242
+makes me feel a lot better. Also, Connor said in the chat, I add quote, tests must match the
+
+00:51:10.242 --> 00:51:16.082
+features and quote to my agents dot MD. Then Claude scolds me for not having tests for the
+
+00:51:16.082 --> 00:51:20.563
+features I just added. And then I have Claude write those tests. So that's a little bit,
+
+00:51:20.563 --> 00:51:26.803
+a nice taste of like someone's, um, agentic workflow that I like. This was wonderful.
+
+00:51:27.043 --> 00:51:28.643
+Thank you, Connor, for adding context.
+
+00:51:30.403 --> 00:51:37.523
+I hope everybody has had a little small taste of what playwright looks like. I wanted Barrett,
+
+00:51:37.523 --> 00:51:41.923
+if you could go back to the shiny docs where all of this playwright code is,
+
+00:51:41.923 --> 00:51:48.163
+and just like, I wanted to emphasize that we are actually looking at the shiny documentation
+
+00:51:48.962 --> 00:51:53.683
+where it's specific to shiny for Python. And all of this playwright code is there for you
+
+00:51:54.643 --> 00:51:58.643
+because all of these devs at posit have done all of this for you to like,
+
+00:51:59.523 --> 00:52:04.803
+show you how all of this goes together. So you don't, I don't think you have to like,
+
+00:52:04.803 --> 00:52:07.122
+navigate the playwright docs by yourself either.
+
+00:52:08.163 --> 00:52:12.323
+No, no, no. And I don't want anyone to think, well, I have to go read playwright docs.
+
+00:52:12.323 --> 00:52:16.002
+Just use the shiny docs. Use the shiny docs. And we have
+
+00:52:16.722 --> 00:52:20.482
+Oh, bless you, Barrett.
+
+00:52:23.443 --> 00:52:26.242
+I think Barrett is sneezing and coughing or one or the other.
+
+00:52:27.683 --> 00:52:34.163
+Sorry. Yeah, I coughed. Um, we have a unit testing docs to give you a quick intro.
+
+00:52:35.602 --> 00:52:43.283
+And then also we have a end to end article of like, help introduce you into a playwright
+
+00:52:43.362 --> 00:52:48.482
+and why you do full end to end, meaning browser to server and back to browser again.
+
+00:52:50.242 --> 00:52:55.202
+Amazing. Okay. This is wonderful. I'm so thankful that you're giving us a peek into all of this.
+
+00:52:56.323 --> 00:52:59.602
+It sounds like you have to cough again. I'm so sorry.
+
+00:53:02.482 --> 00:53:05.523
+We're hanging out with us. Tell Barrett to go drink some water.
+
+00:53:06.163 --> 00:53:13.602
+And I just want to thank you as a shiny dev. You, Karan, like everybody on the shiny team for
+
+00:53:13.602 --> 00:53:18.882
+making this happen and be being as cool as you are and like looking out for all of us who use
+
+00:53:18.882 --> 00:53:25.202
+this tool, making sure everything works. And thank you to all the people that we saw in Barrett's
+
+00:53:25.202 --> 00:53:29.763
+commit histories today that were like ghosting all over his screen. Every time it was like,
+
+00:53:30.323 --> 00:53:34.242
+this commit two years ago, it just shows you that there's so much active,
+
+00:53:34.242 --> 00:53:40.803
+active development on shiny and shiny for Python. And the last time I made a shiny for
+
+00:53:40.803 --> 00:53:44.882
+Python app, I was, I too was like reading documentation and testing it to make sure
+
+00:53:44.882 --> 00:53:49.763
+that the documentation was good. So I just love how wonderful this community is. Thank
+
+00:53:49.763 --> 00:54:02.323
+you so much, Barrett. Everybody say thank you in the chat.

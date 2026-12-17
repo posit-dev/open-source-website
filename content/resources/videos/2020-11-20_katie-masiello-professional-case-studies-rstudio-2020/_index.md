@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1303
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.702617+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 17
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/LJzfZSlfw_w/hqdefault.jpg
   title: Katie Masiello | Professional Case Studies | RStudio (2020)
   url: https://www.youtube.com/watch?v=LJzfZSlfw_w
-  view_count: 714
+  view_count: 716
 ---
 image: thumbnail.jpg
 

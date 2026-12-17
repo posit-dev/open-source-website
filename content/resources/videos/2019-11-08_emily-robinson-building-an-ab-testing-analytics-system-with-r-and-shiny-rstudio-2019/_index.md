@@ -7,10 +7,8 @@ resource_type: video
 resources: []
 software:
 - rstudio
-- Shiny
+- shiny-r
 tags:
-- Emily Robinson
-- AB testing
 - rstudio
 - data science
 - machine learning
@@ -63,12 +61,12 @@ external:  # updated automatically, do not edit
   duration: 1108
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.148593+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 84
   playlist: ''
   software:
   - rstudio
-  - Shiny
+  - shiny-r
   tags:
   - Emily Robinson
   - AB testing
@@ -116,7 +114,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/qjoc8LMZQFY/maxresdefault.jpg
   title: Emily Robinson | Building an AB testing analytics system with R and Shiny | RStudio (2019)
   url: https://www.youtube.com/watch?v=qjoc8LMZQFY
-  view_count: 3326
+  view_count: 3337
 ---
 image: thumbnail.jpg
 

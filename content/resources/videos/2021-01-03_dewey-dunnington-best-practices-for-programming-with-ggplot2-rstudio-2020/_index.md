@@ -10,7 +10,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Dewey Dunnington
 - rstudio
 - data science
 - machine learning
@@ -66,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1350
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.369096+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 335
   playlist: ''
   software:
@@ -122,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/nqI5CmdUYRQ/hqdefault.jpg
   title: Dewey Dunnington | Best practices for programming with ggplot2 | RStudio (2020)
   url: https://www.youtube.com/watch?v=nqI5CmdUYRQ
-  view_count: 9734
+  view_count: 9745
 ---
 image: thumbnail.jpg
 

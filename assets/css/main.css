@@ -362,6 +362,27 @@ html {
 .code-with-filename .code-with-filename-label {
   background-color: var(--color-blue-200);
   padding: 0.4rem 1.1428571em;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.prose .code-shinylive-link {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.prose .code-shinylive-link:hover {
+  text-decoration: underline;
+}
+
+.code-shinylive-link svg {
+  fill: currentColor;
 }
 
 .code-with-filename div.highlight,
@@ -755,6 +776,17 @@ mark[data-pagefind-highlight],
   /* Hero metadata row (profile variant) */
   .hero-meta-lg {
     @apply flex items-center gap-2 text-base text-gray-600;
+  }
+
+  /* Subtle 1px outline around book covers. A drop-shadow filter follows the
+     rendered image, so the outline hugs the cover even with object-contain
+     and padding, where a regular border would surround the whole box. */
+  .book-cover {
+    --book-cover-outline: color-mix(in srgb, var(--color-gray-500) 35%, transparent);
+    filter: drop-shadow(1px 0 0 var(--book-cover-outline))
+      drop-shadow(-1px 0 0 var(--book-cover-outline))
+      drop-shadow(0 1px 0 var(--book-cover-outline))
+      drop-shadow(0 -1px 0 var(--book-cover-outline));
   }
 
   /* Inline metadata item (tile/row) with icon */

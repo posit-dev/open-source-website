@@ -11,12 +11,10 @@ resources: []
 software:
 - rmarkdown
 - rstudio
-- Shiny
+- shiny-r
 tags:
 - rstudio::conf
 - rstudio::conf(2020)
-- Braulio Cuandon
-- Ana Alyeska Santos
 - rstudio
 - data science
 - machine learning
@@ -73,13 +71,13 @@ external:  # updated automatically, do not edit
   duration: 1226
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.369402+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 24
   playlist: ''
   software:
   - rmarkdown
   - rstudio
-  - Shiny
+  - shiny-r
   tags:
   - rstudio::conf
   - rstudio::conf(2020)

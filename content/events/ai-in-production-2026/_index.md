@@ -6,12 +6,15 @@ start_date: 2026-06-04
 end_date: 2026-06-05
 image: ai-in-production-2026.jpeg
 website: https://ai-in-production.jumpingrivers.com/
-description: "The first Jumping Rivers AI in Production will delve into the world of AI and Machine Learning."
+description: "A Jumping Rivers conference on AI and machine learning in production."
 languages:
 - R
 people:
 - George Stagg
 - Neal Richardson
+resources:
+- videos/2026-07-06_mcp-or-not-mcp-neal-richardson-ai-in-production-2026/
+- videos/2026-07-06_effective-agents-a-builders-guide-to-working-with-ai-george-stagg-ai-in-production-2026/
 ---
 
 The first Jumping Rivers AI in Production conference will delve into the world of AI and Machine Learning.

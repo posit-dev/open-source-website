@@ -38,7 +38,7 @@ resources: []
 software:
 - rmarkdown
 - rstudio
-- Shiny
+- shiny-r
 tags:
 - rstudio
 - data science
@@ -85,7 +85,6 @@ tags:
 - OSS
 - reticulate
 - pins
-- codenames
 - katie masiello
 title: Katie Masiello || Build a Codenames app using {pins} and Shiny! || RStudio
 
@@ -128,13 +127,13 @@ external:  # updated automatically, do not edit
   duration: 1135
   has_captions: true
   language: en
-  last_updated: '2026-07-24T14:37:51.575920+00:00'
+  last_updated: '2026-09-18T13:58:15.367401+00:00'
   like_count: 0
   playlist: ''
   software:
   - rmarkdown
   - rstudio
-  - Shiny
+  - shiny-r
   tags:
   - rstudio
   - data science

@@ -30,29 +30,13 @@ resource_type: video
 resources: []
 software: []
 tags:
-- data science tutorial
-- LLM for data science
-- AI tutorial
-- ChatGPT
 - artificial intelligence
 - machine learning
 - Python tutorial
-- AI assistance
-- coding with AI
 - automation
-- productivity tools
-- data analysis
-- rectangling data
-- text analysis
 - natural language processing
-- data preprocessing
-- feature engineering
-- model building
-- model evaluation
-- statistical analysis
 - exploratory data analysis
 - data visualization
-- machine learning workflows
 title: LLMs for Data Science
 
 external:  # updated automatically, do not edit
@@ -86,8 +70,8 @@ external:  # updated automatically, do not edit
   duration: 1408
   has_captions: false
   language: en
-  last_updated: '2026-07-24T14:37:55.198825+00:00'
-  like_count: 42
+  last_updated: '2026-09-18T13:58:19.321228+00:00'
+  like_count: 44
   people:
   - Hadley Wickham
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -118,7 +102,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/MaMQNbwd1MQ/hqdefault.jpg
   title: LLMs for Data Science
   url: https://www.youtube.com/watch?v=MaMQNbwd1MQ
-  view_count: 1612
+  view_count: 1657
 ---
 image: thumbnail.jpg
 

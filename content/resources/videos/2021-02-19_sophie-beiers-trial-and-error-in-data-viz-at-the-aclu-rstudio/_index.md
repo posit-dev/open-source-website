@@ -57,7 +57,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- sophie beiers
 title: Sophie Beiers | Trial and Error in Data Viz at the ACLU | RStudio
 
 external:  # updated automatically, do not edit
@@ -74,7 +73,7 @@ external:  # updated automatically, do not edit
   duration: 961
   has_captions: true
   language: en
-  last_updated: '2026-07-24T14:37:52.991807+00:00'
+  last_updated: '2026-09-18T13:58:17.359552+00:00'
   like_count: 0
   playlist: ''
   software:

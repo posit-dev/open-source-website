@@ -67,8 +67,8 @@ external:  # updated automatically, do not edit
   duration: 1248
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.703372+00:00'
-  like_count: 253
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  like_count: 251
   playlist: ''
   software:
   - ggplot2
@@ -124,7 +124,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/6VTs7UaMyaw/hqdefault.jpg
   title: Claus Wilke | Spruce up your ggplot2 visualizations with formatted text | RStudio (2020)
   url: https://www.youtube.com/watch?v=6VTs7UaMyaw
-  view_count: 4975
+  view_count: 4983
 ---
 image: thumbnail.jpg
 

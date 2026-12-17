@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3573
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:51.897430+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 16
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/qPMJiXg7XME/maxresdefault.jpg
   title: Data Science Hangout | Rami Krispin, Apple | Building your Personal Brand in Data Science
   url: https://www.youtube.com/watch?v=qPMJiXg7XME
-  view_count: 740
+  view_count: 741
 ---
 image: thumbnail.jpg
 

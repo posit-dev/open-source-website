@@ -58,8 +58,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- John Helveston
-- formr
 title: John Helveston | Using formr to create R-powered surveys with individualized feedback | RStudio
 
 external:  # updated automatically, do not edit
@@ -76,7 +74,7 @@ external:  # updated automatically, do not edit
   duration: 313
   has_captions: true
   language: en
-  last_updated: '2026-07-24T14:37:52.991500+00:00'
+  last_updated: '2026-09-18T13:58:16.946400+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -132,7 +130,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/_dW7QIjH3tc/maxresdefault.jpg
   title: John Helveston | Using formr to create R-powered surveys with individualized feedback | RStudio
   url: https://www.youtube.com/watch?v=_dW7QIjH3tc
-  view_count: 3292
+  view_count: 3307
 ---
 image: thumbnail.jpg
 

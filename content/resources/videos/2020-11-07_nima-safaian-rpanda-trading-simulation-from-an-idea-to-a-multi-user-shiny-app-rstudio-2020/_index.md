@@ -8,10 +8,9 @@ resources: []
 software:
 - plumber
 - rstudio
-- Shiny
+- shiny-r
 tags:
 - rstudio::conf(2020)
-- Nima Safaian
 - rstudio
 - data science
 - machine learning
@@ -67,13 +66,13 @@ external:  # updated automatically, do not edit
   duration: 1205
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.702820+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 8
   playlist: ''
   software:
   - plumber
   - rstudio
-  - Shiny
+  - shiny-r
   tags:
   - rstudio::conf(2020)
   - Nima Safaian
@@ -124,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/mWAFBUyHsXk/hqdefault.jpg
   title: Nima Safaian | Rpanda trading simulation - from an idea to a multi-user shiny app | RStudio (2020)
   url: https://www.youtube.com/watch?v=mWAFBUyHsXk
-  view_count: 382
+  view_count: 383
 ---
 image: thumbnail.jpg
 

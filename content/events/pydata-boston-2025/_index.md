@@ -6,13 +6,13 @@ start_date: 2025-12-08
 end_date: 2025-12-10
 image: jimmy-woo-SUMtPksZXBE-unsplash.jpg
 website: https://pydata.org/boston2025/
-description: "A three-day in-person gathering for the international community of data scientists, engineers, and developers working with data analysis tools."
+description: "A three-day in-person gathering for data scientists, engineers, and developers."
 people:
   - Isabel Zimmerman
   - Andrew Holz
 software:
-  - Quarto
-  - Positron
+  - quarto
+  - positron
 resources:
   - videos/2025-12-15_keynote-speaker-isabel-zimmerman-pydata-boston-2025
   - videos/2025-12-15_rodrigo-silva-ferreira-when-rivers-speak-analyzing-massive-water-quality-datasets-pydata-boston-2025

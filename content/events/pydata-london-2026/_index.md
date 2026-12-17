@@ -6,13 +6,15 @@ start_date: 2026-06-05
 end_date: 2026-06-07
 image: pydata-london-2026.jpg
 website: https://pydata.org/london2026/
-description: "PyData London 2026 is a 3-day in-person event for the international community of data scientists, data engineers, and developers of data analysis tools to share ideas and learn from each other."
+description: "A 3-day in-person event for the international community of data analysis tool users and developers."
 languages:
 - Python
 people:
 - Andrie de Vries
 - Hannah Frick
 - Neal Richardson
+resources:
+- videos/2026-06-15_neal-richardson-mcp-or-not-mcp-pydata-london-26/
 ---
 
 PyData London 2026 is a 3-day in-person event for the international community of data scientists, data engineers, and developers of data analysis tools to share ideas and learn from each other.

@@ -1,0 +1,13 @@
+<p><a data-t="0">The latest version of </a><a href="/software/shiny-python/">Shiny for Python</a><a data-t="0"> 1.9 has some great new features for app development.</a> <a data-t="5">Let's take a quick look.</a> <a data-t="5">First, independent async outputs can wait at the same time.</a> <a data-t="10">While one request waits, other outputs and users can make progress.</a> <a data-t="14">A blocking call can still block the event loop though.</a></p>
+
+<p><a data-t="18">Next, you can give a sidebar a landmark role and name.</a> <a data-t="22">Screen readers can then use that information to navigate the page.</a></p>
+
+<p><a data-t="26">If you use </a><a href="/software/shiny-r/">Shiny</a><a data-t="26"> Express, a download button can now take an icon and other attributes directly.</a> <a data-t="32">That means you don't need a separate button just to style it.</a></p>
+
+<p><a data-t="35">Background tasks can send UI updates to the browser right away.</a></p>
+
+<p><a data-t="40">And data frames serialize faster while nullable numbers and booleans keep their types.</a></p>
+
+<h3>Upgrading to Shiny 1.9</h3>
+
+<p><a data-t="45">We hope that you're excited for Shiny 1.9.</a> <a data-t="48">Before upgrading, check the breaking changes.</a> <a data-t="51">For example, sidebars now use a div by default.</a> <a data-t="54">We have walkthroughs on the Shiny website to show you the details.</a> <a data-t="54">Try it out today.</a></p>

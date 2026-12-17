@@ -10,7 +10,6 @@ software:
 - tensorflow
 tags:
 - rstudio::conf(2020)
-- Dr. Sydeaka Watson
 - rstudio
 - data science
 - machine learning
@@ -66,8 +65,8 @@ external:  # updated automatically, do not edit
   duration: 1320
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.369788+00:00'
-  like_count: 71
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  like_count: 72
   playlist: ''
   software:
   - rstudio
@@ -122,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/-XCLkzKvr4c/hqdefault.jpg
   title: Dr. Sydeaka Watson | Neural Networks for Longitudinal Data Analysis | RStudio (2020)
   url: https://www.youtube.com/watch?v=-XCLkzKvr4c
-  view_count: 1721
+  view_count: 1734
 ---
 image: thumbnail.jpg
 

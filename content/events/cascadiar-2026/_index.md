@@ -6,12 +6,12 @@ start_date: 2026-06-26
 end_date: 2026-06-27
 image: cascadiar-2026.jpeg
 website: https://cascadiarconf.com/
-description: "Cascadia R Conference is an R conference serving the Pacific Northwest (OR/WA/BC)."
+description: "An R conference serving the Pacific Northwest (OR/WA/BC)."
 people:
   - Kristin Bott
   - Charlotte Wickham
 software:
-  - Quarto
+  - quarto
 languages:
 - R
 ---

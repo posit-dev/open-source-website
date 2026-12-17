@@ -1,0 +1,3292 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.760
+Let's go ahead and get started.
+
+00:00:09.760 --> 00:00:12.240
+Welcome back to the Data Science Lab, everybody.
+
+00:00:12.240 --> 00:00:13.240
+My name is Libby.
+
+00:00:13.240 --> 00:00:17.440
+I do community stuff here at Posit, and I'm joined by my co-host, Isabella Velazquez.
+
+00:00:17.440 --> 00:00:19.440
+Isabella, would you like to say hello?
+
+00:00:19.440 --> 00:00:20.440
+Hi, everyone.
+
+00:00:20.440 --> 00:00:21.440
+Thank you for joining.
+
+00:00:21.440 --> 00:00:26.799
+I'll be posting the links, and if you're watching this on YouTube, just know all the links are
+
+00:00:26.799 --> 00:00:30.360
+in the description and very, very helpful.
+
+00:00:30.360 --> 00:00:31.360
+That's right.
+
+00:00:31.360 --> 00:00:32.360
+Okay.
+
+00:00:32.360 --> 00:00:40.599
+And today, we are going to be talking about testing in R. This is going to be a lab where
+
+00:00:40.599 --> 00:00:45.959
+we are having a discussion back and forth as a whole community, because I feel like
+
+00:00:45.959 --> 00:00:51.119
+testing is a really broad topic, but also something when I talk to a lot of people,
+
+00:00:51.119 --> 00:00:53.160
+they say, I don't do it.
+
+00:00:53.160 --> 00:00:58.799
+And I am one of those people who went all through undergrad and grad school, learned
+
+00:00:58.799 --> 00:01:06.080
+all about, really focused on statistics, applied statistics and reproducibility, and not a
+
+00:01:06.080 --> 00:01:09.959
+lot on programming fundamentals and testing.
+
+00:01:09.959 --> 00:01:15.440
+So I'd love to know in the chat, maybe we can put a poll, just an informal poll in the
+
+00:01:15.440 --> 00:01:21.320
+chat to ask, do you do testing in R?
+
+00:01:21.480 --> 00:01:27.000
+And while we wait on the results of that poll, I would love to introduce our featured lab
+
+00:01:27.000 --> 00:01:32.000
+manager today, who's going to help us learn about testing and have this open conversation,
+
+00:01:32.000 --> 00:01:33.000
+Jackie Ziebert.
+
+00:01:33.000 --> 00:01:34.919
+Jackie, would you like to introduce yourself?
+
+00:01:34.919 --> 00:01:36.599
+Yeah, I'm Jackie.
+
+00:01:36.599 --> 00:01:43.040
+I work as an R slash Shiny developer at the Ohio Colleges of Medicine, the Government
+
+00:01:43.040 --> 00:01:44.320
+Resource Center.
+
+00:01:44.320 --> 00:01:56.080
+We do public and private-facing dashboards, but I do unit testing on, I guess, the stat
+
+00:01:56.080 --> 00:02:00.639
+analysis that is used in our dashboards.
+
+00:02:00.639 --> 00:02:03.440
+Okay, perfect.
+
+00:02:03.440 --> 00:02:09.720
+So we have a chat or a poll up in Zoom right now that says, do you do testing in R?
+
+00:02:09.720 --> 00:02:11.720
+Yes, no, and maybe.
+
+00:02:12.039 --> 00:02:14.600
+Oh, there's a cheeky 18% saying maybe.
+
+00:02:17.320 --> 00:02:19.160
+I was trying to think of a good third option.
+
+00:02:19.880 --> 00:02:23.240
+I know, because sometimes there is a secret third option.
+
+00:02:24.360 --> 00:02:25.240
+I'm going to vote.
+
+00:02:26.199 --> 00:02:30.279
+I can't vote in Zoom because I'm the host, but I'm going to vote in Discord and put my
+
+00:02:30.279 --> 00:02:33.399
+no in there, because I just don't do testing in R a lot.
+
+00:02:34.839 --> 00:02:36.600
+But let's see what we have.
+
+00:02:37.720 --> 00:02:40.759
+I'm seeing a majority no from both of our polls.
+
+00:02:42.440 --> 00:02:48.520
+A little over half of people say, nope, I'm really not doing testing in R.
+
+00:02:51.080 --> 00:02:53.880
+Sean says, why test when you can debug in prod?
+
+00:02:56.440 --> 00:03:01.160
+And Shivani says, I've only ever done dry run testing with pen and paper.
+
+00:03:02.520 --> 00:03:05.000
+Ryan says, I don't do unit testing, but Claude does.
+
+00:03:06.199 --> 00:03:10.520
+Ryan, Claude writing tests for me makes me so mad.
+
+00:03:10.520 --> 00:03:11.320
+I have tried it.
+
+00:03:12.360 --> 00:03:17.479
+Christy says, we do unit testing for everything we do in Python.
+
+00:03:17.479 --> 00:03:21.080
+Our R stuff is not unit tested, but we're working on it.
+
+00:03:21.080 --> 00:03:26.520
+OK, so we're going to have a unit testing episode on Python with Rich Iannone, who's
+
+00:03:26.520 --> 00:03:29.639
+the creator of the GT package and the point blank package.
+
+00:03:29.639 --> 00:03:30.360
+We know Rich.
+
+00:03:30.360 --> 00:03:31.160
+We love Rich.
+
+00:03:31.160 --> 00:03:33.160
+He's going to be with us to do Python.
+
+00:03:33.160 --> 00:03:37.399
+It will be another open conversation of like, let's just talk about getting started with
+
+00:03:37.399 --> 00:03:37.960
+this.
+
+00:03:37.960 --> 00:03:42.600
+We're not aiming to become zero to 60 experts in testing in R or Python.
+
+00:03:43.320 --> 00:03:48.839
+And then the last half of this month, we're going to do some testing in Shiny specifically.
+
+00:03:48.839 --> 00:03:53.880
+The reason we're breaking all of these up into testober, as we're calling it, is because
+
+00:03:54.839 --> 00:03:58.839
+for a lot of people, including myself, these are very, very new concepts.
+
+00:03:58.839 --> 00:04:01.720
+And testing in Shiny is its own beast.
+
+00:04:01.720 --> 00:04:05.960
+If anyone has ever done like debugging in Shiny or testing in Shiny, you know that it
+
+00:04:06.279 --> 00:04:11.639
+lives in its own world and it has some very unique challenges and also some specific packages
+
+00:04:11.639 --> 00:04:12.520
+that go along with it.
+
+00:04:13.720 --> 00:04:14.600
+All right.
+
+00:04:14.600 --> 00:04:20.119
+I think our final count here for our polls, and I will stop yapping, is we are still majority
+
+00:04:20.119 --> 00:04:21.799
+no for both polls.
+
+00:04:21.799 --> 00:04:27.480
+About half of people say no, and about a third of people are saying yes.
+
+00:04:27.480 --> 00:04:33.160
+And then there's a cheeky 15% to 20% who are saying maybe because they're not quite sure
+
+00:04:33.160 --> 00:04:34.519
+and they need that third option.
+
+00:04:35.320 --> 00:04:42.920
+So, Jackie, I would love it if we could talk just a little bit about why unit testing is
+
+00:04:42.920 --> 00:04:43.480
+important.
+
+00:04:45.480 --> 00:04:52.040
+And I am going to share my screen really quickly and just share a very ugly function and ask
+
+00:04:52.040 --> 00:04:55.959
+you all if maybe you can relate to this ugly function.
+
+00:04:55.959 --> 00:04:58.519
+So, this is a fake function.
+
+00:04:58.519 --> 00:04:59.480
+Well, actually, you know what?
+
+00:04:59.480 --> 00:05:00.200
+Parts of it run.
+
+00:05:01.399 --> 00:05:01.959
+I'll show you.
+
+00:05:01.959 --> 00:05:05.160
+This is what I call a monolith function.
+
+00:05:05.160 --> 00:05:08.600
+Have you ever written a function that looks like this?
+
+00:05:09.320 --> 00:05:12.119
+It does all the things in one function, right?
+
+00:05:12.119 --> 00:05:18.519
+So, we have a function defined up here, and we are going to analyze some penguins data.
+
+00:05:18.519 --> 00:05:20.040
+It's going to do all the things, right?
+
+00:05:20.040 --> 00:05:21.720
+It's going to, like, summarize the data.
+
+00:05:21.720 --> 00:05:23.239
+Maybe it's going to clean the data.
+
+00:05:23.239 --> 00:05:24.279
+This data is pretty clean.
+
+00:05:24.279 --> 00:05:25.320
+We don't need to worry about that.
+
+00:05:26.279 --> 00:05:28.679
+It's going to create, like, just...
+
+00:05:28.679 --> 00:05:29.720
+Sorry to interrupt you.
+
+00:05:29.720 --> 00:05:31.640
+Could you make it a little bigger, please?
+
+00:05:32.119 --> 00:05:32.679
+Okay, hold on.
+
+00:05:33.799 --> 00:05:35.880
+Let's make it all extra big.
+
+00:05:35.880 --> 00:05:37.559
+So, it does all the things, right?
+
+00:05:37.559 --> 00:05:45.799
+And you're like, I'm just going to run this one function, and it's going to do all my
+
+00:05:45.799 --> 00:05:46.440
+work for me.
+
+00:05:47.640 --> 00:05:49.000
+Why is this bad?
+
+00:05:49.000 --> 00:05:53.880
+Can anybody tell me in the chat why this might not be, like, the best thing to do?
+
+00:05:57.320 --> 00:06:00.600
+Christy says, I love coming up with edge cases for testing.
+
+00:06:01.320 --> 00:06:02.519
+Yeah, I do, too.
+
+00:06:02.519 --> 00:06:04.040
+I like breaking things.
+
+00:06:04.040 --> 00:06:05.559
+But I want to play with it to break it.
+
+00:06:05.559 --> 00:06:06.920
+I don't want Claude to do it for me.
+
+00:06:10.119 --> 00:06:12.119
+Nathan Jeffrey says, oh, no.
+
+00:06:12.119 --> 00:06:13.640
+It's like I wrote that function.
+
+00:06:14.359 --> 00:06:17.320
+Yeah, Christy says, it's going to be hard to unit test the monolith.
+
+00:06:18.119 --> 00:06:21.000
+Because it's hard to tell where something has gone wrong.
+
+00:06:21.720 --> 00:06:25.640
+Yeah, Frank says, if it fails, the question is, where has it failed?
+
+00:06:25.640 --> 00:06:30.040
+No Tobacco says, if it's broken, you might not know exactly right away.
+
+00:06:30.040 --> 00:06:30.519
+Exactly.
+
+00:06:30.519 --> 00:06:31.480
+It could break anywhere.
+
+00:06:31.480 --> 00:06:33.160
+Your function might just not work.
+
+00:06:33.720 --> 00:06:41.079
+And you don't know where in your 130 something lines of code the thing specifically has gone
+
+00:06:41.079 --> 00:06:41.640
+wrong.
+
+00:06:41.640 --> 00:06:45.079
+And when I was putting together this fake function, by the way, we're going to get back to our
+
+00:06:45.079 --> 00:06:46.359
+stacked layout here.
+
+00:06:46.359 --> 00:06:53.160
+When I was making this fake function that technically does run, we're going to source
+
+00:06:53.160 --> 00:06:53.640
+this function.
+
+00:06:53.640 --> 00:06:54.679
+Because I'm not working in a package.
+
+00:06:54.679 --> 00:06:55.959
+This is just a script.
+
+00:06:55.959 --> 00:06:58.760
+I can run this one thing.
+
+00:06:58.760 --> 00:07:00.519
+It tells me a warning message.
+
+00:07:02.119 --> 00:07:06.760
+And it's literally a warning message about one of the like 40 things that this function
+
+00:07:06.760 --> 00:07:07.320
+does.
+
+00:07:07.320 --> 00:07:08.839
+It's about the plot that I have.
+
+00:07:08.839 --> 00:07:10.119
+I have a little box plot in there.
+
+00:07:10.679 --> 00:07:15.559
+So not only could you have failures, but you could have warnings that tell you, hey, just
+
+00:07:15.559 --> 00:07:16.760
+so you know this thing happened.
+
+00:07:16.760 --> 00:07:20.359
+And you're not even really going to be clear on what it's warning you about.
+
+00:07:21.160 --> 00:07:26.200
+And so two of the many things this function does is creates a plot.
+
+00:07:26.200 --> 00:07:26.760
+There it is.
+
+00:07:27.480 --> 00:07:31.239
+Pulling this out of a list that I rendered or I returned.
+
+00:07:31.239 --> 00:07:32.679
+And it creates a GT table.
+
+00:07:32.679 --> 00:07:33.559
+So great.
+
+00:07:33.559 --> 00:07:37.480
+But like unit testing, that's going to be a lot harder than we want it to be.
+
+00:07:39.239 --> 00:07:42.920
+The better way, the way that Jackie's going to talk about, although Jackie's going to
+
+00:07:42.920 --> 00:07:46.920
+talk in the framework of a package because she's way cooler than I am.
+
+00:07:46.920 --> 00:07:48.119
+She does things in packages.
+
+00:07:49.079 --> 00:07:51.239
+Is a more modular way, right?
+
+00:07:51.239 --> 00:07:59.399
+We could have a folder that contains multiple scripts that contain multiple helper functions
+
+00:07:59.399 --> 00:08:02.519
+or one function per file as well, right?
+
+00:08:02.519 --> 00:08:07.480
+Something to just handle the summary stats separately, the formatting for the table separately,
+
+00:08:07.480 --> 00:08:10.119
+the plotting separately, something to put it all together.
+
+00:08:10.119 --> 00:08:16.760
+This could even be in a totally different folder that just does like a config first.
+
+00:08:16.839 --> 00:08:21.880
+There are all kinds of ways to put this together, but this is going to be a lot easier.
+
+00:08:21.880 --> 00:08:23.799
+So this is the framework I want you to think in.
+
+00:08:23.799 --> 00:08:28.839
+If you are used to writing monoliths, whether that's a shiny package monolith or a shiny
+
+00:08:28.839 --> 00:08:36.520
+application monolith or a file that's a monolith, we are going to try to think about modularity
+
+00:08:36.520 --> 00:08:36.919
+today.
+
+00:08:37.960 --> 00:08:44.280
+If you are a monolith function writer or a script writer, don't feel bad.
+
+00:08:44.919 --> 00:08:46.440
+I don't want you to feel shamed.
+
+00:08:47.239 --> 00:08:51.880
+It's completely normal to sort of like migrate towards modularity over time.
+
+00:08:51.880 --> 00:08:56.440
+Okay, so I'm going to stop talking, but I'm hoping that all of that made sense.
+
+00:08:56.440 --> 00:08:59.640
+And I already see a couple of questions, by the way, today in the discord chat.
+
+00:08:59.640 --> 00:09:03.880
+If you see questions with a little golf flag on them, that just means we see you.
+
+00:09:03.880 --> 00:09:04.760
+We see your question.
+
+00:09:04.760 --> 00:09:05.479
+We're marking it.
+
+00:09:06.119 --> 00:09:10.359
+If a check mark ends up on it, it means that we saw somebody answer it in the chat or we
+
+00:09:10.359 --> 00:09:11.719
+feel like we've answered it.
+
+00:09:11.719 --> 00:09:16.280
+If you see somebody else who has asked a question and we've missed it, put a golf flag on it
+
+00:09:16.280 --> 00:09:16.679
+for us.
+
+00:09:16.679 --> 00:09:17.400
+We would love that.
+
+00:09:18.280 --> 00:09:23.960
+All right, Jackie, I would love it if you could take it away and talk to us a little
+
+00:09:23.960 --> 00:09:31.159
+bit about, before you get started, why modularity and testability is helpful for you in your
+
+00:09:31.159 --> 00:09:31.400
+job.
+
+00:09:33.159 --> 00:09:39.239
+Yeah, for us, it's like the problem that we were having, we had a bunch of code, copy
+
+00:09:39.239 --> 00:09:41.239
+and paste into different dashboards.
+
+00:09:41.239 --> 00:09:44.039
+It wasn't really in a tidy package.
+
+00:09:44.679 --> 00:09:47.000
+So we had issues with, we fix a bug.
+
+00:09:48.280 --> 00:09:49.640
+We made a change to the code.
+
+00:09:49.640 --> 00:09:54.840
+Is the bug going to, we don't know if it's going to be an issue in the future, the same
+
+00:09:54.840 --> 00:09:56.119
+bug, but we fixed it now.
+
+00:09:57.000 --> 00:09:58.359
+It works, I guess.
+
+00:09:58.359 --> 00:10:05.159
+And just not understanding what the function was actually, I guess, doing.
+
+00:10:05.159 --> 00:10:06.280
+You put something in it.
+
+00:10:06.280 --> 00:10:07.400
+It spits something out.
+
+00:10:08.119 --> 00:10:10.919
+I didn't have a lot of confidence in the code was the main issue.
+
+00:10:14.280 --> 00:10:19.799
+So what I decided to do is just refactored a bunch of the code, like the behavior stayed
+
+00:10:19.799 --> 00:10:21.159
+relatively dissimilar.
+
+00:10:21.159 --> 00:10:25.719
+You put in a data frame, it does some calculations, it spits some things out.
+
+00:10:27.000 --> 00:10:32.039
+And during that process, I broke things down into modular functions so I can understand
+
+00:10:32.039 --> 00:10:34.520
+what is the inputs, what are the outputs.
+
+00:10:35.479 --> 00:10:37.559
+Just having a much better understanding.
+
+00:10:37.559 --> 00:10:41.000
+And during that time, I was also writing unit tasks.
+
+00:10:41.000 --> 00:10:42.520
+How do we handle edge cases?
+
+00:10:47.719 --> 00:10:48.919
+What was the next question?
+
+00:10:48.919 --> 00:10:49.719
+Yeah.
+
+00:10:49.719 --> 00:10:52.039
+Well, I'm going to hop in with a couple of questions from the chat.
+
+00:10:53.880 --> 00:10:55.000
+We can add those in here.
+
+00:10:55.799 --> 00:10:58.840
+Ryan had asked, does input validation count as testing?
+
+00:10:58.840 --> 00:10:59.559
+I say yes.
+
+00:10:59.559 --> 00:11:02.039
+And I think it's one of the most important forms of testing.
+
+00:11:02.520 --> 00:11:03.020
+Yeah.
+
+00:11:03.640 --> 00:11:08.919
+And it's also a very programmatic thing where you're like, I'm going to make sure that
+
+00:11:08.919 --> 00:11:12.119
+every time this runs, the input that I'm getting in is the right stuff.
+
+00:11:12.679 --> 00:11:18.840
+The sneakiest, most insidious form of failure for me is when I have a live something, a
+
+00:11:18.840 --> 00:11:23.719
+dashboard, whatever it is, a shiny app that is accepting real-time data or maybe batch
+
+00:11:23.719 --> 00:11:26.280
+data four times a day or whatever.
+
+00:11:26.280 --> 00:11:33.400
+And suddenly, the output that I'm getting from all of my functions, it's not failing,
+
+00:11:33.400 --> 00:11:34.520
+but it doesn't look right.
+
+00:11:34.520 --> 00:11:35.479
+And I don't know why.
+
+00:11:36.119 --> 00:11:39.000
+Because somehow behind the scenes, something has changed.
+
+00:11:39.000 --> 00:11:42.919
+And if you don't have input validation that's making sure that the data you're taking in
+
+00:11:42.919 --> 00:11:47.400
+is correct or just looks as expected, the form you expect, within the range you expect,
+
+00:11:47.960 --> 00:11:51.799
+then something could have just gone wrong silently, which can be terrible.
+
+00:11:51.880 --> 00:11:56.599
+Because I would rather have my dashboard not work than have my dashboard confidently tell
+
+00:11:56.599 --> 00:11:57.880
+somebody the wrong thing.
+
+00:11:59.799 --> 00:12:01.479
+So I say, yes, definitely.
+
+00:12:03.239 --> 00:12:04.760
+And then there was one more.
+
+00:12:05.400 --> 00:12:07.559
+It's definitely useful for the user.
+
+00:12:07.559 --> 00:12:08.679
+Someone's using that function.
+
+00:12:08.679 --> 00:12:10.119
+They don't know what's going on.
+
+00:12:10.119 --> 00:12:12.679
+Like, boom, they got the right error message right away.
+
+00:12:13.640 --> 00:12:14.280
+Oh, yes.
+
+00:12:14.280 --> 00:12:18.200
+Having error messages that are correct and helpful is very, very good.
+
+00:12:19.000 --> 00:12:21.239
+Nathan asked, can we?
+
+00:12:21.239 --> 00:12:25.880
+Nathan says, wait, we can have nested folders in the R folder of a package?
+
+00:12:28.440 --> 00:12:28.940
+No.
+
+00:12:30.200 --> 00:12:32.840
+I would say maybe don't do what I did.
+
+00:12:32.840 --> 00:12:34.679
+I did two different versions of something.
+
+00:12:34.679 --> 00:12:39.640
+So I did a monolith version, version one, and then a modular version, version two.
+
+00:12:40.440 --> 00:12:41.400
+I would simplify.
+
+00:12:41.400 --> 00:12:45.960
+I would pick one of those, the modular one maybe, and just have functions inside of that
+
+00:12:46.359 --> 00:12:48.200
+that are your function files.
+
+00:12:49.239 --> 00:12:50.200
+Good question, though.
+
+00:12:51.479 --> 00:12:52.599
+Don't do what I do.
+
+00:12:52.599 --> 00:12:53.400
+All right, Jackie.
+
+00:12:55.080 --> 00:12:56.679
+I'm going to have you share your screen.
+
+00:12:58.039 --> 00:12:59.080
+And we can take it away.
+
+00:12:59.080 --> 00:13:03.640
+And Isabella has lots of links to share as we go through and talk about stuff.
+
+00:13:04.919 --> 00:13:09.559
+And Jackie's going to give us some example with some fun data today.
+
+00:13:11.000 --> 00:13:14.679
+We're going to try not to get distracted by Jackie's data, because I love
+
+00:13:15.559 --> 00:13:16.119
+this data.
+
+00:13:16.119 --> 00:13:18.520
+Oh, we need to make our text bigger, though, for sure.
+
+00:13:18.520 --> 00:13:19.640
+Even bigger, OK.
+
+00:13:19.640 --> 00:13:21.640
+Oh, definitely a lot bigger.
+
+00:13:21.640 --> 00:13:27.239
+I would say, yes, Jackie's screen is going to get a little cramped here.
+
+00:13:27.239 --> 00:13:33.400
+Everybody let us know how you are doing with text size.
+
+00:13:34.679 --> 00:13:37.479
+Catherine says, OK, I'm OK right now.
+
+00:13:37.479 --> 00:13:42.520
+But if anybody else is like, this is a little too small, we can try to go a little bit bigger.
+
+00:13:43.400 --> 00:13:43.900
+OK.
+
+00:13:44.679 --> 00:13:45.179
+OK.
+
+00:13:45.719 --> 00:13:46.219
+Yes.
+
+00:13:47.239 --> 00:13:52.280
+And I'm going to interrupt you really quickly and say, can you show people how to get their
+
+00:13:52.280 --> 00:13:53.479
+extra source column?
+
+00:13:53.479 --> 00:13:55.400
+Because this is a question I get all the time.
+
+00:13:55.400 --> 00:13:57.400
+I use an extra source column in RStudio as well.
+
+00:13:57.400 --> 00:13:58.200
+Oh, yeah.
+
+00:13:58.200 --> 00:13:59.960
+I love this.
+
+00:13:59.960 --> 00:14:03.880
+Go to panes and console on the right.
+
+00:14:03.880 --> 00:14:04.919
+I believe that's what I did.
+
+00:14:06.039 --> 00:14:09.000
+I think it's just view add panes and then add source column.
+
+00:14:09.559 --> 00:14:10.059
+Add source.
+
+00:14:10.840 --> 00:14:12.119
+It's been a while since actually.
+
+00:14:13.080 --> 00:14:13.799
+Yes.
+
+00:14:13.799 --> 00:14:14.200
+Yeah.
+
+00:14:14.200 --> 00:14:16.440
+And it adds a two page layout.
+
+00:14:16.440 --> 00:14:18.440
+It's really helpful when you're writing a unit test.
+
+00:14:18.440 --> 00:14:21.880
+You get the unit test on the left side and you got the function on the right.
+
+00:14:22.679 --> 00:14:23.179
+Yes.
+
+00:14:23.640 --> 00:14:24.440
+All right.
+
+00:14:24.440 --> 00:14:28.200
+My preferred way and your console on the right.
+
+00:14:29.960 --> 00:14:31.559
+Oh, my God, this is huge.
+
+00:14:34.440 --> 00:14:35.320
+Yeah, I know.
+
+00:14:35.320 --> 00:14:38.200
+As Libby mentioned, I like to do things on like a package.
+
+00:14:39.880 --> 00:14:44.840
+What that means is all you need is all your functions in our folder and a description
+
+00:14:44.840 --> 00:14:45.400
+file.
+
+00:14:45.400 --> 00:14:46.359
+Like, that's it.
+
+00:14:46.359 --> 00:14:47.719
+It's pretty simple.
+
+00:14:47.719 --> 00:14:49.960
+It doesn't have to be any CRAN specific.
+
+00:14:49.960 --> 00:14:51.080
+All you need is just.
+
+00:14:52.520 --> 00:14:54.840
+Yeah, the description file, the name and the package.
+
+00:14:54.840 --> 00:14:56.359
+I just said ds.lab.
+
+00:14:57.080 --> 00:15:00.280
+It doesn't like spaces and I didn't really fill this out.
+
+00:15:01.799 --> 00:15:02.520
+That's OK.
+
+00:15:02.520 --> 00:15:05.719
+This is all for demonstration purposes only today.
+
+00:15:06.359 --> 00:15:07.320
+Exactly.
+
+00:15:07.320 --> 00:15:13.320
+And I was like, you can get like a basic structure by writing, by just writing, create
+
+00:15:13.320 --> 00:15:19.799
+package or I usually just go to file and new project.
+
+00:15:21.239 --> 00:15:22.119
+Then new package.
+
+00:15:22.119 --> 00:15:25.320
+I think you have to have tools installed in order to have that option.
+
+00:15:26.840 --> 00:15:27.559
+I think so.
+
+00:15:28.200 --> 00:15:35.320
+Yeah, then it creates a little bit of structure for you in a little mini package.
+
+00:15:35.320 --> 00:15:36.200
+It's pretty nice.
+
+00:15:37.559 --> 00:15:39.880
+Um, so like, like.
+
+00:15:41.880 --> 00:15:46.919
+OK, so like, like Libby kind of did, I did a little bit of a.
+
+00:15:48.280 --> 00:15:49.400
+I broke it down.
+
+00:15:49.400 --> 00:15:54.280
+I already have like this little dummy data of board games, have a bunch of R scripts
+
+00:15:54.280 --> 00:15:55.960
+and their own little functions.
+
+00:15:56.679 --> 00:16:01.239
+So the function name is also the name of the R script.
+
+00:16:01.799 --> 00:16:02.359
+So if you.
+
+00:16:05.239 --> 00:16:07.159
+Doesn't matter what they do, that's just it is.
+
+00:16:07.159 --> 00:16:08.119
+It's a function.
+
+00:16:11.159 --> 00:16:16.200
+And since it all, they're all in dot R's, I can use just DevTools, but all to put all
+
+00:16:16.200 --> 00:16:18.200
+those functions into the environment.
+
+00:16:18.200 --> 00:16:19.400
+So that's what I'm going to do.
+
+00:16:20.119 --> 00:16:21.159
+Another way I do.
+
+00:16:21.960 --> 00:16:24.280
+There's a few ways I just do a shift control all.
+
+00:16:24.359 --> 00:16:25.320
+Shift control all.
+
+00:16:27.000 --> 00:16:30.119
+What all look, I got these functions.
+
+00:16:33.880 --> 00:16:35.799
+Got a function, so I don't know.
+
+00:16:37.080 --> 00:16:39.159
+I was going to run over a little bit of analysis.
+
+00:16:39.159 --> 00:16:40.599
+Yeah, these board games here.
+
+00:16:40.599 --> 00:16:43.400
+I got this data set from tidy Tuesday in 2022.
+
+00:16:43.400 --> 00:16:45.719
+So these these board games are a bit outdated.
+
+00:16:47.000 --> 00:16:51.080
+I mean, like, this is like, I love board games so much.
+
+00:16:51.159 --> 00:16:55.080
+I told Jackie, we're going to have to, like, put a muzzle on me because I'm going to just
+
+00:16:55.080 --> 00:16:58.840
+want to talk about board games this entire time, and this will not be productive.
+
+00:16:58.840 --> 00:16:59.799
+If anybody else out there.
+
+00:17:01.000 --> 00:17:04.359
+I don't know if you can see my board game shelf behind me, but there's a bunch of board
+
+00:17:04.359 --> 00:17:05.319
+games behind there.
+
+00:17:06.359 --> 00:17:11.800
+OK, and so we put I put a little poll in the discord asking you if you ever use use this.
+
+00:17:12.839 --> 00:17:16.119
+So as Jackie's going through and just kind of running her script here.
+
+00:17:16.760 --> 00:17:22.439
+Um, I want to point out, like, use this the very top one in line 12 that she used create
+
+00:17:22.439 --> 00:17:23.800
+package for use.
+
+00:17:23.800 --> 00:17:27.959
+This also does like a billion other extremely useful things.
+
+00:17:27.959 --> 00:17:31.719
+And if you've never used it, I highly encourage you to check it out.
+
+00:17:32.760 --> 00:17:36.520
+And then I wanted to point out the other thing that we're going to be using today, which
+
+00:17:36.520 --> 00:17:42.920
+you'll see in line 27 that Jackie has test that we will we will ask that question in
+
+00:17:42.920 --> 00:17:43.640
+just a minute.
+
+00:17:44.599 --> 00:17:48.359
+But any other packages we might need to know about today, Jackie, besides those.
+
+00:17:50.359 --> 00:17:58.439
+Um, not for unit testing, but there are other packages that I think are useful for when
+
+00:17:58.439 --> 00:18:05.239
+you're writing your functions, such as assert that and the client package really good for
+
+00:18:05.239 --> 00:18:06.920
+like writing error messages.
+
+00:18:08.920 --> 00:18:09.560
+OK, perfect.
+
+00:18:09.560 --> 00:18:13.000
+So we're going to assert that and Jackie and I say it differently.
+
+00:18:13.319 --> 00:18:16.760
+I feel I for writing useful error messages.
+
+00:18:17.319 --> 00:18:20.439
+I'm I'm sure many people have other packages that they used to.
+
+00:18:20.439 --> 00:18:23.800
+There is a lot of cool tools out that tools out there.
+
+00:18:24.599 --> 00:18:25.239
+Very cool.
+
+00:18:25.239 --> 00:18:29.800
+OK, I'm seeing about over half of people said yes, they use use this.
+
+00:18:32.040 --> 00:18:38.119
+Um, and Connor had asked, are these package development are studio shortcuts available
+
+00:18:38.119 --> 00:18:39.400
+in positron?
+
+00:18:39.400 --> 00:18:43.000
+I think that depends on whether or not we are talking about.
+
+00:18:44.199 --> 00:18:51.479
+Yes, I think you might have to enable our studio bindings first, if I remember correctly,
+
+00:18:51.479 --> 00:18:54.119
+but they do work in positron.
+
+00:18:54.119 --> 00:18:56.359
+I am trying positron.
+
+00:18:57.319 --> 00:18:59.000
+The packages for sure do.
+
+00:18:59.800 --> 00:19:05.959
+And also positron has its own special like extra fun stuff for testing, actually, if
+
+00:19:05.959 --> 00:19:07.079
+you are testing a package.
+
+00:19:07.640 --> 00:19:13.239
+Um, so I would say there might be some slightly different things like the build pain in our
+
+00:19:13.239 --> 00:19:17.640
+studio will be a slightly different experience from what you'll get in positron.
+
+00:19:17.640 --> 00:19:23.400
+Um, but like, for example, when we had Jenny Bryan on the data science hangout, she was
+
+00:19:23.400 --> 00:19:26.760
+like the testing in positron is like next level super good.
+
+00:19:26.760 --> 00:19:31.160
+And I was like, I'm just going to believe you, Jenny, because I have never done testing
+
+00:19:31.160 --> 00:19:33.239
+in our studio versus positron before.
+
+00:19:33.800 --> 00:19:37.400
+Okay, I would love to do more in positron.
+
+00:19:37.400 --> 00:19:38.359
+That sounds cool.
+
+00:19:40.199 --> 00:19:41.239
+Okay, awesome.
+
+00:19:41.959 --> 00:19:49.239
+Yeah, I mean, since there are some benefits of having all your stuff in our, in our script
+
+00:19:49.239 --> 00:19:56.280
+too, because you can use a bunch of these like use this functions, which I'll go over
+
+00:19:56.280 --> 00:19:57.800
+in a bit.
+
+00:19:58.359 --> 00:19:58.859
+A bit.
+
+00:19:59.719 --> 00:20:03.160
+Now I just want to go over a top 10 top board games.
+
+00:20:03.959 --> 00:20:07.079
+I know, can you see, I don't know if anyone's actually heard of these designers.
+
+00:20:10.520 --> 00:20:11.020
+I don't know.
+
+00:20:11.640 --> 00:20:20.680
+Um, so I wanted to just choose one of these functions, start some unit tests and see how
+
+00:20:20.680 --> 00:20:21.239
+that goes.
+
+00:20:22.040 --> 00:20:23.400
+All right, let's do it.
+
+00:20:23.400 --> 00:20:28.520
+So what we're doing in when we are unit testing, the unit part of unit testing means we are
+
+00:20:28.520 --> 00:20:30.680
+testing one part of something.
+
+00:20:30.680 --> 00:20:33.160
+So we're not going to test the entire package in one go.
+
+00:20:33.160 --> 00:20:38.199
+We're not going to look for test coverage, whether or not we have every single function
+
+00:20:38.199 --> 00:20:44.199
+or part of our entire package covered, we're just going to focus on adding a test to test
+
+00:20:44.199 --> 00:20:45.959
+one small part of our whole.
+
+00:20:48.280 --> 00:20:50.439
+And we're going to use the test that package.
+
+00:20:51.239 --> 00:20:53.560
+Yeah, actually, in combination with a few things, I'm sure.
+
+00:20:54.520 --> 00:20:55.560
+I mean, yeah.
+
+00:20:55.560 --> 00:21:00.920
+So the before we do that, we have to kind of set up our little testing environment, just
+
+00:21:00.920 --> 00:21:03.079
+set up a little bit of like a folder structure.
+
+00:21:04.199 --> 00:21:09.160
+So what I like to do, you just do run this, use use test that.
+
+00:21:09.160 --> 00:21:13.239
+So I'm like, I'm going to, I got this package, I'm going to use test that in my package.
+
+00:21:14.920 --> 00:21:17.319
+It does a couple things.
+
+00:21:17.479 --> 00:21:26.760
+It creates a folder called tests in there and it creates this test set that are so it's
+
+00:21:26.760 --> 00:21:32.680
+just this is something like you should never have to edit, but it just tells you we have
+
+00:21:32.680 --> 00:21:37.640
+test that we're going to run it for this package and the name of this package is ds.lab.
+
+00:21:37.640 --> 00:21:43.560
+Like, I don't ever touch this file inside that test that folder is that's what we're
+
+00:21:43.560 --> 00:21:44.839
+going to have our unit test.
+
+00:21:45.079 --> 00:21:51.719
+So let's just say I have I just I wrote this function, we'll go over it.
+
+00:21:51.719 --> 00:21:52.280
+I have this.
+
+00:21:52.280 --> 00:21:53.560
+So I have this function.
+
+00:21:53.560 --> 00:21:54.520
+It's in the R folder.
+
+00:21:55.400 --> 00:21:59.319
+I want to create unit tests for that.
+
+00:21:59.319 --> 00:22:02.680
+So it's already in the dot R folder or in the R folder.
+
+00:22:02.680 --> 00:22:05.400
+I can use use test.
+
+00:22:07.400 --> 00:22:10.920
+Like, awesome, it creates a test file for you.
+
+00:22:11.319 --> 00:22:15.160
+Like, awesome, it creates a test file for you already.
+
+00:22:16.199 --> 00:22:16.920
+So it does.
+
+00:22:16.920 --> 00:22:21.640
+It's the name of the R script and it adds test right in front of it.
+
+00:22:22.359 --> 00:22:24.520
+It creates a little dummy test.
+
+00:22:25.319 --> 00:22:25.880
+Pretty cool.
+
+00:22:28.359 --> 00:22:30.280
+So, so useful.
+
+00:22:30.280 --> 00:22:34.199
+And this will give you a little glimpse into like what a test looks like.
+
+00:22:34.760 --> 00:22:39.719
+We are testing that multiplication works and we are expecting something and then there's
+
+00:22:39.719 --> 00:22:41.640
+all kinds of different expect functions.
+
+00:22:43.000 --> 00:22:48.119
+Yeah, so like a basic unit test is usually what is the result?
+
+00:22:48.119 --> 00:22:49.880
+And what is the expected behavior?
+
+00:22:51.079 --> 00:22:55.000
+So we expect two times two to equal four.
+
+00:22:55.640 --> 00:22:59.479
+So I can just click that button, run the test.
+
+00:22:59.479 --> 00:23:06.439
+Fail, zero, warning, zero, S is, oh my god, I'm blanking right now, okay.
+
+00:23:09.000 --> 00:23:12.439
+One test, expect that, that's one unit test, one pass.
+
+00:23:12.439 --> 00:23:12.939
+Cool.
+
+00:23:14.680 --> 00:23:15.880
+S is skip, I think.
+
+00:23:15.880 --> 00:23:17.239
+So it's fail, one, skip, one pass.
+
+00:23:17.239 --> 00:23:18.680
+Skip, yes, that's it, that's it.
+
+00:23:18.680 --> 00:23:19.239
+Thank you.
+
+00:23:19.239 --> 00:23:22.119
+Because you can say, hey, I know this function is going to fail.
+
+00:23:22.119 --> 00:23:24.760
+Just skip it for right now because I want to build my dang package.
+
+00:23:25.319 --> 00:23:26.839
+So Jackie, could you just skip it?
+
+00:23:26.839 --> 00:23:28.119
+Because I want to build my dang package.
+
+00:23:28.760 --> 00:23:32.359
+So Jackie could add in there like, hey, let's just like skip this thing.
+
+00:23:32.359 --> 00:23:36.839
+But notice that everything's showing up in a different pane of RStudio than you may have
+
+00:23:36.839 --> 00:23:40.680
+ever seen before if you've never built a package or done testing and that's the build pane.
+
+00:23:43.640 --> 00:23:46.040
+So yeah, it might look like a little console down there,
+
+00:23:46.040 --> 00:23:47.880
+but that is actually a whole different pane.
+
+00:23:48.839 --> 00:23:59.959
+So let's just say, let's just say, so people can like rate board games from like one to 10,
+
+00:24:00.680 --> 00:24:01.880
+using those integers.
+
+00:24:01.880 --> 00:24:05.400
+And then there's a column in the data that has like average rating.
+
+00:24:05.400 --> 00:24:11.000
+So it could be like 4.6, 9.9, and so forth.
+
+00:24:11.000 --> 00:24:12.839
+So we're just going to recode those.
+
+00:24:12.839 --> 00:24:15.800
+And let's just go through, recode it.
+
+00:24:15.800 --> 00:24:20.599
+So if you expect zero, what do we, what do you expect that to be?
+
+00:24:22.280 --> 00:24:24.119
+Oh, by the way, 10 is usually a good game.
+
+00:24:24.119 --> 00:24:25.560
+Zero is like, no, that game sucks.
+
+00:24:27.560 --> 00:24:28.760
+I'm never playing that again.
+
+00:24:28.760 --> 00:24:29.880
+That's my rating for Scythe.
+
+00:24:30.439 --> 00:24:30.680
+Yeah.
+
+00:24:31.719 --> 00:24:33.880
+Even though it's a top 10 game always.
+
+00:24:35.239 --> 00:24:38.040
+There's worse games, but I get, I gotcha.
+
+00:24:38.599 --> 00:24:41.400
+Libby doesn't like competitive games where people are mean to her.
+
+00:24:42.280 --> 00:24:43.560
+You like the co-op?
+
+00:24:44.680 --> 00:24:45.719
+I like co-op games.
+
+00:24:45.719 --> 00:24:46.040
+Yes.
+
+00:24:46.040 --> 00:24:51.079
+Pandemic, before the pandemic happened, pandemic, it was one of my favorite games.
+
+00:24:51.079 --> 00:24:54.439
+And then I never got to play with anybody again because of the actual pandemic.
+
+00:24:56.439 --> 00:24:56.760
+I don't know.
+
+00:24:56.760 --> 00:24:58.439
+It's like a simple way of writing.
+
+00:24:58.439 --> 00:25:00.920
+You can actually just do this pretty interactively.
+
+00:25:01.880 --> 00:25:04.280
+So it's usually, test that.
+
+00:25:04.280 --> 00:25:10.680
+The first thing you do is like, works, when, in, but, is,
+
+00:25:11.400 --> 00:25:14.520
+zero is just basically a basic statement of what you're testing.
+
+00:25:16.199 --> 00:25:24.359
+And inside of that is just, you're basically testing some output and what,
+
+00:25:24.359 --> 00:25:25.880
+and comparing it to the expected.
+
+00:25:27.000 --> 00:25:31.800
+So you are giving it your function that you made called categorize ratings.
+
+00:25:31.800 --> 00:25:34.439
+And you're feeding it an argument of zero.
+
+00:25:34.439 --> 00:25:38.119
+And you're making sure, I want to make sure that categorize ratings still works
+
+00:25:38.119 --> 00:25:39.880
+when it receives a zero as a rating.
+
+00:25:40.839 --> 00:25:46.839
+So, I mean, expect that should equal this, right?
+
+00:25:47.880 --> 00:25:48.599
+Pretty simple.
+
+00:25:50.040 --> 00:25:50.920
+I'm just going to go ahead.
+
+00:25:51.959 --> 00:25:53.239
+Oh, God, what did I do?
+
+00:25:56.760 --> 00:25:57.959
+Oh, I know why.
+
+00:25:57.959 --> 00:26:06.680
+It's because it's, when you use cut, it's going to be a factor.
+
+00:26:06.680 --> 00:26:09.560
+So we just want to convert that to a character.
+
+00:26:10.439 --> 00:26:11.959
+There we go.
+
+00:26:12.520 --> 00:26:16.119
+So let's just say, we want to do this again.
+
+00:26:17.400 --> 00:26:29.079
+But, what if, we want two to be, likely it won't play this again.
+
+00:26:30.920 --> 00:26:35.880
+What was the, 1.9.
+
+00:26:40.040 --> 00:26:48.119
+Oh, I had, I had an example.
+
+00:26:48.119 --> 00:26:49.880
+I'm just trying to remember what I had.
+
+00:26:52.839 --> 00:26:56.280
+And while Jackie is thinking, I will point everybody towards the Discord
+
+00:26:56.280 --> 00:26:58.760
+where Shelby has helped answer Connor's question.
+
+00:26:58.760 --> 00:27:01.239
+Because Connor had asked, like, are these package development,
+
+00:27:01.239 --> 00:27:03.800
+are studio shortcuts available in Positron?
+
+00:27:03.800 --> 00:27:06.599
+And we were thinking like, okay, Positron has like a different experience.
+
+00:27:06.599 --> 00:27:07.400
+How do they compare?
+
+00:27:07.959 --> 00:27:09.959
+Oh, I know what I did.
+
+00:27:09.959 --> 00:27:14.520
+That DevTools load all works by default with the keyboard shortcut,
+
+00:27:14.520 --> 00:27:17.719
+Shift Control L, and possibly a few more.
+
+00:27:17.719 --> 00:27:22.920
+And then that she also used custom shortcuts inside of her keybindings.json file.
+
+00:27:22.920 --> 00:27:25.000
+I too put custom keybindings.
+
+00:27:25.000 --> 00:27:26.839
+If anybody else has any more information,
+
+00:27:26.839 --> 00:27:29.319
+I know Nathan has created some custom keybindings.
+
+00:27:29.880 --> 00:27:32.359
+He might be able to share a blog post if he's willing to.
+
+00:27:34.199 --> 00:27:34.599
+All right.
+
+00:27:35.560 --> 00:27:37.640
+I, okay, I remember what I was gonna do.
+
+00:27:37.640 --> 00:27:39.160
+I was gonna like give an example.
+
+00:27:39.160 --> 00:27:40.520
+What are some of the arguments?
+
+00:27:40.520 --> 00:27:42.839
+We want to, to be likely, we'll play this again.
+
+00:27:44.520 --> 00:27:45.800
+I removed what I was gonna.
+
+00:27:48.040 --> 00:27:50.520
+So I'm like, okay, we know something.
+
+00:27:50.520 --> 00:27:53.400
+We want the behavior to be this category.
+
+00:27:53.400 --> 00:27:54.439
+It's not doing that.
+
+00:27:55.800 --> 00:28:00.119
+So what we want to do is want to add right equals false to this.
+
+00:28:00.119 --> 00:28:00.920
+I'm going to save that.
+
+00:28:01.880 --> 00:28:04.520
+Control Shift L, run this.
+
+00:28:04.520 --> 00:28:05.719
+Okay, cool.
+
+00:28:05.719 --> 00:28:08.280
+That's running as expensive as expected.
+
+00:28:08.280 --> 00:28:09.479
+Wait, what did we do?
+
+00:28:09.479 --> 00:28:10.439
+I missed it.
+
+00:28:10.439 --> 00:28:11.160
+Oh, I'm sorry.
+
+00:28:12.040 --> 00:28:14.520
+Oh, right equals false all the way over on the left.
+
+00:28:14.520 --> 00:28:16.199
+I commented, yeah.
+
+00:28:16.199 --> 00:28:18.359
+Yeah, I was gonna write just a basic function.
+
+00:28:19.800 --> 00:28:21.239
+What do we want this to look like?
+
+00:28:21.239 --> 00:28:22.760
+So then, all right, cool.
+
+00:28:22.760 --> 00:28:23.560
+That's working.
+
+00:28:23.560 --> 00:28:25.319
+Let's run all these unit tests.
+
+00:28:25.880 --> 00:28:33.000
+Now, I'm just like, okay, cool, still working.
+
+00:28:33.000 --> 00:28:36.439
+So like, you kind of want to test like that, the endpoints too.
+
+00:28:36.439 --> 00:28:40.280
+So let's do 10, 10.
+
+00:28:41.160 --> 00:28:44.199
+We're kind of having a conversation with our function and going like,
+
+00:28:44.199 --> 00:28:46.199
+hey, do you still work when I do this to you?
+
+00:28:46.199 --> 00:28:48.040
+Do you still work when I do this with you?
+
+00:28:48.040 --> 00:28:51.959
+I want to point out that like, I can almost never think of all of the ways
+
+00:28:52.359 --> 00:28:57.079
+I can almost never think of all of the ways that I am able to break my own function beforehand.
+
+00:28:58.359 --> 00:29:02.839
+This often happens iteratively as I am using my app or whatever it is.
+
+00:29:02.839 --> 00:29:05.000
+I'll just break it along the way and then add tests.
+
+00:29:05.959 --> 00:29:09.800
+That is fine.
+
+00:29:09.800 --> 00:29:15.880
+I mean, oh, look, 10, it's broken.
+
+00:29:15.880 --> 00:29:16.680
+Let's just run.
+
+00:29:17.959 --> 00:29:20.119
+Let's see what happens when this tests.
+
+00:29:20.119 --> 00:29:21.560
+It's not what I would expect.
+
+00:29:21.959 --> 00:29:23.319
+Excellent always wants to play it.
+
+00:29:23.959 --> 00:29:24.920
+What the heck?
+
+00:29:24.920 --> 00:29:25.719
+All right.
+
+00:29:25.719 --> 00:29:27.479
+No, the actual is actually NA.
+
+00:29:28.119 --> 00:29:30.359
+Weird, I want it to be 10.
+
+00:29:33.800 --> 00:29:38.520
+So the cool thing about when it's a failure, you can actually like, let's just say,
+
+00:29:39.079 --> 00:29:39.959
+that's not open.
+
+00:29:39.959 --> 00:29:41.000
+You could click on this.
+
+00:29:41.000 --> 00:29:44.839
+It actually brings you exactly where that test failed.
+
+00:29:47.719 --> 00:29:50.199
+And when you're writing tests, you want them to break.
+
+00:29:50.199 --> 00:29:53.959
+You want to break them out pretty a lot.
+
+00:29:53.959 --> 00:29:57.000
+I guess it's a lot easier when you are something fails.
+
+00:29:57.000 --> 00:29:58.760
+You know exactly which tests fail.
+
+00:29:59.479 --> 00:30:03.079
+So it's OK if you're copying and pasting these unit has like a bunch of times.
+
+00:30:03.079 --> 00:30:06.359
+You just want each thing that you're testing to be
+
+00:30:07.324 --> 00:30:20.324
+It's okay if you're copy and pasting these unit tests a bunch of times. You just want each thing that you're testing to be their own little environment and testing usually one thing at a time.
+
+00:30:20.324 --> 00:30:28.324
+Yeah, same thing as your functions. You don't want your test to test a bunch of things. You want your test to just test anything.
+
+00:30:28.324 --> 00:30:34.324
+Yes, and unlike functions, it's okay to copy and paste your unit tests a bunch of times.
+
+00:30:35.324 --> 00:30:43.324
+Let's just say we include include lowest equals true. Let's run the test again.
+
+00:30:43.324 --> 00:31:04.324
+Oh, thank God. All right, that's the expected behavior. Okay, so then what do we want? So let's just say some user puts in a negative, negative one.
+
+00:31:05.324 --> 00:31:19.324
+Not completely outside of that. You know, it's going to be an A. Let's just say we're doing some analysis. We don't want NAs in this column. Okay.
+
+00:31:19.324 --> 00:31:27.324
+I was going to give you like a couple different ways, but that maybe we could write like a statement to the user, like, get rid of these NAs.
+
+00:31:28.324 --> 00:31:32.324
+Aha, so we can yell at them. You get to yell at your user.
+
+00:31:32.324 --> 00:31:33.324
+Yes.
+
+00:31:33.324 --> 00:31:34.324
+Especially if it's you.
+
+00:31:35.324 --> 00:32:02.324
+I also want to go over like another way that you can like assert that package. It also has a lot of like nice assertions that you can do.
+
+00:32:03.324 --> 00:32:13.324
+But you have to assert that is not an A. Oh, my gosh.
+
+00:32:19.324 --> 00:32:23.324
+Assert. I'm not sure if this will work.
+
+00:32:23.324 --> 00:32:26.324
+I like that no NA exists, though.
+
+00:32:26.324 --> 00:32:29.324
+Is there? Oh, yeah, that's.
+
+00:32:34.324 --> 00:32:38.324
+It goes, yeah, message, oops, message.
+
+00:32:38.324 --> 00:32:42.324
+Did everybody light their candles? Because we are live coding.
+
+00:32:42.324 --> 00:32:44.324
+I don't know.
+
+00:32:44.324 --> 00:32:48.324
+All right, so let's just see if this assert that works.
+
+00:32:49.324 --> 00:32:51.324
+Okay, no.
+
+00:32:51.324 --> 00:32:53.324
+Let's go with.
+
+00:32:53.324 --> 00:32:56.324
+Let's put our if statement back in there, see if it works.
+
+00:32:56.324 --> 00:32:58.324
+Let's just see if this one will work.
+
+00:32:58.324 --> 00:33:00.324
+What?
+
+00:33:00.324 --> 00:33:02.324
+Oh, if.
+
+00:33:02.324 --> 00:33:04.324
+Oh.
+
+00:33:04.324 --> 00:33:07.324
+So it's still counting it as the very lowest, right?
+
+00:33:07.324 --> 00:33:13.324
+Yeah, I don't know. Sure. What am I doing wrong? It's I'm sure somebody knows.
+
+00:33:13.324 --> 00:33:18.324
+Oh, because I'm testing in a I'm in a.
+
+00:33:19.324 --> 00:33:21.324
+You are testing negative.
+
+00:33:21.324 --> 00:33:22.324
+Oh, my God.
+
+00:33:22.324 --> 00:33:26.324
+I'll put his NA if rating. Oh, my gosh.
+
+00:33:26.324 --> 00:33:28.324
+If rating.
+
+00:33:28.324 --> 00:33:29.324
+I'm not sure.
+
+00:33:29.324 --> 00:33:30.324
+I'm not sure.
+
+00:33:30.324 --> 00:33:32.324
+I'm not sure.
+
+00:33:32.324 --> 00:33:33.324
+I'm not sure.
+
+00:33:33.324 --> 00:33:35.324
+I'm not sure.
+
+00:33:35.324 --> 00:33:38.324
+I'm not sure.
+
+00:33:38.324 --> 00:33:42.324
+Oh, I want to test the NA.
+
+00:33:42.324 --> 00:33:45.324
+I'm going to do it right.
+
+00:33:45.324 --> 00:33:46.324
+Oh, my gosh.
+
+00:33:46.324 --> 00:33:48.324
+If rating.
+
+00:33:48.324 --> 00:33:50.324
+Greater than.
+
+00:33:50.324 --> 00:33:52.324
+10.
+
+00:33:52.324 --> 00:33:54.324
+Or.
+
+00:33:54.324 --> 00:33:57.324
+I'm doing the double works. It's either that.
+
+00:33:57.324 --> 00:33:59.324
+Or.
+
+00:33:59.324 --> 00:34:03.324
+That.
+
+00:34:03.324 --> 00:34:06.324
+Rating is.
+
+00:34:06.324 --> 00:34:07.324
+One through.
+
+00:34:07.324 --> 00:34:09.324
+10.
+
+00:34:09.324 --> 00:34:12.324
+It was like mutually exclusive to.
+
+00:34:12.324 --> 00:34:13.324
+So.
+
+00:34:13.324 --> 00:34:16.324
+Yeah.
+
+00:34:16.324 --> 00:34:21.324
+Yeah.
+
+00:34:21.324 --> 00:34:25.324
+Let's just do that.
+
+00:34:25.324 --> 00:34:27.324
+Hey.
+
+00:34:27.324 --> 00:34:29.324
+We did it. Okay. Outside of one to 10.
+
+00:34:29.324 --> 00:34:32.324
+Like how.
+
+00:34:32.324 --> 00:34:39.324
+I'm not really sure.
+
+00:34:39.324 --> 00:34:42.324
+Gosh.
+
+00:34:43.324 --> 00:34:46.324
+There is.
+
+00:34:46.324 --> 00:34:48.324
+It's a good package. It's.
+
+00:34:48.324 --> 00:34:51.324
+It's.
+
+00:34:51.324 --> 00:34:54.324
+If this then stop, I can get a bit.
+
+00:34:54.324 --> 00:34:58.324
+I see.
+
+00:34:58.324 --> 00:35:00.324
+I would like to point out to everybody.
+
+00:35:00.324 --> 00:35:08.324
+That you can change your vote.
+
+00:35:08.324 --> 00:35:11.324
+A couple of people have gone up and change their votes and are no
+
+00:35:11.324 --> 00:35:12.324
+longer voting.
+
+00:35:12.324 --> 00:35:13.324
+So.
+
+00:35:13.324 --> 00:35:14.324
+Yeah.
+
+00:35:14.324 --> 00:35:15.324
+Yeah.
+
+00:35:15.324 --> 00:35:18.324
+I feel like a lot of people, you know, are testing the code.
+
+00:35:18.324 --> 00:35:21.324
+It's just a way of just really formalizing this and writing it
+
+00:35:21.324 --> 00:35:22.324
+down.
+
+00:35:22.324 --> 00:35:23.324
+Sweet.
+
+00:35:23.324 --> 00:35:24.324
+Yeah.
+
+00:35:24.324 --> 00:35:25.324
+Yeah.
+
+00:35:25.324 --> 00:35:26.324
+Yeah.
+
+00:35:26.324 --> 00:35:27.324
+Yeah.
+
+00:35:27.324 --> 00:35:28.324
+Yeah.
+
+00:35:28.324 --> 00:35:29.324
+Yeah.
+
+00:35:29.324 --> 00:35:30.324
+Yeah.
+
+00:35:30.324 --> 00:35:31.324
+Yeah.
+
+00:35:31.324 --> 00:35:32.324
+Yeah.
+
+00:35:32.324 --> 00:35:33.324
+Yeah.
+
+00:35:33.324 --> 00:35:34.324
+Yeah.
+
+00:35:34.324 --> 00:35:35.324
+Yeah.
+
+00:35:36.324 --> 00:35:45.324
+down.
+
+00:35:45.324 --> 00:35:50.324
+Sweet. Okay, cool. So then I also want to go over like two ways.
+
+00:35:50.324 --> 00:35:55.324
+How do we like, how can we test.
+
+00:35:55.324 --> 00:35:57.324
+This error message to know that shows up,
+
+00:35:57.324 --> 00:36:00.324
+there's like two ways you can do that.
+
+00:36:00.324 --> 00:36:03.324
+You do expect.
+
+00:36:04.324 --> 00:36:08.324
+Instead of writing this, we expect an error when this function is read,
+
+00:36:08.324 --> 00:36:14.324
+and we expect the error message.
+
+00:36:14.324 --> 00:36:19.324
+Gosh, I can't remember which one this I just go.
+
+00:36:19.324 --> 00:36:22.324
+Here.
+
+00:36:22.324 --> 00:36:32.324
+I'm just gonna run this. Sweet, nothing.
+
+00:36:32.324 --> 00:36:34.324
+Yeah.
+
+00:36:34.324 --> 00:36:37.324
+So expect an error when the input is negative one and we expect the error
+
+00:36:37.324 --> 00:36:41.324
+message to be rating is outside one to 10.
+
+00:36:41.324 --> 00:36:45.324
+Cool.
+
+00:36:45.324 --> 00:36:48.324
+Perfect. And I wanted to point out, Nathan had asked a question.
+
+00:36:48.324 --> 00:36:52.324
+What's nice about using assert that as opposed to using that like,
+
+00:36:52.324 --> 00:36:54.324
+hey, stop, if you didn't do this,
+
+00:36:54.324 --> 00:36:58.324
+and just like have it give you a message syntax.
+
+00:36:58.324 --> 00:37:02.324
+I think that the main thing is just that it, it,
+
+00:37:02.324 --> 00:37:05.324
+I would say packages automates, whatever it is,
+
+00:37:05.324 --> 00:37:08.324
+make sure that you have a clear and clean message and you don't have to do
+
+00:37:08.324 --> 00:37:10.324
+it all separately.
+
+00:37:10.324 --> 00:37:13.324
+Like you could write that if statement without a stop message in there and
+
+00:37:13.324 --> 00:37:14.324
+you could forget that.
+
+00:37:14.324 --> 00:37:17.324
+And then your user would like to have no clue why you were stopping.
+
+00:37:17.324 --> 00:37:20.324
+Well, it could just fail.
+
+00:37:20.324 --> 00:37:23.324
+It also makes sure it actually, it tests for it if it isn't,
+
+00:37:23.324 --> 00:37:26.324
+but it actually tests.
+
+00:37:26.324 --> 00:37:30.324
+How do I put it?
+
+00:37:30.324 --> 00:37:35.324
+See here, like you would tell us, like, if it's not an integer.
+
+00:37:35.324 --> 00:37:41.324
+First is an integer.
+
+00:37:41.324 --> 00:37:44.324
+It's a different way of saying how you can test for something.
+
+00:37:44.324 --> 00:37:53.324
+Does that make sense?
+
+00:37:53.324 --> 00:37:58.324
+When you use assert that your messages sort of like baked into the.
+
+00:37:58.324 --> 00:38:03.324
+Your function. Yes. Yes. Yeah. Yeah.
+
+00:38:03.324 --> 00:38:09.324
+Yeah.
+
+00:38:10.324 --> 00:38:11.324
+Yeah.
+
+00:38:11.324 --> 00:38:14.324
+I'm sure we have a question from my chat,
+
+00:38:14.324 --> 00:38:15.324
+which is like,
+
+00:38:15.324 --> 00:38:19.324
+Sharon your MythBusters meme is right on target.
+
+00:38:19.324 --> 00:38:21.324
+The only difference between screwing around and science is writing it
+
+00:38:21.324 --> 00:38:22.324
+down.
+
+00:38:22.324 --> 00:38:23.324
+All right.
+
+00:38:23.324 --> 00:38:24.324
+Another.
+
+00:38:24.324 --> 00:38:25.324
+One more question.
+
+00:38:25.324 --> 00:38:28.324
+It was not for you. Nevermind. Okay.
+
+00:38:28.324 --> 00:38:29.324
+This is a question for Sean.
+
+00:38:29.324 --> 00:38:36.324
+Yeah, this is another cool way to test this.
+
+00:38:36.324 --> 00:38:38.324
+This is like, if you use an LLM, they're like,
+
+00:38:38.324 --> 00:38:42.324
+use this way to test your air messages. Like, okay.
+
+00:38:42.324 --> 00:38:43.324
+Okay.
+
+00:38:43.324 --> 00:38:46.324
+We'll just say.
+
+00:38:46.324 --> 00:38:49.324
+We can expect a snapshot. What it, what this does.
+
+00:38:49.324 --> 00:38:52.324
+It'll actually take a snapshot, like a string and it'll save that string
+
+00:38:52.324 --> 00:38:53.324
+somewhere.
+
+00:38:53.324 --> 00:38:58.324
+And when that, if that string were ever to change,
+
+00:38:58.324 --> 00:38:59.324
+it'll let you know.
+
+00:38:59.324 --> 00:39:03.324
+So it'll make more sense if I, I just run these tests here.
+
+00:39:03.324 --> 00:39:07.324
+So let's just say, oh, oh yeah. Yeah.
+
+00:39:07.324 --> 00:39:08.324
+I did it right.
+
+00:39:08.324 --> 00:39:10.324
+I have to do air equals.
+
+00:39:10.324 --> 00:39:13.324
+You're clicking the run tests button at the top, right?
+
+00:39:13.324 --> 00:39:15.324
+I did. Okay.
+
+00:39:15.324 --> 00:39:18.324
+Just making sure everyone is seeing what Jackie is doing.
+
+00:39:18.324 --> 00:39:21.324
+You can also do shift control T.
+
+00:39:21.324 --> 00:39:25.324
+If you run the run tests, it runs this specific test file.
+
+00:39:25.324 --> 00:39:26.324
+Right.
+
+00:39:26.324 --> 00:39:29.324
+But if you're pressing the test button, it runs all your tests,
+
+00:39:29.324 --> 00:39:31.324
+everything.
+
+00:39:31.324 --> 00:39:33.324
+So I just been clicking this, this button here.
+
+00:39:33.324 --> 00:39:37.324
+It also loads all your packages or your functions into the environment
+
+00:39:37.324 --> 00:39:40.324
+before you run the test.
+
+00:39:40.324 --> 00:39:41.324
+As well.
+
+00:39:41.324 --> 00:39:44.324
+So sometimes you might have category this into your environment,
+
+00:39:44.324 --> 00:39:48.324
+but this actually puts those functions into the environment first.
+
+00:39:48.324 --> 00:39:54.324
+Like when you're loading a package.
+
+00:39:54.324 --> 00:39:57.324
+So the first thing it did.
+
+00:39:57.324 --> 00:39:59.324
+So I did a warning, right?
+
+00:39:59.324 --> 00:40:00.324
+So the first thing it does,
+
+00:40:00.324 --> 00:40:05.324
+it says adding a new stop and snapshot for this code and that's it.
+
+00:40:05.324 --> 00:40:09.324
+It's just letting me, you know, it create a snapshot for you.
+
+00:40:09.324 --> 00:40:13.324
+So if you go into your, like the test folder and you click on snapshots,
+
+00:40:13.324 --> 00:40:16.324
+it creates like this MD file.
+
+00:40:16.324 --> 00:40:19.324
+You never added this, but that's just how it kind of stores.
+
+00:40:19.324 --> 00:40:22.324
+If you like.
+
+00:40:22.324 --> 00:40:28.324
+This is a name of the test.
+
+00:40:28.324 --> 00:40:30.324
+And this is what I don't know.
+
+00:40:30.324 --> 00:40:32.324
+It auto generates this for you.
+
+00:40:32.324 --> 00:40:34.324
+Error in this and that's the error message.
+
+00:40:34.324 --> 00:40:36.324
+So that's pretty cool.
+
+00:40:36.324 --> 00:40:40.324
+Let's just say I'm going to change the error message to something.
+
+00:40:40.324 --> 00:40:43.324
+Oh, we got a comment slash question about our error message.
+
+00:40:43.324 --> 00:40:44.324
+Yeah.
+
+00:40:44.324 --> 00:40:48.324
+Amelia says, I think maybe it should be zero to 10 instead of one to 10
+
+00:40:48.324 --> 00:40:50.324
+because zero isn't allowed.
+
+00:40:50.324 --> 00:40:54.324
+Is allowed, right?
+
+00:40:54.324 --> 00:40:57.324
+Is zero an allowed rating for you?
+
+00:40:57.324 --> 00:40:58.324
+There we go.
+
+00:40:58.324 --> 00:40:59.324
+Good catch.
+
+00:40:59.324 --> 00:41:00.324
+Thank you.
+
+00:41:00.324 --> 00:41:02.324
+So then I changed.
+
+00:41:02.324 --> 00:41:04.324
+Good.
+
+00:41:04.324 --> 00:41:05.324
+Good segue.
+
+00:41:05.324 --> 00:41:08.324
+So I changed the error message.
+
+00:41:08.324 --> 00:41:09.324
+I'm going to, I save this.
+
+00:41:09.324 --> 00:41:10.324
+I'm going to do it.
+
+00:41:10.324 --> 00:41:12.324
+Then I'm just going to run tasks.
+
+00:41:12.324 --> 00:41:16.324
+It should load by category that, that change into the environment.
+
+00:41:16.324 --> 00:41:20.324
+I'm going to run the test.
+
+00:41:20.324 --> 00:41:21.324
+Sweet.
+
+00:41:21.324 --> 00:41:25.324
+It failed as expected, but that's only because our message change.
+
+00:41:25.324 --> 00:41:27.324
+It's like, do you want to reveal this?
+
+00:41:27.324 --> 00:41:28.324
+Sure.
+
+00:41:28.324 --> 00:41:33.324
+I'm going to click on review, review this.
+
+00:41:33.324 --> 00:41:35.324
+It's like, this is what changed.
+
+00:41:35.324 --> 00:41:38.324
+I think in the backend test that uses Waldo.
+
+00:41:38.324 --> 00:41:42.324
+So that's how it gives you like these outputs of what has changed.
+
+00:41:43.324 --> 00:41:47.324
+And I'm going to go ahead and accept that.
+
+00:41:47.324 --> 00:41:48.324
+Sweet.
+
+00:41:48.324 --> 00:41:51.324
+I like that change.
+
+00:41:51.324 --> 00:41:52.324
+Good catch, Amelia.
+
+00:41:52.324 --> 00:41:56.324
+And Waldo is also a super fun package.
+
+00:41:56.324 --> 00:42:00.324
+It just has like really basic stuff that lets you compare things to each
+
+00:42:00.324 --> 00:42:01.324
+other.
+
+00:42:01.324 --> 00:42:03.324
+So if you've ever been like, are these the same thing,
+
+00:42:03.324 --> 00:42:06.324
+but you're looking for a specific way in which they're the same or
+
+00:42:06.324 --> 00:42:07.324
+different.
+
+00:42:07.324 --> 00:42:08.324
+Yeah.
+
+00:42:08.324 --> 00:42:09.324
+Go check out Waldo.
+
+00:42:10.324 --> 00:42:12.324
+Cool.
+
+00:42:12.324 --> 00:42:16.324
+So the snapshot that we took and that we compared to was a string and
+
+00:42:16.324 --> 00:42:19.324
+that string in this instance was our error message,
+
+00:42:19.324 --> 00:42:23.324
+but snapshot testing can be done on all kinds of things, right?
+
+00:42:23.324 --> 00:42:24.324
+Yeah.
+
+00:42:24.324 --> 00:42:26.324
+So I've been using it for like,
+
+00:42:26.324 --> 00:42:31.324
+so I write a bunch of like JavaScript for the e-charts.
+
+00:42:31.324 --> 00:42:35.324
+So I've been writing like unit tests and it'll take the snapshot of the
+
+00:42:36.324 --> 00:42:38.324
+Java, the string, and it'll just save it for you.
+
+00:42:38.324 --> 00:42:42.324
+So if I make any changes that makes that string, although we're good.
+
+00:42:42.324 --> 00:42:45.324
+So you can use it for.
+
+00:42:45.324 --> 00:42:49.324
+You can use it for many other things.
+
+00:42:49.324 --> 00:42:54.324
+I don't know what these other.
+
+00:42:54.324 --> 00:42:55.324
+Yeah.
+
+00:42:55.324 --> 00:42:56.324
+I don't know what those argument names.
+
+00:42:57.324 --> 00:42:58.324
+But that's okay.
+
+00:42:58.324 --> 00:42:59.324
+We don't have to cover everything.
+
+00:42:59.324 --> 00:43:02.324
+This is, this is, this like a lab is definitely a,
+
+00:43:02.324 --> 00:43:05.324
+let's get you interested in unit testing,
+
+00:43:05.324 --> 00:43:07.324
+get you like over the hump of like, I don't know what this is.
+
+00:43:07.324 --> 00:43:09.324
+And I've never done it.
+
+00:43:09.324 --> 00:43:12.324
+And Amelia, if you're up for it, let's see if we can,
+
+00:43:12.324 --> 00:43:14.324
+if we can answer it on the fly.
+
+00:43:14.324 --> 00:43:17.324
+Amelia says, can you embed values into a string?
+
+00:43:17.324 --> 00:43:19.324
+So you can embed values into a string.
+
+00:43:19.324 --> 00:43:21.324
+You can embed values into a string.
+
+00:43:21.324 --> 00:43:23.324
+You can embed values into a string.
+
+00:43:23.324 --> 00:43:24.324
+Okay.
+
+00:43:24.324 --> 00:43:26.324
+So let's see if we can answer this on the fly.
+
+00:43:26.324 --> 00:43:29.324
+Amelia says, can you embed values in the error message?
+
+00:43:29.324 --> 00:43:34.324
+And the value being like, you know,
+
+00:43:34.324 --> 00:43:43.324
+Calling it in brackets, like an actual value from here, our session.
+
+00:43:43.324 --> 00:43:46.324
+So like input outside of minimum rating to maximum rating.
+
+00:43:46.324 --> 00:43:48.324
+If you've defined minimum rating is zero and you've defined max.
+
+00:43:48.324 --> 00:43:49.324
+I mean, you could.
+
+00:43:50.324 --> 00:43:54.324
+Or like, like, are you able to use like glue inside of it?
+
+00:43:54.324 --> 00:43:55.324
+Like a glue.
+
+00:43:55.324 --> 00:43:58.324
+I'm not sure.
+
+00:43:58.324 --> 00:44:01.324
+Maybe I'm sure there's a package out there for that.
+
+00:44:01.324 --> 00:44:03.324
+I'm not sure if a cert that could have something like that.
+
+00:44:03.324 --> 00:44:05.324
+But that sounds.
+
+00:44:05.324 --> 00:44:07.324
+Nice.
+
+00:44:07.324 --> 00:44:08.324
+I don't know.
+
+00:44:08.324 --> 00:44:12.324
+Somebody go test using like glue inside of your messages.
+
+00:44:12.324 --> 00:44:13.324
+Your error messages.
+
+00:44:13.324 --> 00:44:15.324
+I don't know.
+
+00:44:16.324 --> 00:44:19.324
+I'm sure someone watching this video months from now is going to be
+
+00:44:19.324 --> 00:44:21.324
+like, ah, yelling at the screen.
+
+00:44:21.324 --> 00:44:23.324
+Cause they know. And I don't, but that's okay.
+
+00:44:23.324 --> 00:44:26.324
+There's so much.
+
+00:44:26.324 --> 00:44:30.324
+There's so much.
+
+00:44:30.324 --> 00:44:34.324
+What's it going to do next?
+
+00:44:34.324 --> 00:44:37.324
+I don't say why I use.
+
+00:44:37.324 --> 00:44:44.324
+I don't use apply a whole lot, but I'll just give you like an example.
+
+00:44:44.324 --> 00:44:49.324
+I'm not sure.
+
+00:44:49.324 --> 00:44:51.324
+Like if you have, if you see like a nice.
+
+00:44:51.324 --> 00:44:52.324
+Message.
+
+00:44:52.324 --> 00:44:55.324
+Like.
+
+00:44:55.324 --> 00:44:58.324
+Do you want to describe a client?
+
+00:44:58.324 --> 00:45:01.324
+CLI is command line interface.
+
+00:45:01.324 --> 00:45:02.324
+As a.
+
+00:45:02.324 --> 00:45:04.324
+As an abbreviation CLI.
+
+00:45:04.324 --> 00:45:05.324
+Or not abbreviation.
+
+00:45:05.324 --> 00:45:06.324
+What is it called an acronym?
+
+00:45:06.324 --> 00:45:10.324
+And then the CLI package is one that I.
+
+00:45:10.324 --> 00:45:14.324
+I've never used and have major FOMO about, but it.
+
+00:45:14.324 --> 00:45:17.324
+I know that it helps you with having clear.
+
+00:45:17.324 --> 00:45:20.324
+Error messages, things that show up in your like.
+
+00:45:20.324 --> 00:45:21.324
+Console.
+
+00:45:21.324 --> 00:45:23.324
+When you do things the wrong way.
+
+00:45:23.324 --> 00:45:24.324
+Oh, it meals in the chat.
+
+00:45:24.324 --> 00:45:25.324
+He's going to help with CLI.
+
+00:45:25.324 --> 00:45:26.324
+Emil says.
+
+00:45:26.324 --> 00:45:28.324
+For messages.
+
+00:45:28.324 --> 00:45:32.324
+Like it has CLI underscore abort as a function, which is similar to.
+
+00:45:32.324 --> 00:45:33.324
+Arling.
+
+00:45:33.324 --> 00:45:34.324
+And it has all sorts of things.
+
+00:45:34.324 --> 00:45:38.324
+So lots of helpful things built in to make your.
+
+00:45:38.324 --> 00:45:40.324
+Your error messages.
+
+00:45:40.324 --> 00:45:42.324
+Slash potentially warning messages.
+
+00:45:42.324 --> 00:45:46.324
+Make more sense and be more useful to your user.
+
+00:45:46.324 --> 00:45:50.324
+Isabella also put in a link to its progress bar because you can have it.
+
+00:45:50.324 --> 00:45:53.324
+Like if you've ever done something in R and you have like a little progress bar.
+
+00:45:53.324 --> 00:45:56.324
+That's loading and interactively like telling you how long things are happening.
+
+00:45:56.324 --> 00:46:00.324
+That could be a CLI.
+
+00:46:00.324 --> 00:46:02.324
+And then Ryan had mentioned.
+
+00:46:02.324 --> 00:46:06.324
+That a lot of Arling functions could be good helpers for, for these checks.
+
+00:46:06.324 --> 00:46:07.324
+Yes.
+
+00:46:07.324 --> 00:46:10.324
+Correct.
+
+00:46:10.324 --> 00:46:12.324
+Arling is very mysterious and powerful.
+
+00:46:12.324 --> 00:46:14.324
+Like the internal.
+
+00:46:14.324 --> 00:46:17.324
+Ah, okay.
+
+00:46:17.324 --> 00:46:18.324
+Arling functions.
+
+00:46:18.324 --> 00:46:19.324
+Yeah.
+
+00:46:19.324 --> 00:46:22.324
+Okay.
+
+00:46:22.324 --> 00:46:27.324
+I think that CLI might sort of be a little bit more comprehensive.
+
+00:46:27.324 --> 00:46:30.324
+Arling.
+
+00:46:30.324 --> 00:46:34.324
+And more well-described, but probably doesn't cover every single thing.
+
+00:46:34.324 --> 00:46:37.324
+Yeah, I'm not sure what, which one specifically Arling.
+
+00:46:37.324 --> 00:46:39.324
+I'm curious.
+
+00:46:39.324 --> 00:46:44.324
+Okay.
+
+00:46:44.324 --> 00:46:47.324
+What next?
+
+00:46:47.324 --> 00:46:48.324
+All right.
+
+00:46:48.324 --> 00:46:55.324
+We had another question from Jonathan that says, how do you think about grouping tests so that they can be reused in other contexts?
+
+00:46:55.324 --> 00:47:02.324
+Often I write lots of very specific tests, but I want to use the same concepts for the next project.
+
+00:47:02.324 --> 00:47:03.324
+Good question.
+
+00:47:03.324 --> 00:47:05.324
+Do you ever reuse your tests, Jackie?
+
+00:47:05.324 --> 00:47:09.324
+Or like pack them up?
+
+00:47:09.324 --> 00:47:12.324
+No, I haven't.
+
+00:47:12.324 --> 00:47:13.324
+Good question.
+
+00:47:13.324 --> 00:47:16.324
+If anybody has, and you have a good example of that, let us know.
+
+00:47:16.324 --> 00:47:19.324
+Because in programming, we're like the dry principle, right?
+
+00:47:19.324 --> 00:47:24.324
+Like you do not repeat yourself, but we're sitting here like copying and copying and copying these.
+
+00:47:24.324 --> 00:47:29.324
+It's okay for unit tests, but it's a fault.
+
+00:47:29.324 --> 00:47:32.324
+I don't, I don't have an answer response for that.
+
+00:47:32.324 --> 00:47:37.324
+James had a good response, which was you could, but then there's another point of failure that would benefit from testing.
+
+00:47:37.324 --> 00:47:40.324
+You'd be testing unit tests.
+
+00:47:40.324 --> 00:47:43.324
+Yeah.
+
+00:47:43.324 --> 00:47:45.324
+Oh, Elliot, this is a great point.
+
+00:47:45.324 --> 00:47:56.324
+So Elliot said some of his favorite things about test that are the mocking functions, which allow you to substitute code for a function that you don't want to actually run inside your test.
+
+00:47:56.324 --> 00:48:10.324
+Like if you ping an API within a function, then in your test, you can tell it to swap that function call for a dummy data set that replaces what the function would have downloaded if you don't want to go ping that API a million times during testing.
+
+00:48:10.324 --> 00:48:12.324
+Yeah.
+
+00:48:12.324 --> 00:48:15.324
+I know it works something like this.
+
+00:48:15.324 --> 00:48:18.324
+And I think it's dot package.
+
+00:48:18.324 --> 00:48:26.324
+And if it's like DS dot lab, like we expect this output to be.
+
+00:48:26.324 --> 00:48:29.324
+It works something like this.
+
+00:48:29.324 --> 00:48:41.324
+So for testing a function inside that function, like the child function has run API instead of running that function, the child function, we're going to say the output of that is going to be this.
+
+00:48:41.324 --> 00:48:46.324
+And dot package is my this current package.
+
+00:48:46.324 --> 00:48:51.324
+You can also be other packages, functions from other packages as well.
+
+00:48:51.324 --> 00:48:52.324
+Perfect.
+
+00:48:52.324 --> 00:48:53.324
+Something like that.
+
+00:48:53.324 --> 00:48:54.324
+Yeah.
+
+00:48:54.324 --> 00:48:59.324
+There was also a good resource in the chat, by the way.
+
+00:48:59.324 --> 00:49:00.324
+With R.
+
+00:49:00.324 --> 00:49:02.324
+From Riffamonis project.
+
+00:49:02.324 --> 00:49:04.324
+Oh, yeah, that's a good one.
+
+00:49:05.324 --> 00:49:10.324
+You can mock like environment variables, file paths.
+
+00:49:10.324 --> 00:49:13.324
+Other things.
+
+00:49:13.324 --> 00:49:14.324
+The local mock bindings.
+
+00:49:14.324 --> 00:49:17.324
+I realized they actually just beefed it up recently.
+
+00:49:17.324 --> 00:49:19.324
+Like before, I was like, don't use this.
+
+00:49:19.324 --> 00:49:23.324
+It's in.
+
+00:49:23.324 --> 00:49:24.324
+We're testing this function.
+
+00:49:24.324 --> 00:49:28.324
+It's new.
+
+00:49:28.324 --> 00:49:31.324
+Oh, Ryan's teaching us things about CLI.
+
+00:49:31.324 --> 00:49:35.324
+So CLI and initialism.
+
+00:49:35.324 --> 00:49:38.324
+Well, CLI and acronym initialism.
+
+00:49:38.324 --> 00:49:46.324
+The first letters of a word pronounced letter by letter, like FBI, or an acronym, the first letters of words pronounced as a single word like NASA.
+
+00:49:46.324 --> 00:49:50.324
+Thank you, Ryan.
+
+00:49:50.324 --> 00:49:58.324
+I like to use CLI sometimes when I'm just running some analysis, like report, and it spits out certain things along the way.
+
+00:49:58.324 --> 00:50:02.324
+For me, it's like I can just like do data checks or something like that.
+
+00:50:02.324 --> 00:50:11.324
+Prints out progress of things.
+
+00:50:11.324 --> 00:50:12.324
+We love progress bars.
+
+00:50:12.324 --> 00:50:17.324
+Also, there was a little bit of conversation in the chat about custom assertions.
+
+00:50:17.324 --> 00:50:23.324
+And there are custom expectations inside of test that, which Emil has linked for us, which is great.
+
+00:50:23.324 --> 00:50:33.324
+Jackie, in the last few minutes, would you mind sharing like how you use AMI?
+
+00:50:33.324 --> 00:50:34.324
+That's right.
+
+00:50:34.324 --> 00:50:36.324
+Yeah.
+
+00:50:36.324 --> 00:50:39.324
+So I forgot.
+
+00:50:39.324 --> 00:50:44.324
+So one way is through a package called Ensure.
+
+00:50:45.324 --> 00:50:46.324
+And it's by Simon Couch.
+
+00:50:46.324 --> 00:50:48.324
+In the back end, it uses Elmer.
+
+00:50:48.324 --> 00:50:51.324
+And you can use it right inside the IDE.
+
+00:50:51.324 --> 00:50:53.324
+So I have it already installed.
+
+00:50:53.324 --> 00:50:57.324
+I have my API key already like connected.
+
+00:50:57.324 --> 00:51:02.324
+So what you would do is you would highlight a function.
+
+00:51:02.324 --> 00:51:04.324
+I go to add-ins.
+
+00:51:04.324 --> 00:51:07.324
+And what it will do is go to the bottom.
+
+00:51:07.324 --> 00:51:11.324
+It'll open up like the test file, and it'll start spinning out unit tests for that function.
+
+00:51:12.324 --> 00:51:17.324
+So I'll just go here.
+
+00:51:17.324 --> 00:51:20.324
+And it only works if you're not on Zoom.
+
+00:51:20.324 --> 00:51:21.324
+Okay?
+
+00:51:21.324 --> 00:51:22.324
+I swear.
+
+00:51:22.324 --> 00:51:27.324
+I swear.
+
+00:51:27.324 --> 00:51:29.324
+As many things in life.
+
+00:51:29.324 --> 00:51:38.324
+I'm probably doing something wrong.
+
+00:51:39.324 --> 00:51:44.324
+Oh, I closed the test file.
+
+00:51:44.324 --> 00:51:45.324
+I don't know.
+
+00:51:45.324 --> 00:51:46.324
+It should.
+
+00:51:46.324 --> 00:51:47.324
+There we go.
+
+00:51:47.324 --> 00:51:49.324
+It did work.
+
+00:51:49.324 --> 00:51:50.324
+See?
+
+00:51:50.324 --> 00:51:54.324
+It'll spit out a bunch of unit tests for you.
+
+00:51:54.324 --> 00:51:55.324
+Whoa.
+
+00:51:55.324 --> 00:51:56.324
+Wait.
+
+00:51:56.324 --> 00:51:57.324
+Okay.
+
+00:51:57.324 --> 00:51:59.324
+Can you run that back and say it like one more time?
+
+00:51:59.324 --> 00:52:01.324
+What you use and what you did?
+
+00:52:01.324 --> 00:52:04.324
+You just highlight the function.
+
+00:52:04.324 --> 00:52:07.324
+And you just go to add-ins, ensure, and it tests our code.
+
+00:52:07.324 --> 00:52:09.324
+It'll open up the test folder.
+
+00:52:09.324 --> 00:52:12.324
+Don't type any keys because it'll mess it up.
+
+00:52:12.324 --> 00:52:14.324
+You just want to wait.
+
+00:52:14.324 --> 00:52:16.324
+And you needed to close it because we already had it open, right?
+
+00:52:16.324 --> 00:52:18.324
+I don't.
+
+00:52:18.324 --> 00:52:19.324
+Yeah, that's what I did.
+
+00:52:19.324 --> 00:52:21.324
+There must be some function behind the scenes.
+
+00:52:21.324 --> 00:52:22.324
+I don't know.
+
+00:52:22.324 --> 00:52:23.324
+That's like open the file.
+
+00:52:23.324 --> 00:52:28.324
+And so it added it in after our cursor, whatever we had for that.
+
+00:52:28.324 --> 00:52:29.324
+Yes.
+
+00:52:29.324 --> 00:52:31.324
+It'll just spit it out at the bottom.
+
+00:52:31.324 --> 00:52:33.324
+Did it add useful stuff?
+
+00:52:33.324 --> 00:52:37.324
+Or did it do anything that was just really similar to what we did?
+
+00:52:37.324 --> 00:52:40.324
+So it tested some other number values, like 4 and 6,
+
+00:52:40.324 --> 00:52:44.324
+and made sure that its categories were correct.
+
+00:52:44.324 --> 00:52:48.324
+It tested a rating above 10.
+
+00:52:48.324 --> 00:52:50.324
+It usually spits out more unit tests than this.
+
+00:52:50.324 --> 00:52:51.324
+I'm kind of surprised.
+
+00:52:51.324 --> 00:52:53.324
+Is there anything else under there, like if you scroll?
+
+00:52:53.324 --> 00:52:54.324
+Let's see.
+
+00:52:54.324 --> 00:52:58.324
+There's only three, so.
+
+00:52:58.324 --> 00:53:02.324
+Maybe we can go to, do you have another folder of,
+
+00:53:02.324 --> 00:53:05.324
+or file of functions that we could test?
+
+00:53:05.324 --> 00:53:06.324
+Oh, gosh.
+
+00:53:06.324 --> 00:53:09.324
+Ensure against and just see what Ensure does.
+
+00:53:09.324 --> 00:53:15.324
+Oh, sure.
+
+00:53:15.324 --> 00:53:17.324
+Sure, this is a basic.
+
+00:53:17.324 --> 00:53:18.324
+Deplier code, all right.
+
+00:53:18.324 --> 00:53:25.324
+Yeah, very basic, summarize something.
+
+00:53:25.324 --> 00:53:27.324
+All right, so it's opened our test file.
+
+00:53:27.324 --> 00:53:28.324
+Did it read it?
+
+00:53:28.324 --> 00:53:29.324
+Let's see.
+
+00:53:29.324 --> 00:53:30.324
+Or is it still thinking?
+
+00:53:30.324 --> 00:53:31.324
+Oh.
+
+00:53:31.324 --> 00:53:33.324
+It's thinking.
+
+00:53:33.324 --> 00:53:36.324
+There you go.
+
+00:53:36.324 --> 00:53:38.324
+So, like, it's really nice of giving you, like,
+
+00:53:38.324 --> 00:53:42.324
+a test little data set that you can use.
+
+00:53:42.324 --> 00:53:45.324
+You don't want to, you generally don't want to run tests against,
+
+00:53:45.324 --> 00:53:48.324
+like, an already data, like, a data set you already have,
+
+00:53:48.324 --> 00:53:52.324
+because you're testing the code, not that data set.
+
+00:53:52.324 --> 00:53:55.324
+So it's generally better to write your own little dummy data set.
+
+00:53:55.324 --> 00:53:57.324
+So if you have an enormous data set,
+
+00:53:57.324 --> 00:54:00.324
+testing can end up taking a really long time when you don't need it to.
+
+00:54:00.324 --> 00:54:04.324
+So another good thing is, like,
+
+00:54:04.324 --> 00:54:06.324
+if you do want to use a chunk of your data set,
+
+00:54:06.324 --> 00:54:08.324
+just use, like, five rows of it.
+
+00:54:08.324 --> 00:54:11.324
+Extract those five rows, put them into a little data frame,
+
+00:54:11.324 --> 00:54:13.324
+and then just use that.
+
+00:54:13.324 --> 00:54:15.324
+Yeah, that'll pass.
+
+00:54:15.324 --> 00:54:16.324
+I was doing this, like, a year ago.
+
+00:54:16.324 --> 00:54:18.324
+I was writing, like, family tests.
+
+00:54:18.324 --> 00:54:22.324
+I'm like, am I doing something wrong or are they doing something wrong?
+
+00:54:22.324 --> 00:54:25.324
+All right.
+
+00:54:25.324 --> 00:54:26.324
+So that's really useful.
+
+00:54:26.324 --> 00:54:28.324
+This add-in is really useful.
+
+00:54:28.324 --> 00:54:30.324
+Simon writes all kinds of amazing things.
+
+00:54:30.324 --> 00:54:32.324
+If you're ever looking at a package and you're like,
+
+00:54:32.324 --> 00:54:36.324
+is this a useful thing that I've never seen before that's really obscure?
+
+00:54:36.324 --> 00:54:39.324
+It's probably Simon.
+
+00:54:39.324 --> 00:54:42.324
+Simon or Garrick.
+
+00:54:42.324 --> 00:54:43.324
+Yeah, I think on the back end,
+
+00:54:43.324 --> 00:54:46.324
+I think he wrote, like, a little, like,
+
+00:54:46.324 --> 00:54:49.324
+like a skills to write unit tests that you can probably edit.
+
+00:54:49.324 --> 00:54:52.324
+This is bound with Elmer,
+
+00:54:52.324 --> 00:54:56.324
+and which model are you using to power Elmer?
+
+00:54:56.324 --> 00:54:59.324
+It says to use CloudSonic 5.
+
+00:54:59.324 --> 00:55:01.324
+Okay.
+
+00:55:01.324 --> 00:55:02.324
+So.
+
+00:55:02.324 --> 00:55:05.324
+So does that mean that you in the background have already set up Elmer
+
+00:55:05.324 --> 00:55:07.324
+and connected it to CloudSonic 5?
+
+00:55:07.324 --> 00:55:10.324
+I set up an API key, yes.
+
+00:55:10.324 --> 00:55:12.324
+Just in case anybody is wondering.
+
+00:55:12.324 --> 00:55:13.324
+I did.
+
+00:55:13.324 --> 00:55:16.324
+I have a paid subscription and set up the API key.
+
+00:55:16.324 --> 00:55:17.324
+There you go.
+
+00:55:17.324 --> 00:55:22.324
+That means that if you have a local model that you are finding really
+
+00:55:22.324 --> 00:55:23.324
+useful, you could set that up,
+
+00:55:23.324 --> 00:55:28.324
+bind that with Elmer behind the scenes and have that operate your
+
+00:55:28.324 --> 00:55:29.324
+ensure package.
+
+00:55:29.324 --> 00:55:30.324
+Okay.
+
+00:55:30.324 --> 00:55:31.324
+I know we only have two minutes left,
+
+00:55:31.324 --> 00:55:35.324
+but Isabella says that she has a skill for testing R packages that she
+
+00:55:35.324 --> 00:55:39.324
+found in the positive skills folder.
+
+00:55:39.324 --> 00:55:41.324
+Isabella, you want to point that out?
+
+00:55:41.324 --> 00:55:45.324
+I don't know if you wanted to share your screen.
+
+00:55:45.324 --> 00:55:46.324
+Oh, sure.
+
+00:55:47.324 --> 00:55:49.324
+Take it away.
+
+00:55:49.324 --> 00:55:54.324
+We have a ton of skills that you might not know exist.
+
+00:55:54.324 --> 00:55:57.324
+Maybe Isabella can share a little bit.
+
+00:55:57.324 --> 00:56:00.324
+We often get questions of like, how do we find those?
+
+00:56:00.324 --> 00:56:01.324
+Where are they?
+
+00:56:01.324 --> 00:56:02.324
+Yes.
+
+00:56:02.324 --> 00:56:05.324
+So this one is from the positive dev team.
+
+00:56:05.324 --> 00:56:07.324
+I just put it in the chat.
+
+00:56:07.324 --> 00:56:11.324
+And so as you can see here, it's organized by different folders.
+
+00:56:11.324 --> 00:56:14.324
+And if you click into one folder,
+
+00:56:14.324 --> 00:56:17.324
+the one I clicked into to find this one is our lib.
+
+00:56:17.324 --> 00:56:19.324
+There's one R package development.
+
+00:56:19.324 --> 00:56:24.324
+And then so skill files are markdown files that give instructions to
+
+00:56:24.324 --> 00:56:27.324
+your AI agent to do something like,
+
+00:56:27.324 --> 00:56:30.324
+particularly if you have something repeated, for example,
+
+00:56:30.324 --> 00:56:34.324
+testing R packages at the very top is like the name,
+
+00:56:34.324 --> 00:56:35.324
+the description,
+
+00:56:35.324 --> 00:56:40.324
+and that's what this agent looks for to invoke the skill,
+
+00:56:40.324 --> 00:56:42.324
+like decide whether or not to use it.
+
+00:56:43.324 --> 00:56:45.324
+And so the really nice thing about that is like,
+
+00:56:45.324 --> 00:56:50.324
+it's not going to like versus if you have an agents.md file,
+
+00:56:50.324 --> 00:56:53.324
+which is always going to be read by your agent.
+
+00:56:53.324 --> 00:56:56.324
+Skills are only read when it decides like, oh,
+
+00:56:56.324 --> 00:57:00.324
+this is an appropriate thing to invoke right now.
+
+00:57:00.324 --> 00:57:05.324
+And then below that, like it has like the information for your agent.
+
+00:57:05.324 --> 00:57:11.324
+And usually you write skills using AI for AI.
+
+00:57:11.324 --> 00:57:16.324
+So maybe not the most like human friendly thing, but, you know,
+
+00:57:16.324 --> 00:57:18.324
+it's, it lets your,
+
+00:57:18.324 --> 00:57:22.324
+your assistant know exactly what to do with this particular skill.
+
+00:57:22.324 --> 00:57:25.324
+When you're like, I'm writing R package test this,
+
+00:57:25.324 --> 00:57:27.324
+and then I'll load it in and then, you know,
+
+00:57:27.324 --> 00:57:31.324
+check it against whatever you have written in your actual markdown file.
+
+00:57:31.324 --> 00:57:33.324
+Nice. And Connor had asked,
+
+00:57:33.324 --> 00:57:36.324
+does Posit Assistant know to go get these skills automatically,
+
+00:57:36.324 --> 00:57:38.324
+or do we have to point to them?
+
+00:57:38.324 --> 00:57:39.324
+Yeah.
+
+00:57:39.324 --> 00:57:43.324
+So I believe the ones from this repo are already automatically installed in
+
+00:57:43.324 --> 00:57:47.324
+Posit Assistant. If there's a whole bunch of other skills,
+
+00:57:47.324 --> 00:57:52.324
+I think if you go to agentskills.io somewhere,
+
+00:57:52.324 --> 00:57:56.324
+there is like some repository of like a whole host of other skills.
+
+00:57:56.324 --> 00:57:58.324
+And usually what I do is like,
+
+00:57:58.324 --> 00:58:03.324
+I just give Posit Assistant the repo URL and I'm like, read this in.
+
+00:58:03.324 --> 00:58:07.324
+And then it adds it. You can have skills on the project level.
+
+00:58:07.324 --> 00:58:10.324
+So if you only need it for a particular project or at the user level,
+
+00:58:10.324 --> 00:58:13.324
+so if you know that you're going to be using a skill across different
+
+00:58:13.324 --> 00:58:14.324
+projects.
+
+00:58:14.324 --> 00:58:15.324
+Perfect.
+
+00:58:15.324 --> 00:58:19.324
+And also Garrick Aiden-Bouie joined us for an entire episode of the lab
+
+00:58:19.324 --> 00:58:22.324
+on agent skills, where he talks about that entire repo.
+
+00:58:22.324 --> 00:58:23.324
+So if you're curious about that,
+
+00:58:23.324 --> 00:58:26.324
+we will put that link in the discord chat as well.
+
+00:58:26.324 --> 00:58:29.324
+So you can go watch that episode because Garrick is just amazing.
+
+00:58:29.324 --> 00:58:30.324
+Everybody,
+
+00:58:30.324 --> 00:58:34.324
+please say thank you to Jackie for having this like interactive conversation
+
+00:58:35.324 --> 00:58:38.324
+with us about let's just like expand our brains a little bit,
+
+00:58:38.324 --> 00:58:43.324
+do a little bit of exploration into unit testing so that the about half of us
+
+00:58:43.324 --> 00:58:47.324
+who don't do unit testing in R can now start exploring doing that.
+
+00:58:47.324 --> 00:58:49.324
+And we know about the test that package.
+
+00:58:49.324 --> 00:58:52.324
+We learned about the use this package. We learned about CLI.
+
+00:58:52.324 --> 00:58:57.324
+We learned about using ensure if we want to,
+
+00:58:57.324 --> 00:59:00.324
+as an add-in in our studio powered by an Elmer binding,
+
+00:59:00.324 --> 00:59:03.324
+so many freaking cool things. Jackie,
+
+00:59:03.324 --> 00:59:04.324
+thank you for hanging out with us.
+
+00:59:04.324 --> 00:59:07.324
+Thank you for being a part of the data science lab crew.
+
+00:59:07.324 --> 00:59:08.324
+I hope you had a good time.
+
+00:59:09.324 --> 00:59:10.324
+Thank you.
+
+00:59:11.324 --> 00:59:13.324
+Absolutely. All right. You can find Jackie on discord.
+
+00:59:14.324 --> 00:59:15.324
+She is around.
+
+00:59:16.324 --> 00:59:21.324
+And then also usually in the chat at like the data science lab on Thursday,
+
+00:59:21.324 --> 00:59:25.324
+or the science hangout on Thursdays to part of the whole data science lab and
+
+00:59:25.324 --> 00:59:28.324
+hangout crew. Thank you everybody for hanging out with us.
+
+00:59:29.324 --> 00:59:30.324
+We love you.
+
+00:59:30.324 --> 00:59:34.324
+We'll see you on Thursday at the hangout or next Tuesday at the lab. Bye.

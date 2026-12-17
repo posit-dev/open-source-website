@@ -38,7 +38,7 @@ resource_type: video
 resources: []
 software:
 - rstudio
-- Shiny
+- shiny-r
 tags:
 - rstudio
 - data science
@@ -82,10 +82,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- eventReactive
-- isolate
-- reactive
-- bindEvent
 - barret schloerke
 - jesse mostipak
 title: Programming Games with Shiny || Roll the Dice || RStudio
@@ -129,14 +125,14 @@ external:  # updated automatically, do not edit
   duration: 2237
   has_captions: true
   language: en
-  last_updated: '2026-07-24T14:37:51.575886+00:00'
+  last_updated: '2026-09-18T13:58:15.367252+00:00'
   like_count: 0
   people:
   - Barret Schloerke
   playlist: ''
   software:
   - rstudio
-  - Shiny
+  - shiny-r
   tags:
   - rstudio
   - data science
@@ -189,7 +185,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/GNZY7gHSgzM/maxresdefault.jpg
   title: Programming Games with Shiny || Roll the Dice || RStudio
   url: https://www.youtube.com/watch?v=GNZY7gHSgzM
-  view_count: 2181
+  view_count: 2194
 ---
 image: thumbnail.jpg
 

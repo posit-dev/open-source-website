@@ -9,7 +9,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Bryan Lewis
 - rstudio
 - data science
 - machine learning
@@ -65,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 1172
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.369750+00:00'
+  last_updated: '2026-09-18T13:58:17.861107+00:00'
   like_count: 189
   playlist: ''
   software:
@@ -120,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/GC5VXjc52t0/hqdefault.jpg
   title: Bryan Lewis | Parallel computing with R using foreach, future, and other packages | RStudio (2020)
   url: https://www.youtube.com/watch?v=GC5VXjc52t0
-  view_count: 6102
+  view_count: 6106
 ---
 image: thumbnail.jpg
 

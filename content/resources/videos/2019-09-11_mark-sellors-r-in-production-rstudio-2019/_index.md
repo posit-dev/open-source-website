@@ -8,7 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Mark Sellors
 - rstudio
 - data science
 - machine learning
@@ -61,7 +60,7 @@ external:  # updated automatically, do not edit
   duration: 1259
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.149175+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 47
   playlist: ''
   software:
@@ -112,7 +111,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Z47Xwroa6uE/maxresdefault.jpg
   title: Mark Sellors | R in production | RStudio (2019)
   url: https://www.youtube.com/watch?v=Z47Xwroa6uE
-  view_count: 2526
+  view_count: 2530
 ---
 image: thumbnail.jpg
 

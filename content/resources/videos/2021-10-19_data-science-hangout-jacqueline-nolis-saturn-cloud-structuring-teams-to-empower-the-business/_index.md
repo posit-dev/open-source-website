@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3600
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:52.286355+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 23
   playlist: ''
   software:

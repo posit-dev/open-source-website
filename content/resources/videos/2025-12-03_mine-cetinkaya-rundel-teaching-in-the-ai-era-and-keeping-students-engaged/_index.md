@@ -55,8 +55,8 @@ external:  # updated automatically, do not edit
   duration: 3288
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:44.718317+00:00'
-  like_count: 18
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  like_count: 19
   people:
   - Mine Çetinkaya-Rundel
   playlist: ''
@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/amqScvQ9Jq8/maxresdefault.jpg
   title: 'Mine Çetinkaya-Rundel: Teaching in the AI era — and keeping students engaged'
   url: https://www.youtube.com/watch?v=amqScvQ9Jq8
-  view_count: 544
+  view_count: 641
 ---
 image: thumbnail.jpg
 

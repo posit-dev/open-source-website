@@ -51,7 +51,6 @@ tags:
 - debugging
 - programming education
 - rstats
-- Jonathan McPherson
 title: Jonathan McPherson | New language features in RStudio | RStudio (2019)
 
 external:  # updated automatically, do not edit
@@ -63,7 +62,7 @@ external:  # updated automatically, do not edit
   duration: 1281
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.703575+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 108
   people:
   - Jonathan McPherson
@@ -117,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/fsteDyUDxbA/maxresdefault.jpg
   title: Jonathan McPherson | New language features in RStudio | RStudio (2019)
   url: https://www.youtube.com/watch?v=fsteDyUDxbA
-  view_count: 3085
+  view_count: 3087
 ---
 image: thumbnail.jpg
 

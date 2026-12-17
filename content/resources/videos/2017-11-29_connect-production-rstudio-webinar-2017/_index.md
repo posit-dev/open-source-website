@@ -11,7 +11,6 @@ software:
 tags:
 - RStudio
 - RStudio Connect
-- Rstudio Connect Production
 - R Programming
 - RStudio Webinar
 title: Connect Production | RStudio Webinar - 2017
@@ -25,7 +24,7 @@ external:  # updated automatically, do not edit
   duration: 735
   has_captions: false
   language: en
-  last_updated: '2026-07-24T14:37:54.480402+00:00'
+  last_updated: '2026-09-18T13:58:19.005592+00:00'
   like_count: 0
   playlist: ''
   software:

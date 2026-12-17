@@ -6,11 +6,11 @@ start_date: 2026-03-20
 end_date: 2026-03-23
 image: pycascades.png
 website: https://2026.pycascades.com
-description: "PyCascades is a regional PyCon in the Pacific Northwest, celebrating the west coast Python developer and user community."
+description: "A regional PyCon celebrating the west coast Python community."
 people:
 - Rodrigo Silva Ferreira
 software:
-- Positron
+- positron
 languages:
 - Python
 ---

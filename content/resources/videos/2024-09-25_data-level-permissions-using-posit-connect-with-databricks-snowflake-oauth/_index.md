@@ -6,10 +6,10 @@ people: []
 resource_type: video
 resources: []
 software:
-- DBI
+- dbi
 - odbc
 - ps
-- Quarto
+- quarto
 - sparklyr
 tags: []
 title: Data-level permissions using Posit Connect (with Databricks, Snowflake, OAuth)
@@ -23,20 +23,20 @@ external:  # updated automatically, do not edit
   duration: 1003
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:47.704401+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 25
   playlist: ''
   software:
-  - DBI
+  - dbi
   - odbc
   - ps
-  - Quarto
+  - quarto
   - sparklyr
   tags: []
   thumbnail: https://i.ytimg.com/vi/ivEoeyWJzVY/maxresdefault.jpg
   title: Data-level permissions using Posit Connect (with Databricks, Snowflake, OAuth)
   url: https://www.youtube.com/watch?v=ivEoeyWJzVY
-  view_count: 1962
+  view_count: 1973
 ---
 image: thumbnail.jpg
 

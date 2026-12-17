@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.880
+We recently introduced concurrent async in shiny 1.9. Let me show you what that looks like.
+
+00:00:06.000 --> 00:00:10.400
+I refresh this dashboard. These three values arrive in about one second,
+
+00:00:10.400 --> 00:00:16.160
+even though each query waits for one second. The waits overlap. This is concurrent async.
+
+00:00:16.160 --> 00:00:21.120
+Compare that to running the same dashboard in shiny 1.8. In the older version, the outputs
+
+00:00:21.120 --> 00:00:26.639
+finish one after another versus how they all finish together in 1.9. This is how you would
+
+00:00:26.639 --> 00:00:32.959
+write the query. This sleep stands in for an asynchronous request. It yields control while
+
+00:00:32.959 --> 00:00:37.840
+it waits. Each output awaits the same query function that lets shiny start the other
+
+00:00:37.840 --> 00:00:43.040
+outputs while a request is waiting. The same change also helps separate users. A waiting
+
+00:00:43.040 --> 00:00:48.240
+async output no longer holds up the other sessions in the process. However, there is a limit. A
+
+00:00:48.240 --> 00:00:52.880
+blocking function still holds the event loop. To address this, use an asynchronous client when
+
+00:00:52.880 --> 00:00:57.840
+your library provides one. And if a blocking column must run in a worker thread, an extended
+
+00:00:57.840 --> 00:01:02.480
+task can keep the same session responsive too. Have you ever used concurrent async before?
+
+00:01:02.480 --> 00:01:05.040
+To try it out, download shiny 1.9 today.
+

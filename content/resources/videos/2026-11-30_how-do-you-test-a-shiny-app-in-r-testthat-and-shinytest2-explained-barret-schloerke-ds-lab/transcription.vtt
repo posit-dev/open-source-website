@@ -1,0 +1,1522 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:12.520
+Welcome back to the Data Science Lab, everybody. My name is Libby. I do community stuff here
+
+00:00:12.520 --> 00:00:18.280
+at Posit, and I am joined by my co-host, Isabella Velazquez. Isabella, would you like to say
+
+00:00:18.280 --> 00:00:19.280
+hello?
+
+00:00:19.280 --> 00:00:22.959
+Hi, everyone. Thank you so much for joining.
+
+00:00:22.959 --> 00:00:30.280
+Isabella is going to be in the chat in Discord, putting so many links and resources. Please
+
+00:00:30.280 --> 00:00:35.240
+join the Discord. As a reminder, we don't chat in Zoom, we chat in Discord, and so make
+
+00:00:35.240 --> 00:00:39.599
+your way over there. There are links in the chat that Isabella will be continually putting
+
+00:00:39.599 --> 00:00:44.240
+in there every once in a while to help you get to the Discord. If you have any questions
+
+00:00:44.240 --> 00:00:49.560
+about getting to the Discord, or you have any questions today and you cannot get to
+
+00:00:49.560 --> 00:00:56.040
+the Discord, the Q&A in Zoom is open. Okay? All right. Today, we are talking about testing
+
+00:00:56.040 --> 00:01:00.919
+in Shiny for R. We are joined by our lab manager, Barrett Schloerke. Barrett, would you like
+
+00:01:00.919 --> 00:01:05.080
+to introduce yourself, and then go ahead and share your screen, and we can get started.
+
+00:01:05.080 --> 00:01:13.080
+Sounds good. Hi, everyone. My name is Barrett Schloerke. I am on the Shiny team at Posit.
+
+00:01:13.400 --> 00:01:24.919
+I've been on the Shiny team since 2018, and I think I've been involved with the R language
+
+00:01:26.120 --> 00:01:30.919
+almost 20 years. Oh, man. Almost can buy its own alcohol, legally.
+
+00:01:34.199 --> 00:01:40.360
+So, it's been lots of fun. You know, there's been fun dollar bets along the way of never
+
+00:01:40.360 --> 00:01:47.239
+guessing R would be on the internet in Shiny Live and other things, and it's fun to lose
+
+00:01:47.239 --> 00:01:54.360
+those. But today, we're going to talk about testing, and testing specifically for your
+
+00:01:54.360 --> 00:02:00.519
+Shiny applications. We're very excited. Isabella just put a poll in the chat asking if you've
+
+00:02:00.519 --> 00:02:06.919
+ever tested your Shiny apps. I would love to know. I'm going to vote yes, although my
+
+00:02:06.919 --> 00:02:12.679
+yes is like a soft yes, because I haven't done it very well. I will also say, I forgot,
+
+00:02:12.679 --> 00:02:16.440
+I wanted to do one piece of housekeeping, so I'm going to interrupt Barrett really quickly.
+
+00:02:16.440 --> 00:02:22.199
+One of our community members, Colin, had shared that his university,
+
+00:02:25.000 --> 00:02:30.440
+there's a conference that I don't know much about, but I want to share about, that Colin shared
+
+00:02:30.440 --> 00:02:38.119
+about. The short name is OTESSA, O-T-E-S-S-A, which stands for Open Technology and Education
+
+00:02:38.119 --> 00:02:45.080
+Society and Scholarship Association, and there is a call for proposals open. So, we are going to
+
+00:02:45.080 --> 00:02:51.399
+share some of those links so that you can check it out, so that you can look up the online
+
+00:02:51.399 --> 00:02:57.080
+conference. I think it's May through June next year. It looks very, very interesting. So, go
+
+00:02:57.080 --> 00:03:03.000
+have a peek at that. Look for links in the Zoom chat and in the Discord chat. Okay, I'll stop
+
+00:03:03.000 --> 00:03:07.559
+interrupting. We'll go back to Barrett, who also, by the way, is the author of React Log,
+
+00:03:07.559 --> 00:03:14.279
+if you've ever used it. That's the kind of Shiny testing that I have done. I feel like I haven't
+
+00:03:14.279 --> 00:03:19.559
+done it in a very long time, and React Log actually has some upcoming updates in the future,
+
+00:03:19.559 --> 00:03:21.800
+so maybe Barrett can mention that, too.
+
+00:03:23.479 --> 00:03:29.320
+Sounds good. Yes, we'll get back to React Log at the end as a bonus.
+
+00:03:30.919 --> 00:03:39.240
+I added in another poll in Discord, because I see a lot of, have I ever tested a Shiny app, of no.
+
+00:03:40.039 --> 00:03:44.199
+So, I added in a poll of, have you written test that test?
+
+00:03:44.360 --> 00:03:47.320
+That way, I know how much background to go into.
+
+00:03:53.720 --> 00:04:02.759
+Okay, so we have about half of people saying no, I have not tested my Shiny apps. I would say that
+
+00:04:03.399 --> 00:04:10.279
+you have tested your Shiny apps. If you have even gone so far as to take out a piece of your Shiny
+
+00:04:10.679 --> 00:04:17.000
+app and run it on its own and just make sure that it works, I think that that's considered
+
+00:04:17.000 --> 00:04:25.239
+testing. It's maybe not writing a Shiny test or a test that, you know, piece of code, but if you've
+
+00:04:25.239 --> 00:04:28.760
+tested to make sure that something works, or if you've used React Log, I think that that's
+
+00:04:28.760 --> 00:04:33.000
+considered a little bit of testing, too. You're looking at the reactivity, making sure that you
+
+00:04:33.000 --> 00:04:39.239
+don't have any sort of orphaned, you know, things in your app that you don't want to test, and
+
+00:04:39.480 --> 00:04:44.040
+sort of orphaned reactive processes that are, like, going nowhere, or maybe they're going
+
+00:04:44.040 --> 00:04:49.880
+multiple places that they don't need to go. I think that's a little bit of testing, too. Okay.
+
+00:04:53.959 --> 00:04:57.320
+So, what do you think, Barrett? Mostly nos.
+
+00:04:59.160 --> 00:05:04.279
+Yes, and I will say the poll on Zoom has 71% no for Shiny.
+
+00:05:04.279 --> 00:05:04.779
+Yeah.
+
+00:05:05.799 --> 00:05:07.640
+We're going to learn lots today.
+
+00:05:09.959 --> 00:05:19.799
+Um, okay. So, let's go and do some groundwork of it works so far. Yes, Nathan, that is a
+
+00:05:20.359 --> 00:05:26.760
+print statements is actually, like, my first debugger when trying to understand code.
+
+00:05:26.760 --> 00:05:31.399
+Print everywhere. Print all the things. Hello, one, two, three, four, all the stuff.
+
+00:05:31.959 --> 00:05:41.320
+Okay. So, diving into it. Test that. Test that is a R package that is written so that you can
+
+00:05:42.519 --> 00:05:51.079
+write different unit tests for your R package, applications, or just other test that code,
+
+00:05:52.119 --> 00:05:54.600
+which Shiny Test 2 leverages for Shiny applications.
+
+00:05:55.559 --> 00:06:03.000
+One of the, you know, the building blocks that's there is expect equal. I think most
+
+00:06:03.559 --> 00:06:09.239
+of my unit tests within my packages are, hey, does the object that I have created with my
+
+00:06:09.239 --> 00:06:17.160
+function, does it equal the expected object that I know it should equal? And let's just making
+
+00:06:18.040 --> 00:06:25.720
+your faces bigger now that I'm sharing the screen. So, I don't use any of the other
+
+00:06:26.519 --> 00:06:31.720
+arguments. I just mainly have the object that I'm interested in and the expected.
+
+00:06:32.600 --> 00:06:41.079
+And then let's look at the example for make my screen a little bit bigger. An example for this.
+
+00:06:41.079 --> 00:06:45.320
+So, if I have my object A that I made with my function, which is nothing.
+
+00:06:46.040 --> 00:06:56.519
+So, now I can say, hey, expect equal that my variable A is 10. If I run this in the code,
+
+00:06:56.519 --> 00:07:03.880
+it does in terminal or the R session, it will not throw, which is great. And that's the goal.
+
+00:07:04.839 --> 00:07:19.079
+If it has a test that, yep. So, we're good. But if I change it, say, like, oh, my something is not
+
+00:07:19.079 --> 00:07:24.839
+letting me type. If I change it and I say A is 11, then if we say expect equal,
+
+00:07:26.119 --> 00:07:33.640
+it does 11 equal to 10. No, I expected A to equal 10. It throws. It tells me some context around
+
+00:07:33.640 --> 00:07:40.440
+how bad of a mismatch it was, which is newer. Back in the old days, there wasn't even that.
+
+00:07:40.440 --> 00:07:46.359
+It was just, hey, this is wrong. Fix it. Now, Waldo, with Waldo compare underneath the hood,
+
+00:07:47.160 --> 00:07:51.880
+gives a much cleaner exposure as to what is actually failing.
+
+00:07:54.679 --> 00:07:59.720
+That's really nice when you have things like lists. I think I can do this here of, like,
+
+00:08:00.679 --> 00:08:10.920
+expect equal of a list of A equals 1, B equals 2. And I'll do a list of A equals 1, B equals 2,
+
+00:08:10.920 --> 00:08:19.559
+C equals 3. And let's see if it shows up. It will be, hey, length mismatch.
+
+00:08:21.239 --> 00:08:26.920
+Comparison on the first two components. So, it's nice that it tells me what's different.
+
+00:08:27.000 --> 00:08:34.520
+And then if I make this different here, it will also say, like, oh, component B of your list
+
+00:08:34.520 --> 00:08:38.599
+is different. So, it's not just that your object is wrong. It tells you exactly where.
+
+00:08:41.159 --> 00:08:50.440
+I love it. This building block. Yes, yeah. Waldo.
+
+00:08:51.239 --> 00:08:54.679
+We had a question in the chat about what Waldo was. So, I wanted to put it out there so that
+
+00:08:54.679 --> 00:08:58.760
+we catch it really quickly and just talk about it live. Waldo helps you compare things.
+
+00:09:01.479 --> 00:09:05.479
+And if you are a teacher and you've never used Waldo, super great to be able to compare,
+
+00:09:06.200 --> 00:09:08.760
+like, student outcomes to something that they should expect.
+
+00:09:13.159 --> 00:09:15.239
+Okay, perfect. Thanks for getting that in there for me.
+
+00:09:16.200 --> 00:09:20.039
+A couple examples here. Oops, didn't pick it.
+
+00:09:24.200 --> 00:09:28.520
+Example. No.
+
+00:09:31.159 --> 00:09:34.840
+It refuses. No, no, no. It refuses. Not today.
+
+00:09:34.840 --> 00:09:39.479
+That's okay. But at least we know what it was. Yeah, Emil says somehow Waldo doesn't have a
+
+00:09:39.479 --> 00:09:43.559
+hex, which seems like a crime. Agreed.
+
+00:09:43.559 --> 00:09:45.880
+Yeah, Ryan says probably copyright fears.
+
+00:09:48.280 --> 00:09:50.039
+Guess you'll have to go looking for it.
+
+00:09:53.400 --> 00:10:03.159
+Okay. So, expectations. We're good there. Let's go back to the docs. So, we're comfortable now
+
+00:10:03.159 --> 00:10:12.919
+with expect equal. Another part of test that, which is added more recently, is snapshot testing.
+
+00:10:14.200 --> 00:10:25.559
+So, snapshot testing looks like, it's a unit test, but what ends up happening is that when you
+
+00:10:25.559 --> 00:10:34.840
+expect a snapshot on a value, let's say x, the expected value is not present. It's not our
+
+00:10:34.840 --> 00:10:46.359
+object comma expected. It's just our object. This is different in that the snapshot goes to,
+
+00:10:46.359 --> 00:10:57.080
+let me see if I have it in a package. So, in my package, I have snaps, and I have
+
+00:10:57.640 --> 00:11:06.840
+the expected value here goes into a folder of snaps. Test that snaps, and then your expected
+
+00:11:06.840 --> 00:11:13.719
+value lives here. These are ordered. So, if you delete a test, it will get upset saying that your
+
+00:11:13.719 --> 00:11:21.559
+snapshot file has been updated. And then I believe, let me see if I can find the corresponding file.
+
+00:11:21.880 --> 00:11:31.000
+Test app download and expect snap. Nope, it's not app download. It's
+
+00:11:33.799 --> 00:11:36.599
+And these are all in a test that folder that gets created, right?
+
+00:11:37.640 --> 00:11:38.440
+Correct.
+
+00:11:38.440 --> 00:11:38.940
+Okay.
+
+00:11:41.159 --> 00:11:48.359
+I don't have it inside Shiny test 2. So, this is a little bit embarrassing for my quick demo. So,
+
+00:11:48.440 --> 00:11:55.880
+I'll go to the docs. In the example, though, it, yeah. So, it'll make a test file like this
+
+00:11:55.880 --> 00:12:02.359
+where the values go inside the markdown. This is really nice for things like error messages,
+
+00:12:02.359 --> 00:12:15.640
+warnings, things that are a little bit softer. But it does get a little unwieldy
+
+00:12:16.280 --> 00:12:24.280
+if you're comparing against, let's say, a JSON object. And this JSON object can be really big.
+
+00:12:25.080 --> 00:12:30.679
+So, if we were to use something like a JSON comparison, if I were to take, like,
+
+00:12:30.679 --> 00:12:38.200
+the penguins data frame and, you know, send it to JSON, do we have that one here?
+
+00:12:38.280 --> 00:12:49.799
+Do we have that one here? Library. Stop.
+
+00:12:55.320 --> 00:13:05.479
+Give me a second. Install. So, penguins JSON light to JSON.
+
+00:13:06.440 --> 00:13:14.760
+So, if I have a string comparison, like, this is not fun to put inside my expect equal. Like,
+
+00:13:14.760 --> 00:13:20.840
+no one wants to read that while testing code and comparing against it. So, instead, it would be
+
+00:13:20.840 --> 00:13:27.080
+better to compare against the current snapshot of this output, and it will save it to a file.
+
+00:13:27.799 --> 00:13:38.679
+So, let me come here and I could say test that expect snapshot of
+
+00:13:40.679 --> 00:13:50.599
+Palmer penguins, penguins, and JSON light to JSON. Yeah.
+
+00:13:51.320 --> 00:13:57.080
+Yeah. And this snapshotting in this context that you're talking about is all strings, right?
+
+00:13:58.119 --> 00:13:59.719
+Comparing a string to a string?
+
+00:14:05.559 --> 00:14:10.919
+Depends. There is actually different expect snapshots. So,
+
+00:14:12.679 --> 00:14:17.400
+let's see. Is it in the vignette or is it in the reference? And I'll just go there.
+
+00:14:18.119 --> 00:14:21.159
+Because a bunch of JSON could definitely be considered a string, right?
+
+00:14:21.159 --> 00:14:25.719
+Yes. There we go. Maybe I'll put it inside.
+
+00:14:28.760 --> 00:14:34.440
+Where do I where can I set the addition quickly?
+
+00:14:34.440 --> 00:14:43.159
+Addition require.
+
+00:14:46.599 --> 00:14:52.200
+Yeah, this is new to me, but also I'm demoing and not inside my normal package environment.
+
+00:14:55.320 --> 00:14:59.320
+Everybody, are your candles lit? He is going rogue.
+
+00:15:00.280 --> 00:15:14.520
+I am not doing well. Addition require expect. Man, talk about embarrassing. Okay.
+
+00:15:17.000 --> 00:15:20.679
+It's okay. You can ignore my question about strings and snapshots.
+
+00:15:20.679 --> 00:15:22.760
+I think that's probably the easier thing to do.
+
+00:15:23.719 --> 00:15:33.159
+Yeah. Let's do local edition 3. Ta-da. All right. So, what this did is and I hope it saved. No,
+
+00:15:33.159 --> 00:15:40.119
+it did not. Because it's not inside a test mode. So, I believe it just prints to the page. And
+
+00:15:42.119 --> 00:15:51.799
+this is way too much stuff to talk about. So, then once I'm done, I'm going to go ahead and
+
+00:15:52.440 --> 00:15:53.400
+one more time.
+
+00:15:55.559 --> 00:16:00.919
+Ryan says test that. Now has you opt into the third edition to unlock extra features.
+
+00:16:04.679 --> 00:16:10.599
+All right. So, it says I can't save it because it's testing interactively. But what this what
+
+00:16:10.599 --> 00:16:17.880
+it would do is this output would show up inside a snap file. Snapshot file. Where it would say
+
+00:16:17.880 --> 00:16:26.359
+the code that ran to create the snapshot was my JSON head of the data frame. And then it
+
+00:16:26.359 --> 00:16:32.840
+outputted some JSON string. And then that would be in the middle of my snapshot file. This is great
+
+00:16:32.840 --> 00:16:39.239
+because that text that I just highlighted could be very unwieldy and it could be very long and
+
+00:16:39.239 --> 00:16:42.760
+it's not something you want in your unit test where you want to be able to scan very quickly
+
+00:16:42.840 --> 00:16:48.119
+as to what's going on. If you were to put it inside another file so that you just have all
+
+00:16:48.119 --> 00:16:53.000
+of your values and you were to read them in and then just compare against your expected value,
+
+00:16:53.000 --> 00:16:57.239
+essentially at that point you're doing snapshot testing.
+
+00:16:57.239 --> 00:16:58.280
+Okay.
+
+00:17:00.119 --> 00:17:05.560
+We can kind of push this a little bit more in that you just like I don't really care about the code.
+
+00:17:05.560 --> 00:17:11.640
+You can compare against the output. And we can put it in a file. Not a markdown file. We can
+
+00:17:11.640 --> 00:17:19.959
+actually save it as a CSV, a JSON file or even a parquet file or an image. Something that doesn't
+
+00:17:19.959 --> 00:17:35.400
+really serialize inside a markdown. So test that would have expect snapshot file. And a snapshot
+
+00:17:35.400 --> 00:17:41.319
+file is the extension now of snapshot. Where is it? Snapshot file.
+
+00:17:43.079 --> 00:17:48.599
+And that we give an existing file. And then instead of a value, we have the existing file.
+
+00:17:48.599 --> 00:17:58.680
+So this is really nice for something like an image. Right? So we could do png of demo.png
+
+00:17:58.680 --> 00:18:14.439
+plot 1 to 10. 1 to 10. Dev off. So now I have my png. And then I could say test that.
+
+00:18:17.959 --> 00:18:27.400
+Expect snapshots file of demo.png. Like this is what I would write in my unit test.
+
+00:18:27.400 --> 00:18:33.719
+If I was writing a unit test. I'm going to guess it doesn't work because it's interactive. But
+
+00:18:33.719 --> 00:18:44.199
+that's what it would look like inside my test. Great. Okay. So we have kind of set up
+
+00:18:46.680 --> 00:18:51.079
+expectations, comparisons. We've set up a Waldo to tell you what's going wrong.
+
+00:18:52.040 --> 00:18:59.079
+We've done snapshot. Extended it into a snapshot file. And I have demoed that
+
+00:18:59.079 --> 00:19:03.959
+snapshot files don't work. Because I'm running them interactively and not in a file.
+
+00:19:04.839 --> 00:19:11.319
+How dare you? Well, good news is, Brian had asked in the chat, maybe we should have prefaced all of
+
+00:19:11.319 --> 00:19:16.040
+our polls by have you ever even made a Shiny app? Which is a really good point. If you've never made
+
+00:19:16.040 --> 00:19:20.680
+a Shiny app, I don't want you to worry today. Because Barrett's going to be showing the
+
+00:19:20.680 --> 00:19:28.040
+quintessential starter Shiny app, I think. Yes, exactly. Which is the old faithful app. Which is
+
+00:19:28.040 --> 00:19:34.199
+something that is a histogram with some really simple sliders. And so this will probably be
+
+00:19:34.199 --> 00:19:40.040
+at least a good intro to a Shiny app and interactive visualization as well as the
+
+00:19:40.040 --> 00:19:44.040
+testing part. So I don't want anybody to panic that the Shiny app will be overly complicated.
+
+00:19:44.839 --> 00:19:51.479
+Oh, no. Can I run this one directly? We'll find out. No.
+
+00:19:51.479 --> 00:20:21.000
+Okay. So now I have a test file that I'll be
+
+00:20:21.000 --> 00:20:24.760
+rerunning. Because if we do it interactively, obviously, it's a unit test, we want it to run
+
+00:20:24.760 --> 00:20:30.920
+again. So we need to save it in a file. Okay. So this then created my snaps folder. And now I have
+
+00:20:30.920 --> 00:20:37.319
+a test MD, where it said, Hey, here's the code. And then it works. So inside my test folder,
+
+00:20:37.319 --> 00:20:44.040
+there is no, like ugly comparison, I can do things quickly. It's no big deal. It gave me a warning
+
+00:20:44.040 --> 00:20:50.599
+said that it made the snapshot for me. And here's the value since it's plain text. And if I run
+
+00:20:51.400 --> 00:20:54.520
+Yeah, I was gonna say, let's make sure we understand what we ran to get there.
+
+00:20:55.079 --> 00:21:04.040
+We ran test file. Okay. Yeah, test that test file. And then this one ran again,
+
+00:21:04.040 --> 00:21:11.959
+since the snapshot was perfect. No issues. But always to have fun. We change it.
+
+00:21:13.640 --> 00:21:20.040
+And see if the test fails. And now it's like, Hey, wait a second. Something broke.
+
+00:21:21.479 --> 00:21:30.520
+Look, there is there and the output is wrong because wasn't what is it was expecting. So
+
+00:21:32.920 --> 00:21:43.959
+you can just to finish this out. Yes, you can run snapshot review to look at things. I think that is
+
+00:21:44.520 --> 00:21:49.400
+Oh, no.
+
+00:21:56.040 --> 00:22:01.719
+Odd that it's not showing it, but it shows a diff viewer of the two things. And you can say,
+
+00:22:01.719 --> 00:22:08.599
+accept, deny, or ignore. And it's, it'll, it's, it's nice to review it a little bit. And I think
+
+00:22:08.599 --> 00:22:14.359
+we saw that with Jackie, where Jackie changed something, and she was able to like, click review
+
+00:22:14.359 --> 00:22:19.800
+and accept or decline it. And nor had asked in the chat. I'm presuming skip means a test that
+
+00:22:19.800 --> 00:22:26.520
+was told by the user to skip. Yes, there is a it's in the code,
+
+00:22:27.079 --> 00:22:34.280
+not just because I felt like not testing it, but it's like test that skip. Usually I have things
+
+00:22:34.280 --> 00:22:40.280
+like skip on CRAN. That's usually what I'm running all the time. And you'll get a message.
+
+00:22:41.640 --> 00:22:50.199
+When you run your test, that's like, Oh, skip on CRAN. And
+
+00:22:51.160 --> 00:22:58.839
+Oh, it's not skipping on CRAN, but because it's not CRAN testing. So, skip.
+
+00:23:01.079 --> 00:23:07.800
+Barrett, my favorite. Skip tests with the reason Barrett at this location.
+
+00:23:09.800 --> 00:23:15.000
+Ta-da. Skipped is good in that it won't delete your snaps.
+
+00:23:15.719 --> 00:23:23.400
+Skipped is good in that it won't delete your snaps. If there are snaps for that test,
+
+00:23:24.040 --> 00:23:30.439
+it's a temporary skip versus like, the test does not exist anymore, then the snapshots may be
+
+00:23:30.439 --> 00:23:36.680
+removed. So I highly recommend if you use git, check in your snapshots as soon as possible.
+
+00:23:37.239 --> 00:23:41.719
+Otherwise, they may disappear and you have to validate again. That's not fun.
+
+00:23:41.719 --> 00:23:45.000
+I did not know that. That's great to know. Okay. Skip is important.
+
+00:23:45.959 --> 00:23:59.640
+Yeah. It's a little spooky. Yes. Like, let's just do and say, what's it? Expect equal.
+
+00:23:59.959 --> 00:24:14.359
+True. True. Right? Save. And if I do it, does it maybe not with test file, but with test package.
+
+00:24:14.359 --> 00:24:18.280
+Oh, yep. Look, all the snaps gone. Folder's gone. Doesn't exist.
+
+00:24:18.280 --> 00:24:19.719
+Wow. The whole folder's gone. Okay.
+
+00:24:20.439 --> 00:24:25.400
+Yeah. So, we need to be careful about that when moving things. So, if you use git,
+
+00:24:26.199 --> 00:24:29.160
+commit before you just start nuking tests.
+
+00:24:30.119 --> 00:24:34.199
+Okay. Awesome. Okay. So,
+
+00:24:34.199 --> 00:24:41.719
+shiny stuff, right? We got half our time left. This is the old faithful app. I'm not going to
+
+00:24:41.719 --> 00:24:50.680
+go into it too much. But skimming the code, we have a page with a sidebar. Inside that sidebar
+
+00:24:50.680 --> 00:24:57.560
+is going to be a single slider input. And then outside of the sidebar will be a single plot
+
+00:24:57.560 --> 00:25:07.959
+output that will display a histogram of old faithful's waiting times. So, it's just a slider
+
+00:25:07.959 --> 00:25:14.199
+and a histogram that are paired together. Okay.
+
+00:25:14.280 --> 00:25:20.839
+There she blows. Old faithful is a geyser in Yellowstone National Park, by the way, if anybody
+
+00:25:20.839 --> 00:25:32.040
+is not familiar. Still ticking. Still hasn't blown up all of Wyoming. So, yeah. So, here's histogram.
+
+00:25:32.040 --> 00:25:40.599
+And as I change, then the bin count of the histogram changes. From shiny's point of view,
+
+00:25:40.599 --> 00:25:48.520
+that's the goal. Change the input, the output automatically updates. Okay. So,
+
+00:25:50.040 --> 00:25:57.160
+as Libby kind of talked about earlier, this is yeah, we shouldn't jinx it. As Libby talked about
+
+00:25:57.160 --> 00:26:08.040
+earlier, the you did like I just demoed some manual testing. I know let's say we know that
+
+00:26:08.040 --> 00:26:15.160
+if we go to 45, there is a gap near 60. Like that's a nice little marker versus like the other
+
+00:26:15.160 --> 00:26:24.439
+ones, you know, it's filled in when it's a low value. So, if we put it to 45, then we can expect
+
+00:26:24.439 --> 00:26:32.199
+a gap there. Let's try to make that our test. It's nice manual test, but one of the things we have to
+
+00:26:32.199 --> 00:26:41.479
+remember is that like writing a normal R, regular R code, you are trying to, I would say, dummy
+
+00:26:41.479 --> 00:26:47.719
+proof your code for you in six months when you've forgotten everything. Or if you work on a team,
+
+00:26:47.719 --> 00:26:54.280
+you're trying to dummy proof your code so that as team members add new features. I know I don't do
+
+00:26:54.280 --> 00:27:00.520
+the best at putting down all of the neat things that I've done, but if I have a unit test to
+
+00:27:00.520 --> 00:27:05.800
+verify that they're there, then I can make sure that they don't regress or they don't disappear
+
+00:27:07.319 --> 00:27:12.359
+over time. And this is great because, you know, my memory is not the best. And especially as we're
+
+00:27:12.359 --> 00:27:19.000
+moving faster, we need, you know, we need to have these regression tests. I would also like to argue
+
+00:27:19.640 --> 00:27:28.599
+that unit testing applications or your code, especially your code, is really important
+
+00:27:28.599 --> 00:27:34.520
+because this manual test, yes, I fully agree that by the time I hit the play button,
+
+00:27:36.760 --> 00:27:40.119
+I come over here and I change it to 45.
+
+00:27:43.079 --> 00:27:46.359
+Great. I can see the histogram. There's the gap. I'm happy.
+
+00:27:47.079 --> 00:27:52.520
+Great. Rounding up. This took 10 seconds if I know what I'm doing. Rounding up.
+
+00:27:53.479 --> 00:28:02.280
+But this was one feature. How many features does your app have? I would like to wager typical apps
+
+00:28:02.280 --> 00:28:09.079
+are in the hundreds. There's small, little, minute features. This is blue. This is a title. This is
+
+00:28:09.079 --> 00:28:14.760
+number of bins. This updates. The 50 disappeared when, you know, we got close to it. There's a
+
+00:28:14.760 --> 00:28:20.839
+bunch of little things that happen. We have a sidebar. The sidebar can collapse and shrink,
+
+00:28:21.400 --> 00:28:27.319
+and I can click the button. Like, I'm already now at 20 features, and if I was to retest each
+
+00:28:27.319 --> 00:28:32.520
+little thing to make sure it happens at 10 seconds apiece, all of a sudden manual testing
+
+00:28:32.520 --> 00:28:41.160
+becomes no fun. Especially if you're doing it for every code update. Some people might like it for
+
+00:28:41.160 --> 00:28:50.199
+job security. I find that mind numbing and hard to manage. Plus, I forget because my working memory
+
+00:28:50.199 --> 00:28:55.800
+is, what, five, six items? So, it takes a lot of effort for me to remember all 20.
+
+00:29:01.000 --> 00:29:10.680
+Yeah. So, yeah. I forget to even test. I'll get to that part here because Shiny Test 2 makes this
+
+00:29:10.680 --> 00:29:18.040
+easy. In that Shiny Test, this is, I'm going to give you guys cake.
+
+00:29:19.319 --> 00:29:29.959
+makes this easy. In that shiny test, this is, I'm gonna give you guys cake and then we're gonna walk
+
+00:29:29.959 --> 00:29:36.919
+through how that cake is made. We have a thing called record test and it defaults to the the
+
+00:29:36.919 --> 00:29:44.839
+app in the current directory and let's just do that. Let's record a test. This will open up a
+
+00:29:44.839 --> 00:29:59.238
+browser for me. There we go and it is my shiny application here and what we did is we set slider
+
+00:29:59.238 --> 00:30:08.438
+to 45 and then I'm going to click a button that I can say expect some values which will do some
+
+00:30:08.438 --> 00:30:16.359
+JSON comparisons and then let's also take a screenshot just for fun and then let's save this
+
+00:30:16.359 --> 00:30:21.399
+because we're done testing for right now. Let's save it. I don't need a random seed right now
+
+00:30:21.399 --> 00:30:26.439
+because histograms are deterministic but you could set a random seed so that your, you know,
+
+00:30:26.439 --> 00:30:34.278
+our norm and our UNIF are all deterministic but I'll save test and exit. This will then take it,
+
+00:30:34.999 --> 00:30:40.359
+run the test that it made from the recording. It'll tell you that it's warning, hey, I've made
+
+00:30:40.359 --> 00:30:47.319
+new snapshots because we're actually going to store some of the expected values as JSON and
+
+00:30:47.319 --> 00:30:53.958
+the screenshot as a PNG and this is all handled manually. This is why I kind of fumbled beforehand
+
+00:30:53.958 --> 00:31:00.198
+doing it myself in the consoles because the recorder does it for me like I don't, I don't do
+
+00:31:00.198 --> 00:31:10.119
+it myself but what's neat is now next to my app.r I now have a test, ShinyTest2 just happened to be
+
+00:31:10.119 --> 00:31:18.999
+called and I have a file or a section called DSLabShinyTest2 which is what the name was called
+
+00:31:18.999 --> 00:31:26.598
+and it set the inputs to 44 then 45. We call expect values and then there's a screenshot
+
+00:31:27.559 --> 00:31:42.119
+if I go to the app and I even change this, hello DSLab, save, and then we can test this.
+
+00:31:42.119 --> 00:31:49.479
+You can use normal test that functions but ShinyTest2 made this easier of test app.
+
+00:31:49.559 --> 00:31:55.078
+So we have record, test, and test app.
+
+00:31:56.679 --> 00:32:02.518
+And Nathan had a question about that in the chat as well. He asked if record test includes a call
+
+00:32:02.518 --> 00:32:11.078
+to run app and maybe same question for test app. Both, both will. Let me finish the screenshot
+
+00:32:11.078 --> 00:32:17.158
+and then I'll go back to the run app. So since I changed the title, this now says hello DSLab
+
+00:32:17.158 --> 00:32:25.319
+down here instead of hello Shiny. So let's see if, oh good, it does work. All right, so this time
+
+00:32:26.518 --> 00:32:33.798
+the snapshot came up as something to check and if I toggle it, I can click and look,
+
+00:32:33.798 --> 00:32:41.319
+we can see the title changes. And this is so awesome because one, we can verify that
+
+00:32:41.878 --> 00:32:49.238
+there's a gap at 60, so that's great. But two, we see that our title changed and this is why
+
+00:32:49.238 --> 00:32:53.958
+Libby put in socials that a screenshot is worth a thousand tests.
+
+00:32:56.358 --> 00:33:01.559
+Because how many things are being tested at this exact moment with this one screenshot test?
+
+00:33:02.199 --> 00:33:07.878
+That is a Barrett quote, not me. Barrett says the screenshot is worth a thousand tests.
+
+00:33:08.438 --> 00:33:14.679
+I love it. I think that the, the little toggle thing, I don't know how you opened it when it
+
+00:33:14.679 --> 00:33:18.919
+first, when you first opened this test, was it there? Oh, it was in difference,
+
+00:33:18.919 --> 00:33:24.279
+difference and then toggle. Difference will highlight red where the pixels are different,
+
+00:33:24.279 --> 00:33:29.399
+so you can kind of ignore the foggy one, which is nice, but you're like, what is that word?
+
+00:33:29.399 --> 00:33:35.878
+I can't read that. And then you go, oh, toggle. I like to click really fast and then it tells me
+
+00:33:36.598 --> 00:33:42.118
+where it's at. If you need it, you can also do a slider, which is really useful when things like
+
+00:33:42.118 --> 00:33:51.079
+your font size changes and it's like two pixels that are upset. I didn't know this existed. And
+
+00:33:51.079 --> 00:33:56.359
+from the like faces that I'm seeing from people, they're like, I also didn't know this existed.
+
+00:33:56.359 --> 00:34:01.398
+I didn't know you could do this. So this is snapshot reviews within test that it is,
+
+00:34:01.398 --> 00:34:08.678
+this is this particular viewer is not shiny test two. It's this is test that snapshot reviewing.
+
+00:34:10.998 --> 00:34:16.759
+I like the new thing. So I'll say, except I like that one as well. So I'll say, except
+
+00:34:18.598 --> 00:34:24.359
+and then it's it. So now that's there. If I rerun, oops, if I rerun the tests
+
+00:34:25.079 --> 00:34:30.199
+with test app, it should pass because it'll say, hello, DS lab, which is what we
+
+00:34:30.278 --> 00:34:38.838
+changed our app to. So we have now tested, verified, adjusted, and then re-verified the
+
+00:34:38.838 --> 00:34:45.479
+test work. So now you can forget about it. You can go away. And then when you come back six months
+
+00:34:45.479 --> 00:34:51.479
+later, if you try to change things, like it'll stop you a little bit and, you know, give you a
+
+00:34:51.479 --> 00:34:56.438
+little bit of friction, which I think is nice because you don't want to lose all the features
+
+00:34:56.438 --> 00:35:03.558
+that you've done. Sweet. And Hubert has a question on the present test. He says, can these
+
+00:35:03.558 --> 00:35:11.718
+tests run headless headless? He means headless browser. Y'all pretty sure. Yes. So they to
+
+00:35:11.718 --> 00:35:18.039
+answer both the run app and the headless one, we actually launch a background R process that
+
+00:35:19.079 --> 00:35:24.678
+runs the shiny app in its own R process, not the foreground. So any of your variables and
+
+00:35:24.678 --> 00:35:31.479
+things will not poison the shiny app. And then that app is then viewed by promote, which runs
+
+00:35:31.479 --> 00:35:36.998
+a headless Chrome browser to view the application and render all the magical things that it does.
+
+00:35:38.998 --> 00:35:47.079
+We did some niceties in there so that things like when you set your inputs to a certain value,
+
+00:35:47.079 --> 00:35:51.959
+we wait until the outputs update. So before moving on and releasing control. So we don't
+
+00:35:51.959 --> 00:36:00.278
+have to sit here and say, like, wait for plot to update. Like, no one wants to be doing that.
+
+00:36:00.278 --> 00:36:05.878
+That's annoying. So anytime you set inputs, we wait for the first output to be updated.
+
+00:36:08.039 --> 00:36:15.158
+Nice. And we had wanted to verify in the chat what exactly headless means when we're talking
+
+00:36:15.158 --> 00:36:18.519
+about headless browsers. I'm not the best person to explain, but I'm going to try.
+
+00:36:19.479 --> 00:36:27.398
+A browser is rendering a bunch of, like, HTML, right? Which is values and text that you can
+
+00:36:27.398 --> 00:36:33.959
+actually check without having to have an image pulled up on a screen. And so you can actually
+
+00:36:33.959 --> 00:36:38.838
+test a bunch of stuff behind the scenes to make sure that all of those values exist without
+
+00:36:39.718 --> 00:36:44.039
+the head being that, like, image on the screen for the UI. Is that right, Barrett?
+
+00:36:44.998 --> 00:36:56.438
+Mm-hmm. So a proof of concept. I have started my app here. I know there's only one input and output.
+
+00:36:57.158 --> 00:37:06.438
+Let's actually do let's adjust this. I don't want to do it on the fly. I'll just I know it'll be
+
+00:37:06.438 --> 00:37:18.838
+boring. So set inputs of bins equals equals six, right? So we'll do this. And if I do app dollar
+
+00:37:18.838 --> 00:37:27.959
+get values, this should show that we have a big plot. Lots of things about the plot.
+
+00:37:27.959 --> 00:37:36.678
+Whoa. It's not just how about we do it's too much stuff about plots. But we do get value
+
+00:37:37.558 --> 00:37:46.278
+input equals bins. And it'll say, oh, look, I know. But it's like, but where is the app?
+
+00:37:46.278 --> 00:37:52.839
+Well, you can be app dollar view. And it opens up. And this is actually what
+
+00:37:52.839 --> 00:37:57.959
+promote believes is happening underneath the hood for your application.
+
+00:38:00.279 --> 00:38:08.759
+So it sees six. If I kind of adjust this window here. If I oh, man, tiny screen.
+
+00:38:10.599 --> 00:38:21.238
+If I say app dollar set inputs bins equals 45. Because that's what we did.
+
+00:38:21.878 --> 00:38:30.918
+And try to get off of there. 45. There's the app running in the background.
+
+00:38:30.918 --> 00:38:38.759
+This is actually a headed view of the headless browser. I think that works only because it's
+
+00:38:38.759 --> 00:38:45.319
+Chrome. There are other browsers that took away all the machinery to make the headless browser
+
+00:38:45.319 --> 00:38:48.759
+faster. Like if you're familiar with agents browser or anything like that.
+
+00:38:49.319 --> 00:38:55.079
+But I enjoy promote because of the amount of screenshot testing. And,
+
+00:38:57.079 --> 00:39:01.159
+you know, your user is most likely going to use Chrome as well.
+
+00:39:04.038 --> 00:39:08.678
+Yeah, this is very cool. And we're going to talk a little bit more about headless browsing
+
+00:39:08.678 --> 00:39:14.199
+tomorrow, not tomorrow, next week as well, when we're talking about testing Shiny for Python apps.
+
+00:39:15.399 --> 00:39:19.878
+So if you are curious about even more diving into this rabbit hole.
+
+00:39:23.478 --> 00:39:27.878
+Yeah. And Amelia had asked, does it use promote by default? I believe so.
+
+00:39:30.678 --> 00:39:36.839
+It is we use promote by force. We don't really have much option.
+
+00:39:37.478 --> 00:39:44.918
+And within promote, if it's a Chromium based browser, you can change the browser that's
+
+00:39:44.918 --> 00:39:52.599
+being used. But we cannot use Shiny test 2 with, let's say, Safari. That's not going to work.
+
+00:39:53.639 --> 00:39:58.279
+And if you're open to one more about promote, Andy has a question here.
+
+00:39:58.279 --> 00:40:03.159
+Does the headless promote instance tear down properly after testing is complete?
+
+00:40:03.159 --> 00:40:07.478
+Thinking about headless automated testing and whether promote teardown is successful
+
+00:40:07.478 --> 00:40:12.438
+and doesn't lead to temp file bloat. He says, I have PTSD from headless
+
+00:40:12.438 --> 00:40:16.599
+promote files creating half a terabyte of temp files and maxing out drive space.
+
+00:40:18.678 --> 00:40:19.178
+That's...
+
+00:40:21.558 --> 00:40:22.519
+Is that a good question?
+
+00:40:25.639 --> 00:40:30.839
+Let me know about that later. Or in an issue, because if that's actually doing that,
+
+00:40:30.839 --> 00:40:35.399
+we don't want that to happen, like temp file dumping. Also, the computer should be
+
+00:40:35.959 --> 00:40:40.918
+updating it or clearing out that temp folder a little bit. But I guess that requires a restart.
+
+00:40:43.238 --> 00:40:44.678
+So, good question, Andy.
+
+00:40:44.678 --> 00:40:45.639
+Yeah, great one.
+
+00:40:45.639 --> 00:40:49.719
+We'll catch it on the back side of the lab and see if we can figure it out.
+
+00:40:50.599 --> 00:40:55.238
+It doesn't sound like it's a persistent thing that's happening that Andy is seeing,
+
+00:40:55.238 --> 00:40:58.678
+but more of just a question of like, I've experienced this before with promote.
+
+00:40:59.558 --> 00:41:02.358
+Yeah. You can do this, though.
+
+00:41:10.118 --> 00:41:13.319
+So, like, you can get access to the Chrome session if you want to do more
+
+00:41:13.319 --> 00:41:21.159
+promote specific things yourself. It's useful. But, yeah, the temp file.
+
+00:41:21.159 --> 00:41:22.279
+I'm sorry that that happened.
+
+00:41:23.238 --> 00:41:26.438
+I like how Barry just has this stored in his brain. He's like,
+
+00:41:26.438 --> 00:41:29.159
+yeah, you can just type this code that I'm pulling out of my brain on the fly,
+
+00:41:29.159 --> 00:41:30.199
+and it'll be right and work.
+
+00:41:30.998 --> 00:41:32.279
+Autocomplete is wonderful.
+
+00:41:34.279 --> 00:41:40.199
+Still, you had to know it existed, right? In order to go back and pull it out of your memory.
+
+00:41:40.199 --> 00:41:51.959
+Okay. So, we have created a test using our live little browser view. We've created a snapshot,
+
+00:41:51.959 --> 00:41:56.279
+and we compared and toggled between two realities with just changing a title.
+
+00:41:57.478 --> 00:42:00.438
+What's next in our demo?
+
+00:42:02.678 --> 00:42:09.478
+I think you're stating, you know, the story, like, I'll forget to even write the test.
+
+00:42:09.878 --> 00:42:19.159
+Um, this is where I will lean on the, like, I had, what was it, the fear of
+
+00:42:21.159 --> 00:42:28.998
+chaos gods instilled in me when I was little because my dad had, what, 128 kilobyte hard
+
+00:42:28.998 --> 00:42:34.759
+drive or whatever it was at the time that, you know, first computers had. And he had
+
+00:42:34.759 --> 00:42:40.358
+written up a whole document over a few days and never hit save. And autosave didn't exist.
+
+00:42:41.238 --> 00:42:47.878
+He lost it. So, it was, you know, if you ever have time to rest or to lean, you know,
+
+00:42:48.678 --> 00:42:53.959
+save your files. And so, this kind of goes towards the, what was it, McDonald's of if
+
+00:42:53.959 --> 00:43:01.159
+you have time to lean, you have time to clean. And so, I extended it in the past with if you
+
+00:43:01.159 --> 00:43:08.438
+have time to rest, you have time to record a test. So, hopefully, that stays in your mind.
+
+00:43:09.159 --> 00:43:14.438
+Yeah. I mean, I think everyone's lost progress, right? Unless you were raised 100% on Google
+
+00:43:14.438 --> 00:43:18.839
+Docs, you've lost something before. Actually, as you were talking about that, I was having flashbacks
+
+00:43:18.839 --> 00:43:24.199
+to, like, not catching the save code on the screen while playing Aladdin for Sega or something.
+
+00:43:24.199 --> 00:43:29.959
+And, like, not getting my progress saved because, you know, video games didn't used to have memory
+
+00:43:30.599 --> 00:43:33.878
+save either. You would just get a little code to get back to where you were.
+
+00:43:35.878 --> 00:43:40.519
+This is a long-standing problem for me. Oh, Lauren says, I've even lost documents with
+
+00:43:40.519 --> 00:43:45.639
+Google Docs. So, it happens. Even if you have a machine just, like, remembering for you.
+
+00:43:46.918 --> 00:43:52.839
+Yeah. I, for apps, I think that I would miss all of the things that should be tested, right? If
+
+00:43:52.839 --> 00:43:58.118
+it's left up to me, the human being, I'm not going to catch all the things by hand that I should test.
+
+00:44:00.678 --> 00:44:05.159
+And that's why recording screenshots is very useful. Because with just a couple of screenshots,
+
+00:44:05.159 --> 00:44:14.438
+you can get pretty far. For the few people in the room that are package authors,
+
+00:44:15.478 --> 00:44:23.159
+ShinyTest2 did get updates. So, you don't need to install your development package to run your
+
+00:44:23.159 --> 00:44:33.159
+tests. And I added some magic in the last release of ShinyTest2, like, recently. Not a few years ago,
+
+00:44:33.159 --> 00:44:43.159
+but recently. It's also, if you write Shiny applications, there is built-in support for
+
+00:44:44.759 --> 00:44:50.038
+Rhino and Gollum. That should work out the gate. In your application, you just need to say,
+
+00:44:50.038 --> 00:44:57.639
+library my package. Or your package name in your tests. Or, sorry, in your app.
+
+00:44:58.998 --> 00:45:03.878
+If it's not already there. And then, for an example, with a package,
+
+00:45:05.878 --> 00:45:16.918
+you have test folder, test that. I have an app. That is, if I had a function, test package.
+
+00:45:16.918 --> 00:45:27.639
+Test that. No. There we go. I have an app.r. And what it will do is it has access to both, like,
+
+00:45:29.719 --> 00:45:34.759
+there's an internal value and an external value in the package. And it's just this is proving that
+
+00:45:36.279 --> 00:45:42.759
+the app works as expected. That you don't need to install it. Because I know for years,
+
+00:45:43.399 --> 00:45:50.038
+package authors needed to install before testing. And I'm so happy to make that not a requirement
+
+00:45:50.038 --> 00:45:58.199
+now. I just want to spread that word. Can you read Elliot's Libby?
+
+00:45:58.839 --> 00:46:04.118
+Yeah. Elliot had a question that says, do you have tips for writing tests for non-UI functions?
+
+00:46:04.118 --> 00:46:08.118
+I'm thinking of functions that do data wrangling, for example. Would you write those and include
+
+00:46:08.118 --> 00:46:12.118
+them in the project the same way you would for a package? And I think that this probably
+
+00:46:13.159 --> 00:46:18.279
+is more along the lines of what we talked to Jackie about, which is just using test that
+
+00:46:18.279 --> 00:46:24.438
+tests. But it's a good question in the context of a Shiny app. Because we are gonna have things like
+
+00:46:24.438 --> 00:46:29.239
+data wrangling and ETL and stuff like that that we have written that exist in our Shiny app that
+
+00:46:29.239 --> 00:46:37.239
+maybe have nothing to do with the UI. Yes. I would revert back to doing expect
+
+00:46:37.319 --> 00:46:43.398
+snapshot or expect snapshot file within test that. I would actually put those test that
+
+00:46:43.959 --> 00:46:51.558
+tests, like, data assertions inside your data wrangling file to, like, you know, make sure no
+
+00:46:51.558 --> 00:46:57.558
+one is older than 200 years old. Make sure no one's age is negative. Make sure everyone's weight
+
+00:46:57.558 --> 00:47:06.438
+is positive. Like, some sanity unit tests in there. And if it fails, it'll throw and your ETL
+
+00:47:06.438 --> 00:47:12.518
+will stop immediately. I think that's a good thing if you have really bad data or, like,
+
+00:47:12.518 --> 00:47:18.839
+unexpected values in your data. So however you approach it is good. But it's just standard test
+
+00:47:18.839 --> 00:47:23.398
+that testing. Perfect. And I think that covers Nathan's as well. Because he was asking if the
+
+00:47:23.398 --> 00:47:28.678
+data changes, the snapshot wouldn't work, right? You do want it to stop and not just, like, keep
+
+00:47:28.678 --> 00:47:41.558
+going if it's failed. So having those test fails are important. All right. Sweet. We have about
+
+00:47:41.558 --> 00:47:53.798
+10 minutes left. What else do we want to talk about? Let's see. My item is working for React
+
+00:47:53.798 --> 00:47:59.879
+log. Oh, tiny screen. I'm, like, wondering what the size of Barrett's screen in person is.
+
+00:48:02.758 --> 00:48:10.999
+This is a good poll. Isabella, pick a number. And then Libby, say over or under.
+
+00:48:13.558 --> 00:48:14.518
+Like, any number?
+
+00:48:15.239 --> 00:48:18.678
+Yeah. For a TV. How big is my monitor here?
+
+00:48:19.479 --> 00:48:26.758
+Oh. I don't know. I don't know what a normal size monitor is.
+
+00:48:28.918 --> 00:48:32.599
+I think I would guess that you have one of those, like, ultra wide ones that's, like,
+
+00:48:32.599 --> 00:48:35.798
+50 inches wide. Nathan guessed 43.
+
+00:48:36.758 --> 00:48:44.999
+43. Nathan gets a clean test that testing bill. Because it is a 43 inch TV.
+
+00:48:45.558 --> 00:48:51.319
+No way. Nathan, how did you do that? He's the only one who guessed you.
+
+00:48:53.239 --> 00:48:55.479
+It's a TV, not a monitor.
+
+00:48:56.278 --> 00:48:57.158
+Yeah, I have a.
+
+00:48:57.158 --> 00:49:02.359
+Okay. We're going to talk about React log, y'all. Okay. If you have not used React log,
+
+00:49:04.278 --> 00:49:11.158
+I'm so excited for you to see this. Also, I told Barrett that I crashed my computer one time by
+
+00:49:11.158 --> 00:49:16.278
+trying to run React log on, like, the most complex shiny app ever that was not one that I
+
+00:49:16.278 --> 00:49:21.959
+had written. It was somebody else's app. It was too complex. And I absolutely almost broke my
+
+00:49:21.959 --> 00:49:26.678
+computer. So, hopefully, we will look at a React log for, like, a way smaller app.
+
+00:49:28.599 --> 00:49:36.038
+Yes. So, this is what React log looks like. We have our inputs. We have our reactive expressions
+
+00:49:36.038 --> 00:49:42.918
+and our outputs. React log is there to expose what is happening inside your application
+
+00:49:42.918 --> 00:49:49.719
+according to what shiny believes or shiny says is happening. It may not agree with what you
+
+00:49:50.278 --> 00:49:59.398
+are running. This is important to distinguish because it only is telling what's happening,
+
+00:49:59.398 --> 00:50:05.398
+not if it's right or wrong. When your app begins, all the input values are sent by the client.
+
+00:50:06.199 --> 00:50:11.398
+And then the client also then turns around and says, hey, these three outputs need to be
+
+00:50:11.398 --> 00:50:16.758
+calculated. Can you start working on them? And it will walk through step by step where it will say,
+
+00:50:16.758 --> 00:50:23.398
+oh, start calculation. I need this value. Oh, start calculation. I need that input.
+
+00:50:24.599 --> 00:50:30.199
+And then it recurses up. But the nice part is it shows off that when we go to our next output,
+
+00:50:31.158 --> 00:50:38.678
+who says, oh, I just need this calculation here. And that since this is already done,
+
+00:50:38.678 --> 00:50:44.278
+it doesn't recalculate that whole tree anymore. It will show that it just adds a little dependency
+
+00:50:44.839 --> 00:50:52.758
+and it moves on. The flip side is it will also show you when an input changes how much work
+
+00:50:52.758 --> 00:50:59.079
+needs to be done when that input changes. This is important because if you have a dashboard that is
+
+00:50:59.079 --> 00:51:05.798
+dependent on something like your maximum time of your data, if that max time updates, your whole
+
+00:51:05.798 --> 00:51:10.999
+dashboard will probably need to be refreshed or recalculated, not necessarily refreshed.
+
+00:51:12.038 --> 00:51:17.239
+But if you just, you know, change a filter, maybe it's just that part and not the whole application.
+
+00:51:19.158 --> 00:51:23.158
+So, now we can see if this input changes, all of these get invalidated.
+
+00:51:23.158 --> 00:51:30.438
+And then there's no more relationships. And then that loop just starts over again where it says,
+
+00:51:30.438 --> 00:51:36.119
+hey, I need to be recalculated. And then off we go. And it goes back up the tree, getting the values.
+
+00:51:39.959 --> 00:51:47.479
+In this case for I think this one is a select. And then I output a plot given the diamonds
+
+00:51:47.479 --> 00:51:53.319
+information. This is an example of the app. All right. So, there we have a selector. I choose a
+
+00:51:53.319 --> 00:52:00.359
+variable. We display the plot. This is the React log of it where as we initialize the app, the
+
+00:52:00.359 --> 00:52:09.879
+output needs information. So, we get the input value. Then it updates the input value. It is
+
+00:52:09.879 --> 00:52:16.518
+invalidated. So, now we start invalidating downstream. Invalidation is done. Start calculation.
+
+00:52:17.638 --> 00:52:24.119
+Now getting dependency and done calculation. Complete. I'm glad I could do that.
+
+00:52:24.119 --> 00:52:28.278
+That was a lot. Was that just like just you changing the variable in the slider each time?
+
+00:52:28.839 --> 00:52:33.319
+That was just the single change of the variable. The initialization and then the single change.
+
+00:52:34.758 --> 00:52:40.839
+If we did this for a bigger app, such as Cran Whales, which has a date picker,
+
+00:52:41.398 --> 00:52:45.798
+four tabs, plots, you know, a whole minute 16 of demos,
+
+00:52:47.319 --> 00:52:51.959
+we can see actually that its graph is much more complicated.
+
+00:52:55.558 --> 00:53:02.999
+And much more complicated in what is happening. And here the date, if the date changes, then
+
+00:53:02.999 --> 00:53:08.518
+for all the downloads in this demo app here, if this date changes, then of course all the
+
+00:53:08.518 --> 00:53:13.239
+graphs should change because they're displaying download information given the date. So, that's
+
+00:53:13.239 --> 00:53:16.839
+why the date is all the way to the left and all the outputs are on the right.
+
+00:53:17.798 --> 00:53:23.079
+Can I ask what are some of the for anybody who hasn't used React log, straight from Barrett,
+
+00:53:23.079 --> 00:53:28.599
+who helped make React log, what are some of the decisions that it can help you make when you look
+
+00:53:28.599 --> 00:53:33.239
+at your React graph? When you're like, okay, I have my app. Maybe my app has become a little
+
+00:53:33.239 --> 00:53:38.918
+convoluted. What are some of the decisions that it can help you make? I know on my end,
+
+00:53:38.918 --> 00:53:43.398
+I have like found abandoned things where I'm like, oh, this no longer attaches to anything.
+
+00:53:44.119 --> 00:53:49.319
+But then also it might be, I don't need this, or this is hooked up to the wrong thing, or maybe
+
+00:53:49.319 --> 00:53:54.999
+this is feeding into too many things and it's causing too much processing to happen and I need
+
+00:53:54.999 --> 00:54:03.959
+to cache something. Yes. Let's go back to the abandoned part. These are actually multiple
+
+00:54:03.959 --> 00:54:10.199
+outputs and intermediate objects that are not utilized in the recording. So, they're calculating
+
+00:54:10.199 --> 00:54:14.359
+and then they're just going nowhere. They're not even calculating. They're just defined.
+
+00:54:15.079 --> 00:54:19.719
+Okay. So, like, I don't want to call it a zombie, but we can think of it as a zombie. They're just
+
+00:54:19.719 --> 00:54:27.239
+kind of existing, not doing much. But if you have more and more and more of these, like,
+
+00:54:27.239 --> 00:54:33.319
+it, you know, it takes time to set them up. It's not zero, but it's, or it's fast, but it's not
+
+00:54:33.319 --> 00:54:38.599
+zero. So, if you have thousands of these that are just dangling, like, eh, maybe trim a few.
+
+00:54:39.319 --> 00:54:47.558
+There are extra items where, in this case, Joe made a intermediate one of whales here.
+
+00:54:48.999 --> 00:54:56.918
+This needs a input, a date, an event reactive for date. It uses a bunch of different things.
+
+00:54:58.278 --> 00:55:07.719
+This whales took time to process. You can't quite see it. Like, React Log wasn't really built for
+
+00:55:08.518 --> 00:55:12.678
+for showing, like, time duration. It was just more to build the relationships.
+
+00:55:13.398 --> 00:55:20.758
+If you are interested in time and memory usage, I totally suggest looking at Profvis.
+
+00:55:22.518 --> 00:55:23.638
+Oh, that's another good one.
+
+00:55:24.599 --> 00:55:32.758
+Profvis is a wonderful application where you can run selected code and then it will produce
+
+00:55:32.758 --> 00:55:40.438
+a flame graph of execution time and also memory. Not in this demo, but it also shows memory.
+
+00:55:45.319 --> 00:55:49.479
+Today has been good for finding out about little things that you maybe didn't know about, like
+
+00:55:49.479 --> 00:55:55.479
+Waldo, React Log, Profvis. Definitely go check them out yourself, for sure.
+
+00:55:57.239 --> 00:56:00.918
+Since we don't have time to go through all of them in detail. Although, they do be great
+
+00:56:00.918 --> 00:56:07.798
+examples of, like, if you have a good example of how you use something like Waldo or Profvis
+
+00:56:07.798 --> 00:56:12.599
+or even React Log, let us know, because we might be able to do a little show and tell.
+
+00:56:13.638 --> 00:56:16.758
+Oh, nugget, nugget for the road. Let me find it.
+
+00:56:19.558 --> 00:56:24.038
+This is work in progress. Do not hold us to any promises.
+
+00:56:24.038 --> 00:56:28.278
+But this might be coming down the pipe for React Log.
+
+00:56:29.239 --> 00:56:31.239
+Yay, React Log update.
+
+00:56:32.918 --> 00:56:38.438
+We might have a thing where we can, you know, take a group of items and just collapse it down.
+
+00:56:39.158 --> 00:56:43.879
+We, you know, that way we could do something like this for an output plot. Because if you
+
+00:56:43.879 --> 00:56:52.678
+look at a plot in React Log, this plot here, downloaders hour, has a plot object, these client
+
+00:56:52.678 --> 00:56:59.079
+datas, extra client datas. No one cares about that. They just care about, you know, render plot.
+
+00:56:59.079 --> 00:57:03.638
+That's the important part. You don't need to look that far under the hood of Shiny.
+
+00:57:04.599 --> 00:57:09.959
+Instead, it would be really neat if we could have that be, like, oh, a output plot. Look,
+
+00:57:09.959 --> 00:57:15.239
+it's just there. You don't need to know anything, like, by default. But if you really want to,
+
+00:57:15.239 --> 00:57:17.638
+you can open it up yourself to see what's happening underneath.
+
+00:57:19.398 --> 00:57:20.999
+Also, very slick UI.
+
+00:57:21.239 --> 00:57:31.479
+Right. Shout out to Karan. He just went to town. And it's so much nicer and faster than old React
+
+00:57:31.479 --> 00:57:39.079
+Log. But we still get our progress bar at the bottom. And you can go forward and backwards in
+
+00:57:39.079 --> 00:57:46.359
+time. So, still ironing out some minor details to match React Log. But this will be coming.
+
+00:57:47.239 --> 00:57:53.079
+Well, thank you so much for the demo. I'm, like, thank you. We're so lucky as a Shiny community
+
+00:57:53.079 --> 00:57:56.918
+and an R community and a Python community to have people like you who are working on making
+
+00:57:56.918 --> 00:58:03.558
+things better actively. When I first mentioned React Log to Barrett for this episode, I didn't
+
+00:58:03.558 --> 00:58:07.158
+even know that he made it. He was, like, that's my package. I was, like, oh, my gosh, I didn't
+
+00:58:07.158 --> 00:58:12.518
+even know. Thank you so much. It's an amazing package. We have lots of, like, exploding head
+
+00:58:12.518 --> 00:58:19.558
+emojis today for all the cool stuff. Thank you for helping us dip our toe into what testing can
+
+00:58:19.558 --> 00:58:24.438
+look like in Shiny on a simple, simple basis without being scary. I really appreciate it.
+
+00:58:25.239 --> 00:58:30.518
+No scaries for our testober. Come back next week, everybody. Hang out with Barrett and us again.
+
+00:58:30.518 --> 00:58:34.999
+And we're gonna talk about Shiny for Python, which is a little bit of a different beast.
+
+00:58:34.999 --> 00:58:39.158
+We test in different ways. We use different resources. We're gonna talk more about headless
+
+00:58:39.158 --> 00:58:41.798
+browsing, I think. And
+
+00:58:32.637 --> 00:58:39.637
+Barret Schloerke, DS Lab, chromote, lobstr, positron, profvis, reactlog, shiny-r, shiny-r,
+
+00:59:02.637 --> 00:59:26.177
+see you guys in a week.

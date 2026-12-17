@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 4310
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:51.575870+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 13
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/vBcNuhM9VgQ/maxresdefault.jpg
   title: Data Science Hangout | Lindsey Clark, Healthcare Bluebook | Measuring success of data science
   url: https://www.youtube.com/watch?v=vBcNuhM9VgQ
-  view_count: 637
+  view_count: 639
 ---
 image: thumbnail.jpg
 

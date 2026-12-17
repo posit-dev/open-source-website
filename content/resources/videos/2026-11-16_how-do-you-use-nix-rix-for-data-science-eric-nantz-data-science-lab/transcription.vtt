@@ -1,0 +1,1720 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:13.920
+Our featured lab manager today is Eric Nantz. Isabella Velazquez is my co-host. My name
+
+00:00:13.920 --> 00:00:18.320
+is Libby Herron and we are so excited to introduce Eric. Would you like to introduce yourself?
+
+00:00:18.320 --> 00:00:21.719
+Tell us a little bit about about you and what you're gonna be talking about today.
+
+00:00:21.719 --> 00:00:28.559
+Thank you, Libby. Hello, friends. Yeah, my name is Eric Nantz. By day, I am a senior
+
+00:00:28.559 --> 00:00:34.840
+director statistician in our innovation group over at Eli Lilly, a pharma company where
+
+00:00:34.840 --> 00:00:42.000
+I help with a lot of clinical trial design algorithms, building capabilities, shiny apps,
+
+00:00:42.000 --> 00:00:47.599
+R packages, and also kind of at the intersection of DevOps and making sure we're using innovative
+
+00:00:47.599 --> 00:00:54.240
+HPC and cloud computing and all that fun stuff. Outside of my day job, you might know me a
+
+00:00:54.400 --> 00:01:01.599
+bit perhaps for my voice. I have been in the podcasting world since about 2012 when I did
+
+00:01:01.599 --> 00:01:06.879
+the R podcast back then just on a whim, just trying something new. And then that's morphed
+
+00:01:06.879 --> 00:01:11.599
+into things like the Shiny Developer Series, as I'm very passionate about shiny applications,
+
+00:01:12.160 --> 00:01:17.279
+as well as more recently the R Weekly Highlights podcast to showcase the highlights that are
+
+00:01:17.279 --> 00:01:22.400
+shared on R Weekly every single week. So I am involved in the community quite a bit and I'm
+
+00:01:22.400 --> 00:01:27.519
+super excited to be here today. So thank you, Libby, for having me here. We are so excited. And
+
+00:01:27.519 --> 00:01:32.160
+I can't remember if you just said in that spiel, anything about R pharma.
+
+00:01:32.959 --> 00:01:40.639
+Oh, you're right. I have not. I am also one of the organizers for the R pharma group where we
+
+00:01:40.639 --> 00:01:46.639
+have a conference, a virtual conference every year for those in the life sciences that are
+
+00:01:47.199 --> 00:01:51.839
+wanting to engage with the open source community and supercharging workflows. But that's a
+
+00:01:52.400 --> 00:01:57.599
+total team effort. I've been part of that since the beginning and it's definitely a passion project
+
+00:01:57.599 --> 00:02:03.360
+to see how we can help patients with open source and share our knowledge across. So you can find
+
+00:02:03.360 --> 00:02:08.160
+all that information at rinpharma.com and I'll be referencing that actually a little bit later on.
+
+00:02:08.160 --> 00:02:13.279
+Fantastic. If you are curious about any of these links, Isabella is putting them in the chat.
+
+00:02:14.559 --> 00:02:20.800
+And if you do not happen to be in pharma or in any type of medical field, I really highly
+
+00:02:20.800 --> 00:02:24.880
+recommend you still investigate R pharma. Go look at the workshops, go look at the talks.
+
+00:02:25.520 --> 00:02:31.520
+There is so much goodness to be had there. Also, Christy has a cute dog on her lap. Oh my gosh,
+
+00:02:32.479 --> 00:02:37.360
+we need the name of the cute dog. Okay. Let's go ahead and get started. Eric is going to be
+
+00:02:37.360 --> 00:02:44.559
+talking about NICs and RICs. They are different things. We are going to get into it. This is
+
+00:02:44.559 --> 00:02:50.960
+going to be all about reproducible environments for development in data science and really in
+
+00:02:50.960 --> 00:02:55.039
+whatever you're working in. But RICs is specifically going to be for doing data science.
+
+00:02:55.600 --> 00:03:01.759
+So Eric, I will let you share your screen so that you can take it away. And I think that
+
+00:03:02.479 --> 00:03:08.800
+the first thing that we are going to talk about is like, why do we need reproducible environments?
+
+00:03:09.759 --> 00:03:15.600
+Let's do that. So I'm going to frame it in a way that definitely echoes a lot of what I've seen in
+
+00:03:15.600 --> 00:03:23.759
+my industry work, but also just in the day-to-day world of data science. Things happen when you are
+
+00:03:23.759 --> 00:03:30.399
+either working on an analysis or building an application, you usually have to have some form
+
+00:03:30.399 --> 00:03:35.360
+of dependencies. Typically in the R world, it's R packages and Python world, very similar.
+
+00:03:35.919 --> 00:03:42.880
+And you want to be able to be assured that say two years from now, a month from now,
+
+00:03:42.880 --> 00:03:48.800
+or perhaps longer, that you can make this analysis or make this application run
+
+00:03:48.800 --> 00:03:54.960
+through the test of time. And there are, there have been efforts in the community and also in
+
+00:03:54.960 --> 00:04:00.160
+the DevOps sector in general to try and address this. Within the R side, we have, of course,
+
+00:04:00.399 --> 00:04:06.880
+the RM package offered by Kevin O'Shea over at Posit. Also, we have seen the advent of what
+
+00:04:06.880 --> 00:04:13.440
+are called containers, more popularized by the Docker project to kind of encapsulate more than
+
+00:04:13.440 --> 00:04:22.720
+just say a program itself, but the system-ish dependencies around that. A lot of these can be
+
+00:04:22.720 --> 00:04:28.720
+very helpful. In fact, I've been an RM user since it was first released. I've had Kevin on my podcast
+
+00:04:28.799 --> 00:04:37.279
+to mod RM. There are situations though, when just isolating the reproducibility of your
+
+00:04:37.279 --> 00:04:42.880
+analytical environment is not quite enough because R, like Python, like these other languages,
+
+00:04:43.600 --> 00:04:49.679
+depend on your system as well. And when you have different collaborators that might be using
+
+00:04:49.679 --> 00:04:56.799
+different systems for their R environment, maybe some are using Linux, some are using Mac,
+
+00:04:57.760 --> 00:05:02.480
+some are using Windows. You can start to get a little differences when you get to that system
+
+00:05:02.480 --> 00:05:09.440
+level. Containers do try to address that, but they don't quite get it right in terms of not
+
+00:05:09.440 --> 00:05:17.040
+having a very easy on-ramp to that. But over time, I have discovered, along with others in the
+
+00:05:17.040 --> 00:05:23.920
+community, that there is kind of an in-between of this that we think is very well positioned for
+
+00:05:23.920 --> 00:05:30.000
+data science, and that is Nix itself. I'm going to jump around in a little bit of my slides from
+
+00:05:30.000 --> 00:05:36.320
+another time here, but I'll first frame a couple ways you can think of Nix, and then we're just
+
+00:05:36.320 --> 00:05:41.200
+going to dive right in some stuff to really show this in action. You may have heard of Nix and
+
+00:05:41.200 --> 00:05:48.320
+me talk about it before. What the heck is it? It's a lot of things. It's a package manager,
+
+00:05:48.320 --> 00:05:54.000
+kind of like an app store source of software, but it's also its own domain-specific language.
+
+00:05:54.640 --> 00:06:00.720
+You'll see that shortly. It's also an immutable installation, meaning that once you do something
+
+00:06:00.720 --> 00:06:08.000
+with Nix, you really can't touch it, even if you tried by accident to change it. But it's also
+
+00:06:08.000 --> 00:06:13.839
+completely sandbox environments. You may hear about that, but you still may be asking, wait, wait,
+
+00:06:13.839 --> 00:06:21.200
+really, what is Nix? So that's where I want to dive in the real examples of what it means for
+
+00:06:21.200 --> 00:06:26.880
+you as a data scientist, and going above and beyond that if you want to really get up into
+
+00:06:26.880 --> 00:06:36.000
+the next level of reproducibility. So as an R user, I will admit, if you just jump into Nix head first,
+
+00:06:36.880 --> 00:06:45.279
+it's going to be a tough going. That is where the Rix package comes in. This came at a perfect time
+
+00:06:46.239 --> 00:06:52.000
+in my Linux journey, or Nix journey, I should say. As I've been hearing about on podcasts,
+
+00:06:52.000 --> 00:06:55.920
+I've been hearing other people in DevOps talk about, but as an R user, I was like,
+
+00:06:55.920 --> 00:07:01.839
+I don't know where to start. Bruno Rodriguez, who I've had the good fortune of talking to a
+
+00:07:01.839 --> 00:07:08.959
+couple of occasions, has built the Rix package to be that bridge between the world of R
+
+00:07:09.679 --> 00:07:17.600
+and the world of Nix, without you having to be that perfect expert in the Nix domain-specific
+
+00:07:17.600 --> 00:07:23.200
+language to take full advantage of this. And that's what we're going to walk through today.
+
+00:07:24.320 --> 00:07:29.359
+So with that, are we ready for some code examples? Let's have some fun here, shall we?
+
+00:07:30.079 --> 00:07:36.480
+Yay, let's do it. Let's go. I'm going to put a link to Bruno's book in the chat as well,
+
+00:07:36.480 --> 00:07:41.600
+which is Building Reproducible Analytical Pipelines with R, because I send it to everybody
+
+00:07:41.600 --> 00:07:46.799
+that I know. If you're interested in that, another Bruno production, there you go.
+
+00:07:47.839 --> 00:07:53.519
+Excellent. So I'm going to motivate this by something that will seem a bit radical to y'all,
+
+00:07:53.519 --> 00:07:58.880
+especially if you have seen me talk about various things. So let me know if the font's
+
+00:07:58.880 --> 00:08:05.119
+not big enough. I can zoom in any time. I've been in the R community for many years. I've
+
+00:08:05.119 --> 00:08:10.720
+been a user of R since grad school for a long, long time. I don't care to say the year because
+
+00:08:10.720 --> 00:08:16.640
+I've already feel old enough as it is. Watch what happens when I try to run R on my system.
+
+00:08:17.440 --> 00:08:27.040
+I do not have R on my system. I am using R in project specific workflows that are completely
+
+00:08:27.040 --> 00:08:33.200
+self-contained by Nix. This is just to prove to you that in my system that I'm running right now,
+
+00:08:33.200 --> 00:08:39.679
+which is ironically also powered by Nix, I can't run R by default. That's a feature, not a bug,
+
+00:08:40.159 --> 00:08:47.119
+because I want the entire project to be encapsulated by Nix, to keep it isolated from
+
+00:08:47.119 --> 00:08:52.640
+the rest of my system when I do crazy stuff in my system automation stuff and DevOps stuff,
+
+00:08:53.760 --> 00:08:59.760
+and to be able to share this across different architecture. So let's motivate this with an
+
+00:08:59.760 --> 00:09:05.919
+example and we'll dive right in. I am part of the R Weekly team and one of the things we like to do
+
+00:09:05.919 --> 00:09:11.840
+as the curators is try to figure out who's got the upcoming issue. And that's when I built
+
+00:09:11.840 --> 00:09:18.640
+in Quartle a Quartle dashboard that has a couple HTML widgets to kind of give a calendar view
+
+00:09:19.359 --> 00:09:25.280
+of who is on the next issue. You can do this with Quartle, a little bit of R code, a little bit of
+
+00:09:25.280 --> 00:09:30.080
+HTML widgets. You certainly could do this without Nix. You could do this in your plain R session,
+
+00:09:30.320 --> 00:09:37.440
+but I wanted a way to be able to update this on a regular basis and make sure that when I update
+
+00:09:37.440 --> 00:09:44.159
+this, it's got the same environment, as close to the same environment as I can assure to as when
+
+00:09:44.159 --> 00:09:53.119
+I'm developing it. So that is where Rix is going to come into play because Rix will help you
+
+00:09:53.679 --> 00:10:00.960
+get into that bridge of opting into Nix itself. And the way you do that is we have, I'm going to
+
+00:10:00.960 --> 00:10:06.159
+go to my other directory here. I'm doing some fancy stuff in my shell prompt. That could be
+
+00:10:06.159 --> 00:10:14.400
+a whole other hangout all together. But in this directory, you're about to see this R script
+
+00:10:14.400 --> 00:10:19.119
+right here. And I told you, I don't have R on here. I don't have R on here. I don't have R on
+
+00:10:19.840 --> 00:10:23.119
+this R script right here. And I told you, I don't have R on here,
+
+00:10:24.479 --> 00:10:33.119
+but I can run R on a temporary basis. Let's see what I mean by that. I have an alias that will
+
+00:10:33.119 --> 00:10:38.239
+actually, with the power of Nix, and we'll get to how to get to install Nix in a little bit here.
+
+00:10:38.239 --> 00:10:43.919
+I am jumping a little bit. I can create, and I'll show you what this alias is shortly,
+
+00:10:44.880 --> 00:10:53.200
+a temporary R environment that is completely disposable. But now, now I have R.
+
+00:10:54.640 --> 00:11:02.080
+This is a custom environment exposed by Rix so that now if I have an R script that declares my
+
+00:11:02.640 --> 00:11:08.320
+dependencies I want for this R-related project, I can run a simple function. So what am I talking
+
+00:11:08.479 --> 00:11:18.159
+about with this script here? Oops, let me do that again. We have here a simple R script.
+
+00:11:18.880 --> 00:11:25.440
+You could either take this straight from the Rix website and modify as needed. And it is a
+
+00:11:25.440 --> 00:11:33.119
+simple function called Rix. You have two mechanisms to determine kind of at the higher level versus the
+
+00:11:33.119 --> 00:11:40.159
+lower level of what your project needs. One is you can say, do I want to make this project
+
+00:11:40.159 --> 00:11:47.840
+snapshotted by a certain date that's supported by Rix or a supported R version? For this project,
+
+00:11:47.840 --> 00:11:53.599
+I chose the date. But you could easily say instead of date, you could say R underscore ver and say
+
+00:11:54.159 --> 00:12:00.960
+451 or 461 or any R version that Nix itself supports. And then this should be pretty
+
+00:12:00.960 --> 00:12:07.760
+intuitive. You can give a vector of package names. Again, RM has its lock file. Nix, you can feed in
+
+00:12:07.760 --> 00:12:13.919
+the package names here. You just need the names of packages. If you have system packages, you can
+
+00:12:13.919 --> 00:12:19.280
+feed that as well as a vector. And these would be any packages that are available in the Nix
+
+00:12:19.280 --> 00:12:27.039
+software repository. And then lastly, you could, we may not get into as much, you can
+
+00:12:27.119 --> 00:12:32.960
+tie this to the RStudio IDE or make it more general. And of course, you could overwrite
+
+00:12:32.960 --> 00:12:39.679
+your config when you build this. So if I run this in this temporary session, let's boot up R here.
+
+00:12:39.679 --> 00:12:48.159
+Yes, it works. And I can do source build Nix config. Nothing really happened. Well, something
+
+00:12:48.159 --> 00:12:52.159
+did happen. And I'll show you what had happened. But I've already done this. So it's a little
+
+00:12:52.719 --> 00:13:02.320
+cheating here. I have built what is called a default.nix file. Now we're going to get into
+
+00:13:02.320 --> 00:13:10.320
+the DSL of Nix. This should probably look a little foreign to you. It certainly did to me.
+
+00:13:11.679 --> 00:13:17.039
+This is literally its own language. R is its own language. Python is its own language.
+
+00:13:17.039 --> 00:13:22.239
+JavaScript is its own language. Nix has its own language. And if you have infinite time,
+
+00:13:22.239 --> 00:13:26.880
+or a lot of time, you could probably learn this pretty well yourself. But Rix takes care of this
+
+00:13:26.880 --> 00:13:31.440
+for you. It does have some parts that you can kind of recognize, but I want to call out a few
+
+00:13:31.440 --> 00:13:38.960
+important things here. One of which is, look at what it's fixing. There is a convenience that
+
+00:13:38.960 --> 00:13:47.599
+Bruno and his team have built, where it has a cache of the Nix software repository ready for R.
+
+00:13:47.599 --> 00:13:54.719
+He does some stuff on top of that. But the real key thing is, notice this SHA-256. This is like
+
+00:13:54.719 --> 00:14:01.840
+in Git for version control. You have a commit hash, or commit SHA if you will, that you can
+
+00:14:01.840 --> 00:14:08.000
+always go back to that no matter how far you go. It's the same with Nix. Every dependency
+
+00:14:08.000 --> 00:14:14.799
+is captured by these different hashes that are available in the Nix repository, such that if I
+
+00:14:14.799 --> 00:14:22.000
+run this, and I build this system five years from now, if I have this default.nix, it will give me
+
+00:14:22.000 --> 00:14:28.239
+the same packages, the same versions of packages, the same system dependencies. It is that in-between
+
+00:14:28.239 --> 00:14:35.119
+then of Docker and just application level dependencies like RM does for the R package
+
+00:14:35.119 --> 00:14:42.239
+ecosystem. So I don't expect the end user to play with this on their own, because Rix is going to
+
+00:14:42.239 --> 00:14:49.200
+handle that for you. So I built this now, and now I want to get out of this. You can see my shell
+
+00:14:49.200 --> 00:14:55.840
+prompt has this like impure Nix shell with the customizations I did. I'm out now. And if I do
+
+00:14:55.840 --> 00:15:02.159
+which R again, whoops, that's gone because that was a temporary shell. Again. All right, hold on.
+
+00:15:02.159 --> 00:15:05.440
+Eric, I'm going to pause you really quickly. I wanted to tell you your camera froze.
+
+00:15:05.440 --> 00:15:06.000
+Of course it did.
+
+00:15:06.000 --> 00:15:10.799
+You might want to turn your camera off, turn it back on. And then the other one is I want to recap
+
+00:15:12.159 --> 00:15:19.840
+what you did so that I make sure I understand. You went into a Nix shell,
+
+00:15:21.200 --> 00:15:27.599
+which is a sandbox environment, and then you ran a Rix function.
+
+00:15:27.599 --> 00:15:28.239
+Yep.
+
+00:15:28.320 --> 00:15:35.119
+Called R, you ran a Rix function, Rix being the R package Rix. We had a couple of questions
+
+00:15:35.119 --> 00:15:39.119
+in the chat, which I want to say, I think we're going to get there. One was from Brent saying,
+
+00:15:39.119 --> 00:15:44.320
+does this work for Positron? We're going to show some IDE level stuff in just a minute, Brent,
+
+00:15:44.320 --> 00:15:49.919
+so don't worry. Nathan asked, can you add packages later? Because in that Rix call,
+
+00:15:49.919 --> 00:15:51.840
+you kind of preloaded some stuff, right?
+
+00:15:52.640 --> 00:15:53.840
+That is correct. Yep.
+
+00:15:54.400 --> 00:16:00.880
+So into your session, once you have already spun this up with R, can you add packages
+
+00:16:00.880 --> 00:16:02.320
+later? And I believe that you can.
+
+00:16:03.200 --> 00:16:12.159
+Well, yes and no. It depends a little bit. You have to kind of get out of that environment,
+
+00:16:12.159 --> 00:16:18.239
+update whatever call you make to generate that default.nix, and then rebuild the system. And
+
+00:16:18.239 --> 00:16:25.200
+the way I typically do that is if I realize, oh, I'm missing, like, maybe one of the HTML widgets
+
+00:16:25.200 --> 00:16:31.200
+are out there, I would just update this script, save it, rebuild it, and then re-enter my
+
+00:16:31.200 --> 00:16:36.880
+environment, and then I'll have it. You can't just add them in that same environment, because
+
+00:16:36.880 --> 00:16:42.719
+it has to build the environment every time you change something. So it is kind of a rinse and
+
+00:16:42.719 --> 00:16:50.159
+repeat. I try to be pretty prospective about it, but I miss certain packages that I haven't added.
+
+00:16:50.159 --> 00:16:55.440
+So that is something that you kind of have to get in the habit of it. But once you do,
+
+00:16:55.440 --> 00:17:00.640
+it's really not that difficult. It's just adding a couple package references to this file.
+
+00:17:00.640 --> 00:17:08.239
+Okay. Fantastic. The other question that we had was from Nathan that was, who would Rix be useful
+
+00:17:08.239 --> 00:17:14.400
+for? And, like, expressing a little bit of nervousness about, like, selling Nix and Rix
+
+00:17:14.400 --> 00:17:23.359
+to other people. And, like, SPSS colleagues find that the fact that R packages can change over
+
+00:17:23.359 --> 00:17:29.439
+time is sort of a hard sell. So this might be an even harder sell. Could you give a quick
+
+00:17:29.439 --> 00:17:34.400
+rundown on who Rix or Nix plus Rix would be a really good fit for?
+
+00:17:35.359 --> 00:17:39.839
+It's an interesting point. I can definitely understand that concern about packages,
+
+00:17:39.839 --> 00:17:44.560
+you know, packages updating, versioning, you know, maybe things change that you don't want.
+
+00:17:45.599 --> 00:17:51.680
+In that case, actually, Nix is even better for this, because you can have that snapshot in time
+
+00:17:51.680 --> 00:17:58.079
+of these dependencies. And as long as you're not changing that date, that time of when that
+
+00:17:59.040 --> 00:18:04.400
+hash of the Nix package ecosystem you're drawing upon, if you keep that same hash,
+
+00:18:04.400 --> 00:18:09.040
+those package versions aren't changing from under you. With that said, who is this for?
+
+00:18:09.680 --> 00:18:15.119
+I will admit there are a lot of people that can probably get by just fine with the combination
+
+00:18:15.119 --> 00:18:23.920
+of RM for R and UV or something like that for Python. It's when you start to develop pipelines,
+
+00:18:23.920 --> 00:18:31.040
+analytics capabilities that are touching more than just R or Python. I'm talking about things
+
+00:18:31.040 --> 00:18:37.439
+like ensuring that you have the same environment for your application, say with Shiny, when you're
+
+00:18:37.439 --> 00:18:45.199
+building locally, versus deploying to maybe a Kubernetes cluster, or wanting to do CI CD,
+
+00:18:45.199 --> 00:18:51.199
+but the mechanism you're doing CI CD on the host you're on is maybe a completely different Linux
+
+00:18:51.199 --> 00:18:58.000
+network on an HPC cluster, or on the cloud via GitHub Actions or GitLab Runners or things like
+
+00:18:58.000 --> 00:19:05.280
+that. Nix really shines in this case, because you don't have to hope for the best that those
+
+00:19:05.280 --> 00:19:12.160
+other host environments have everything you need for the environment to be completely reproducible.
+
+00:19:12.160 --> 00:19:18.479
+You can take that variation away by leveraging Nix to orchestrate all that together.
+
+00:19:19.040 --> 00:19:25.920
+So not all of you may have to go that far. I have to, because I've got a lot of things I'm doing at
+
+00:19:25.920 --> 00:19:31.839
+both the analytic level, but also at the deployment and DevOps level. So Nix has been a real lifesaver
+
+00:19:31.839 --> 00:19:37.599
+for that. Fantastic. Okay, we have other questions, but we will hold on to them, because I think we
+
+00:19:37.599 --> 00:19:44.719
+are going to get there eventually. And I will let you spin your environment back up.
+
+00:19:44.719 --> 00:19:49.280
+Yeah, so now that we've built this, and in fact, I'm not sure if I actually, I haven't actually
+
+00:19:49.280 --> 00:19:56.000
+built it yet. So when you build, when I build an environment, this is all in the Rix documentation
+
+00:19:56.000 --> 00:20:02.000
+site too. After you got that default.nix generated by Rix, you just run nix-build.
+
+00:20:04.079 --> 00:20:11.199
+Now that was pretty quick. I did do a little homework before this. Sometimes, sometimes things
+
+00:20:11.199 --> 00:20:16.800
+have to compile from source, not all the time. So if you've done that in R before, especially on
+
+00:20:16.800 --> 00:20:23.119
+Linux, you know that sometimes things can take a while. It depends on how old that snapshot is
+
+00:20:23.680 --> 00:20:31.439
+that you're calling from, and whether the Nix package ecorepository has binaries of those
+
+00:20:31.439 --> 00:20:38.239
+packages available. So with that, yeah, was there another question or should I keep going? No, I was
+
+00:20:38.239 --> 00:20:43.280
+trying to think, I was thinking about that. It's sort of like Webber or WebR, where like
+
+00:20:44.239 --> 00:20:50.880
+Nix, and in their own sort of like encapsulated system, whether or not they have all the versions
+
+00:20:50.880 --> 00:20:55.439
+of the packages that you are calling can help determine whether or not you need to compile
+
+00:20:55.439 --> 00:21:02.640
+those binaries, right? Right, exactly. Good to know. Yeah, so we built it, but we're still not in the
+
+00:21:02.640 --> 00:21:08.239
+environment yet, because I still do which R. It's like, I don't know where R is. That is where the
+
+00:21:08.239 --> 00:21:13.439
+next command that's in my muscle memory after doing this, but after looking at the RISC documentation,
+
+00:21:13.439 --> 00:21:20.000
+it will be, you run nix-shell. This is where the magic happens. Notice my prompt changed a little
+
+00:21:20.000 --> 00:21:25.760
+bit. Now I've got this fancy thing called impure. It may look a little different on your system,
+
+00:21:25.760 --> 00:21:34.800
+but now if I do which R, check it out, and notice this is not the same R version as I had in that
+
+00:21:34.800 --> 00:21:40.640
+temporary shell that I did when I just built the config. This is an older version of R, because
+
+00:21:40.640 --> 00:21:46.880
+this is a version of R that was built for this specific project that I did that timestamp of
+
+00:21:46.880 --> 00:21:55.199
+like January, was that this year or last year when I built this. Now comes one of my favorite parts.
+
+00:21:56.719 --> 00:22:07.520
+Positron is a first-class customer to Nix environments. All you have to do, all you have to do
+
+00:22:07.520 --> 00:22:18.319
+is launch Positron in that shell and look at this R442. I did not have to configure Positron at all.
+
+00:22:18.560 --> 00:22:26.560
+It just works. I cannot emphasize how awesome this is. This is huge. This means you can have
+
+00:22:26.560 --> 00:22:31.920
+your favorite IDE, have your IDE installed globally on your system. I don't care. It could
+
+00:22:31.920 --> 00:22:38.079
+be if you're on Windows or Mac, you can have a default Positron instance, but you just launch
+
+00:22:38.079 --> 00:22:44.880
+it in your Nix shell and it will respect everything in that shell. I think this is just pure magic.
+
+00:22:44.880 --> 00:22:49.359
+That's why I'm so excited about it, because I literally do this every day when I'm developing
+
+00:22:49.359 --> 00:22:56.640
+a project and it just works. It is just mind-blowing stuff right here. This could also
+
+00:22:56.640 --> 00:23:02.479
+work with VS Code as well. If you're like hopping between other languages, Nix can be used for any
+
+00:23:02.479 --> 00:23:08.560
+language really. So you get the same benefit of VS Code for the RStudio users out there. Again,
+
+00:23:09.199 --> 00:23:15.520
+full respect. I still use RStudio for some of my projects. It's a little different because
+
+00:23:15.520 --> 00:23:23.199
+you have to almost compile RStudio in that same Nix shell, whereas in Positron and VS Code,
+
+00:23:23.199 --> 00:23:29.280
+that could be installed on your system no matter how it's installed. It can just be there and it
+
+00:23:29.280 --> 00:23:36.000
+will, as long as you launch those IDEs in the same Nix shell, you get the full benefits of it.
+
+00:23:36.719 --> 00:23:42.000
+So to prove that this all works, this is the source quarto doc of the calendar.
+
+00:23:42.880 --> 00:23:49.280
+I'm just going to do preview here, cross my fingers and nothing broke in my debugging,
+
+00:23:49.280 --> 00:23:54.319
+and there it is. That is the same calendar now running locally on my environment.
+
+00:23:55.119 --> 00:23:59.839
+And this answers one of our questions from Brent, which was how does this work with quarto and
+
+00:24:00.640 --> 00:24:08.800
+Python code chunks? Because you are able to just spin up your IDE and run things, run any file that
+
+00:24:08.800 --> 00:24:13.599
+you would inside of that IDE, it works just fine. But if you have extra questions about the nitty
+
+00:24:13.599 --> 00:24:17.839
+gritty of that, Brent, definitely chime in and let me know. We can follow up.
+
+00:24:18.560 --> 00:24:23.359
+Yeah, it's a wonderful point because you think, oh, wait, what is quarto calling, right? Or what
+
+00:24:23.359 --> 00:24:29.680
+is our markdown calling? It's all in that shell. Again, think of this shell that I'm in
+
+00:24:30.319 --> 00:24:37.680
+as a completely different world from the rest of my system. And notice what I'll boot up now in a
+
+00:24:37.680 --> 00:24:45.599
+more friendly view, my build Nix config, I did put quarto as a system dependency in this shell.
+
+00:24:46.400 --> 00:24:52.560
+I could have had quarto as a default like application across my entire system.
+
+00:24:53.199 --> 00:25:00.479
+But this now means it's what I'm illustrating here is that I have achieved the project specific
+
+00:25:01.040 --> 00:25:07.119
+reproducibility with not just the packages and R, I have achieved it with quarto as well.
+
+00:25:07.839 --> 00:25:16.079
+In fact, we can do a new terminal here. We can do quarto version. And this is an older version
+
+00:25:16.079 --> 00:25:24.319
+because this was, again, built on an older version of the Nix package repository. So it pulled down
+
+00:25:24.319 --> 00:25:31.599
+an older version of quarto, but it is all declared through both my friendly wrapper that Rix provides.
+
+00:25:32.560 --> 00:25:37.439
+And then it translates to the default.nix. Sorry for the syntax highlighting here,
+
+00:25:37.439 --> 00:25:41.760
+but you see here, the system packages are right here.
+
+00:25:42.010 --> 00:25:46.450
+are right here. I didn't have to add these myself. This is all automatic with
+
+00:25:46.450 --> 00:25:54.130
+Rix. Quarto, R, Pandoc, Nix itself, it's all here. So that way you can generalize
+
+00:25:54.130 --> 00:25:59.930
+this concept to other system frameworks that your analysis project might need.
+
+00:25:59.930 --> 00:26:06.710
+Maybe it's a Postgres database or a SQLite or DuckDB or who knows. You can
+
+00:26:06.710 --> 00:26:11.830
+all make that work here. It is absolutely amazing that, again, I can
+
+00:26:11.830 --> 00:26:17.910
+encapsulate both the R dependencies, and yes, Python works here too, as well as the
+
+00:26:17.910 --> 00:26:22.870
+system dependencies. So, yep, and we have one more question that's like along
+
+00:26:22.870 --> 00:26:27.670
+these lines, so I figured I'd ask. It's from nfolts and it says, does Rix
+
+00:26:27.670 --> 00:26:33.469
+handle the transitive dependencies, i.e. like how does it know, or does it just do
+
+00:26:33.469 --> 00:26:36.550
+the listed ones? And I think that that is part of what we're talking about in
+
+00:26:36.550 --> 00:26:43.350
+that chunk. Yeah, so it will look like when you look at a default.nix, it's
+
+00:26:43.350 --> 00:26:49.990
+only caring about these specific packages, but as we all know, these
+
+00:26:49.990 --> 00:26:54.510
+packages have dependencies. We know dplyr has quite a few dependencies, yada yada.
+
+00:26:54.510 --> 00:27:03.149
+There are, in the Nix package repository, a specific bucket of literal software
+
+00:27:03.149 --> 00:27:10.510
+packages called R packages. So, they actually mirror CRAN on a periodic basis
+
+00:27:10.510 --> 00:27:17.469
+and bring the entirety of CRAN over to Nix. Therefore, if I'm installing
+
+00:27:17.469 --> 00:27:22.270
+something like dplyr, this recipe of sorting, and think of this default.nix
+
+00:27:22.270 --> 00:27:28.270
+as, this recipe to declare that I want these packages, it is going to get all
+
+00:27:28.429 --> 00:27:34.029
+the dependencies for all the R packages in this list, and likewise for the system
+
+00:27:34.029 --> 00:27:39.190
+dependencies. It's going to get whatever dependencies Cordal has, or Pandoc has, or
+
+00:27:39.190 --> 00:27:46.910
+the like. It just all is a huge topology of networked packages in this Nix
+
+00:27:46.910 --> 00:27:54.030
+repository. You can just think of it of, it's all bundled all the time onto your
+
+00:27:54.030 --> 00:28:00.870
+system as, ironically, an area called the Nix store. You can actually try to find
+
+00:28:00.870 --> 00:28:04.590
+where it is, and in fact, you can kind of get a glimpse of it if I do which Cordal
+
+00:28:04.590 --> 00:28:13.989
+here. You see this path, Nix, store, weird hash, Cordal, bin Cordal. Everything you
+
+00:28:13.989 --> 00:28:20.429
+build in Nix will go to some unique area in this store, and that's where it's all
+
+00:28:20.429 --> 00:28:25.470
+being built, but you as a user, even if you wanted to, you cannot blow this away.
+
+00:28:25.470 --> 00:28:31.670
+You can only interact with this with what Nix provides. You can't just go rm-rf,
+
+00:28:31.670 --> 00:28:38.149
+Nix store, blah blah blah. It's gonna say, nope, no, not allowed, no permission. That's
+
+00:28:38.149 --> 00:28:42.349
+where the immutable part comes in. This is where you can have insurance on your
+
+00:28:42.349 --> 00:28:46.909
+local machine, even if you build other things on your local machine, it's not
+
+00:28:46.909 --> 00:28:52.069
+gonna blow up on you. Well, we have a double question from both Brent and from
+
+00:28:52.069 --> 00:28:56.989
+Raha who say, what does this mean for packages that are not on CRAN, for
+
+00:28:56.989 --> 00:29:01.709
+example, like bioconductor packages which are very, very useful in pharma?
+
+00:29:01.709 --> 00:29:09.110
+Excellent point. I don't know about bioconductor being supported, however, and
+
+00:29:09.110 --> 00:29:14.069
+in fact, I think they're working on that. I do know that there are ways to install
+
+00:29:14.069 --> 00:29:21.909
+packages from GitHub or another Git-like repository. So that is, yep,
+
+00:29:21.909 --> 00:29:26.269
+installing packages from GitHub. That's where the syntax looks a little different.
+
+00:29:26.269 --> 00:29:29.110
+You have to be a little more verbose with this, where you have to give it a
+
+00:29:29.110 --> 00:29:36.149
+list of lists in this git underscore packages argument, the package name, where
+
+00:29:36.149 --> 00:29:42.149
+the repository is, and the actual commit that you want to draw from. Because what
+
+00:29:42.549 --> 00:29:48.549
+Rix will do is it will tell Nix, take this thing from GitHub and compile it
+
+00:29:48.549 --> 00:29:54.390
+from source. So that is a way to, at least for non-CRAN packages, and again I don't
+
+00:29:54.390 --> 00:29:59.629
+recall exactly for bioconductor, but if there is a package on another repository
+
+00:29:59.629 --> 00:30:05.390
+you can absolutely do this with GitHub or GitLab type of packages.
+
+00:30:05.390 --> 00:30:09.550
+Unfortunately, the other well-known repository that I speak highly of,
+
+00:30:09.950 --> 00:30:16.589
+R-Universe, is not compatible with Nix. It's really CRAN only, as in the default
+
+00:30:16.589 --> 00:30:23.150
+Nix kind of package repository store. But with packages on a GitHub or GitHub-like
+
+00:30:23.150 --> 00:30:25.629
+platform, you can install them as well.
+
+00:30:26.510 --> 00:30:29.230
+Oh, these are excellent questions, y'all. Thank you so much.
+
+00:30:30.589 --> 00:30:34.670
+All right, what is next on our docket? We do have a couple more questions that I
+
+00:30:34.670 --> 00:30:41.150
+think are good for closer to the end, because they will be more about comparing
+
+00:30:41.150 --> 00:30:45.469
+other environments to Rix. But I will keep an eye on the chat.
+
+00:30:45.469 --> 00:30:51.550
+Yep, so one of the things I mentioned as my enthusiasm for why I'm doing Nix a lot
+
+00:30:51.550 --> 00:30:56.990
+in my day-to-day work and my open source work is I have to interact with different systems.
+
+00:30:57.550 --> 00:31:04.110
+I mentioned earlier we want this calendar to be updated on a regular basis, and I don't
+
+00:31:04.110 --> 00:31:11.309
+want to run that on my machine. You know, I got things to do. I want to use a cloud
+
+00:31:11.309 --> 00:31:17.550
+service for that, in this case GitHub Actions. So if this is your first time hearing about
+
+00:31:17.550 --> 00:31:23.550
+GitHub Actions, they're a way to tell GitHub that on specific events in your repository
+
+00:31:23.550 --> 00:31:29.950
+or on a scheduled basis, run some things for me. And it could be basically anything.
+
+00:31:30.909 --> 00:31:36.510
+But what we do here is I have a GitHub Action, and we'll dive deep into this a little bit,
+
+00:31:38.270 --> 00:31:41.710
+to actually build the Corridor Dashboard of that calendar
+
+00:31:42.349 --> 00:31:50.510
+and then push it out to GitHub Pages. Under the hood, GitHub Actions are actually glorified
+
+00:31:50.510 --> 00:31:56.349
+containers, orchestrated by Docker most likely, that Microsoft hosts on their cloud servers.
+
+00:31:57.150 --> 00:31:57.629
+And you can...
+
+00:31:57.629 --> 00:32:02.430
+Oh, Eric, I think you froze.
+
+00:32:02.430 --> 00:32:02.749
+Yes.
+
+00:32:03.710 --> 00:32:08.029
+Both sound and picture. Let's see if we can get Eric back.
+
+00:32:10.270 --> 00:32:17.150
+And then we have to remember what Eric was saying when he comes back. But let me see if I can.
+
+00:32:19.230 --> 00:32:22.510
+Let's see. I'm gonna ping him in the actual chat here.
+
+00:32:26.749 --> 00:32:39.309
+All right. I'm putting something in the Zoom chat for him. I'll check in with him on Discord.
+
+00:32:39.309 --> 00:32:40.270
+Everybody tag Eric.
+
+00:32:40.430 --> 00:32:47.069
+Oh, well, in the meantime, please, please, lend us more of your questions here
+
+00:32:47.629 --> 00:32:50.189
+so that we can stack them up for Eric when he gets back.
+
+00:32:55.789 --> 00:32:59.950
+I'm also curious if anybody has tried the other alternatives.
+
+00:33:00.029 --> 00:33:02.830
+Like, some folks have mentioned Arm.
+
+00:33:03.869 --> 00:33:06.749
+There's RV, UVR, there's all sorts of things.
+
+00:33:08.990 --> 00:33:12.430
+Oh, no. Wait. Kristy. Did I go away?
+
+00:33:15.150 --> 00:33:17.069
+Or is Kristy aging you're in a way?
+
+00:33:18.029 --> 00:33:24.430
+Okay, we might have lost Eric for a moment, but I think he's upcoming back. Everything's okay.
+
+00:33:24.430 --> 00:33:26.990
+We will hold on. Later I will be.
+
+00:33:40.830 --> 00:33:42.029
+Right.
+
+00:33:42.029 --> 00:33:50.029
+We will hold on. Later I will be leaving myself a post-it note to try to find this in the recording
+
+00:33:50.589 --> 00:33:57.950
+and edit it out and fix it. Okay, good. Brent says I'm here. Lauren says I'm here.
+
+00:33:58.990 --> 00:34:09.230
+We're going to hope that we get Eric back and that Eric didn't lose some vital capabilities.
+
+00:34:09.230 --> 00:34:16.030
+He did say right when he had joined that there were, he was having Zoom problems,
+
+00:34:16.030 --> 00:34:24.989
+like his system was chronically restarting. So we hope that he comes back. We had a question,
+
+00:34:24.989 --> 00:34:30.270
+we had several questions actually when Isabella posted about this on LinkedIn about comparisons,
+
+00:34:30.910 --> 00:34:41.710
+how does this stack up to RN? How does this stack up to RV or UVR? I feel like UVR is the newer
+
+00:34:43.150 --> 00:34:48.189
+version of things instead of RV. I am not up to date on this. Y'all are going to have to
+
+00:34:49.309 --> 00:34:52.270
+tell me what you use and what you have played around with because I don't know.
+
+00:34:52.989 --> 00:34:58.109
+Whoa, Isabella just put the biggest poll I have ever seen in the Discord chat.
+
+00:34:58.669 --> 00:35:09.470
+Which package managers do you use? Oh, for R specifically. I have only used RN or I do say
+
+00:35:09.470 --> 00:35:17.710
+REM sometimes just like when I'm trying to be quick. But if you have ever seen me or Tan Ho
+
+00:35:17.710 --> 00:35:22.270
+post about this on Blue Sky or anywhere else, we have just like a contiguous relationship with RN
+
+00:35:23.069 --> 00:35:29.549
+and I tend to fight with it a lot and really not enjoy the experience. No shade to anybody
+
+00:35:29.549 --> 00:35:37.470
+who loves RN or who gets along with it well. I've just experienced some nightmares developing
+
+00:35:38.669 --> 00:35:45.629
+shiny in RN, which is a big struggle. Wait, Eric's back. Okay, he's back, he's back, he's back.
+
+00:35:46.189 --> 00:35:53.950
+Here we go. I'm making Eric a host and maybe he can come back and share his screen.
+
+00:35:53.950 --> 00:35:58.749
+I am so sorry. I knew I had a bad feeling about this.
+
+00:35:58.749 --> 00:36:02.749
+I was telling them that beforehand you were saying your computer was acting up on you.
+
+00:36:02.749 --> 00:36:08.910
+Well, it's a Zoom thing. I think I did end up re-destroying things.
+
+00:36:09.150 --> 00:36:15.790
+I was asking like jokingly, oh, Eric must be on Linux and not Windows because I don't think
+
+00:36:15.790 --> 00:36:19.710
+this would play as nicely on Windows. But let me tell y'all, Zoom hates Linux.
+
+00:36:20.510 --> 00:36:21.470
+It does. Yes.
+
+00:36:21.470 --> 00:36:22.109
+It hates it.
+
+00:36:22.910 --> 00:36:27.229
+They do. And I tried contingency. So I'm sorry for the editing you're about to have to do.
+
+00:36:29.069 --> 00:36:30.030
+No worries.
+
+00:36:30.030 --> 00:36:31.710
+I can pick up where I left off.
+
+00:36:32.189 --> 00:36:39.629
+I think it was only like five minutes too. We ran a poll in between this asking like what package
+
+00:36:39.629 --> 00:36:46.989
+manager people have experience with. Majority RN, but then also the other majority is absolutely
+
+00:36:46.989 --> 00:36:54.429
+nothing, which I think is really interesting. So 46% said RN, 42% said nothing at all,
+
+00:36:54.429 --> 00:37:00.830
+which was me for a really long time. I felt like using a reproducible environment or
+
+00:37:00.830 --> 00:37:05.150
+using a package manager at all was like not worth the trouble.
+
+00:37:05.150 --> 00:37:07.390
+So I'm glad that we're all learning more about it together.
+
+00:37:08.030 --> 00:37:14.429
+Yep. So I will finish off my excitement about doing this on different systems.
+
+00:37:14.429 --> 00:37:18.669
+So I'm a podcast host. I can give you a good transition point.
+
+00:37:20.109 --> 00:37:27.790
+So the nice thing about using Nix with GitHub Actions is that instead of relying on installing
+
+00:37:27.790 --> 00:37:32.830
+R itself in the GitHub Action in a different way than I did on my local environment,
+
+00:37:33.629 --> 00:37:40.669
+I can actually use actions that are provided by the top vendor that we often cite for installing
+
+00:37:40.669 --> 00:37:46.590
+Nix in the first place called Determinate Systems, where you can basically use this action
+
+00:37:46.590 --> 00:37:52.510
+that I call install Nix. And it's literally just a few lines. And I just had some
+
+00:37:53.069 --> 00:37:58.270
+stuff for logging if I needed it. And then within this, you can say, okay,
+
+00:37:58.270 --> 00:38:03.549
+use a cache of packages if you do this repeatedly. And then to build the system,
+
+00:38:04.189 --> 00:38:11.069
+or the build of the Nix dependency, you know, manifest is the exact same as my home environment,
+
+00:38:11.710 --> 00:38:20.510
+Nix-build. So it is literally in the GitHub Action YAML framework, the way to have that
+
+00:38:20.510 --> 00:38:27.069
+same way of building the environment as we had in my local setup. And then Bruno Rodriguez,
+
+00:38:27.069 --> 00:38:33.470
+to his credit, has its own version of GitHub Actions tailored to Nix in common workflows,
+
+00:38:34.109 --> 00:38:40.989
+such as publishing Cordel sites or Cordel's things. And there is a Cordel Nix GitHub Action
+
+00:38:40.989 --> 00:38:46.989
+that he's built, which will respect my environment and simply just run the right Cordel command to
+
+00:38:46.989 --> 00:38:54.989
+publish the GitHub pages. And boom, we got it. So in this case, yeah, it's a calendar app. It's
+
+00:38:54.989 --> 00:39:01.390
+not like a huge thing, right? But this should demonstrate to you that you could generalize this
+
+00:39:02.030 --> 00:39:07.229
+to any type of thing where you have to deploy or run your analyses or your application
+
+00:39:07.869 --> 00:39:15.229
+on a different system. And you want a way to make sure that particular project is using the same
+
+00:39:15.229 --> 00:39:22.590
+dependencies, the same both from the analytical side and your system level side as you were on
+
+00:39:22.590 --> 00:39:28.350
+your local setup. Nix has been the way I can achieve both. And again, you may not be in that
+
+00:39:28.350 --> 00:39:34.749
+same world I'm in, but I think it unlocks a lot of possibilities that are at play here. So that is why
+
+00:39:34.749 --> 00:39:40.350
+for this project, it probably was a case of over-engineering, but it was a great demonstration
+
+00:39:40.350 --> 00:39:46.669
+at the same time that with Cordel and a little bit of our logic, Nix can be a very valuable thing there too.
+
+00:39:50.189 --> 00:39:56.030
+All right. Yeah, we can take over questions. I can show other things that we're capable of
+
+00:39:56.030 --> 00:40:01.390
+and mix whatever you like. Okay, fantastic. I've been storing up so many questions. Okay,
+
+00:40:01.390 --> 00:40:08.590
+let's do it. So the first one is, let's go back to the Linux versus Windows question for a second,
+
+00:40:08.590 --> 00:40:13.790
+because Jacques had asked, what is the status of Nix on Windows? I think so far it just works with
+
+00:40:13.790 --> 00:40:22.910
+Unix-based systems. Do you have any info on that? Yes. So one thing to note is that with Windows,
+
+00:40:24.189 --> 00:40:34.030
+you have to install Nix on what's called WSL. That's called the Windows Subsystem for Linux,
+
+00:40:34.590 --> 00:40:41.309
+because as you correctly pointed out, this is a Unix-like utility where Mac is based in Unix,
+
+00:40:41.309 --> 00:40:47.069
+so you don't have to do this. But for Windows, you need to mock up a Linux or Unix type of
+
+00:40:47.069 --> 00:40:53.549
+environment, and WSL or WSL2 are going to be what you need to install it on Windows.
+
+00:40:54.270 --> 00:41:02.510
+I wish, I really wish this was a native thing just to Windows, because I have ambitions of seeing
+
+00:41:02.590 --> 00:41:11.710
+where Nix can go in life sciences, but there is a barrier to getting R-based submissions to FDA
+
+00:41:11.710 --> 00:41:20.109
+and using any kind of additional technology, like even Docker and Nix, because the reviewers at a
+
+00:41:20.109 --> 00:41:25.790
+health authority don't necessarily have the privileges on their system to install WSL. So
+
+00:41:25.790 --> 00:41:30.749
+that is something to keep in mind if you're on a Windows environment that you may have to get IT
+
+00:41:30.749 --> 00:41:37.470
+help or think about what that means for you. But once you get WSL up and running, then it's
+
+00:41:37.470 --> 00:41:43.629
+that determinant systems, Nix installer makes it super easy to get Nix on from that point on.
+
+00:41:44.910 --> 00:41:51.950
+Sweet. Thank you. Okay. We had talked a little bit in the chat about dev containers. I don't
+
+00:41:51.950 --> 00:41:58.429
+want to spend too much time on this, but Noor had asked, are dev containers analogous to
+
+00:41:58.429 --> 00:42:06.989
+Docker, or is she thinking about this wrong? I put a link in the Discord to the dev containers
+
+00:42:06.989 --> 00:42:13.229
+page for Positron so that people can go take a look. Dev containers are available in Positron.
+
+00:42:13.229 --> 00:42:20.429
+They were not for a while. We had to develop and work them in. But do you have a little
+
+00:42:20.429 --> 00:42:27.710
+explainer for Noor on dev containers in Positron slash VS Code and what they can be analogous to
+
+00:42:27.710 --> 00:42:32.989
+in her thinking? Yeah, that's a great question, because I actually lived the dev container life
+
+00:42:32.989 --> 00:42:40.030
+for a long time when I was getting more involved in open source and sharing my
+
+00:42:40.030 --> 00:42:45.150
+adventures in open source back when I was doing those sometimes chaotic Shiny dev series live
+
+00:42:45.150 --> 00:42:49.150
+streams. Those environments were all dev containers, because at the time I didn't even
+
+00:42:49.150 --> 00:42:54.749
+know about Nix yet. Dev containers are a way for you to have a slightly less...
+
+00:42:55.709 --> 00:43:00.989
+It's still a little bit of a barrier of entry, but it basically turns your development environment
+
+00:43:00.989 --> 00:43:07.869
+into a container that's based on a specific JSON kind of setting file that you can put into
+
+00:43:07.869 --> 00:43:13.709
+your project that works natively with VS Code. And as you said, Positron is now able to support
+
+00:43:13.709 --> 00:43:20.989
+that as well. Again, containers can be a bit of a heavy footprint. You often get into permission
+
+00:43:21.150 --> 00:43:24.190
+issues. You want to bring in things from your other parts of your system,
+
+00:43:24.910 --> 00:43:27.949
+and they can take a long time to build depending on how big they are.
+
+00:43:29.790 --> 00:43:36.510
+Oh no, Eric froze again. Well, Eric's not the only one who experiences large containers either. We
+
+00:43:36.510 --> 00:43:42.349
+had a couple of people in the chat, including Christy, who said like, yeah, containers can be
+
+00:43:42.349 --> 00:43:52.349
+really, really expensive as far as space to be able to use and run. In Positron, if you open a
+
+00:43:52.349 --> 00:44:00.190
+folder from the get-go, like just open folder, and it contains a .devcontainer.json file,
+
+00:44:00.190 --> 00:44:05.629
+you're going to get this little pop-up in Positron that's like, hey, Positron recognizes that you have
+
+00:44:05.629 --> 00:44:12.030
+a dev container in this, and it sees this dev container config file. Do you want to reopen
+
+00:44:12.030 --> 00:44:17.390
+this in a container, and it just does it for you, which is super great. So, if you are using
+
+00:44:17.390 --> 00:44:22.829
+dev containers, and you would like to use them in Positron, and you weren't able to before,
+
+00:44:22.829 --> 00:44:26.910
+I highly recommend you go check it out, because I think the experience is pretty solid.
+
+00:44:28.109 --> 00:44:32.190
+Bye, Brent is going to see you. If anybody has to run, and you know that we only have like 13
+
+00:44:32.190 --> 00:44:40.190
+minutes left, it is okay to run. We will very, very patiently hope that Eric comes back,
+
+00:44:40.190 --> 00:44:45.310
+but we know that he's having computer problems. We have more questions that went unanswered,
+
+00:44:45.310 --> 00:44:48.989
+and we also have like a little section at the end that we would like to talk about for deployment
+
+00:44:48.989 --> 00:44:58.270
+with Eric if he comes back, but we will follow up on Discord, and we will follow up on LinkedIn if
+
+00:44:58.270 --> 00:45:02.430
+we get some answers from Eric for some of these questions, which we would love to share with you.
+
+00:45:02.589 --> 00:45:12.190
+One of them on LinkedIn was, what are your opinions on Rix versus devenv.sh, because it
+
+00:45:12.190 --> 00:45:16.989
+sounds like Rix isn't our user's first step into Nix. I think that was from Gregory on LinkedIn,
+
+00:45:17.949 --> 00:45:26.270
+and then the other one was thoughts on the Rix-Nix combo versus UBR. So, if we do not
+
+00:45:26.270 --> 00:45:33.150
+get Eric back in a solid way, I think he's back. I'm back. I'm back. I'm so sorry. I'm
+
+00:45:33.150 --> 00:45:40.749
+on another system now, so I've switched systems. Oh, unbelievable. Okay. Do we want Eric to talk
+
+00:45:40.749 --> 00:45:46.670
+about, just answer questions about comparisons, or do you have stuff on this system that you can
+
+00:45:46.670 --> 00:45:52.190
+talk about deployment with? Because that was our last hopeful topic for the day, was like,
+
+00:45:52.190 --> 00:45:58.349
+you've made this thing. It is in a sandbox. What do you do with it now? How do you collaborate
+
+00:45:58.349 --> 00:46:03.550
+with it? How do you get back into it? How do you deploy it, give it to other people,
+
+00:46:05.469 --> 00:46:11.390
+the whole process of that? Yeah, absolutely. Let me pull up my GitHub repo again while I
+
+00:46:11.390 --> 00:46:17.709
+share my screen here, and again, super apologies for the tech stuff. This has never happened to me
+
+00:46:17.709 --> 00:46:24.109
+before. Famous last words. I think I jinxed Eric, y'all, because when he popped up early, I was like,
+
+00:46:24.109 --> 00:46:28.670
+oh, Eric, you don't have to join early. I always know that your stuff will work, because Eric and
+
+00:46:28.670 --> 00:46:35.150
+I both do like podcasting stuff, and our cameras always look good, and our mics are always on lock,
+
+00:46:35.150 --> 00:46:39.390
+and he's like, oh no, Libby, you jinxed it. Now it's going to happen. It's my fault, y'all.
+
+00:46:39.390 --> 00:46:45.709
+I take full responsibility. You know, it's a sign of the times. We knew it would be chaotic today.
+
+00:46:45.709 --> 00:46:50.989
+We just didn't expect it to be chaotic in this way. There's always chaos at the lab.
+
+00:46:51.709 --> 00:46:54.989
+That's the wrong screen. I apologize.
+
+00:46:56.749 --> 00:46:59.469
+Nor, I did see your question pop up. I'm saving that one.
+
+00:47:00.749 --> 00:47:06.270
+Okay, let me zoom in here a bit. This should not crash on me. Let's go back to Calendar.
+
+00:47:07.949 --> 00:47:14.270
+With respect to, yeah, if you want to collaborate and share this with others, the best part about
+
+00:47:14.270 --> 00:47:21.550
+this is that all they really need to get started with this is to install Nix on their system.
+
+00:47:22.270 --> 00:47:27.310
+If they have Nix on their system, they can literally clone this, and this repo already
+
+00:47:27.310 --> 00:47:34.670
+has a default.nix already built in here, right? So they just have to clone this, run nix-build,
+
+00:47:35.390 --> 00:47:40.349
+and they will have everything bootstrapped for them. So yes, the prerequisite really is just
+
+00:47:40.349 --> 00:47:46.589
+having Nix on the system. Everything else is taken care of in this manifest here. That is why
+
+00:47:46.589 --> 00:47:53.070
+Nix is kind of considered a declarative programming model. It's all text-based. It's all in these
+
+00:47:53.070 --> 00:47:59.949
+scripts here, and the collaborators can easily deploy this on their system, their machine,
+
+00:47:59.949 --> 00:48:06.989
+their laptop, whatever have you, and you'll get that bit-for-bit reproducibility that if I'm
+
+00:48:06.989 --> 00:48:12.829
+working on this Calendar project and I have a collaborator in R Weekly working on their system,
+
+00:48:13.469 --> 00:48:18.670
+it just works for them. So that is the beauty of it. It may, over in Nix itself,
+
+00:48:18.670 --> 00:48:26.749
+that's all you really need to do it. Amaze! Okay, so they are cloning a repo, they're running
+
+00:48:26.749 --> 00:48:33.070
+nix-build, and then they're good to go because... That's correct, yep. I would love to compare this
+
+00:48:33.070 --> 00:48:41.310
+to what can happen when you are using renv, and what the other person does is they clone your repo,
+
+00:48:41.310 --> 00:48:49.229
+and then what they need to do is run renv restore, and it's supposed to go grab all of the stuff
+
+00:48:49.229 --> 00:48:54.030
+that matches the versions of all of your R packages, and it is supposed to
+
+00:48:56.109 --> 00:48:59.949
+deploy or run your project, run that project on your system or whatever it is
+
+00:49:00.670 --> 00:49:07.150
+with everything working. But what can happen is if you have, let's say, GitHub packages of
+
+00:49:07.150 --> 00:49:13.310
+random things, you can put those into renv, no problem, right? But will you be able to actually
+
+00:49:13.310 --> 00:49:21.150
+get that random project back? Very unlikely, because so many GitHub R packages are not
+
+00:49:21.150 --> 00:49:27.070
+maintained, they don't have any versions, they just have one version that's updated all the time.
+
+00:49:27.070 --> 00:49:33.709
+But with Rix, you actually are signaling a commit, a single commit, so you are getting an actual
+
+00:49:33.709 --> 00:49:39.550
+version of code, and it's always going to be able to go back and get it. I have never experienced
+
+00:49:39.550 --> 00:49:46.270
+a good experience with that with renv, like that's a problem. I have had to manually edit lock files,
+
+00:49:46.270 --> 00:49:53.150
+like it can be such a mess. It can be even worse when you hop from one architecture to another.
+
+00:49:53.150 --> 00:49:58.749
+Don't get me started on going from like a Linux HPC environment of renv over to a Mac M1, or M
+
+00:49:58.749 --> 00:50:06.270
+chip renv. Yes, absolutely. Good luck to you. I have had to attempt to run a shiny app that was
+
+00:50:06.270 --> 00:50:13.070
+developed on an older Windows machine with an older version of Arrow and an older version of SF,
+
+00:50:13.629 --> 00:50:22.270
+and I just could not get it to work on my newer Mac machine, right? There was no way it was going
+
+00:50:22.270 --> 00:50:27.790
+to work, and it was built with all kinds of one-off GitHub packages, and so it was all about
+
+00:50:27.790 --> 00:50:34.349
+how can I refactor this code to skip all the GitHub packages, get the exact right version of
+
+00:50:34.349 --> 00:50:40.030
+these packages that actually don't run on this new Mac machine at all, like the older versions of
+
+00:50:40.030 --> 00:50:47.390
+Arrow I think didn't even run on Mac, because Mac is now ARM. It was just a huge mess. So I,
+
+00:50:48.349 --> 00:50:51.469
+in those instances, would have been saved by something like this.
+
+00:50:52.910 --> 00:50:58.190
+Yep, and again, if you have the luxury of even being on the same system the whole time,
+
+00:50:58.190 --> 00:51:02.910
+or you have collaborators that are on the same system, you might be able to get away with it,
+
+00:51:02.910 --> 00:51:09.070
+but I think in due time, as systems become more capable and more complex,
+
+00:51:09.709 --> 00:51:15.869
+ARM was a major shift in the Mac ecosystem from Intel-based processors that our community had to
+
+00:51:15.869 --> 00:51:21.310
+catch up to that, and now they have caught up in a lot of it, but with Nix, and I'm not saying
+
+00:51:21.310 --> 00:51:26.589
+Nix is completely immune to all of that. There are some gotchas that you might get, but guess
+
+00:51:26.589 --> 00:51:29.150
+what? With Nix being a declarative,
+
+00:51:27.017 --> 00:51:33.617
+Do you mean all of that? There are some gotchas that you might get, but guess what? With Nix being a declarative
+
+00:51:34.437 --> 00:51:42.497
+language of sorts to configure your system, do you know who's really good at ingesting declarative type of programming?
+
+00:51:43.417 --> 00:51:44.617
+LLMs.
+
+00:51:44.617 --> 00:51:50.257
+So you could have a nice even local-based LLM that knows Nix pretty well just because the
+
+00:51:50.497 --> 00:51:54.976
+resources have been out there for years and years, and it can get you out of some jams
+
+00:51:54.976 --> 00:52:00.057
+even with Nix if you find yourself in that. So it's an interesting time to learn
+
+00:52:00.537 --> 00:52:04.177
+even when things maybe not go quite as expected the first time you do it.
+
+00:52:04.737 --> 00:52:08.577
+Yeah, and I think that there are some hang-ups and people are like, oh wait, but
+
+00:52:09.177 --> 00:52:14.296
+it's harder to use packages that are not on Crayon, right? And that might be a little bit of a barrier.
+
+00:52:15.296 --> 00:52:21.257
+It's also kind of a good thing that it pushes you towards Crayon packages or it pushes you towards things that are like
+
+00:52:21.456 --> 00:52:28.456
+more strictly version control. It kind of makes your development safer if you are pushed away from using those maybe
+
+00:52:29.057 --> 00:52:33.497
+unversioned, unsafer, or less safe packages. Unsafer is definitely not a word, Libby.
+
+00:52:35.057 --> 00:52:37.057
+But it sort of embraces that
+
+00:52:37.737 --> 00:52:41.616
+limit a little bit and you might be developing it more safely.
+
+00:52:42.417 --> 00:52:51.417
+Absolutely, absolutely. And again, I will not even begin to act like I am the biggest expert in Nix.
+
+00:52:51.417 --> 00:52:54.337
+I know enough to be dangerous, you might say.
+
+00:52:54.896 --> 00:53:01.536
+I won't lie on my host system. I'm in Zoom making a crash all the time. I've actually been
+
+00:53:02.017 --> 00:53:07.097
+very impressed with what Nix has been able to do on my host system. And again, when I have gaps,
+
+00:53:07.097 --> 00:53:12.417
+I just get a little help from an agent and I get everything ready to go.
+
+00:53:12.417 --> 00:53:17.337
+It's kind of this new movement in DevOps to kind of take more control of your system.
+
+00:53:17.457 --> 00:53:21.337
+But I think for data science, we can kind of have that same mindset.
+
+00:53:21.697 --> 00:53:26.936
+When you need it, you'll know you'll need it. And now I have projects where I definitely need it.
+
+00:53:27.256 --> 00:53:29.256
+Well, you know,
+
+00:53:29.296 --> 00:53:36.216
+Dylan mentioned something in the chat, which is a fantastic challenge to what I just said, which is things like Stan aren't on Crayon.
+
+00:53:37.216 --> 00:53:42.977
+But are versions still nice? And like, do you have any experience with using Stan with Nix?
+
+00:53:44.817 --> 00:53:48.696
+I recall one of my other projects, I think, was
+
+00:53:49.656 --> 00:53:53.216
+Yeah, as you said, I don't think it was on Crayon.
+
+00:53:53.216 --> 00:53:58.097
+So I had to go to the GitHub version of those Stan related packages.
+
+00:53:58.097 --> 00:54:02.776
+And then it would compile from source on an older system. That definitely took a while.
+
+00:54:03.296 --> 00:54:06.977
+But I think it eventually worked. It's been a couple of years since I did that.
+
+00:54:06.977 --> 00:54:12.496
+But when in doubt, try to find it on GitHub or get like online repository.
+
+00:54:12.776 --> 00:54:16.576
+And Nix with Rix can certainly do its best to handle that.
+
+00:54:18.056 --> 00:54:24.136
+All right, fantastic. Let's hop over to a couple of questions in our last few minutes here.
+
+00:54:25.496 --> 00:54:28.977
+One of them was, if I can find it,
+
+00:54:29.696 --> 00:54:37.496
+from Noor just recently, which was, can you have RV and Rix installed on the same system? Or do they not play nice?
+
+00:54:39.377 --> 00:54:47.656
+I have not. Actually, I think you can have them on the same system because there are different ways you can have Nix on your system.
+
+00:54:48.696 --> 00:54:56.136
+Ironically, the system on now is my work machine, where it's not a Nix OS system by any means. It's an Apple Mac OS, right?
+
+00:54:56.656 --> 00:55:04.977
+You can install the Nix package manager on a Mac or Windows and it will not conflict of anything else you have on your system.
+
+00:55:04.977 --> 00:55:15.017
+So you could absolutely have RV, UV on your host system and then have that have Nix play its own way and they don't talk to each other.
+
+00:55:15.017 --> 00:55:24.537
+So you could absolutely have them. I don't think you could mix RV inside a Nix shell like I was doing with the Calendar project.
+
+00:55:25.017 --> 00:55:29.737
+I think you would just have to treat them totally separate from on your system, but they can be there.
+
+00:55:29.737 --> 00:55:32.377
+They don't have to be angry at each other. They can coexist.
+
+00:55:33.257 --> 00:55:36.056
+Okay, cool. And we had a question that was from LinkedIn.
+
+00:55:36.696 --> 00:55:49.256
+That was, do you have any thoughts on a comparison between Rix and devenv.sh, which I just put in the Discord, but you might not have experience with it. I don't know.
+
+00:55:50.136 --> 00:55:59.497
+So I have definitely heard about devenv and I think they're trying to tackle a very similar way of approaching Nix.
+
+00:56:00.057 --> 00:56:07.416
+As we were talking about earlier with the dev container question, how Microsoft tried to approach Docker with dev containers.
+
+00:56:07.976 --> 00:56:16.376
+It's an alternative syntax to get into opting into installing stuff with Nix.
+
+00:56:17.017 --> 00:56:29.256
+So you could say it's got its own DSL of sorts that tries to be a bit more, I guess, kind of analogous to JSON or you might say YAML like and tries to take care of a lot of things for you.
+
+00:56:29.816 --> 00:56:34.457
+I have not tried with devenv with any R project, but I've heard good things about it.
+
+00:56:34.457 --> 00:56:38.856
+And maybe if you're doing multiple systems, it might be an interesting way to go.
+
+00:56:39.416 --> 00:56:50.136
+What I do have experience with is that you saw in my demo how I had to run that nix-shell command when I wanted to launch into that Nix environment after I built it.
+
+00:56:50.696 --> 00:57:02.136
+There is a project called durenv that basically when you install that and you from a terminal kind of change into that project area, it'll run that Nix shell stuff for you.
+
+00:57:02.136 --> 00:57:03.737
+So you don't have to necessarily do that.
+
+00:57:03.737 --> 00:57:08.217
+And then when you exit out of that shell, it'll put your system back to normal.
+
+00:57:08.217 --> 00:57:10.376
+So that one, that's kind of nice.
+
+00:57:10.376 --> 00:57:12.457
+And Bruno likes that a lot.
+
+00:57:12.457 --> 00:57:15.096
+And he did that in one of his previous workshops.
+
+00:57:15.096 --> 00:57:20.937
+I haven't done it as much as because Nix-shell is not that difficult for me to type.
+
+00:57:20.937 --> 00:57:23.576
+But yeah, I could see why that might get annoying to some people.
+
+00:57:23.576 --> 00:57:27.816
+So I have done durenv, but I haven't done much with devenv yet.
+
+00:57:27.816 --> 00:57:29.177
+So that's a good question.
+
+00:57:29.737 --> 00:57:30.777
+Well, thank you so much.
+
+00:57:30.777 --> 00:57:32.457
+I think that was a Gregory question.
+
+00:57:32.457 --> 00:57:38.696
+Gregory says devenv does the activation that you used to have to use durenv for.
+
+00:57:38.696 --> 00:57:39.976
+So that's kind of nice.
+
+00:57:39.976 --> 00:57:41.657
+Yeah, thank you, Gregory.
+
+00:57:41.657 --> 00:57:44.696
+We'll have to have Gregory come tell us all about devenv.
+
+00:57:45.256 --> 00:57:48.856
+Okay, this has been chaotic, but great.
+
+00:57:48.856 --> 00:57:55.096
+Thank you for teaching us all about reproducible environments in Nix using the Rix R package.
+
+00:57:55.096 --> 00:57:57.737
+Thank you to Bruno for all of his work with development.
+
+00:57:57.737 --> 00:57:59.897
+He's not here, but thanks Bruno for all that you've done.
+
+00:58:00.696 --> 00:58:09.576
+And I want to recognize that bioconductor packages are also very, very valuable, but
+
+00:58:09.576 --> 00:58:10.457
+not on CRAN.
+
+00:58:10.457 --> 00:58:16.136
+If anybody does not know about bioconductor, it's almost 2,500 packages, I think.
+
+00:58:16.136 --> 00:58:17.976
+They have to go through their own vetting process.
+
+00:58:17.976 --> 00:58:18.696
+There is, yep.
+
+00:58:18.696 --> 00:58:20.296
+It's a whole ecosystem.
+
+00:58:20.296 --> 00:58:22.217
+Definitely go Google bioconductor.
+
+00:58:22.217 --> 00:58:26.296
+You will know that you have a use case for a bioconductor package because they're very
+
+00:58:26.376 --> 00:58:31.576
+niche, but they are powerful and amazing, and it's a whole own thing.
+
+00:58:32.217 --> 00:58:34.536
+So definitely go check out bioconductor.
+
+00:58:35.416 --> 00:58:36.617
+Eric, this was really fun.
+
+00:58:36.617 --> 00:58:38.217
+Thank you so much for joining us.
+
+00:58:38.217 --> 00:58:43.256
+Despite coming in and out and problems, thank you for rejoining and enjoying it on another
+
+00:58:43.256 --> 00:58:43.816
+system.
+
+00:58:43.816 --> 00:58:48.457
+If anybody has follow-up questions or a thank you for Eric, you can tag him in the Discord,
+
+00:58:48.457 --> 00:58:55.017
+and we will absolutely, you know, try to follow up with what we can.

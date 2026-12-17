@@ -9,7 +9,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Dr. Tyler Morgan-Wall
 - rstudio
 - data science
 - machine learning
@@ -64,8 +63,8 @@ external:  # updated automatically, do not edit
   duration: 1385
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.702600+00:00'
-  like_count: 384
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  like_count: 385
   playlist: ''
   software:
   - rstudio
@@ -118,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/G6Y3-_GKtcs/hqdefault.jpg
   title: Dr. Tyler Morgan-Wall | 3D ggplots with rayshader | RStudio (2020)
   url: https://www.youtube.com/watch?v=G6Y3-_GKtcs
-  view_count: 7636
+  view_count: 7643
 ---
 image: thumbnail.jpg
 

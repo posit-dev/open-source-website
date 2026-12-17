@@ -10,7 +10,6 @@ software:
 - rmarkdown
 tags:
 - rstudio::conf(2020)
-- Brendan Graham
 - rstudio
 - data science
 - machine learning
@@ -66,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1428
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.702655+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 29
   playlist: ''
   software:
@@ -122,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/SVAszk2zZ7o/hqdefault.jpg
   title: Brendan Graham | Using R Bridge the Gap in Electronic Medical Record Reporting | Posit (2020)
   url: https://www.youtube.com/watch?v=SVAszk2zZ7o
-  view_count: 863
+  view_count: 866
 ---
 image: thumbnail.jpg
 

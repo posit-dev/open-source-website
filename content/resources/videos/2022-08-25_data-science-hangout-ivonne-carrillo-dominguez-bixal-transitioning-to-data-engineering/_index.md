@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3893
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:51.237936+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 23
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/LEZ1XVr-qd4/maxresdefault.jpg
   title: Data Science Hangout | Ivonne Carrillo Domínguez, Bixal | Transitioning to data engineering
   url: https://www.youtube.com/watch?v=LEZ1XVr-qd4
-  view_count: 821
+  view_count: 827
 ---
 image: thumbnail.jpg
 

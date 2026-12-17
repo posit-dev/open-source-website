@@ -6,11 +6,11 @@ start_date: 2026-05-07
 end_date: 2026-05-07
 image: r-exchange-2026.jpeg
 website: https://epi.group/events/r-exchange-2026
-description: "Established in 2020, R Exchange provides a regional opportunity for open-source data science enthusiasts from a variety of disciplines to connect and learn from each other."
+description: "A regional gathering for open-source data science enthusiasts across disciplines."
 people:
 - Nick Strayer
 software:
-- Positron
+- positron
 languages:
 - R
 ---

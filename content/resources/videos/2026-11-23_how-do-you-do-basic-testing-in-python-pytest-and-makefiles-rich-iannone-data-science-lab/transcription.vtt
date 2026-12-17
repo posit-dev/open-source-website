@@ -1,0 +1,2353 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:13.120
+And today we're joined by our lab manager, Rich Iannone. And you know Rich because he
+
+00:00:13.120 --> 00:00:19.000
+made the GT package and the point blank package and a bunch of other fun stuff like Blastula.
+
+00:00:19.000 --> 00:00:22.860
+And he also happens to make Python packages. And that means that he knows a little bit
+
+00:00:22.860 --> 00:00:26.040
+about testing in Python. Rich, would you like to say hello?
+
+00:00:26.440 --> 00:00:29.480
+Hi, thanks for joining. And you're gonna learn a lot today.
+
+00:00:31.959 --> 00:00:39.599
+I mean, I'm gonna learn a lot because I am not a great tester in general, as I have admitted
+
+00:00:39.599 --> 00:00:44.599
+over and over again. But I have no shame, I love to learn. So Rich is going to take us
+
+00:00:44.599 --> 00:00:52.040
+through just a little bit about testing in Python, what pytest is, because that's the
+
+00:00:52.040 --> 00:00:58.840
+package that he is going to use, the library that he's going to use. And this is a place
+
+00:00:58.840 --> 00:01:02.880
+to ask questions. So the Discord is a place to ask questions. If you are like, what did
+
+00:01:02.880 --> 00:01:07.559
+Rich just click? What does that mean? I don't understand this concept. This is the place
+
+00:01:07.559 --> 00:01:12.040
+to stop us and ask questions and we can have discussions about it. It's not a presentation
+
+00:01:12.040 --> 00:01:18.760
+where you cannot interrupt us at all. So I'm gonna have Rich share his screen and go ahead
+
+00:01:18.839 --> 00:01:23.879
+and take us away. Yeah, and we'll ask questions throughout. Okay. And I don't know if anybody
+
+00:01:23.879 --> 00:01:28.279
+can hear my cat in the background. I'm gonna try to make sure that she's not screaming.
+
+00:01:28.279 --> 00:01:29.320
+I'm gonna go on mute for a second.
+
+00:01:31.480 --> 00:01:38.199
+Great. Okay, so I'm gonna start just by showing you, well, a tab in my browser. I've got like
+
+00:01:38.199 --> 00:01:45.800
+a new, like, sort of like example package plus explainer. And part of it deals with tests. So
+
+00:01:45.800 --> 00:01:49.800
+I'm gonna make this a little bit larger so you can just sort of see it better. It's called
+
+00:01:49.800 --> 00:01:54.919
+example Python package. It's in my own, like, GitHub repo. And what's it about? Basically,
+
+00:01:54.919 --> 00:01:59.800
+it's a small package I'm going to demonstrate today. I call it tiny tab. It's a fully functional
+
+00:01:59.800 --> 00:02:04.599
+package. Very, very small, very minimal. The whole idea is just to, like, understand how,
+
+00:02:04.599 --> 00:02:11.479
+like, a package in Python is set up. So I have my own opinions and I just, like, went with my own.
+
+00:02:11.479 --> 00:02:17.080
+And basically, this whole repo is, like, how I would set up a package and how I would do tests.
+
+00:02:17.080 --> 00:02:20.839
+So the key information is actually inside of tests. I'm gonna run through this inside of,
+
+00:02:20.839 --> 00:02:25.000
+like, VS code, by the way. And basically, these are the test files. I'm gonna run through these,
+
+00:02:25.559 --> 00:02:30.199
+like, basically, like, what you do with them, how you make them, how they're detected. I'll
+
+00:02:30.199 --> 00:02:34.360
+get into the nitty gritty as well. But the idea is just to get really comfortable with the very
+
+00:02:34.360 --> 00:02:39.479
+basics of PyTest. And I'm assuming a lot of people are coming from R and test that. I'm gonna use
+
+00:02:39.479 --> 00:02:44.119
+that as, like, a bridge to sort of learn about PyTest. There's lots of similarities, but there's
+
+00:02:44.119 --> 00:02:50.199
+some differences as well. So I'm gonna get through all that stuff. Oh, also, because as a side note,
+
+00:02:50.199 --> 00:02:55.080
+I make a Python package called great docs. And this actually is a documentation site.
+
+00:02:55.960 --> 00:03:00.600
+The reason I mention this is because there's a tab above Python packaging. And within that,
+
+00:03:01.160 --> 00:03:05.479
+there's this testing tab. And it has all sorts of good information you can use that will be,
+
+00:03:05.479 --> 00:03:12.440
+like, good stuff for, like, after this DS lab. So tons of stuff on testing. Maybe not enough,
+
+00:03:12.440 --> 00:03:17.639
+but, like, I think it's just enough. And so let's get to the actual, like, package here.
+
+00:03:18.199 --> 00:03:24.759
+It's opened up here in my editor. And what I do sometimes is I just, like, run the little test
+
+00:03:24.759 --> 00:03:30.679
+inside of QMD because I love Cordo so much. And I run it instead of a notebook. And I should use
+
+00:03:30.679 --> 00:03:35.639
+notebook. But I don't. I just use Cordo. And I just run these cells, and I can sort of get an
+
+00:03:35.639 --> 00:03:43.800
+idea about how the package works. And I can just run little functions inside my package. This is
+
+00:03:43.800 --> 00:03:47.479
+great. Because, like, when you're testing, you'll probably want to, like, run stuff at the same
+
+00:03:47.479 --> 00:03:52.279
+time. See, you know, like, what arguments seem to test, whether it works. This is kind of, like,
+
+00:03:52.279 --> 00:03:57.800
+you know, like the ground truth, I guess you can say. So I'm just running a few cells. This is all
+
+00:03:57.800 --> 00:04:01.880
+very nice. And this is kind of what you would do inside testing. You would actually just invoke
+
+00:04:01.880 --> 00:04:07.000
+the main functions, maybe some other stuff, like the private functions as well and things like
+
+00:04:07.000 --> 00:04:13.559
+that. But mostly it's this. And I'm going to show you how tests work. So we have this folder called
+
+00:04:13.559 --> 00:04:18.519
+tests. It's a bit big. Don't worry about this stuff for now. I'll get into that. The main thing
+
+00:04:18.519 --> 00:04:23.959
+is you'll see right away all the test files that we care about begin with test underscore.
+
+00:04:24.920 --> 00:04:29.559
+And another thing is that it's under a folder called tests. That's pretty useful. This is,
+
+00:04:29.559 --> 00:04:33.079
+like, a default thing. You can change these, but it's good to align with the defaults.
+
+00:04:33.720 --> 00:04:40.679
+Okay. Let's look at the first one right here. Let's look at, well, let's look at test formats
+
+00:04:40.679 --> 00:04:47.799
+real fast. Just to get a lay of the land. There's tons and tons of comments here. Because this is
+
+00:04:47.799 --> 00:04:52.679
+like an educational repo. So I put, like, way more comments than you would definitely get in,
+
+00:04:52.679 --> 00:04:58.440
+like, a real project. So this is meant to be instructional. Usually you don't put comments,
+
+00:04:58.440 --> 00:05:04.040
+like, pretty much anywhere. Except when you need them inside tests. Okay. One more thing I want to
+
+00:05:04.040 --> 00:05:07.079
+show you. And this is, like, before we begin anything. Because it will be super useful.
+
+00:05:08.359 --> 00:05:13.720
+Make files. So one thing I do all the time when I do any Python project is make a make file.
+
+00:05:13.720 --> 00:05:16.440
+I'm going to show that to you right now. So it's basically this right here.
+
+00:05:17.559 --> 00:05:20.600
+Okay. Also tons and tons of comments. This will be useful for you. But
+
+00:05:22.920 --> 00:05:28.600
+you usually don't see this level of commenting at all. Except here when you see these comments.
+
+00:05:28.600 --> 00:05:33.720
+So what do we do here? So basically in Python, instead of using, like, things like key binds to
+
+00:05:33.720 --> 00:05:38.679
+run tests, I just use make and some sort of command. So this is like a target. So if you just
+
+00:05:38.679 --> 00:05:44.440
+type in make, because the way this is set up, it shows you all the available targets. And what that
+
+00:05:44.440 --> 00:05:50.200
+means is just, like, commands. So a useful one for us is make test. So that's how it works. Make,
+
+00:05:50.200 --> 00:05:57.079
+then target, and then it's pretty much make test. I'm going to run that. Make test. Okay.
+
+00:05:57.079 --> 00:06:01.320
+So this is, like, aliasing a terminal command. Exactly.
+
+00:06:01.320 --> 00:06:05.239
+Like, I don't want to remember to type all of that every single time. I'm going to make a
+
+00:06:05.239 --> 00:06:10.119
+little file that's full of little aliases. And it can remember what all the typing that I need
+
+00:06:10.119 --> 00:06:12.440
+to do in the terminal is. Yeah. Because can you imagine just
+
+00:06:12.440 --> 00:06:14.920
+remembering typing all this stuff out? Like, this is, like, that's a lot.
+
+00:06:15.880 --> 00:06:21.320
+And I never do. And I have, like, a whole list on my wall taped to my wall with git commands.
+
+00:06:22.760 --> 00:06:24.040
+Yeah. So, yeah.
+
+00:06:25.399 --> 00:06:29.239
+Totally get it. Look at that super long one down there for test coverage. It's, like,
+
+00:06:29.239 --> 00:06:33.000
+It's a lot. So useful, though. But this is much better. I'm going to actually run that,
+
+00:06:33.000 --> 00:06:36.600
+because, you know, why not? Make test hyphen coverage.
+
+00:06:38.119 --> 00:06:42.839
+Okay. And all this adds is, like, a little bit of, like, coverage information.
+
+00:06:42.839 --> 00:06:47.480
+I think this one has it, too. I don't know why it's different. But whatever.
+
+00:06:48.760 --> 00:06:52.839
+But, yeah. So, basically, like, I'm going to clear my console as well. I'll run it one more time
+
+00:06:52.839 --> 00:06:57.160
+to show you what coverage is, just real fast. Basically, it's showing, like, different files.
+
+00:06:57.160 --> 00:07:05.239
+And I think this is actually kind of wrong. Oh, no. I see. Yeah. Only the lines, no test runs.
+
+00:07:05.239 --> 00:07:11.079
+Okay. Let's just use make, because it seems to have, like, make test. Has the same sort of stuff.
+
+00:07:11.959 --> 00:07:15.000
+Again, as you can see, it's actually really fast to run these tests. I know it's, like,
+
+00:07:16.200 --> 00:07:22.200
+not that many. But still, I'm always surprised how fast PyTest really is. Each one of these dots
+
+00:07:22.200 --> 00:07:28.359
+is essentially a different test. And what is a test? Okay. Let's go into that right now. I'll
+
+00:07:28.359 --> 00:07:34.600
+go into test formats. And basically, a test is when you scroll down to it, it's basically a
+
+00:07:34.600 --> 00:07:39.320
+function. And you give it a name. It doesn't have to have arguments. Usually it's just like this.
+
+00:07:39.320 --> 00:07:47.079
+And then you put your test in here, like, inside. And they always have assert or assert not.
+
+00:07:47.880 --> 00:07:51.480
+And basically, that is the key thing. If you're coming from something like test that,
+
+00:07:52.119 --> 00:07:57.799
+there's all sorts of, like, test functions. Like, you know, like, they have, you know,
+
+00:07:57.799 --> 00:08:03.079
+greater than, less than. There's many varieties. But in PyTest, it's always just assert and then,
+
+00:08:03.079 --> 00:08:08.519
+like, you do something. And it just expects a true or false in the end. Okay. So, all we're
+
+00:08:08.519 --> 00:08:12.600
+saying here is, like, this format number, this is, like, an invocation of, like, this top level
+
+00:08:12.600 --> 00:08:17.480
+function. I can sort of see it right here. It's quite handy. It's going to end up being a format
+
+00:08:17.480 --> 00:08:22.839
+string that looks like this. And all the tests pass. So, this is actually true. So, this equals
+
+00:08:22.839 --> 00:08:32.440
+this side. What we do also in tests is we sometimes give the test functions very long names.
+
+00:08:33.239 --> 00:08:37.960
+Like, you probably wouldn't do this inside your actual, like, package code. But for tests, it's
+
+00:08:37.960 --> 00:08:41.080
+fine. Because we're going to have lots and lots of tests. And being descriptive is actually super
+
+00:08:41.080 --> 00:08:46.440
+useful. Because if you ever get, like, a failing test, this is, like, the thing that appears. Like,
+
+00:08:46.440 --> 00:08:51.559
+this name. So, you want to have a good sort of, like, description. Because you probably don't
+
+00:08:51.559 --> 00:08:57.719
+remember writing the test at all. So, this is very useful. And also, another salient thing is that
+
+00:08:57.719 --> 00:09:02.280
+you can have multiple tests under each of these functions. So, a function is kind of like a group
+
+00:09:02.280 --> 00:09:06.760
+and an identifier. Right? It needs this. You can't just have an assert, like, up here, like,
+
+00:09:06.760 --> 00:09:12.200
+outside of a function. Got to have those functions. Yeah. So, here's another one.
+
+00:09:12.200 --> 00:09:17.400
+Same test format currency defaults to USD. And there's no defaults. Like, basically,
+
+00:09:17.400 --> 00:09:23.320
+these are the defaults. And we sort of see that dollar sign. So, that's a very descriptive way
+
+00:09:23.320 --> 00:09:29.799
+to describe a test. So, I'm going to run this one more time. All right. While you're running it,
+
+00:09:29.799 --> 00:09:35.159
+we have a detour. Because we are all very focused on what your theme is. Nora wants to know what
+
+00:09:35.159 --> 00:09:41.479
+your theme is. Several people did. Okay. I just, I think, oh, my god. Let me find out. Because I
+
+00:09:41.479 --> 00:09:47.400
+got it a long time ago. And it just looked Python. Because of the green. I feel like Isabella and I
+
+00:09:47.400 --> 00:09:53.640
+figured out a quick way to do it one time in the command palette. Yeah. I think it's monokai
+
+00:09:53.640 --> 00:09:59.400
+charcoal green. Perfect. Yeah. It's a great one. And one day I'm going to have, like, a way to,
+
+00:09:59.400 --> 00:10:04.039
+like, you know, like, our projects being blue. And then, like, Python ones being green.
+
+00:10:04.039 --> 00:10:09.880
+Haven't figured that one out yet. Just to have a sense of, like, place. But this is pretty good.
+
+00:10:11.080 --> 00:10:14.039
+Another thing I do, just while we're getting into, like, themes and stuff, I always put, like,
+
+00:10:14.039 --> 00:10:18.679
+a bar here for, like, 100 lines. Sorry, 100 characters. Just a little guideline. Just a
+
+00:10:18.679 --> 00:10:24.520
+thing I do. I feel like I keep mine at 80 because of RStudio. I used to. Yeah, 80. But then I thought
+
+00:10:24.520 --> 00:10:29.239
+that was too constricting. Especially these tabs in Python, like, being quite wide. So, I was,
+
+00:10:29.239 --> 00:10:37.239
+like, it's got to be 100 now. I also put a poll in Discord and Isabella put one in Zoom that asked,
+
+00:10:37.239 --> 00:10:43.000
+have you ever used an insert statement in Python? And we have about 75% saying yes,
+
+00:10:43.000 --> 00:10:50.919
+but very low voting in the Discord. We only have eight votes so far. So, we, yeah, we need to
+
+00:10:50.919 --> 00:10:59.559
+up it on Discord for sure. But there's more nos than yeses on the Zoom side of the poll.
+
+00:11:00.200 --> 00:11:03.880
+Okay. So, I'm hoping that even if you haven't used it, like, this is very instructive. It's
+
+00:11:03.880 --> 00:11:10.359
+basically just, like, if this is false in the end, then this fails the test. If it's true,
+
+00:11:10.359 --> 00:11:15.080
+then you get nothing. Basically, it passes and there's no problem. So, that's kind of the same
+
+00:11:15.239 --> 00:11:21.320
+as and test that. Is only a warning or stop if there's a problem or a report of some sort of
+
+00:11:21.320 --> 00:11:28.119
+failure. I'm going to show you when this fails. I'm going to hit save. And then, you know, that
+
+00:11:28.119 --> 00:11:31.960
+works. My test is right up here. I'm going to run it. I put my terminal on the side because it was
+
+00:11:31.960 --> 00:11:36.919
+weird having it below. I wanted to see. I know it's kind of small, but I don't know what to do
+
+00:11:36.919 --> 00:11:42.200
+about that. Okay. So, my test. Oh, okay, great. We see some red. We see, okay, a few things.
+
+00:11:42.200 --> 00:11:47.320
+We see right away that there's a failure inside of test formats. This is just like a little map.
+
+00:11:47.320 --> 00:11:52.760
+So, it's really hard to know what. You just know it's a failure in that file. And then,
+
+00:11:52.760 --> 00:11:57.559
+things start to turn red. And then, we see the actual failures. We only have one because we
+
+00:11:57.559 --> 00:12:03.400
+changed this to have no dollar sign. Okay. So, this is actually kind of hard to read. Every time
+
+00:12:03.400 --> 00:12:10.200
+I look at this, especially this part, I'm confused which side is which. But it's more obvious when
+
+00:12:10.200 --> 00:12:15.400
+you know what the failure is. But here, you know, we put in like this, but it should be this.
+
+00:12:17.320 --> 00:12:20.679
+If you read it, it's not that bad. It asserts that it's this, but it actually equals this.
+
+00:12:21.239 --> 00:12:26.840
+It's kind of weird, but it's fine. But we know exactly where it is. It's like in this exact
+
+00:12:26.840 --> 00:12:31.880
+place. And it's this one right here. So, interesting, right? Okay. So, I'm going to
+
+00:12:31.880 --> 00:12:37.880
+like backtrack on that and save. I'm going to run that again. Everything turns green.
+
+00:12:37.880 --> 00:12:42.679
+So, another thing that happens is you have multiple tests inside of a function. Okay.
+
+00:12:42.679 --> 00:12:48.679
+What happens if one of these is wrong? Maybe remove a comma. These have to be very exact.
+
+00:12:48.679 --> 00:12:55.320
+They're just pieces of text. Okay. I'm going to run it now. Great. Okay. So, we intentionally,
+
+00:12:55.320 --> 00:13:01.080
+of course, introduced an error here in the test and stopped here in rounds to request the decimals.
+
+00:13:01.080 --> 00:13:06.679
+This one right here. Okay. Interesting. You might get a situation where, okay, that's fine,
+
+00:13:06.679 --> 00:13:13.320
+but you remove this one. Okay. One more time. Okay. Another failure. It's in here. See,
+
+00:13:13.320 --> 00:13:17.719
+it shows now. It stops at the first failure. This one, it shows that it's fine. And then it
+
+00:13:17.719 --> 00:13:23.080
+stops here. So, that can be kind of a problem. If you have too many things in here, it could get
+
+00:13:23.080 --> 00:13:26.760
+kind of unwieldy, right? If you have. Oh, if you stack too many asserts.
+
+00:13:26.760 --> 00:13:31.719
+Yeah, exactly. Okay. Yeah. And sometimes, of course, the description may not fit all the
+
+00:13:31.719 --> 00:13:35.799
+cases. I mean, request the decimals makes sense. You're just changing this a few times.
+
+00:13:35.799 --> 00:13:39.400
+So, I guess my bit of advice is don't put too many things in each one. Otherwise,
+
+00:13:39.400 --> 00:13:41.960
+you're going to have to, like, if there's a problem, you're going to have to figure out
+
+00:13:41.960 --> 00:13:45.400
+which one. Usually this is pretty good, but sometimes it can get pretty big,
+
+00:13:45.400 --> 00:13:48.200
+and if you have lots of failures, it can get kind of hard to read.
+
+00:13:49.719 --> 00:13:53.559
+So, my advice is maybe not. Don't put too many things inside each function.
+
+00:13:55.400 --> 00:14:00.760
+And there's also a thing for that. And this is actually kind of cool. It's called parameterize.
+
+00:14:01.640 --> 00:14:06.359
+So, it's basically what I wrote here. One test function, many cases. So, it's kind of, like,
+
+00:14:07.159 --> 00:14:12.359
+really confusing at first, but I accept that because it's so incredibly useful.
+
+00:14:13.000 --> 00:14:17.559
+What you do is you actually put in, like, essentially a map of different values.
+
+00:14:17.559 --> 00:14:24.679
+In this case, I'm just assigning x to these tuples. The first value in each tuple. And there's
+
+00:14:24.679 --> 00:14:29.799
+a list of tuples here. And basically, this one is x. Like, the value that goes into the function.
+
+00:14:29.799 --> 00:14:32.919
+Expected is kind of, like, the output. You can sort of see that because it's a string. So,
+
+00:14:32.919 --> 00:14:37.000
+it's a little bit easier to see here. But when this becomes long, you have to make sure that
+
+00:14:37.000 --> 00:14:43.479
+each of these, you know, has the right number of, like, members in each tuple. But it's usually
+
+00:14:43.479 --> 00:14:47.880
+fine. This is a bit weird, where you have, like, this formatted as a string. I just accept it.
+
+00:14:48.760 --> 00:14:52.520
+So, x maps to, you have to put them in your signature. Now, this is, like, a case where
+
+00:14:53.400 --> 00:14:58.679
+you have something inside your function. You have x, which is right here. And then you have
+
+00:14:58.679 --> 00:15:04.919
+expected, which is right here. And all of these. And then you use these to make a statement with
+
+00:15:04.919 --> 00:15:09.719
+a number of different x's going down the list. And a number of expectation values down the list
+
+00:15:09.719 --> 00:15:15.479
+again. Well. So, you have a function that takes two arguments. One is x and one is expected.
+
+00:15:15.479 --> 00:15:20.919
+Named arguments. And what you're doing is you're just creating a suite that it's going to go
+
+00:15:20.919 --> 00:15:26.520
+through and it's going to be, like, take these arguments and plug them in each time. Yes,
+
+00:15:26.599 --> 00:15:31.320
+exactly. And the key thing, I did mention this. You have to use this decorator,
+
+00:15:31.320 --> 00:15:40.840
+pytest mark. This is basically a submodule. Parametrize. Parametrize. The way they spell
+
+00:15:40.840 --> 00:15:46.440
+it is kind of a little strange. But it's fine. That's what you use. And that just says, like,
+
+00:15:46.440 --> 00:15:52.119
+use all these values. This, well, these IDs and then these values. And then you can, like,
+
+00:15:52.119 --> 00:15:57.719
+craft, like, a better expectation, which maps over a number of things. And it gets even wilder.
+
+00:15:58.280 --> 00:16:05.159
+You can do it, like, twice to do, like, a cross mapping. Like, advanced stuff down here. But I'm
+
+00:16:05.159 --> 00:16:09.960
+going to show you the basics first. So, I'm going to run this. And what you see also when you run
+
+00:16:09.960 --> 00:16:16.440
+it, it's just fine. So, make test. Everything just runs. And you can't really see it in here.
+
+00:16:16.440 --> 00:16:20.280
+Let's introduce an error. So, I'm going to say, like, this one is missing a comma.
+
+00:16:20.840 --> 00:16:21.159
+Save it.
+
+00:16:21.159 --> 00:16:22.440
+I have a question.
+
+00:16:22.440 --> 00:16:23.320
+Yeah, go.
+
+00:16:23.320 --> 00:16:26.200
+We have two questions. When you run make test.
+
+00:16:26.200 --> 00:16:26.760
+Yeah.
+
+00:16:27.559 --> 00:16:33.400
+And it's running a whole thing. Is it running this entire file, test underscore formats.py?
+
+00:16:33.400 --> 00:16:34.119
+It's running them all.
+
+00:16:35.400 --> 00:16:38.679
+Every single test underscore file in the test folder.
+
+00:16:38.679 --> 00:16:41.880
+Exactly. It runs test formats, all the tests in these files as well.
+
+00:16:41.880 --> 00:16:42.679
+Okay.
+
+00:16:42.679 --> 00:16:45.960
+And I'll get to comp test, what that is. That's basically just, like, setup.
+
+00:16:46.679 --> 00:16:50.039
+Okay. And Isabella had asked, when you run the individual test,
+
+00:16:50.039 --> 00:16:51.880
+are you using command enter to do that?
+
+00:16:54.760 --> 00:17:00.359
+You can use, like, ID affordances like this. You don't really run them, like, separately,
+
+00:17:00.359 --> 00:17:05.160
+I don't think. I've never done it that way. But there's ways. I have a little cheat sheet
+
+00:17:05.160 --> 00:17:08.520
+that I'll provide at the end. You can run individual files. You can even search for,
+
+00:17:08.520 --> 00:17:14.119
+like, an ID, which is basically this, and run just that. And you can do things, like,
+
+00:17:15.079 --> 00:17:18.760
+there's so many things you can do. It's pretty wild. You can even run, like, last failing tests.
+
+00:17:18.760 --> 00:17:22.280
+So if you, like, want to correct something, and you just want the last thing that failed,
+
+00:17:22.280 --> 00:17:23.079
+you can do that as well.
+
+00:17:23.079 --> 00:17:23.560
+Okay.
+
+00:17:23.560 --> 00:17:23.959
+Yeah.
+
+00:17:23.959 --> 00:17:28.439
+All right. And we did have a question about Jupyter Notebooks versus Quarto versus
+
+00:17:28.439 --> 00:17:30.760
+Marimo, but I'm going to hold it to the end.
+
+00:17:31.319 --> 00:17:33.880
+Because I think that we can hold on to that one.
+
+00:17:33.880 --> 00:17:34.520
+So much ground to cover.
+
+00:17:34.520 --> 00:17:35.400
+Don't worry, y'all.
+
+00:17:35.400 --> 00:17:39.400
+We got to save that. So I introduced an error here. We're missing a comma.
+
+00:17:39.400 --> 00:17:42.280
+I saved it, I believe. Yeah, I'm going to run make test once more.
+
+00:17:43.079 --> 00:17:46.680
+And this is kind of cool, because we see the failure.
+
+00:17:46.680 --> 00:17:49.160
+It occurs somewhere in test formats, the file we're on.
+
+00:17:49.800 --> 00:17:54.920
+And we see here, yeah, from this input value, which is x, so it's repeating the x,
+
+00:17:54.920 --> 00:17:57.079
+and expected, that's, like, the variable we have here.
+
+00:17:57.959 --> 00:17:59.719
+We expected this. Of course, this is wrong.
+
+00:18:00.680 --> 00:18:02.839
+But the cool thing is, what is the cool thing?
+
+00:18:02.839 --> 00:18:05.719
+If you look down here in this little printout, I know it's very small,
+
+00:18:05.719 --> 00:18:11.880
+you see that there's an ID here, like test formats, then colon colon, then the function name.
+
+00:18:11.880 --> 00:18:13.959
+But it also introduces, like, this little bit right here.
+
+00:18:13.959 --> 00:18:17.000
+This is basically, like, the values that failed right here.
+
+00:18:18.359 --> 00:18:20.839
+It's sort of, like, you know, formatted, you know, in the way that it does.
+
+00:18:20.839 --> 00:18:25.640
+But usually there's, like, value one, hyphen, then value two, which is basically this.
+
+00:18:26.280 --> 00:18:28.199
+So it's kind of cool. You can sort of see what went wrong.
+
+00:18:28.199 --> 00:18:31.000
+So you're not just looking at, like, oh, this whole thing failed.
+
+00:18:31.000 --> 00:18:32.839
+Which one of these? I don't know.
+
+00:18:32.839 --> 00:18:33.640
+We can sort of see it.
+
+00:18:33.640 --> 00:18:36.359
+It sort of created, like, this little, like, indicator of what that is.
+
+00:18:37.400 --> 00:18:38.280
+So that's nice.
+
+00:18:38.280 --> 00:18:40.520
+But even this might be a little bit unwieldy,
+
+00:18:40.520 --> 00:18:44.439
+if you have, like, lots of these values, and it just gets formatted kind of strangely.
+
+00:18:45.079 --> 00:18:47.079
+So a thing you can do, I'm going to just undo this,
+
+00:18:47.880 --> 00:18:50.359
+is you can actually introduce, like, ID values.
+
+00:18:51.160 --> 00:18:52.280
+Like right here, IDs.
+
+00:18:53.000 --> 00:18:56.119
+Okay, so you can say, like, for this first one, it's basically a list.
+
+00:18:56.119 --> 00:18:57.800
+The argument here is IDs.
+
+00:18:57.800 --> 00:18:59.479
+And the first one is USD.
+
+00:18:59.479 --> 00:19:01.640
+The second one here is got an ID of year.
+
+00:19:02.599 --> 00:19:04.199
+This one here is lowercase code.
+
+00:19:05.800 --> 00:19:07.800
+Maybe not the grade, but whatever.
+
+00:19:08.520 --> 00:19:09.079
+It has an ID.
+
+00:19:09.079 --> 00:19:10.520
+It's descriptive, it's okay.
+
+00:19:10.520 --> 00:19:11.319
+It's enough, yeah.
+
+00:19:11.319 --> 00:19:12.760
+It's enough to get at the cases.
+
+00:19:12.760 --> 00:19:13.479
+Yeah, exactly.
+
+00:19:13.479 --> 00:19:17.479
+So I'm going to run this, and I'm going to, like, make some sort of error right here.
+
+00:19:17.479 --> 00:19:19.880
+Maybe not that one, because this one right here.
+
+00:19:20.680 --> 00:19:20.839
+Okay.
+
+00:19:20.839 --> 00:19:24.119
+I just want one of them to fail, so it thinks that I've been printed out, right?
+
+00:19:24.119 --> 00:19:25.479
+Exactly, exactly.
+
+00:19:25.479 --> 00:19:29.319
+And we see here, right inside this part right here, the little summary.
+
+00:19:30.359 --> 00:19:32.359
+Test for my currency.
+
+00:19:32.359 --> 00:19:34.040
+Ah, we see the ID value that we set.
+
+00:19:34.040 --> 00:19:36.119
+Not, like, just a set of, like, values.
+
+00:19:36.920 --> 00:19:38.839
+Which is much more helpful.
+
+00:19:38.839 --> 00:19:41.719
+Yeah, it can help you narrow it down, especially if you have lots of these.
+
+00:19:43.079 --> 00:19:44.359
+Okay, so that's super good.
+
+00:19:45.000 --> 00:19:47.319
+And, but there's, like, you know, a million ways to do things.
+
+00:19:47.319 --> 00:19:50.119
+So there's even more things you can do on this regard.
+
+00:19:51.959 --> 00:19:55.640
+You can also, like, imagine you want to reorder it for some reason.
+
+00:19:55.640 --> 00:19:56.760
+Okay, now these are out of sync.
+
+00:19:57.400 --> 00:19:58.520
+So what's the solution to that?
+
+00:19:59.160 --> 00:20:01.880
+You provide the IDs with the tuples.
+
+00:20:02.520 --> 00:20:05.880
+The unfortunate bit is you have to introduce this, like, this sort of thing.
+
+00:20:06.199 --> 00:20:06.760
+Pytest param.
+
+00:20:07.880 --> 00:20:08.760
+But maybe it's worth it.
+
+00:20:09.640 --> 00:20:12.040
+Because now you can do this, and they're self-contained.
+
+00:20:12.040 --> 00:20:14.199
+And it's no problem to, like, do something like that.
+
+00:20:15.880 --> 00:20:20.680
+So now if I put them like this, for instance, and run make test.
+
+00:20:20.680 --> 00:20:21.800
+I'm doing make test a lot.
+
+00:20:21.800 --> 00:20:23.400
+So that's, like, what you do.
+
+00:20:23.400 --> 00:20:27.319
+It's like, it's like command shift T in Python land.
+
+00:20:28.119 --> 00:20:29.319
+Yeah, see the problem here.
+
+00:20:29.319 --> 00:20:34.599
+And we see it's because of test format percent zero right here.
+
+00:20:36.119 --> 00:20:37.160
+Being the problem.
+
+00:20:37.160 --> 00:20:40.280
+So the idea is just right there to sort of embed it with the values.
+
+00:20:42.199 --> 00:20:44.680
+Okay, now, quickly, I'm getting back to my mistakes.
+
+00:20:44.680 --> 00:20:45.319
+I just undid.
+
+00:20:46.199 --> 00:20:46.920
+That is great.
+
+00:20:47.560 --> 00:20:49.000
+All right, I'll pause you.
+
+00:20:49.000 --> 00:20:52.280
+Because I can tell we're going to get a question on this the moment you did it.
+
+00:20:53.079 --> 00:20:57.319
+Can you talk about the keyboard shortcuts that you use to highlight a row and reorder it?
+
+00:20:58.280 --> 00:21:00.439
+So where you, like, grab line 115.
+
+00:21:00.439 --> 00:21:03.640
+You're like, we're going to move this down to two under where it was.
+
+00:21:03.640 --> 00:21:04.359
+Just how I did it.
+
+00:21:05.880 --> 00:21:09.000
+I use alt and then the arrows up and down.
+
+00:21:09.000 --> 00:21:10.280
+And you do the same thing in RStudio.
+
+00:21:10.280 --> 00:21:11.400
+And of course, in Positron.
+
+00:21:12.599 --> 00:21:14.040
+Yeah, it's really great.
+
+00:21:14.040 --> 00:21:18.520
+The other thing that Rich did was he grabbed pytest.param.
+
+00:21:19.319 --> 00:21:25.000
+And he grabbed it just those first, like, 10 characters all the way down
+
+00:21:25.000 --> 00:21:27.239
+without grabbing the rest of the lines.
+
+00:21:27.239 --> 00:21:28.839
+And I forget which shortcut that is.
+
+00:21:28.839 --> 00:21:30.359
+But it's also very useful.
+
+00:21:30.359 --> 00:21:30.839
+Yeah.
+
+00:21:30.839 --> 00:21:32.280
+Oh, do you mean this one here?
+
+00:21:32.920 --> 00:21:33.560
+Yes.
+
+00:21:33.560 --> 00:21:34.199
+Yeah.
+
+00:21:34.199 --> 00:21:35.160
+Again, with alt.
+
+00:21:35.160 --> 00:21:35.400
+Yeah.
+
+00:21:35.400 --> 00:21:38.599
+You just, like, start somewhere, hold down alt, and then do this.
+
+00:21:38.599 --> 00:21:42.040
+And then you can change it to whatever you want.
+
+00:21:42.040 --> 00:21:43.400
+And are you on Windows?
+
+00:21:44.280 --> 00:21:45.319
+No, I'm on Mac.
+
+00:21:45.319 --> 00:21:45.719
+Yeah.
+
+00:21:45.719 --> 00:21:46.199
+Okay.
+
+00:21:46.199 --> 00:21:47.319
+I'm like, alt.
+
+00:21:47.319 --> 00:21:49.079
+Where's my alt on Mac?
+
+00:21:49.079 --> 00:21:49.640
+Oh, yeah.
+
+00:21:50.680 --> 00:21:53.479
+It's because the reason is because I have a keyboard, an external keyboard,
+
+00:21:53.479 --> 00:21:55.239
+which has all the Windows names.
+
+00:21:55.239 --> 00:21:56.199
+It's actually option.
+
+00:21:56.199 --> 00:21:56.680
+Yeah.
+
+00:21:56.680 --> 00:21:57.400
+I think it's option.
+
+00:21:57.400 --> 00:21:57.800
+Okay.
+
+00:21:57.800 --> 00:22:01.880
+I wanted to make sure that we covered both Windows and Mac, but I'm, like,
+
+00:22:01.880 --> 00:22:05.400
+looking at my keyboard going, what is rich typing?
+
+00:22:06.199 --> 00:22:06.439
+Okay.
+
+00:22:07.079 --> 00:22:07.719
+Good, good, good.
+
+00:22:07.719 --> 00:22:08.280
+Thank you.
+
+00:22:08.280 --> 00:22:09.400
+That is excellent.
+
+00:22:10.040 --> 00:22:11.000
+Yeah, yeah.
+
+00:22:11.000 --> 00:22:12.280
+And then let me see.
+
+00:22:12.280 --> 00:22:16.119
+There was another question that we could just hop in and answer right now,
+
+00:22:17.479 --> 00:22:22.040
+which is just about a naming convention or a sort of, like, setup convention.
+
+00:22:22.680 --> 00:22:28.119
+Trey had asked, is there a reason to put the package source code in a source directory,
+
+00:22:28.119 --> 00:22:31.400
+like src, which you often see in a R package?
+
+00:22:32.199 --> 00:22:33.000
+As well.
+
+00:22:33.000 --> 00:22:38.599
+For the example package, this would be, like, source slash tinytab instead of just tinytab.
+
+00:22:38.599 --> 00:22:41.959
+He says, I always create a source directory because I thought it was a convention,
+
+00:22:41.959 --> 00:22:43.079
+but I don't really know why.
+
+00:22:43.079 --> 00:22:43.800
+And, like, same.
+
+00:22:43.800 --> 00:22:46.599
+I do things all the time, and I'm like, I just see people do this.
+
+00:22:46.599 --> 00:22:47.880
+Is this the right thing?
+
+00:22:47.880 --> 00:22:49.479
+Yeah, I see so many different things.
+
+00:22:49.479 --> 00:22:50.359
+I see source.
+
+00:22:50.359 --> 00:22:54.599
+I see sometimes source has multiple things inside, not just, like, the main package,
+
+00:22:55.319 --> 00:22:55.800
+for reasons.
+
+00:22:55.800 --> 00:22:57.479
+Sometimes you have, like, some compiled code.
+
+00:22:58.280 --> 00:23:03.079
+But more often than not, I see, like, the actual package name as the first directory.
+
+00:23:03.079 --> 00:23:04.280
+So I just adopted that.
+
+00:23:04.280 --> 00:23:06.199
+And things changed a lot in the last few years.
+
+00:23:06.199 --> 00:23:09.719
+Like, there's been a lot of, like, movement towards just going to, like,
+
+00:23:09.719 --> 00:23:14.359
+one almost, like, an agreement on, like, pyproject.toml as being all the config.
+
+00:23:14.359 --> 00:23:17.160
+And then the other files you've seen before, like, requirements.txt,
+
+00:23:17.719 --> 00:23:19.239
+just kind of falling by the wayside.
+
+00:23:20.040 --> 00:23:26.119
+So what I saw most was always, like, the main package name being first without source.
+
+00:23:26.119 --> 00:23:27.160
+So I just kind of went with that.
+
+00:23:27.800 --> 00:23:28.920
+But either way is good.
+
+00:23:28.920 --> 00:23:29.560
+Either way is good.
+
+00:23:30.359 --> 00:23:30.680
+Great.
+
+00:23:30.680 --> 00:23:36.119
+And I see Dan, Daniel Chen, just put in the chat that he made a repo to help explain all
+
+00:23:36.119 --> 00:23:38.920
+of the source slash stuff that might help people.
+
+00:23:38.920 --> 00:23:42.280
+Daniel is a lecturer in data science at UBC.
+
+00:23:42.280 --> 00:23:46.520
+And we are very lucky to have him in the community helping us out with documentation and stuff.
+
+00:23:48.199 --> 00:23:48.680
+All right.
+
+00:23:49.239 --> 00:23:52.920
+We will put links to everything in the YouTube description as well.
+
+00:23:54.280 --> 00:23:54.520
+Okay.
+
+00:23:55.400 --> 00:23:56.599
+Let's keep going.
+
+00:23:57.079 --> 00:24:00.520
+So far, we have covered a tour of the package.
+
+00:24:01.160 --> 00:24:08.040
+We have covered a makefile, which is our aliasing for our sort of, like, terminal,
+
+00:24:08.040 --> 00:24:11.319
+long terminal strings that we don't really want to remember every single time.
+
+00:24:11.880 --> 00:24:18.439
+And we have also gone through individual test files, where they fail when we run make test,
+
+00:24:18.439 --> 00:24:20.359
+which is testing everything.
+
+00:24:20.359 --> 00:24:25.959
+We've looked at giving them IDs so that we can identify what's failing when it's failing.
+
+00:24:25.959 --> 00:24:33.800
+And we've also parametrized so that we can put multiple arguments into one test.
+
+00:24:33.800 --> 00:24:35.560
+So it can run through those.
+
+00:24:35.560 --> 00:24:36.599
+Where do we go next?
+
+00:24:37.160 --> 00:24:41.000
+I just want to show you that pytest itself can be used on the command line.
+
+00:24:41.000 --> 00:24:43.640
+Of course, that's what you use in the makefile targets.
+
+00:24:43.640 --> 00:24:45.239
+But I want to show you some of the cool things you can do.
+
+00:24:45.959 --> 00:24:47.319
+Just one or two things.
+
+00:24:47.319 --> 00:24:52.839
+Like, for instance, I had mentioned before that you could run individual files.
+
+00:24:53.479 --> 00:24:54.839
+So you have some slow running tests.
+
+00:24:54.839 --> 00:24:57.319
+So you just, you know, like, it takes a while for all of them.
+
+00:24:57.319 --> 00:24:59.959
+Oh, I don't know why my focus always gets trapped right here.
+
+00:24:59.959 --> 00:25:03.000
+Tests, formats, dot py.
+
+00:25:03.000 --> 00:25:04.040
+So you can do that.
+
+00:25:04.040 --> 00:25:07.239
+But what I also like to do is, like, if you're just doing one file, v for verbose.
+
+00:25:08.040 --> 00:25:08.920
+And I'm going to run that.
+
+00:25:10.040 --> 00:25:12.199
+Oh, tests, of course.
+
+00:25:12.199 --> 00:25:14.040
+Yeah, you have to type everything right, of course.
+
+00:25:14.040 --> 00:25:14.760
+It's a computer.
+
+00:25:15.479 --> 00:25:15.959
+There we are.
+
+00:25:17.079 --> 00:25:20.359
+And this is kind of cool, because this actually expands for one file.
+
+00:25:20.359 --> 00:25:21.880
+I'm sure you can do it for multiple files.
+
+00:25:21.880 --> 00:25:23.719
+But actually, absolutely, you can.
+
+00:25:24.359 --> 00:25:25.160
+But it's nice.
+
+00:25:25.160 --> 00:25:28.760
+It expands to, like, even, like, the parts in parameterize right here.
+
+00:25:28.760 --> 00:25:30.199
+So you see, like, format number mini.
+
+00:25:30.199 --> 00:25:31.640
+It's many different times.
+
+00:25:31.640 --> 00:25:34.119
+We see different instances of, like, the different maps.
+
+00:25:34.119 --> 00:25:37.319
+Like, the different, like, you know, like, values here.
+
+00:25:37.959 --> 00:25:39.319
+And that's how they're formatted.
+
+00:25:39.319 --> 00:25:42.599
+And we sort of see our, we have the ones with our names, our IDs.
+
+00:25:43.239 --> 00:25:47.239
+And this is the one where there's, like, a double map that basically parameterized twice
+
+00:25:48.359 --> 00:25:49.079
+right here.
+
+00:25:49.079 --> 00:25:53.880
+So USD, both 12.5 and minus 12.5, you see that right here.
+
+00:25:55.640 --> 00:25:59.239
+So it looks like the mapping is, like, the 12.5 first and the minus 12.5 second
+
+00:25:59.239 --> 00:26:03.479
+with all the different currency codes, which is interesting.
+
+00:26:04.359 --> 00:26:09.880
+And yeah, basically, assert, you can use any sort of, like, Python statements you want.
+
+00:26:11.000 --> 00:26:13.400
+This is actually maybe a little bit tricky right here.
+
+00:26:13.880 --> 00:26:19.239
+Any result that starts with, does the result start with, like, a negative sign?
+
+00:26:20.040 --> 00:26:24.119
+And does also the value less than zero?
+
+00:26:24.119 --> 00:26:27.239
+Yeah, these are both true or both false, then the assertion is true.
+
+00:26:28.920 --> 00:26:31.160
+It's only slightly mind bending when you think about it, but it's not bad.
+
+00:26:32.119 --> 00:26:35.640
+But yeah, the cool thing I want to show you here is, you know, like, this is a test for
+
+00:26:36.280 --> 00:26:38.680
+multiple different parameters going in.
+
+00:26:38.680 --> 00:26:39.719
+And you can totally do that.
+
+00:26:39.719 --> 00:26:42.920
+Currency, in this case, we have currency here, just one value.
+
+00:26:43.000 --> 00:26:44.680
+And then, like, this X value here coming in.
+
+00:26:45.239 --> 00:26:46.839
+So it's the same sort of setup as well.
+
+00:26:46.839 --> 00:26:50.199
+You got to make sure all the values here, whether they're in, like, you know, like a
+
+00:26:50.199 --> 00:26:55.239
+comma, sorry, like this, like, comma list, or separate like this, they are part of the
+
+00:26:55.239 --> 00:26:59.640
+signature, and they're, you know, used inside the functions.
+
+00:27:01.400 --> 00:27:04.599
+Oh, yeah, another cool thing is you can set up things, of course, you can, like, you know,
+
+00:27:04.599 --> 00:27:06.760
+create intermediate results and then have an assert statement.
+
+00:27:06.760 --> 00:27:07.479
+That's pretty common.
+
+00:27:08.359 --> 00:27:10.520
+The ones above were just a straight assert statement.
+
+00:27:10.520 --> 00:27:14.680
+But you can do, you can library any code you want, and then, like, end off with one
+
+00:27:14.680 --> 00:27:15.479
+or more asserts.
+
+00:27:17.880 --> 00:27:20.680
+Okay, the next big thing I want to show you is, like, errors.
+
+00:27:20.680 --> 00:27:26.599
+Because a code you create will definitely, you know, raise errors when there's, like,
+
+00:27:26.599 --> 00:27:30.760
+you know, like, improper inputs or, you know, lots of reasons.
+
+00:27:32.040 --> 00:27:37.959
+So what we use here is essentially with, this is basically a context thing.
+
+00:27:38.920 --> 00:27:40.760
+And we use PyTest and raises.
+
+00:27:40.760 --> 00:27:45.079
+So when we're doing stuff like this, we have to make sure, usually you don't import PyTest,
+
+00:27:45.079 --> 00:27:50.199
+but when you're doing things like, you know, PyTest raises, or we had another case where
+
+00:27:50.199 --> 00:27:54.359
+we used PyTest param, then you do import PyTest at the top of the file.
+
+00:27:54.359 --> 00:27:59.079
+But you'll see all sorts of test files that even don't really have PyTest imported at
+
+00:27:59.079 --> 00:27:59.400
+the top.
+
+00:28:00.439 --> 00:28:03.239
+Because you can use an assert statement anytime you want to.
+
+00:28:03.239 --> 00:28:04.040
+Exactly, yeah.
+
+00:28:04.040 --> 00:28:06.359
+In Python, yeah, you don't have to be using PyTest.
+
+00:28:06.359 --> 00:28:07.319
+Exactly, yeah.
+
+00:28:07.319 --> 00:28:12.359
+And PyTest is, when you run it on the command line, there's no need for it to be available
+
+00:28:12.359 --> 00:28:13.079
+here.
+
+00:28:13.079 --> 00:28:15.079
+You're sort of running it outside of, like, the files.
+
+00:28:17.079 --> 00:28:18.439
+Yeah, so this one's kind of cool.
+
+00:28:18.439 --> 00:28:23.640
+So basically we're saying here, we're expecting a value error, and we're expecting a certain
+
+00:28:23.640 --> 00:28:29.079
+message when we invoke this function with this, you know, currency, which is not the
+
+00:28:29.079 --> 00:28:29.719
+right currency.
+
+00:28:30.439 --> 00:28:35.160
+And basically this is why you would run, you know, like, you would, like, create these
+
+00:28:35.160 --> 00:28:38.599
+tests after, like, doing a little bit of, like, you know, either, like, looking at the
+
+00:28:38.599 --> 00:28:42.599
+function itself and just imagining what tests you need, or just running things and, you
+
+00:28:42.599 --> 00:28:46.359
+know, causing an error and seeing what kind of error message pops out, and then basically
+
+00:28:46.359 --> 00:28:48.119
+just, like, bringing it over to, like, this test.
+
+00:28:49.079 --> 00:28:53.959
+And a key thing is, like, it's mentioned here, this match actually is like a regular
+
+00:28:53.959 --> 00:28:55.640
+expression, like a regular match.
+
+00:28:55.640 --> 00:28:58.439
+So you can do all sorts of things, like, you know, have regular expression characters,
+
+00:28:58.439 --> 00:29:01.640
+like dots or stars, you know, things like that.
+
+00:29:01.640 --> 00:29:02.439
+All the usual things.
+
+00:29:03.160 --> 00:29:05.479
+But this is basically just literal text the way it's written.
+
+00:29:05.479 --> 00:29:08.040
+There's no special characters here.
+
+00:29:09.400 --> 00:29:15.560
+And you can, you know, a good tip is just to, you know, omit, you know, those special
+
+00:29:15.560 --> 00:29:17.880
+characters if they would collide with this sort of thing.
+
+00:29:18.520 --> 00:29:22.439
+So just have a fragment that, you know, is, like, you know, key in this error.
+
+00:29:22.439 --> 00:29:26.599
+And basically we're saying here, like, the error includes, like, the input, you know,
+
+00:29:26.599 --> 00:29:30.680
+like, we put this input, it's incorrect, but the message includes it.
+
+00:29:30.680 --> 00:29:31.959
+So we're testing for that as well.
+
+00:29:32.680 --> 00:29:34.760
+And it really does raise.
+
+00:29:34.760 --> 00:29:39.319
+And the reason you need this context manager here is because if you're just run from a
+
+00:29:39.319 --> 00:29:41.640
+currency, it would error.
+
+00:29:41.640 --> 00:29:42.140
+Yeah.
+
+00:29:42.599 --> 00:29:44.920
+So it would basically say, like, you know, give you a tester.
+
+00:29:45.800 --> 00:29:47.880
+But in this case, we're looking for an error.
+
+00:29:47.880 --> 00:29:51.160
+So and of course, we have that in test that as well.
+
+00:29:51.160 --> 00:29:53.079
+There's, like, you know, expect error.
+
+00:29:53.640 --> 00:29:55.880
+So yeah, that's the same sort of thing.
+
+00:29:55.880 --> 00:30:00.839
+So I'm trying to test this, test this, tie this back to test that in some way.
+
+00:30:02.439 --> 00:30:06.199
+And this is like, I wanted to ask about your process a little bit, because you mentioned,
+
+00:30:06.199 --> 00:30:10.520
+like, okay, you could either think of all the tests that you possibly might need, or
+
+00:30:10.520 --> 00:30:13.000
+you can just, like, hit them as they come up.
+
+00:30:13.240 --> 00:30:20.980
+do you go through formal testing, where you're like, I'm going to try to break this in every
+
+00:30:20.980 --> 00:30:24.700
+way I can? Do you send it to someone and be like, hey, break this in every way that you
+
+00:30:24.700 --> 00:30:25.700
+can?
+
+00:30:25.700 --> 00:30:28.180
+Yeah. We've done that. Before yes. Yeah. We've done that a little like a only we call it
+
+00:30:28.180 --> 00:30:33.180
+like a test party or it wasn't just when I called it. Basically, yeah, I would sometimes
+
+00:30:33.180 --> 00:30:39.199
+I would spend like hours. This is pre AI, right? We'll talk about AI later. But, you
+
+00:30:39.199 --> 00:30:44.260
+know, like in the before times, I would spend like, you know, like, sometimes like very
+
+00:30:44.260 --> 00:30:47.980
+long periods of time, just like, you know, like with one function, all the different
+
+00:30:47.980 --> 00:30:52.980
+inputs, bad inputs as well. Maybe it's too much, but I always kind of maximal with tests.
+
+00:30:52.980 --> 00:30:57.260
+Because I felt more secure, like, you know, that things were well tested. And if anything
+
+00:30:57.260 --> 00:31:02.740
+broke, even on some other side of the code base, you know, it would, it would catch things,
+
+00:31:02.740 --> 00:31:03.940
+you never know how things interact.
+
+00:31:03.940 --> 00:31:09.600
+Yeah, or somebody using a different browser, like if I'm creating an app, I'm always like,
+
+00:31:09.600 --> 00:31:13.120
+hey, who uses like Linux or Windows or something? You're like, who uses a totally different
+
+00:31:13.120 --> 00:31:18.060
+browser? Can you can you test this and tell me what you get? Because there's almost always
+
+00:31:18.060 --> 00:31:19.560
+something that I wouldn't expect.
+
+00:31:19.560 --> 00:31:23.000
+Oh, yeah, there's there's stuff like that, too. That that goes well beyond like browser
+
+00:31:23.000 --> 00:31:26.360
+specific testing is a thing that goes well beyond what we're going to show here. But
+
+00:31:26.360 --> 00:31:31.560
+you could test for that. Absolutely. And, and we're gonna talk a little bit about that
+
+00:31:31.579 --> 00:31:35.140
+later this month, by the way, everybody, because we're doing shiny testing. We're doing two
+
+00:31:35.140 --> 00:31:41.740
+weeks of shiny testing with Barrett Schlarke. So we will be covering shiny and R and shiny
+
+00:31:41.740 --> 00:31:47.439
+and Python. And he'll talk about like, testing UI stuff where you need like a headless browser
+
+00:31:47.439 --> 00:31:52.900
+to test that things are working correctly. So we'll hold all of that. But this is just
+
+00:31:52.900 --> 00:31:57.619
+basic testing, which I am loving because I'm already a little bit overwhelmed. But I'm
+
+00:31:57.619 --> 00:32:01.839
+really excited to see like an entire wall of passing tests in the terminal is like really
+
+00:32:01.839 --> 00:32:08.079
+satisfying. It's great. All green. It's wonderful. But yeah, I'm gonna show you a little
+
+00:32:08.079 --> 00:32:12.759
+more on raises. There's like many, many things here. Let me talk about value error. That's
+
+00:32:12.759 --> 00:32:16.439
+just an error you give you can there's all sorts of like, you know, clusters in Python
+
+00:32:16.439 --> 00:32:21.480
+compared to like, right, you have an R. This is something I chose in the code. So I have
+
+00:32:21.480 --> 00:32:24.359
+to choose the right error could be type error, things like that. I just have to know that
+
+00:32:24.379 --> 00:32:30.219
+I when I when I create this function, and having like a wrong currency value, it is
+
+00:32:30.219 --> 00:32:36.139
+a value error. So that just mirrors what I already have in the code. So yeah, there's
+
+00:32:36.139 --> 00:32:43.219
+that. Also, there's this thing you can do, you can capture the exception. And basically,
+
+00:32:43.219 --> 00:32:47.900
+this is like exception info. And we know we know this raises an error. But now we have
+
+00:32:47.900 --> 00:32:52.180
+a variable is this right here, which is kind of cool. And you can grab values from it,
+
+00:32:52.180 --> 00:32:58.960
+for instance, like, you say, like, you know, message is like the value from exception info.
+
+00:32:58.960 --> 00:33:03.560
+And we just made a string to make sure it was a string. And we can say, like, inside,
+
+00:33:03.560 --> 00:33:06.960
+we know we're up here, like, you know, I know, currency, this gives the code, it's part of
+
+00:33:06.960 --> 00:33:14.320
+it, we can say, like, we want to make sure that, you know, for like many different cases,
+
+00:33:14.320 --> 00:33:21.159
+you know, we have these codes inside message. Yeah, and that's basically it. So we're doing
+
+00:33:21.180 --> 00:33:29.180
+like, assert that this code is in the message. And that's basically it. What else? Okay,
+
+00:33:29.180 --> 00:33:36.419
+I'm trying to think here. Okay, we use parameterize for every cases as well. So we're saying here,
+
+00:33:36.419 --> 00:33:43.060
+like, these are like, not really good inputs at all. They're very various. But right here,
+
+00:33:43.060 --> 00:33:47.060
+for a number, we just want a number, we don't want a list, we don't want a Boolean, we don't
+
+00:33:47.060 --> 00:33:51.400
+want none, we don't want a string. And all these cases, we could just like, say, these
+
+00:33:51.400 --> 00:33:56.519
+are all bad, right here. And it's gonna be pretty literal in all these things, like bad,
+
+00:33:56.519 --> 00:34:01.639
+that's actually pretty good verbiage for such a thing. Then we know, obviously, like, these
+
+00:34:01.639 --> 00:34:08.200
+are like, you know, improper inputs, and these all raise an error, a type error. And again,
+
+00:34:08.200 --> 00:34:11.200
+it's not a value error. So we have to know what we're actually doing inside the code.
+
+00:34:11.260 --> 00:34:17.419
+So that's why we have that. Okay, what else here?
+
+00:34:17.419 --> 00:34:23.100
+What if we want to skip something? What if we're like, I know this is gonna fail,
+
+00:34:23.100 --> 00:34:27.620
+and I'm not fixing it right now. So let's just come back to this later.
+
+00:34:27.620 --> 00:34:29.419
+Yeah, that's a good one. Okay.
+
+00:34:29.419 --> 00:34:32.180
+We can talk a little bit about that and test that as well. Because we can we can be like,
+
+00:34:32.180 --> 00:34:33.900
+skip this and like, we'll come back.
+
+00:34:33.900 --> 00:34:39.740
+Yeah, okay. It's been a while, but test that for me. And back back in the day,
+
+00:34:39.759 --> 00:34:43.440
+when I used to test that a lot, I still do. But I'm not writing as many tests as I used to,
+
+00:34:43.440 --> 00:34:48.319
+for reasons of maintaining things in R. For the most part, that may change. But anyways,
+
+00:34:48.319 --> 00:34:51.519
+in test that, what do we do sometimes if there was a failing test, and I still want to keep
+
+00:34:51.519 --> 00:34:57.919
+the test in? I would just like comment it out and say to do fix this test. I'm sure there's a better
+
+00:34:57.919 --> 00:35:03.759
+solution in test that maybe there was always one, there was one now. But at any rate, let's suppose
+
+00:35:03.759 --> 00:35:08.720
+that there wasn't a solution for that. And my thing was good. It's actually way better in
+
+00:35:09.759 --> 00:35:15.120
+pytest, because we can use something called x fail. And what we do is we just mark. So mark,
+
+00:35:15.120 --> 00:35:19.359
+we can mark with any sort of thing. This is like a, like a thing that's accepted with arguments,
+
+00:35:20.160 --> 00:35:25.280
+we can say like, this is going to fail, and we call it x fail. And the reason it's x fail is
+
+00:35:25.280 --> 00:35:31.519
+because like, there's an x in like this report. So if you do like make test, maybe that's not the
+
+00:35:31.519 --> 00:35:35.359
+reason. But we see an x here, this is something that x fail, this is actually it right here,
+
+00:35:35.859 --> 00:35:40.259
+right here at the end of test formats. And another instructive thing is like this runs
+
+00:35:40.259 --> 00:35:44.180
+from begin to end. So at the end, this is like the last test, and it's actually right here.
+
+00:35:46.819 --> 00:35:52.259
+So it fails, but we know the reason. We have a test your front number, we have this argument
+
+00:35:52.259 --> 00:35:57.620
+called desk mark, you'll know this, but if you just look here, there's no desk mark argument
+
+00:35:57.620 --> 00:36:04.019
+here, but we're trying it out as a test. We really want to do want to work like we expect this.
+
+00:36:05.000 --> 00:36:08.359
+But the functionality, it just isn't in there yet. Like it's not in the in the package.
+
+00:36:09.160 --> 00:36:13.079
+But we don't want to, you know, delete the test, you know, for a future where, you know,
+
+00:36:13.079 --> 00:36:17.880
+desk mark is implemented. So we just say, yeah, format number has no desk mark argument yet.
+
+00:36:18.759 --> 00:36:22.039
+And we just we just say mark of an x fail. That's what we call it.
+
+00:36:22.039 --> 00:36:23.960
+Nice. We're like, we know why this is happening.
+
+00:36:23.960 --> 00:36:24.440
+Exactly.
+
+00:36:25.479 --> 00:36:25.880
+Chill out.
+
+00:36:25.880 --> 00:36:29.880
+One day, one day it might work. And the cool thing is like one day when it does work,
+
+00:36:29.900 --> 00:36:33.259
+it'll actually say like one x fail worked, like it actually passed.
+
+00:36:33.900 --> 00:36:34.620
+Oh, nice.
+
+00:36:34.620 --> 00:36:35.019
+And it's like,
+
+00:36:35.019 --> 00:36:39.740
+It won't just skip it completely. It'll be like, hey, bonus, your x fail is working,
+
+00:36:39.740 --> 00:36:40.940
+you might want to go update it.
+
+00:36:40.940 --> 00:36:44.380
+Yeah, because you may forget about the x fail. I mean, this shows it up front. Like we have
+
+00:36:44.380 --> 00:36:48.780
+some things we have to address, which is better than to do, I would say, because to do you just
+
+00:36:48.780 --> 00:36:54.380
+have like search for it. Like an ID may highlight it, but still, you have to search for it. This
+
+00:36:54.400 --> 00:36:59.519
+puts it right up there. Like, it shows you which, which parts of your tests are x fail tests.
+
+00:37:00.639 --> 00:37:05.840
+But yeah, this doesn't work. Let's just do something. Let's see if we can do this. Can we do
+
+00:37:05.840 --> 00:37:11.519
+this? Maybe this is not good. Oh, it's not gonna work. Okay. I was gonna make it work and show it
+
+00:37:11.519 --> 00:37:13.440
+to you. But I don't wanna do that.
+
+00:37:13.440 --> 00:37:15.519
+Like implement desk mark on the fly right now.
+
+00:37:15.519 --> 00:37:18.799
+No, yeah. Or even just like, you know, like fake it with like format number. But I think
+
+00:37:19.440 --> 00:37:23.199
+I just want to tell you, take my word for it. If when it does pass, it'll actually tell you that,
+
+00:37:23.220 --> 00:37:25.780
+you know, x fails does this x fail thing does pass now.
+
+00:37:26.419 --> 00:37:27.380
+Very cool.
+
+00:37:27.380 --> 00:37:32.900
+Yeah, but it's a great reminder for things that fail. And you might have some tests,
+
+00:37:32.900 --> 00:37:37.699
+and you change some functionality. Another use case is you may have some functionality changed,
+
+00:37:37.699 --> 00:37:42.099
+and it breaks your tests. And we could just mark, we just find the failing test, we just,
+
+00:37:42.099 --> 00:37:46.900
+we don't want to change it or, or remove it. We'll just say, okay, just mark it with x fail,
+
+00:37:46.900 --> 00:37:50.979
+we'll get to it later, that sort of thing. So it could not be for upcoming functionality,
+
+00:37:51.000 --> 00:37:54.180
+it could be just for broken functionality, you just want to like address a little bit later.
+
+00:37:54.900 --> 00:37:59.299
+Yeah, cuz like, I usually do. I don't want to forget to do this. But I'm not fixing this
+
+00:37:59.299 --> 00:38:03.299
+right this minute. Because yeah, oh, yeah, one o'clock in the morning, I need to go to bed.
+
+00:38:03.299 --> 00:38:06.019
+Definitely want to sleep. So like, yeah, it is.
+
+00:38:06.579 --> 00:38:11.699
+What about that conf test thing that you mentioned earlier? Can we go back to it?
+
+00:38:11.699 --> 00:38:13.139
+I want to go I want to go back to it.
+
+00:38:13.139 --> 00:38:18.099
+I'm curious. And it has the word conf in it. And conf just ended for me. And I'm like,
+
+00:38:18.099 --> 00:38:23.060
+so stricken. So much work.
+
+00:38:24.180 --> 00:38:28.180
+Yeah, it's actually pretty good. I've been using it. And essentially, what you make are
+
+00:38:28.180 --> 00:38:34.340
+what we call fixtures. And fixtures are just the variables, I guess, or just like objects,
+
+00:38:34.340 --> 00:38:39.539
+which are available. You don't have to import them, they're just available for each of these files.
+
+00:38:40.419 --> 00:38:45.060
+So that means if you make a fixture, and you call it menu has to be in the form of a function,
+
+00:38:46.020 --> 00:38:50.339
+you can give it a doc string like this just to describe it. Basically, this is giving you a table.
+
+00:38:50.979 --> 00:38:57.219
+And the cool thing is, you don't have to like make this table multiple times in several tests.
+
+00:38:57.219 --> 00:39:01.700
+Let me show you that. So we got this to remember menu. Okay, that's a keyword,
+
+00:39:01.700 --> 00:39:06.580
+and it creates a table for you. Let's go to test table. So we're going to use that.
+
+00:39:08.979 --> 00:39:12.260
+And I'm going to show you where fixtures shared setup. Okay, here we go.
+
+00:39:12.260 --> 00:39:18.899
+So in this case, I'm saying menu, and it has an attribute columns. And this is nice,
+
+00:39:18.899 --> 00:39:24.659
+because you don't have to make the menu like before in the test or up here. You know,
+
+00:39:24.659 --> 00:39:29.539
+above the tests, you can just call menu and change the fixture. If you want to,
+
+00:39:29.539 --> 00:39:33.700
+you can make multiple of these, you know, which have, you know, different things,
+
+00:39:33.700 --> 00:39:38.099
+different features of this sort of table. And, you know, test that sort of thing and name
+
+00:39:38.659 --> 00:39:43.940
+descriptively. So we're saying menu, let's go back to it again, it's good to go back and forth.
+
+00:39:43.940 --> 00:39:48.820
+It has these columns, and it has these values within these three columns, like basically
+
+00:39:48.820 --> 00:39:54.500
+three rows. So going back to test table, we're actually testing the bits of the table. So
+
+00:39:54.500 --> 00:40:00.419
+columns, it's going to be the ones we have in menu, way back in contest, just available,
+
+00:40:00.419 --> 00:40:04.899
+you know, like menu, it doesn't appear until right there, nothing up here to do with menu,
+
+00:40:04.899 --> 00:40:09.539
+which is great. So it's like, here it is. So yeah, even separate here in this comment,
+
+00:40:09.539 --> 00:40:14.099
+which is very similar for us, menu comes from contest.py, open that file, see how it's defined.
+
+00:40:15.140 --> 00:40:17.459
+There it is. So number of rows, that's another attribute it has,
+
+00:40:18.260 --> 00:40:24.180
+it's three. And these all pass, we know that, because we remind you, make test,
+
+00:40:24.180 --> 00:40:30.899
+these all the time. Yeah. So I have a question. Yeah. Is this just a helper object that helps
+
+00:40:30.899 --> 00:40:37.859
+you build tests? Or is this something that is like, actually inside your package,
+
+00:40:38.580 --> 00:40:44.099
+that you have defined and is going to be usable by the user? I would say the first one. Yeah.
+
+00:40:44.099 --> 00:40:51.140
+Okay. So it's more like, at some point, we might expect a menu from our user. Yeah. So we want to
+
+00:40:51.140 --> 00:40:56.899
+test menu as an object. And we just want to create it and save it over here so that we have like,
+
+00:40:57.459 --> 00:41:01.299
+one place where we can define menu, and we use it in multiple different places.
+
+00:41:01.299 --> 00:41:06.419
+Exactly. That's exactly it. So if I go back here, I don't really have any example of a table. Oh,
+
+00:41:06.419 --> 00:41:12.099
+right here. Yeah. So we have like, all sorts of like, methods that menu has, we want to test those
+
+00:41:12.099 --> 00:41:18.500
+too. So like, we're saying menu as text, that's a basically, so if you're just coming new to Python,
+
+00:41:18.500 --> 00:41:22.899
+basically a method is like a function that the object menu has, that you can invoke.
+
+00:41:23.459 --> 00:41:29.140
+So that's basically why you could just do that sort of thing. So cool things I want to show you.
+
+00:41:29.140 --> 00:41:36.820
+Okay, one more thing. Okay, so we made an object here, menu format, we use the function we have,
+
+00:41:37.620 --> 00:41:41.779
+we're basically invoking format currency on the price column. And we have this set of
+
+00:41:41.779 --> 00:41:49.299
+formatted values. And we're gonna say the table change. So formatted, this new instance of this
+
+00:41:49.299 --> 00:41:53.380
+table, it's not the same as the original. So basically, we're saying assert, you know,
+
+00:41:53.380 --> 00:42:02.020
+like something is not. Or we're saying assert, in this case, you know, this value is inside,
+
+00:42:03.459 --> 00:42:10.099
+like this new table, as text, basically, just like, essentially, it's going to be like a string.
+
+00:42:12.419 --> 00:42:16.899
+We have that, and then not in. So these are just some variations of like using asserts,
+
+00:42:16.899 --> 00:42:22.820
+and combined with like this fixture, which is menu. Another key thing is you do have to call
+
+00:42:22.820 --> 00:42:27.539
+it right here, you're not calling, you have to define it inside like the signature of these,
+
+00:42:27.539 --> 00:42:33.459
+of these, these test functions. That's the only time we really need it. Otherwise,
+
+00:42:33.459 --> 00:42:38.099
+it's not available, like sort of like, globally. I mean, it is, but you still have to pass it
+
+00:42:38.099 --> 00:42:46.979
+through. Because it's just the way it is. So let's say you don't, yeah, let's say you don't
+
+00:42:46.979 --> 00:42:51.380
+do it. It's going to like, automatically sort of like, you know, in the browser, not like it.
+
+00:42:52.020 --> 00:42:55.779
+And if you run the tests, I'm sure it's going to fail. Yeah, basically right here,
+
+00:42:55.779 --> 00:43:00.979
+name menu is not defined, it can't find it. So it does have to go here.
+
+00:43:01.539 --> 00:43:03.060
+It's got to know what it's testing.
+
+00:43:03.940 --> 00:43:07.859
+Yeah, exactly. I mean, but that can trip you up. Because sometimes you're just used to like,
+
+00:43:08.180 --> 00:43:11.539
+creating all these like things without arguments. And then all of a sudden you need an argument.
+
+00:43:11.539 --> 00:43:16.099
+But it's, you just got to know when, of course. But it makes sense, like,
+
+00:43:16.099 --> 00:43:21.060
+when you use ID and also like, what's menu, it's like, it makes no sense to,
+
+00:43:21.060 --> 00:43:26.339
+to have it here if it doesn't exist somewhere. Plus, if you're going to reuse it over and over
+
+00:43:26.339 --> 00:43:31.459
+again, and need that type of object, like might as well. Okay, so we have 12 minutes left.
+
+00:43:32.099 --> 00:43:36.500
+Do we think we can cover the basics of snapshot testing?
+
+00:43:37.859 --> 00:43:43.299
+And maybe test coverage, because we ran in the very beginning that like, test curve.
+
+00:43:44.260 --> 00:43:49.219
+And we saw our sort of like snapshot of our, why shouldn't use that word twice to mean two
+
+00:43:49.219 --> 00:43:55.459
+different things. But we saw kind of a picture of what our test coverage looks like. Let's try to
+
+00:43:55.459 --> 00:43:59.299
+do it. Yeah, what is that testing? So I'll do a quick snap, it's going to basically be,
+
+00:44:00.260 --> 00:44:04.500
+when do you use it? It's when you have like these longer outputs, which are hard to test.
+
+00:44:05.700 --> 00:44:10.899
+A good example is a table in text form, like HTML form, for instance. It's really hard to test,
+
+00:44:10.899 --> 00:44:15.299
+you have to use like, you know, like, see what you have to sometimes like, so you have this
+
+00:44:15.299 --> 00:44:20.419
+string somewhere inside this blob of text. But it's not pretty good. Sometimes you just want to
+
+00:44:20.419 --> 00:44:24.979
+say like, this, this function creates this output, it's not going to change, it should be this.
+
+00:44:25.700 --> 00:44:28.419
+So that's perfect for snapshots. It's kind of like if it does change,
+
+00:44:29.620 --> 00:44:34.580
+maybe it's intentional, and you just have to update snapshots. So that's like a decision point,
+
+00:44:34.580 --> 00:44:39.940
+pretty key one. But sometimes it does, your values that you get out do change compared to the
+
+00:44:39.940 --> 00:44:46.099
+snapshots, like a previously known good form of the output. And it's a problem. It's like, oh,
+
+00:44:46.899 --> 00:44:51.859
+these are incorrect. These new values, these new outputs. So that's why we use it for like big,
+
+00:44:52.820 --> 00:44:58.979
+bulky sort of like outputs, like a chunk of HTML is a great one for that. So for instance,
+
+00:44:58.979 --> 00:45:05.779
+okay, how to use it. So there's a few ways. I use typically Syrupy is one of the plugins I use.
+
+00:45:06.659 --> 00:45:07.539
+But I also use another one.
+
+00:45:07.539 --> 00:45:09.859
+I was just looking at them like, oh, make me hungry.
+
+00:45:10.580 --> 00:45:15.219
+Yeah, it's great. And it's got a great site. Super great. There's like one or two other ones
+
+00:45:16.099 --> 00:45:20.180
+that are available. They're pretty much the same. They behave a little bit differently. But
+
+00:45:20.180 --> 00:45:25.539
+the whole gist is basically like you, you capture these snapshots, they, at least in Syrupy,
+
+00:45:25.539 --> 00:45:30.020
+they become these amber files, I'm gonna click into it to show you. So basically, like, this is
+
+00:45:30.020 --> 00:45:34.659
+like the ID, or basically the function name. And this is the output you get. So basically, we're
+
+00:45:34.659 --> 00:45:40.419
+printing out an HTML, a table, obviously a tiny tab. And this is good, because like we're saying,
+
+00:45:40.419 --> 00:45:44.659
+like, for the invocation we used, it's going to be this type of output. Okay. And if things change,
+
+00:45:44.659 --> 00:45:49.380
+it's gonna be for good reason. Right? Okay, same here. This is like, just like a markdown table.
+
+00:45:50.659 --> 00:45:54.899
+And like, you know, these shouldn't change this for good reason. So they're captured here in these
+
+00:45:54.899 --> 00:46:00.419
+like amber files. Okay, so we went back to test table. And the way it works is you always have,
+
+00:46:00.419 --> 00:46:05.779
+at least in Syrupy, snapshot is the first as one argument. And then like, this is just a
+
+00:46:05.779 --> 00:46:10.820
+fixture that we need. So it's like, you know, but at the very least, we have snapshot, because we're
+
+00:46:10.820 --> 00:46:18.500
+going to compare it against that. And I believe you don't need to have any other naming, just
+
+00:46:18.500 --> 00:46:23.219
+having snapshot in there will make it work. So like Syrupy, we'll just get in there and say,
+
+00:46:23.219 --> 00:46:28.419
+like, okay, we have a snapshot here. Let's create a snapshot if there's one doesn't exist. And if it
+
+00:46:28.419 --> 00:46:34.419
+does exist, we're gonna make sure menu as text looks like the snapshot that we have. If it
+
+00:46:34.419 --> 00:46:39.459
+doesn't, then you know, we got a problem, it's going to fail. Another workflow, I mean, another
+
+00:46:39.459 --> 00:46:43.700
+piece of this is, okay, say, for instance, you change the functionality and the output does
+
+00:46:43.700 --> 00:46:48.580
+change. Say, like, you know, like, you change the formatting, for instance, just using a different
+
+00:46:48.580 --> 00:46:53.940
+type of formatting for the table. Then it would say, okay, it fails. But you have a, you have
+
+00:46:54.659 --> 00:47:01.700
+some recourse to update the snapshot. And in their make file, I created this. It's basically
+
+00:47:02.260 --> 00:47:07.060
+test update. And it would say, like, the snapshots don't work. But you would see the diff and say,
+
+00:47:07.060 --> 00:47:11.940
+like, okay, this is fine. We made this change. This is actually fine. Let's update the snapshot.
+
+00:47:11.940 --> 00:47:15.940
+So you should be really deliberate and careful with that. Look at all snapshots and see that,
+
+00:47:15.940 --> 00:47:20.979
+like, the update is what you intended. You would run this. Then you would run make test one more
+
+00:47:20.979 --> 00:47:26.979
+time. It would say something like warning. Your snapshots are, you know, updated. It would just
+
+00:47:26.979 --> 00:47:31.380
+give you a warning. Then the next time you run it, it would be just fine. Because in that case,
+
+00:47:31.380 --> 00:47:36.660
+the snapshots are pretty much accepted as truth. It just gives you, like, one round of warnings,
+
+00:47:36.660 --> 00:47:42.179
+just so you know, after an update. So these are good things to know. Because, like, you might get,
+
+00:47:42.179 --> 00:47:46.099
+like, oh, still warnings. What's going on? But it's fine. It's just, like, the snapshot update.
+
+00:47:48.420 --> 00:47:54.260
+Yeah. Yeah. So that's basically my workflow. I use this a lot in gray tables, snapshots. Like,
+
+00:47:54.819 --> 00:48:00.260
+tons and tons of tables are snapshotted. And if there's any changes, sometimes it's, like,
+
+00:48:00.260 --> 00:48:05.059
+large scale changes. Sometimes, like, a few things. I just look at the diff and make sure it's good.
+
+00:48:05.059 --> 00:48:08.579
+And I accept, basically, like, the entire set of that.
+
+00:48:09.300 --> 00:48:13.459
+That boggles my mind. Because GT tables can be so complex.
+
+00:48:13.459 --> 00:48:16.579
+Yeah. The trick is not to make a too big snapshot. Try to, like, trim down.
+
+00:48:16.579 --> 00:48:19.780
+You have to do, like, really small versions of things. Yes.
+
+00:48:19.780 --> 00:48:21.459
+Yeah. For your own sanity. Yes.
+
+00:48:22.260 --> 00:48:27.459
+The best idea. Don't go test this, like, massive table with a million different calculations and
+
+00:48:27.459 --> 00:48:32.179
+things in it. It needs to be, like, a three by three that just demonstrates that the thing works,
+
+00:48:32.179 --> 00:48:33.620
+right? Yeah. And it kind of
+
+00:48:33.620 --> 00:48:38.099
+goes down to, like, the philosophy of testing. Like, test very specific things that are different.
+
+00:48:39.459 --> 00:48:46.260
+And try to, like, as much as possible, like, narrow it down. But some large scale tests are
+
+00:48:46.260 --> 00:48:49.939
+good, too. Just in case there's, like, weird interactions. You never know. Especially with
+
+00:48:49.939 --> 00:48:55.699
+tables. Like, things will change. One thing will change up here. But something on the bottom will
+
+00:48:55.699 --> 00:49:00.260
+change unexpectedly because of that thing. Because of something else.
+
+00:49:00.260 --> 00:49:05.059
+Yeah. Sometimes interactions. All right. Well, I say we talk a little
+
+00:49:05.059 --> 00:49:11.459
+bit about test coverage. Because we only have six minutes left. And then maybe I'd love to hear just
+
+00:49:11.459 --> 00:49:14.660
+a little bit about your thoughts on using AI for testing.
+
+00:49:15.459 --> 00:49:20.900
+Yes. Okay. So, test coverage. It's kind of like people say you should get a pretty high value.
+
+00:49:20.900 --> 00:49:26.179
+What is test coverage? Basically, it means that in your invocations, like, in your tests,
+
+00:49:26.740 --> 00:49:31.699
+you access different code paths. You may have conditionals. You may use certain arguments.
+
+00:49:31.699 --> 00:49:35.620
+They may flow through conditional statements. And as long as you use, like, a variety of those
+
+00:49:35.620 --> 00:49:41.780
+things, you'll have a test that covers, like, a flow through these different, like, things.
+
+00:49:41.780 --> 00:49:46.979
+And there will be errors and things like that. So, the conventional wisdom, maybe it's not
+
+00:49:46.979 --> 00:49:50.979
+conventional wisdom, is that you should get a pretty high test coverage value. I kind of think
+
+00:49:50.979 --> 00:49:56.099
+a variety of tests is good. High coverage is great. 100% maybe too lofty of a goal. Sometimes
+
+00:49:56.099 --> 00:50:03.140
+unrealistic. So, like, yeah, I think you should just be comfortable with good amounts of testing,
+
+00:50:03.140 --> 00:50:09.540
+I guess you can say. Without having to cover every single line or, you know, like, branch
+
+00:50:09.540 --> 00:50:14.979
+in the conditional. Because some things are actually hard to test. Like, and could be,
+
+00:50:14.979 --> 00:50:19.699
+you know, possible. Speaking of which, you may want to if you're really into it, you may want
+
+00:50:19.699 --> 00:50:24.020
+to mark those lines which are impossible or impractical to test with something called pragma
+
+00:50:24.020 --> 00:50:30.819
+mark. Like, pragma ignore. I don't have an example of that here. But what it says to PyTest is just
+
+00:50:30.819 --> 00:50:34.979
+in the coverage component is that don't count this as part of the coverage. It's basically,
+
+00:50:35.699 --> 00:50:39.219
+you know, ignore this line. Make it pass or make it part of the coverage.
+
+00:50:41.380 --> 00:50:44.179
+So, that's what that does. But also
+
+00:50:44.179 --> 00:50:47.620
+It's good to know. Sometimes there are things that you're just not going to be able to test
+
+00:50:47.620 --> 00:50:50.979
+adequately. Exactly, yeah. So, if you really want to aim for a high number, you might have
+
+00:50:50.979 --> 00:50:56.099
+to do some pragma stuff. But probably there's different, like, takes on that, whether that's
+
+00:50:56.099 --> 00:51:01.540
+good or bad. So, I'll leave that to you to decide. All right. I think test coverage is, like, a step
+
+00:51:01.540 --> 00:51:08.819
+above in topics. So, this is just to get us curious. And in the spirit of curiosity, I say
+
+00:51:08.819 --> 00:51:13.459
+we go back and we answer some questions. Yeah. Last little four minutes here. Let me see what
+
+00:51:13.459 --> 00:51:19.380
+they are. Okay. He'll do his best. So, the first one was from Rory, and it was that one about
+
+00:51:19.380 --> 00:51:24.579
+Jupyter Notebooks. He says, are there situations where a Jupyter Notebook should be used over
+
+00:51:24.579 --> 00:51:28.900
+Quarto? Because I use Quarto for a lot of things, a lot of notebook things.
+
+00:51:28.900 --> 00:51:34.260
+Have I been doing Quarto wrong? And Sean had chimed in and said, or what about Marimo?
+
+00:51:35.540 --> 00:51:38.579
+I like all these things. Like, Marimo is actually really, really good.
+
+00:51:39.459 --> 00:51:47.300
+So, I even have Marimo at the ready in my own IDE. I think it's great, especially for testing
+
+00:51:47.300 --> 00:51:51.059
+things. And it's actually good to use a variety of things, just in case there's, like, notebook
+
+00:51:51.059 --> 00:51:56.819
+specific things in your code that work or do not work. Like, certain representations. Like,
+
+00:51:56.819 --> 00:52:04.740
+for a great table, for instance, something's worked differently in the VS code, like Jupyter,
+
+00:52:04.740 --> 00:52:10.500
+compared to, like, say, Marimo or in Positron. So, it's actually, in my case, it was good to
+
+00:52:10.500 --> 00:52:15.699
+use a bunch of things. But you may just, for practical reasons, just stick to one that you
+
+00:52:15.699 --> 00:52:19.140
+like and just run with it, I would say. There's no right or wrong, I think.
+
+00:52:20.339 --> 00:52:24.979
+Yeah, whatever works for your purpose, whatever you're comfortable in. Like, we, Isabel and I,
+
+00:52:24.979 --> 00:52:29.620
+we get questions a lot where people are like, do I have to switch to Positron? What if I love
+
+00:52:29.620 --> 00:52:34.500
+RStudio? And we're like, just use RStudio, then. No one's twisting your arm to, like,
+
+00:52:34.500 --> 00:52:39.219
+change to anything else. If your workflow doesn't contain Python at all, or any other language at
+
+00:52:39.219 --> 00:52:44.740
+all, there are still some cool things that happen in one that won't happen in the other. But, like,
+
+00:52:45.699 --> 00:52:50.179
+you gotta use what you like. And we had another one from Garrett that said,
+
+00:52:50.179 --> 00:52:54.260
+this one can wait until the end. Is there a particular functionality in PyTest that makes
+
+00:52:54.260 --> 00:53:00.020
+it preferable to other libraries like UnitTest? Or is it just preference and familiarity for rich?
+
+00:53:00.020 --> 00:53:04.819
+For me, it's a latter preference. And also, like, aligning with, like, pretty much what everybody
+
+00:53:04.819 --> 00:53:10.099
+else uses. I think PyTest, I'm not sure of this, but I seem to see it everywhere. So I think it's
+
+00:53:10.099 --> 00:53:14.099
+like the leading thing. So I'm just like running with something that is like established. And
+
+00:53:16.500 --> 00:53:22.500
+that's what made my decision run the way I tend to do that, too. Also, I tend to like if I see a
+
+00:53:22.500 --> 00:53:26.260
+lot of people using something, and I can tell that there's a lot of documentation or community
+
+00:53:26.260 --> 00:53:30.500
+input around it, then I feel more comfortable using it. Because I'm like, I'm going to be able
+
+00:53:30.500 --> 00:53:34.179
+to find an answer. I'm going to be able to find someone else who's using this who can help me.
+
+00:53:35.859 --> 00:53:39.859
+There was one from Isabella, too. Isabella, did you want to ask about the?
+
+00:53:40.179 --> 00:53:42.179
+Yes.
+
+00:53:45.219 --> 00:53:52.660
+That you had shared this HTML file. And I just wanted to, like, hear what you what it is.
+
+00:53:53.459 --> 00:53:56.099
+I don't know how we should use it. Because it was very helpful.
+
+00:53:56.099 --> 00:53:59.300
+Yeah, exactly. So I had the site. Yeah, basically, I whipped this up, like,
+
+00:54:01.540 --> 00:54:05.699
+yesterday, like, I was working on this stuff. These are just, like, things that I think are
+
+00:54:05.699 --> 00:54:12.099
+cool with tests, or I use, I should say, in Python. I was just trying to, like, lay out,
+
+00:54:12.740 --> 00:54:19.620
+I got quite a few Python packages on the move. So I thought, like, a layout, basically what I use,
+
+00:54:20.420 --> 00:54:25.380
+and some of my preferences therein. You may find this useful, you may not. It's actually pretty
+
+00:54:25.380 --> 00:54:31.540
+good stuff, I would say. Like, basically, things I showed you, like, make test. And, of course,
+
+00:54:31.540 --> 00:54:39.859
+running things in CI. Just to remind myself, use parameterize more often than not. Prefer that over
+
+00:54:39.859 --> 00:54:46.179
+loops. Because then you can find out, like, what failed and what did not fail. And if I do use
+
+00:54:46.179 --> 00:54:50.900
+raises, always use match. You can actually, like, run, like, you can actually check for things not
+
+00:54:50.900 --> 00:54:56.339
+failing by, like, just, like, running, like, invoking a function inside of, like, for instance,
+
+00:54:56.579 --> 00:55:00.819
+here, you can just run the function. And don't print a search statement. And if it doesn't fail,
+
+00:55:02.740 --> 00:55:05.859
+you know, then it works. But there's actually a better solution to that. And I think this
+
+00:55:05.859 --> 00:55:07.219
+goes over some of that as well.
+
+00:55:09.620 --> 00:55:13.859
+Very nice. We appreciate all of your thoughtful resources today, Rich. This is amazing.
+
+00:55:13.859 --> 00:55:21.459
+And, of course, as the creator of great docs, like, you are the resource creation dude right now.
+
+00:55:21.459 --> 00:55:25.939
+I do have to stop us because we're at the top of the hour. We reached the top of the hour,
+
+00:55:25.939 --> 00:55:31.540
+but we didn't get to ask Rich about his thoughts on using AI in testing. Maybe Rich will join us
+
+00:55:31.540 --> 00:55:37.459
+in the Data Science Lab channel and give us a little glimpse of his thoughts. Awesome. Okay.
+
+00:55:37.459 --> 00:55:43.140
+Thank you so much, Rich, for joining us, giving us just a taste and a toe in the water of what
+
+00:55:43.140 --> 00:55:48.579
+testing in Python looks like. I am a baby Python tester myself. I only ever just learned a search
+
+00:55:48.579 --> 00:55:54.579
+statement in grad school, and then we moved on very quickly from that. So, we really appreciate
+
+00:55:54.740 --> 00:56:00.579
+sharing all of your wisdom. All of these links are in the Discord server in the Data Science Lab
+
+00:56:00.579 --> 00:56:03.459
+channel. If you're watching on YouTube, they're in the description. Everybody,
+
+00:56:03.459 --> 00:56:18.979
+round of applause for Rich. Rich, thank you. Oh, thank you for having me. It was great.

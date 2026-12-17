@@ -9,7 +9,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Ryan Timpe
 - rstudio
 - data science
 - machine learning
@@ -65,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 1207
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.369683+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 111
   playlist: ''
   software:
@@ -120,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/oOG-aXP_ICI/hqdefault.jpg
   title: Ryan Timpe | Learning R with humorous side projects | RStudio (2020)
   url: https://www.youtube.com/watch?v=oOG-aXP_ICI
-  view_count: 2396
+  view_count: 2403
 ---
 image: thumbnail.jpg
 

@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 518
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:55.536881+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 1
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   tags: []
   thumbnail: https://i.ytimg.com/vi/Q-JJaHa-yzU/maxresdefault.jpg
   title: Rachael Dempsey - Building & Engaging your Data Science Community
   url: https://www.youtube.com/watch?v=Q-JJaHa-yzU
-  view_count: 149
+  view_count: 155
 ---
 image: thumbnail.jpg
 

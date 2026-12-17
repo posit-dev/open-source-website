@@ -8,8 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Darby Hadley
-- job launcher
 - rstudio
 - data science
 - machine learning
@@ -62,7 +60,7 @@ external:  # updated automatically, do not edit
   duration: 1096
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.149246+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 16
   playlist: ''
   software:

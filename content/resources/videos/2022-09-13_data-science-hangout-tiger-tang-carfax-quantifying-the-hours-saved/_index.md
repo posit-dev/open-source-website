@@ -7,7 +7,7 @@ resource_type: video
 resources: []
 software:
 - rstudio
-- Shiny
+- shiny-r
 tags: []
 title: Data Science Hangout | Tiger Tang, CARFAX | Quantifying the Hours Saved
 
@@ -20,12 +20,12 @@ external:  # updated automatically, do not edit
   duration: 3750
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:51.237867+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 11
   playlist: ''
   software:
   - rstudio
-  - Shiny
+  - shiny-r
   tags: []
   thumbnail: https://i.ytimg.com/vi/1A84E_GftnM/maxresdefault.jpg
   title: Data Science Hangout | Tiger Tang, CARFAX | Quantifying the Hours Saved

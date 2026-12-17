@@ -8,7 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Earo Wang
 - time series
 - rstudio
 - data science
@@ -64,7 +63,7 @@ external:  # updated automatically, do not edit
   duration: 1203
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.149573+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 113
   playlist: ''
   software:
@@ -118,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/2BbCcSooIeE/maxresdefault.jpg
   title: Earo Wang | Melt the clock Tidy time series analysis | RStudio (2019)
   url: https://www.youtube.com/watch?v=2BbCcSooIeE
-  view_count: 3455
+  view_count: 3458
 ---
 image: thumbnail.jpg
 

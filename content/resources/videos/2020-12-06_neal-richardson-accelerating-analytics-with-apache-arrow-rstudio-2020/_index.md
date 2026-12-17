@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 1300
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.369646+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 40
   people:
   - Neal Richardson
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/4szD5aZw6BU/hqdefault.jpg
   title: Neal Richardson | Accelerating Analytics with Apache Arrow | RStudio (2020)
   url: https://www.youtube.com/watch?v=4szD5aZw6BU
-  view_count: 1284
+  view_count: 1286
 ---
 image: thumbnail.jpg
 

@@ -1,0 +1,9 @@
+<p><a data-t="0">We recently introduced concurrent async in </a><a href="/software/shiny-r/">shiny</a><a data-t="0"> 1.9. Let me show you what that looks like.</a></p>
+
+<p><a data-t="6">I refresh this dashboard. These three values arrive in about one second,</a> <a data-t="10">even though each query waits for one second. The waits overlap. This is concurrent async.</a></p>
+
+<blockquote><a data-t="10">even though each query waits for one second. The waits overlap. This is concurrent async.</a></blockquote>
+
+<p><a data-t="16">Compare that to running the same dashboard in shiny 1.8. In the older version, the outputs</a> <a data-t="21">finish one after another versus how they all finish together in 1.9. This is how you would</a> <a data-t="26">write the query. This sleep stands in for an asynchronous request. It yields control while</a> <a data-t="32">it waits. Each output awaits the same query function that lets shiny start the other</a> <a data-t="37">outputs while a request is waiting. The same change also helps separate users. A waiting</a> <a data-t="43">async output no longer holds up the other sessions in the process. However, there is a limit. A</a> <a data-t="48">blocking function still holds the event loop. To address this, use an asynchronous client when</a> <a data-t="52">your library provides one. And if a blocking column must run in a worker thread, an extended</a> <a data-t="57">task can keep the same session responsive too. Have you ever used concurrent async before?</a></p>
+
+<p><a data-t="62">To try it out, download shiny 1.9 today.</a></p>

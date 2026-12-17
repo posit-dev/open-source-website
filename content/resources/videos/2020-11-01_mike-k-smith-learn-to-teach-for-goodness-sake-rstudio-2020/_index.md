@@ -9,7 +9,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Mike K Smith
 - rstudio
 - data science
 - machine learning
@@ -65,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 321
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.703087+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 9
   playlist: ''
   software:
@@ -120,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/zEvN0_9i-vs/hqdefault.jpg
   title: Mike K Smith | Learn to teach, for goodness sake | RStudio (2020)
   url: https://www.youtube.com/watch?v=zEvN0_9i-vs
-  view_count: 371
+  view_count: 372
 ---
 image: thumbnail.jpg
 

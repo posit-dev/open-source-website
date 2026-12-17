@@ -60,7 +60,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- mary rudis
 - education
 title: Mary Rudis | How R and Posit are revolutionizing Stats Education in Community Colleges | Posit
 
@@ -81,7 +80,7 @@ external:  # updated automatically, do not edit
   duration: 1274
   has_captions: true
   language: en
-  last_updated: '2026-07-24T14:37:53.368910+00:00'
+  last_updated: '2026-09-18T13:58:17.360020+00:00'
   like_count: 0
   playlist: ''
   software:

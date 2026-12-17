@@ -9,7 +9,6 @@ software:
 - rstudio
 tags:
 - Hilary Parker
-- Stitch Fix
 - rstudio
 - data science
 - machine learning
@@ -62,7 +61,7 @@ external:  # updated automatically, do not edit
   duration: 1331
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.148657+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 15
   playlist: ''
   software:
@@ -114,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/FHuaI-Gb-44/maxresdefault.jpg
   title: Hilary Parker | Cultivating creativity in data work | RStudio (2019)
   url: https://www.youtube.com/watch?v=FHuaI-Gb-44
-  view_count: 1003
+  view_count: 1016
 ---
 image: thumbnail.jpg
 

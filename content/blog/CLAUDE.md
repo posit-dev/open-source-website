@@ -22,6 +22,7 @@ Every post must have:
 | `description` | 1-2 sentences; shown in card listings, under the post hero, and in social previews |
 | `image` | Thumbnail/hero image filename; 1920×1080 PNG or JPG recommended (16:9); GIF is supported and animation will play |
 | `image-alt` | Alt text for the image — describe what it shows, not just "screenshot" |
+| `image-video` | Optional hero video filename (mp4). On the post page the hero autoplays it muted (once, unless `image-video-loop: true`) with `image` as the poster; `image` is still what the listing card and social previews show |
 | `topics` | Fixed set — see below |
 | `software` | Projects the post is about; use folder names from `content/software/` |
 | `languages` | Programming languages (R, Python, etc.) |
@@ -37,6 +38,10 @@ Use the fixed set defined in `data/topics.yaml` — these power the blog filter 
 ### `software` (required)
 
 Which projects the post is about (not a category substitute). Use the folder name from `content/software/`, e.g. `ggplot2`, `quarto`, `great-tables`. Links to `/software/<name>/`.
+
+### `other_software` (optional)
+
+Software the post is about that has no page in `content/software/` (e.g. `Polars`, `knitr`, `Apache Arrow`). Use the display name. These aren't a taxonomy, so Hugo doesn't create pages for them; they render as greyed-out, non-clickable pills before the linked `software` pills. Don't use this for software that does have a page; use `software` instead.
 
 ### `languages` (required)
 
@@ -62,6 +67,7 @@ Freeform. Avoid duplicating `software` or `topics` values.
 | `nohero` | Boolean, hides the hero image |
 | `hidesubscription` | Boolean, hides the subscription CTA |
 | `photo.url` / `photo.author` | Stock photo attribution |
+| `canonical_url` | Set only when another site's copy is the canonical version (e.g. the same post on `posit.co/blog`); the `<link rel="canonical">` tag and JSON-LD then point there. Omit for the default: our page is canonical (self-referencing tag). |
 | `code-line-numbers` | Boolean, turns on line-number gutters for every code block on the page |
 
 ## Project Blog Listing

@@ -8,6 +8,7 @@ resources: []
 software: []
 tags: []
 title: If you’re a Python data scientist you should really start using this🤯
+transcribe: false
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
@@ -18,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 6
   has_captions: false
   language: en
-  last_updated: '2026-07-24T14:37:48.080200+00:00'
+  last_updated: '2026-09-18T13:58:11.311612+00:00'
   like_count: 54
   playlist: ''
   tags: []

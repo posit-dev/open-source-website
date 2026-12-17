@@ -4,40 +4,19 @@ description: "#Python #Polars #Pandas\n\nJeroen Janssens and Thijs Nieuwdorp are
 image: thumbnail.jpg
 people:
 - Jeroen Janssens
+- Thijs Nieuwdorp
 resource_type: video
 resources: []
 software:
-- Great Tables
+- great-tables
 tags:
-- 'Python Polars: The Definitive Guide'
-- Super Data Science Podcast
-- SuperDataScience
 - Jon Krohn
-- Jeroen Janssens
-- Python Polars
 - data science
-- expertise development
 - Michael Chow
 - data visualization
-- data presentation
-- styled tables
-- DF style accessor
-- make data presentable
-- data science tools
-- Deep Learning Illustrated
-- publishing a book
 - Pandas
-- AI tools
 - Polars
-- Richie Fink
-- Rust programming language
-- Alliander
 - Great Tables
-- NVIDIA
-- Dell
-- uv package manager
-- Kurzgesagt
-- ODSC
 title: '885: Python Polars: The Definitive Guide — with Jeroen Janssens and Thijs Nieuwdorp'
 
 external:  # updated automatically, do not edit
@@ -49,13 +28,14 @@ external:  # updated automatically, do not edit
   duration: 4208
   has_captions: false
   language: en
-  last_updated: '2026-07-24T14:37:55.199236+00:00'
+  last_updated: '2026-09-18T13:58:20.752393+00:00'
   like_count: 725
   people:
   - Jeroen Janssens
+  - Thijs Nieuwdorp
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
-  - Great Tables
+  - great-tables
   tags:
   - 'Python Polars: The Definitive Guide'
   - Super Data Science Podcast
@@ -89,7 +69,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/XZKs1CmJPb8/maxresdefault.jpg
   title: '885: Python Polars: The Definitive Guide — with Jeroen Janssens and Thijs Nieuwdorp'
   url: https://www.youtube.com/watch?v=XZKs1CmJPb8
-  view_count: 15115
+  view_count: 15159
 ---
 image: thumbnail.jpg
 

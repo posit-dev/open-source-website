@@ -28,7 +28,7 @@ people: []
 resource_type: video
 resources: []
 software:
-- Positron
+- positron
 tags: []
 title: 'Wes McKinney: Part 2 — The open source hustle and an insider view of Positron'
 
@@ -63,16 +63,16 @@ external:  # updated automatically, do not edit
   duration: 1594
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:44.718327+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 7
   playlist: ''
   software:
-  - Positron
+  - positron
   tags: []
   thumbnail: https://i.ytimg.com/vi/jhCDGc5YlOw/maxresdefault.jpg
   title: 'Wes McKinney: Part 2 — The open source hustle and an insider view of Positron'
   url: https://www.youtube.com/watch?v=jhCDGc5YlOw
-  view_count: 215
+  view_count: 244
 ---
 image: thumbnail.jpg
 

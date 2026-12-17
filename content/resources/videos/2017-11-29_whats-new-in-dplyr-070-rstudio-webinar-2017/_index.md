@@ -13,7 +13,6 @@ tags:
 - RStudio
 - RStudio Webinar
 - Dplyr
-- Dplyr 0.7.0
 title: What's New in Dplyr (0.7.0) | RStudio Webinar - 2017
 
 external:  # updated automatically, do not edit
@@ -25,7 +24,7 @@ external:  # updated automatically, do not edit
   duration: 2225
   has_captions: false
   language: en
-  last_updated: '2026-07-24T14:37:54.480439+00:00'
+  last_updated: '2026-09-18T13:58:19.005646+00:00'
   like_count: 0
   playlist: ''
   software:

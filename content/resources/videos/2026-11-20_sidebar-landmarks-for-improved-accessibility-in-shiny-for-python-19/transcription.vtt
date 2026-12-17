@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.840
+Shiny for Python 1.9 has introduced sidebar landmarks to support accessibility in screen
+
+00:00:05.840 --> 00:00:06.920
+readers.
+
+00:00:06.920 --> 00:00:12.320
+This sales dashboard has a sidebar called Filters, and if I choose West, the report
+
+00:00:12.320 --> 00:00:16.639
+updates, but a screen reader would need more than just a visual heading to describe what
+
+00:00:16.639 --> 00:00:18.480
+the sidebar does.
+
+00:00:18.480 --> 00:00:22.320
+In Shiny 1.9, we can give the sidebar a search role.
+
+00:00:22.320 --> 00:00:25.520
+The existing title provides its accessible name.
+
+00:00:25.520 --> 00:00:30.920
+The browser would expose the search landmark named Filters, and screen reader users can
+
+00:00:30.920 --> 00:00:34.680
+navigate to landmarks instead of moving through every control.
+
+00:00:34.680 --> 00:00:40.759
+If there is no title, we can instead supply an accessible label or label by reference.
+
+00:00:40.759 --> 00:00:46.320
+Shiny rejects a landmark without a name, and you can also set other roles for the sidebar.
+
+00:00:46.320 --> 00:00:50.439
+The default sidebar has no landmark role and uses a div instead.
+
+00:00:50.439 --> 00:00:55.340
+You can set the role to complementary when the sidebar is just supporting content.
+
+00:00:55.340 --> 00:01:01.580
+If you're planning on upgrading your code, note that if you currently use select-aside.sidebar,
+
+00:01:01.580 --> 00:01:06.580
+update it to select.sidebar, or choose the complementary role.
+
+00:01:06.580 --> 00:01:09.500
+Upgrade Shiny for Python to give this a try today.
+
+00:01:09.500 --> 00:01:13.260
+Choose a role that describes the sidebar, give it a clear name, check the browser's
+
+00:01:13.260 --> 00:01:19.260
+accessibility tree, and ta-da, you've improved your Shiny app's accessibility support.
+
+00:01:19.260 --> 00:01:20.139
+Let us know how it goes.
+

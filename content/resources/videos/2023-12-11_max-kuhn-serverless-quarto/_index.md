@@ -20,7 +20,7 @@ people:
 resource_type: video
 resources: []
 software:
-- Quarto
+- quarto
 - rstudio
 - shinylive
 tags: []
@@ -48,20 +48,20 @@ external:  # updated automatically, do not edit
   duration: 561
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:55.537672+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 8
   people:
   - Max Kuhn
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
-  - Quarto
+  - quarto
   - rstudio
   - shinylive
   tags: []
   thumbnail: https://i.ytimg.com/vi/1mq9YgAEdXU/maxresdefault.jpg
   title: Max Kuhn - Serverless Quarto
   url: https://www.youtube.com/watch?v=1mq9YgAEdXU
-  view_count: 330
+  view_count: 332
 ---
 image: thumbnail.jpg
 

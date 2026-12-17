@@ -11,11 +11,11 @@ resources: []
 software:
 - ggbot2
 - nanoparquet
-- Positron
-- Quarto
+- positron
+- quarto
 - renv
 - rstudio
-- Shiny
+- shiny-r
 tags: []
 title: Analyzing a TidyTuesday dataset with Posit Assistant in RStudio | Hadley Wickham | Data Science Lab
 
@@ -28,8 +28,8 @@ external:  # updated automatically, do not edit
   duration: 3362
   has_captions: true
   language: en
-  last_updated: '2026-07-24T14:37:44.439430+00:00'
-  like_count: 79
+  last_updated: '2026-09-18T13:58:06.854326+00:00'
+  like_count: 83
   people:
   - Garrick Aden-Buie
   - Hadley Wickham
@@ -38,15 +38,15 @@ external:  # updated automatically, do not edit
   software:
   - ggbot2
   - nanoparquet
-  - Positron
-  - Quarto
+  - positron
+  - quarto
   - renv
   - rstudio
-  - Shiny
+  - shiny-r
   tags: []
   thumbnail: https://i.ytimg.com/vi/N_oT_8xVRXg/maxresdefault.jpg
   title: Analyzing a TidyTuesday dataset with Posit Assistant in RStudio | Hadley Wickham | Data Science Lab
   url: https://www.youtube.com/watch?v=N_oT_8xVRXg
-  view_count: 3367
+  view_count: 3795
 ---
 

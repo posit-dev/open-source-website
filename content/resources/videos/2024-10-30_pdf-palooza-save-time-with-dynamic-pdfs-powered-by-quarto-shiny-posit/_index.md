@@ -27,8 +27,8 @@ people: []
 resource_type: video
 resources: []
 software:
-- Quarto
-- Shiny
+- quarto
+- shiny-r
 tags: []
 title: PDF Palooza 🎉 Save time with dynamic PDFs powered by Quarto, Shiny & Posit
 
@@ -62,17 +62,17 @@ external:  # updated automatically, do not edit
   duration: 1904
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:47.352763+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 77
   playlist: ''
   software:
-  - Quarto
-  - Shiny
+  - quarto
+  - shiny-r
   tags: []
   thumbnail: https://i.ytimg.com/vi/dCoHNIPQzJE/maxresdefault.jpg
   title: PDF Palooza 🎉 Save time with dynamic PDFs powered by Quarto, Shiny & Posit
   url: https://www.youtube.com/watch?v=dCoHNIPQzJE
-  view_count: 3007
+  view_count: 3073
 ---
 image: thumbnail.jpg
 

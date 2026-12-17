@@ -62,7 +62,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Athanasia M. Mowinckel
 - package development
 title: Athanasia M. Mowinckel | Make a package - Make some friends | RStudio
 
@@ -86,7 +85,7 @@ external:  # updated automatically, do not edit
   duration: 306
   has_captions: true
   language: en
-  last_updated: '2026-07-24T14:37:52.991635+00:00'
+  last_updated: '2026-09-18T13:58:16.946503+00:00'
   like_count: 0
   playlist: ''
   software:

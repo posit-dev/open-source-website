@@ -6,7 +6,7 @@ start_date: 2025-11-03
 end_date: 2025-11-07
 image: rpharma-2025.jpg
 website: https://rinpharma.com/
-description: "R/Pharma is a scientifically & industry oriented online conference focused on the use of R in the development of pharmaceuticals."
+description: "An online conference on using R in pharmaceutical development."
 people:
   - Garrick Aden-Buie
   - Sara Altman
@@ -21,11 +21,11 @@ people:
   - Isabella Velásquez
 software:
   - ellmer
-  - Great Tables
-  - Quarto
-  - Pointblank
-  - Positron
-  - Shiny
+  - great-tables
+  - quarto
+  - pointblank
+  - positron
+  - shiny-r
   - shinylive
   - vitals
 resources:

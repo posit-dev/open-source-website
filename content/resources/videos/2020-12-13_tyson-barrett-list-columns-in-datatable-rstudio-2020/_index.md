@@ -13,7 +13,6 @@ software:
 - tidyverse
 tags:
 - rstudio::conf(2020)
-- Tyson Barrett
 - rstudio
 - data science
 - machine learning
@@ -69,8 +68,8 @@ external:  # updated automatically, do not edit
   duration: 1296
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.369508+00:00'
-  like_count: 80
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  like_count: 81
   playlist: ''
   software:
   - dplyr
@@ -128,7 +127,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/HwRrEIPiTyk/hqdefault.jpg
   title: Tyson Barrett | List-columns in data.table | RStudio (2020)
   url: https://www.youtube.com/watch?v=HwRrEIPiTyk
-  view_count: 3370
+  view_count: 3400
 ---
 image: thumbnail.jpg
 

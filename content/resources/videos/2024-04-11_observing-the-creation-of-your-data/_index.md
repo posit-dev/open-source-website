@@ -54,7 +54,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- data science hangout
 title: Observing the creation of your data 🍕
 
 external:  # updated automatically, do not edit
@@ -69,7 +68,7 @@ external:  # updated automatically, do not edit
   duration: 47
   has_captions: true
   language: en
-  last_updated: '2026-07-24T14:37:48.080120+00:00'
+  last_updated: '2026-09-18T13:58:11.311066+00:00'
   like_count: 20
   playlist: ''
   tags:
@@ -121,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/v7IbJ30UaiM/maxresdefault.jpg
   title: Observing the creation of your data 🍕
   url: https://www.youtube.com/watch?v=v7IbJ30UaiM
-  view_count: 1265
+  view_count: 1269
 ---
 image: thumbnail.jpg
 

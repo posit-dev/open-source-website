@@ -36,7 +36,7 @@ resources: []
 software:
 - rmarkdown
 - rstudio
-- Shiny
+- shiny-r
 tags: []
 title: Chris Bumgardner, Children’s Wisconsin || Healthcare Meetup || Posit
 
@@ -77,18 +77,18 @@ external:  # updated automatically, do not edit
   duration: 3184
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:52.634016+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 86
   playlist: ''
   software:
   - rmarkdown
   - rstudio
-  - Shiny
+  - shiny-r
   tags: []
   thumbnail: https://i.ytimg.com/vi/pHZ8dsc0PhY/maxresdefault.jpg
   title: Chris Bumgardner, Children’s Wisconsin || Healthcare Meetup || Posit
   url: https://www.youtube.com/watch?v=pHZ8dsc0PhY
-  view_count: 3600
+  view_count: 3619
 ---
 image: thumbnail.jpg
 

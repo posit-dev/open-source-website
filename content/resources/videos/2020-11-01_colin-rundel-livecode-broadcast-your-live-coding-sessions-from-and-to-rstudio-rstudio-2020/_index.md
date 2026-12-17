@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 319
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.703071+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 24
   playlist: ''
   software:
@@ -122,7 +122,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/-srGSVuhZaA/hqdefault.jpg
   title: 'Colin Rundel | `livecode`: broadcast your live coding sessions from and to RStudio | RStudio (2020)'
   url: https://www.youtube.com/watch?v=-srGSVuhZaA
-  view_count: 742
+  view_count: 747
 ---
 image: thumbnail.jpg
 

@@ -101,7 +101,7 @@ resource_type: video
 resources: []
 software:
 - rstudio
-- Shiny
+- shiny-r
 tags: []
 title: Data Science Hangout | David Meza, NASA | People analytics for getting to the moon
 
@@ -208,17 +208,17 @@ external:  # updated automatically, do not edit
   duration: 3585
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:51.575813+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 17
   playlist: ''
   software:
   - rstudio
-  - Shiny
+  - shiny-r
   tags: []
   thumbnail: https://i.ytimg.com/vi/mr3TmyXOG_g/maxresdefault.jpg
   title: Data Science Hangout | David Meza, NASA | People analytics for getting to the moon
   url: https://www.youtube.com/watch?v=mr3TmyXOG_g
-  view_count: 908
+  view_count: 909
 ---
 image: thumbnail.jpg
 

@@ -59,8 +59,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Shelmith Kariuki
-- rKenyaCensus
 title: Shelmith Kariuki | rKenyaCensus Package | RStudio
 
 external:  # updated automatically, do not edit
@@ -77,7 +75,7 @@ external:  # updated automatically, do not edit
   duration: 629
   has_captions: true
   language: en
-  last_updated: '2026-07-24T14:37:52.991756+00:00'
+  last_updated: '2026-09-18T13:58:16.946600+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -134,7 +132,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/yf0bZAE0ocY/maxresdefault.jpg
   title: Shelmith Kariuki | rKenyaCensus Package | RStudio
   url: https://www.youtube.com/watch?v=yf0bZAE0ocY
-  view_count: 225
+  view_count: 230
 ---
 image: thumbnail.jpg
 

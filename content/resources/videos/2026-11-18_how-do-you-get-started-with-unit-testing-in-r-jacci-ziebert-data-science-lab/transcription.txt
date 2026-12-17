@@ -1,0 +1,375 @@
+<p><a data-t="0">Let's go ahead and get started.</a></p>
+
+<p><a data-t="9">Welcome back to the Data Science Lab, everybody.</a> <a data-t="12">My name is Libby.</a> <a data-t="13">I do community stuff here at Posit, and I'm joined by my co-host, Isabella Velazquez.</a> <a data-t="17">Isabella, would you like to say hello?</a></p>
+
+<p><a data-t="19">Hi, everyone.</a> <a data-t="20">Thank you for joining.</a> <a data-t="21">I'll be posting the links, and if you're watching this on YouTube, just know all the links are</a> <a data-t="26">in the description and very, very helpful.</a></p>
+
+<p><a data-t="32">And today, we are going to be talking about testing in R.</a> <a data-t="32">This is going to be a lab where</a> <a data-t="40">we are having a discussion back and forth as a whole community, because I feel like</a> <a data-t="45">testing is a really broad topic, but also something when I talk to a lot of people,</a> <a data-t="51">they say, I don't do it.</a></p>
+
+<p><a data-t="53">And I am one of those people who went all through undergrad and grad school, learned</a> <a data-t="58">all about, really focused on statistics, applied statistics and reproducibility, and not a</a> <a data-t="66">lot on programming fundamentals and testing.</a></p>
+
+<p><a data-t="69">So I'd love to know in the chat, maybe we can put a poll, just an informal poll in the</a> <a data-t="75">chat to ask, do you do testing in R?</a></p>
+
+<p><a data-t="81">And while we wait on the results of that poll, I would love to introduce our featured lab</a> <a data-t="87">manager today, who's going to help us learn about testing and have this open conversation,</a> <a data-t="92">Jackie Ziebert.</a> <a data-t="93">Jackie, would you like to introduce yourself?</a></p>
+
+<p><a data-t="94">Yeah, I'm Jackie.</a> <a data-t="96">I work as an R slash </a><a href="/software/shiny-r/">Shiny</a><a data-t="96"> developer at the Ohio Colleges of Medicine, the Government</a> <a data-t="103">Resource Center.</a> <a data-t="104">We do public and private-facing dashboards, but I do unit testing on, I guess, the stat</a> <a data-t="116">analysis that is used in our dashboards.</a></p>
+
+<p><a data-t="123">So we have a chat or a poll up in Zoom right now that says, do you do testing in R?</a> <a data-t="129">Yes, no, and maybe.</a></p>
+
+<p><a data-t="132">Oh, there's a cheeky 18% saying maybe.</a></p>
+
+<p><a data-t="137">I was trying to think of a good third option.</a></p>
+
+<p><a data-t="139">I know, because sometimes there is a secret third option.</a></p>
+
+<p><a data-t="144">I'm going to vote.</a> <a data-t="146">I can't vote in Zoom because I'm the host, but I'm going to vote in Discord and put my</a> <a data-t="150">no in there, because I just don't do testing in R a lot.</a></p>
+
+<p><a data-t="154">But let's see what we have.</a> <a data-t="157">I'm seeing a majority no from both of our polls.</a></p>
+
+<p><a data-t="162">A little over half of people say, nope, I'm really not doing testing in R.</a></p>
+
+<p><a data-t="171">Sean says, why test when you can debug in prod?</a></p>
+
+<p><a data-t="176">And Shivani says, I've only ever done dry run testing with pen and paper.</a></p>
+
+<p><a data-t="182">Ryan says, I don't do unit testing, but Claude does.</a> <a data-t="186">Ryan, Claude writing tests for me makes me so mad.</a> <a data-t="190">I have tried it.</a></p>
+
+<p><a data-t="192">Christy says, we do unit testing for everything we do in Python.</a> <a data-t="197">Our R stuff is not unit tested, but we're working on it.</a> <a data-t="201">OK, so we're going to have a unit testing episode on Python with </a><a href="/people/rich-iannone/">Rich Iannone</a><a data-t="201">, who's</a> <a data-t="206">the creator of the </a><a href="/software/gt/">GT</a><a data-t="206"> package and the point blank package.</a> <a data-t="209">We know Rich.</a> <a data-t="210">We love Rich.</a> <a data-t="211">He's going to be with us to do Python.</a></p>
+
+<p><a data-t="213">It will be another open conversation of like, let's just talk about getting started with</a> <a data-t="217">this.</a> <a data-t="217">We're not aiming to become zero to 60 experts in testing in R or Python.</a></p>
+
+<p><a data-t="223">And then the last half of this month, we're going to do some testing in Shiny specifically.</a> <a data-t="228">The reason we're breaking all of these up into testober, as we're calling it, is because</a> <a data-t="234">for a lot of people, including myself, these are very, very new concepts.</a> <a data-t="238">And testing in Shiny is its own beast.</a></p>
+
+<p><a data-t="241">If anyone has ever done like debugging in Shiny or testing in Shiny, you know that it</a> <a data-t="246">lives in its own world and it has some very unique challenges and also some specific packages</a> <a data-t="251">that go along with it.</a></p>
+
+<p><a data-t="254">I think our final count here for our polls, and I will stop yapping, is we are still majority</a> <a data-t="260">no for both polls.</a> <a data-t="261">About half of people say no, and about a third of people are saying yes.</a> <a data-t="267">And then there's a cheeky 15% to 20% who are saying maybe because they're not quite sure</a> <a data-t="273">and they need that third option.</a></p>
+
+<p><a data-t="275">So, Jackie, I would love it if we could talk just a little bit about why unit testing is</a> <a data-t="282">important.</a></p>
+
+<p><a data-t="285">And I am going to share my screen really quickly and just share a very ugly function and ask</a> <a data-t="292">you all if maybe you can relate to this ugly function.</a></p>
+
+<p><a data-t="295">So, this is a fake function.</a> <a data-t="298">Well, actually, you know what?</a> <a data-t="299">Parts of it run.</a> <a data-t="301">I'll show you.</a> <a data-t="301">This is what I call a monolith function.</a> <a data-t="305">Have you ever written a function that looks like this?</a></p>
+
+<p><a data-t="309">It does all the things in one function, right?</a> <a data-t="312">So, we have a function defined up here, and we are going to analyze some penguins data.</a> <a data-t="318">It's going to do all the things, right?</a> <a data-t="320">It's going to, like, summarize the data.</a> <a data-t="321">Maybe it's going to clean the data.</a> <a data-t="323">This data is pretty clean.</a> <a data-t="324">We don't need to worry about that.</a></p>
+
+<p><a data-t="326">It's going to create, like, just...</a> <a data-t="328">Sorry to interrupt you.</a> <a data-t="329">Could you make it a little bigger, please?</a></p>
+
+<p><a data-t="333">Let's make it all extra big.</a> <a data-t="335">So, it does all the things, right?</a> <a data-t="337">And you're like, I'm just going to run this one function, and it's going to do all my</a> <a data-t="345">work for me.</a></p>
+
+<p><a data-t="347">Why is this bad?</a> <a data-t="349">Can anybody tell me in the chat why this might not be, like, the best thing to do?</a></p>
+
+<p><a data-t="374">Christy says, it's going to be hard to unit test the monolith.</a> <a data-t="378">Because it's hard to tell where something has gone wrong.</a></p>
+
+<p><a data-t="381">Yeah, Frank says, if it fails, the question is, where has it failed?</a> <a data-t="385">No Tobacco says, if it's broken, you might not know exactly right away.</a> <a data-t="390">Exactly.</a> <a data-t="390">It could break anywhere.</a> <a data-t="391">Your function might just not work.</a></p>
+
+<p><a data-t="393">And you don't know where in your 130 something lines of code the thing specifically has gone</a> <a data-t="401">wrong.</a> <a data-t="401">And when I was putting together this fake function, by the way, we're going to get back to our</a> <a data-t="405">stacked layout here.</a> <a data-t="406">When I was making this fake function that technically does run, we're going to source</a> <a data-t="413">this function.</a> <a data-t="413">Because I'm not working in a package.</a> <a data-t="414">This is just a script.</a></p>
+
+<p><a data-t="415">I can run this one thing.</a> <a data-t="418">It tells me a warning message.</a></p>
+
+<p><a data-t="422">And it's literally a warning message about one of the like 40 things that this function</a> <a data-t="426">does.</a> <a data-t="427">It's about the plot that I have.</a> <a data-t="428">I have a little box plot in there.</a></p>
+
+<p><a data-t="430">So not only could you have failures, but you could have warnings that tell you, hey, just</a> <a data-t="435">so you know this thing happened.</a> <a data-t="436">And you're not even really going to be clear on what it's warning you about.</a></p>
+
+<p><a data-t="441">And so two of the many things this function does is creates a plot.</a> <a data-t="446">There it is.</a> <a data-t="447">Pulling this out of a list that I rendered or I returned.</a> <a data-t="451">And it creates a GT table.</a> <a data-t="452">So great.</a> <a data-t="453">But like unit testing, that's going to be a lot harder than we want it to be.</a></p>
+
+<h3>The case for modular functions</h3>
+
+<p><a data-t="459">The better way, the way that Jackie's going to talk about, although Jackie's going to</a> <a data-t="462">talk in the framework of a package because she's way cooler than I am.</a> <a data-t="466">She does things in packages.</a> <a data-t="469">Is a more modular way, right?</a> <a data-t="471">We could have a folder that contains multiple scripts that contain multiple helper functions</a> <a data-t="479">or one function per file as well, right?</a></p>
+
+<p><a data-t="482">Something to just handle the summary stats separately, the formatting for the table separately,</a> <a data-t="487">the plotting separately, something to put it all together.</a> <a data-t="490">This could even be in a totally different folder that just does like a </a><a href="/software/config/">config</a><a data-t="490"> first.</a> <a data-t="496">There are all kinds of ways to put this together, but this is going to be a lot easier.</a> <a data-t="501">So this is the framework I want you to think in.</a></p>
+
+<p><a data-t="503">If you are used to writing monoliths, whether that's a shiny package monolith or a shiny</a> <a data-t="508">application monolith or a file that's a monolith, we are going to try to think about modularity</a> <a data-t="516">today.</a></p>
+
+<p><a data-t="517">If you are a monolith function writer or a script writer, don't feel bad.</a> <a data-t="524">I don't want you to feel shamed.</a> <a data-t="527">It's completely normal to sort of like migrate towards modularity over time.</a> <a data-t="531">Okay, so I'm going to stop talking, but I'm hoping that all of that made sense.</a></p>
+
+<p><a data-t="536">And I already see a couple of questions, by the way, today in the discord chat.</a> <a data-t="539">If you see questions with a little golf flag on them, that just means we see you.</a> <a data-t="543">We see your question.</a> <a data-t="544">We're marking it.</a> <a data-t="546">If a check mark ends up on it, it means that we saw somebody answer it in the chat or we</a> <a data-t="550">feel like we've answered it.</a> <a data-t="551">If you see somebody else who has asked a question and we've missed it, put a golf flag on it</a> <a data-t="556">for us.</a> <a data-t="556">We would love that.</a></p>
+
+<p><a data-t="558">All right, Jackie, I would love it if you could take it away and talk to us a little</a> <a data-t="563">bit about, before you get started, why modularity and testability is helpful for you in your</a> <a data-t="571">job.</a></p>
+
+<p><a data-t="573">Yeah, for us, it's like the problem that we were having, we had a bunch of code, copy</a> <a data-t="579">and paste into different dashboards.</a> <a data-t="581">It wasn't really in a tidy package.</a> <a data-t="584">So we had issues with, we fix a bug.</a> <a data-t="588">We made a change to the code.</a> <a data-t="589">Is the bug going to, we don't know if it's going to be an issue in the future, the same</a> <a data-t="594">bug, but we fixed it now.</a> <a data-t="597">It works, I guess.</a> <a data-t="598">And just not understanding what the function was actually, I guess, doing.</a> <a data-t="605">You put something in it.</a> <a data-t="606">It spits something out.</a> <a data-t="608">I didn't have a lot of confidence in the code was the main issue.</a></p>
+
+<blockquote><a data-t="608">I didn't have a lot of confidence in the code was the main issue.</a></blockquote>
+
+<p><a data-t="614">So what I decided to do is just refactored a bunch of the code, like the behavior stayed</a> <a data-t="619">relatively dissimilar.</a> <a data-t="621">You put in a data frame, it does some calculations, it spits some things out.</a> <a data-t="627">And during that process, I broke things down into modular functions so I can understand</a> <a data-t="632">what is the inputs, what are the outputs.</a> <a data-t="635">Just having a much better understanding.</a> <a data-t="637">And during that time, I was also writing unit tasks.</a> <a data-t="641">How do we handle edge cases?</a></p>
+
+<p><a data-t="649">Well, I'm going to hop in with a couple of questions from the chat.</a> <a data-t="653">We can add those in here.</a></p>
+
+<p><a data-t="655">Ryan had asked, does input validation count as testing?</a> <a data-t="658">I say yes.</a> <a data-t="659">And I think it's one of the most important forms of testing.</a> <a data-t="662">Yeah.</a> <a data-t="663">And it's also a very programmatic thing where you're like, I'm going to make sure that</a> <a data-t="668">every time this runs, the input that I'm getting in is the right stuff.</a></p>
+
+<p><a data-t="672">The sneakiest, most insidious form of failure for me is when I have a live something, a</a> <a data-t="678">dashboard, whatever it is, a shiny app that is accepting real-time data or maybe batch</a> <a data-t="683">data four times a day or whatever.</a> <a data-t="686">And suddenly, the output that I'm getting from all of my functions, it's not failing,</a> <a data-t="693">but it doesn't look right.</a> <a data-t="694">And I don't know why.</a> <a data-t="696">Because somehow behind the scenes, something has changed.</a></p>
+
+<p><a data-t="699">And if you don't have input validation that's making sure that the data you're taking in</a> <a data-t="702">is correct or just looks as expected, the form you expect, within the range you expect,</a> <a data-t="707">then something could have just gone wrong silently, which can be terrible.</a> <a data-t="711">Because I would rather have my dashboard not work than have my dashboard confidently tell</a> <a data-t="716">somebody the wrong thing.</a></p>
+
+<p><a data-t="719">So I say, yes, definitely.</a></p>
+
+<p><a data-t="725">And it's definitely useful for the user.</a> <a data-t="727">Someone's using that function.</a> <a data-t="728">They don't know what's going on.</a> <a data-t="730">Like, boom, they got the right error message right away.</a></p>
+
+<p><a data-t="733">Oh, yes.</a> <a data-t="734">Having error messages that are correct and helpful is very, very good.</a></p>
+
+<p><a data-t="739">Nathan asked, can we?</a> <a data-t="741">Nathan says, wait, we can have nested folders in the R folder of a package?</a></p>
+
+<p><a data-t="748">No.</a> <a data-t="750">I would say maybe don't do what I did.</a> <a data-t="752">I did two different versions of something.</a> <a data-t="754">So I did a monolith version, version one, and then a modular version, version two.</a> <a data-t="760">I would simplify.</a> <a data-t="761">I would pick one of those, the modular one maybe, and just have functions inside of that</a> <a data-t="766">that are your function files.</a> <a data-t="769">Good question, though.</a></p>
+
+<p><a data-t="771">Don't do what I do.</a> <a data-t="772">All right, Jackie.</a> <a data-t="775">I'm going to have you share your screen.</a> <a data-t="778">And we can take it away.</a> <a data-t="779">And Isabella has lots of links to share as we go through and talk about stuff.</a></p>
+
+<p><a data-t="784">And Jackie's going to give us some example with some fun data today.</a></p>
+
+<p><a data-t="791">We're going to try not to get distracted by Jackie's data, because I love</a> <a data-t="795">this data.</a> <a data-t="796">Oh, we need to make our text bigger, though, for sure.</a> <a data-t="798">Even bigger, OK.</a> <a data-t="799">Oh, definitely a lot bigger.</a></p>
+
+<p><a data-t="801">I would say, yes, Jackie's screen is going to get a little cramped here.</a> <a data-t="807">Everybody let us know how you are doing with text size.</a></p>
+
+<p><a data-t="814">Catherine says, OK, I'm OK right now.</a> <a data-t="817">But if anybody else is like, this is a little too small, we can try to go a little bit bigger.</a></p>
+
+<h3>Setting up a package for testing</h3>
+
+<p><a data-t="827">And I'm going to interrupt you really quickly and say, can you show people how to get their</a> <a data-t="832">extra source column?</a> <a data-t="833">Because this is a question I get all the time.</a> <a data-t="835">I use an extra source column in </a><a href="/software/rstudio/">RStudio</a><a data-t="835"> as well.</a> <a data-t="837">Oh, yeah.</a> <a data-t="838">I love this.</a></p>
+
+<p><a data-t="839">Go to panes and console on the right.</a> <a data-t="843">I believe that's what I did.</a> <a data-t="846">I think it's just view add panes and then add source column.</a> <a data-t="849">Add source.</a> <a data-t="850">It's been a while since actually.</a></p>
+
+<p><a data-t="853">Yes.</a> <a data-t="853">Yeah.</a> <a data-t="854">And it adds a two page layout.</a> <a data-t="856">It's really helpful when you're writing a unit test.</a> <a data-t="858">You get the unit test on the left side and you got the function on the right.</a></p>
+
+<p><a data-t="862">Yes.</a> <a data-t="863">All right.</a> <a data-t="864">My preferred way and your console on the right.</a></p>
+
+<p><a data-t="869">Oh, my God, this is huge.</a></p>
+
+<p><a data-t="874">Yeah, I know.</a> <a data-t="875">As Libby mentioned, I like to do things on like a package.</a> <a data-t="879">What that means is all you need is all your functions in our folder and a description</a> <a data-t="884">file.</a> <a data-t="885">Like, that's it.</a> <a data-t="886">It's pretty simple.</a> <a data-t="887">It doesn't have to be any CRAN specific.</a> <a data-t="889">All you need is just.</a> <a data-t="892">Yeah, the description file, the name and the package.</a> <a data-t="894">I just said ds.lab.</a> <a data-t="897">It doesn't like spaces and I didn't really fill this out.</a></p>
+<!-- segment separator -->
+<p><a data-t="901">That's OK.</a> <a data-t="902">This is all for demonstration purposes only today.</a></p>
+
+<p><a data-t="907">And I was like, you can get like a basic structure by writing, by just writing, create</a> <a data-t="913">package or I usually just go to file and new project.</a> <a data-t="921">Then new package.</a> <a data-t="922">I think you have to have tools installed in order to have that option.</a></p>
+
+<p><a data-t="928">Yeah, then it creates a little bit of structure for you in a little mini package.</a> <a data-t="935">It's pretty nice.</a></p>
+
+<p><a data-t="941">OK, so like, like Libby kind of did, I did a little bit of a.</a> <a data-t="948">I broke it down.</a> <a data-t="949">I already have like this little dummy data of board games, have a bunch of R scripts</a> <a data-t="954">and their own little functions.</a> <a data-t="956">So the function name is also the name of the R script.</a></p>
+
+<p><a data-t="965">Doesn't matter what they do, that's just it is.</a> <a data-t="967">It's a function.</a> <a data-t="971">And since it all, they're all in dot R's, I can use just </a><a href="/software/devtools/">DevTools</a><a data-t="971">, but all to put all</a> <a data-t="976">those functions into the environment.</a> <a data-t="978">So that's what I'm going to do.</a></p>
+
+<p><a data-t="981">There's a few ways I just do a shift control all.</a> <a data-t="984">Shift control all.</a> <a data-t="987">What all look, I got these functions.</a></p>
+
+<p><a data-t="997">I was going to run over a little bit of analysis.</a> <a data-t="999">Yeah, these board games here.</a> <a data-t="1000">I got this data set from tidy Tuesday in 2022.</a> <a data-t="1003">So these these board games are a bit outdated.</a></p>
+
+<p><a data-t="1007">I mean, like, this is like, I love board games so much.</a> <a data-t="1011">I told Jackie, we're going to have to, like, put a muzzle on me because I'm going to just</a> <a data-t="1015">want to talk about board games this entire time, and this will not be productive.</a> <a data-t="1018">If anybody else out there.</a> <a data-t="1021">I don't know if you can see my board game shelf behind me, but there's a bunch of board</a> <a data-t="1024">games behind there.</a></p>
+
+<p><a data-t="1026">OK, and so we put I put a little poll in the discord asking you if you ever use </a><a href="/software/usethis/">usethis</a><a data-t="1026">.</a> <a data-t="1032">So as Jackie's going through and just kind of running her script here.</a> <a data-t="1036">Um, I want to point out, like, usethis the very top one in line 12 that she used create</a> <a data-t="1042">package for usethis also does like a billion other extremely useful things.</a> <a data-t="1047">And if you've never used it, I highly encourage you to check it out.</a></p>
+
+<p><a data-t="1052">And then I wanted to point out the other thing that we're going to be using today, which</a> <a data-t="1056">you'll see in line 27 that Jackie has </a><a href="/software/testthat/">testthat</a><a data-t="1056"> we will we will ask that question in</a> <a data-t="1062">just a minute.</a> <a data-t="1064">But any other packages we might need to know about today, Jackie, besides those.</a></p>
+
+<p><a data-t="1070">Um, not for unit testing, but there are other packages that I think are useful for when</a> <a data-t="1078">you're writing your functions, such as assert that and the </a><a href="/software/cli/">cli</a><a data-t="1078"> package really good for</a> <a data-t="1085">like writing error messages.</a></p>
+
+<p><a data-t="1088">OK, perfect.</a> <a data-t="1089">So we're going to assert that and Jackie and I say it differently.</a> <a data-t="1093">I feel I for writing useful error messages.</a> <a data-t="1097">I'm I'm sure many people have other packages that they used to.</a> <a data-t="1100">There is a lot of cool tools out that tools out there.</a></p>
+
+<p><a data-t="1105">OK, I'm seeing about over half of people said yes, they use usethis.</a></p>
+
+<p><a data-t="1112">Um, and Connor had asked, are these package development RStudio shortcuts available</a> <a data-t="1118">in </a><a href="/software/positron/">Positron</a><a data-t="1118">?</a> <a data-t="1119">I think that depends on whether or not we are talking about.</a> <a data-t="1124">Yes, I think you might have to enable RStudio bindings first, if I remember correctly,</a> <a data-t="1131">but they do work in Positron.</a> <a data-t="1134">I am trying Positron.</a> <a data-t="1137">The packages for sure do.</a></p>
+
+<p><a data-t="1139">And also Positron has its own special like extra fun stuff for testing, actually, if</a> <a data-t="1145">you are testing a package.</a> <a data-t="1147">Um, so I would say there might be some slightly different things like the build pane in RStudio</a> <a data-t="1153">will be a slightly different experience from what you'll get in Positron.</a> <a data-t="1157">Um, but like, for example, when we had </a><a href="/people/jenny-bryan/">Jenny Bryan</a><a data-t="1157"> on the data science hangout, she was</a> <a data-t="1163">like the testing in Positron is like next level super good.</a> <a data-t="1166">And I was like, I'm just going to believe you, Jenny, because I have never done testing</a> <a data-t="1171">in RStudio versus Positron before.</a></p>
+
+<blockquote><a data-t="1163">the testing in Positron is like next level super good.</a></blockquote>
+
+<p><a data-t="1173">Okay, I would love to do more in Positron.</a> <a data-t="1177">That sounds cool.</a></p>
+
+<h3>Setting up the testing environment</h3>
+
+<p><a data-t="1181">Yeah, I mean, since there are some benefits of having all your stuff in our, in our script</a> <a data-t="1189">too, because you can use a bunch of these like usethis functions, which I'll go over</a> <a data-t="1196">in a bit.</a></p>
+
+<p><a data-t="1199">Now I just want to go over a top 10 top board games.</a> <a data-t="1203">I know, can you see, I don't know if anyone's actually heard of these designers.</a></p>
+
+<p><a data-t="1211">Um, so I wanted to just choose one of these functions, start some unit tests and see how</a> <a data-t="1220">that goes.</a> <a data-t="1222">All right, let's do it.</a> <a data-t="1223">So what we're doing in when we are unit testing, the unit part of unit testing means we are</a> <a data-t="1228">testing one part of something.</a> <a data-t="1230">So we're not going to test the entire package in one go.</a> <a data-t="1233">We're not going to look for test coverage, whether or not we have every single function</a> <a data-t="1238">or part of our entire package covered, we're just going to focus on adding a test to test</a> <a data-t="1244">one small part of our whole.</a></p>
+
+<p><a data-t="1248">And we're going to use the testthat package.</a> <a data-t="1251">Yeah, actually, in combination with a few things, I'm sure.</a></p>
+
+<p><a data-t="1255">So the before we do that, we have to kind of set up our little testing environment, just</a> <a data-t="1260">set up a little bit of like a folder structure.</a> <a data-t="1264">So what I like to do, you just do run this, use use test that.</a> <a data-t="1269">So I'm like, I'm going to, I got this package, I'm going to use testthat in my package.</a></p>
+
+<p><a data-t="1274">It does a couple things.</a> <a data-t="1277">It creates a folder called tests in there and it creates this test set that are so it's</a> <a data-t="1286">just this is something like you should never have to edit, but it just tells you we have</a> <a data-t="1292">testthat we're going to run it for this package and the name of this package is ds.lab.</a> <a data-t="1297">Like, I don't ever touch this file inside that testthat folder is that's what we're</a> <a data-t="1303">going to have our unit test.</a></p>
+
+<p><a data-t="1305">So let's just say I have I just I wrote this function, we'll go over it.</a> <a data-t="1311">I have this.</a> <a data-t="1312">So I have this function.</a> <a data-t="1313">It's in the R folder.</a> <a data-t="1315">I want to create unit tests for that.</a> <a data-t="1319">So it's already in the dot R folder or in the R folder.</a> <a data-t="1322">I can use use test.</a> <a data-t="1327">Like, awesome, it creates a test file for you.</a> <a data-t="1331">Like, awesome, it creates a test file for you already.</a></p>
+
+<p><a data-t="1336">So it does.</a> <a data-t="1336">It's the name of the R script and it adds test right in front of it.</a> <a data-t="1342">It creates a little dummy test.</a> <a data-t="1345">Pretty cool.</a> <a data-t="1348">So, so useful.</a> <a data-t="1350">And this will give you a little glimpse into like what a test looks like.</a> <a data-t="1354">We are testing that multiplication works and we are expecting something and then there's</a> <a data-t="1359">all kinds of different expect functions.</a></p>
+
+<h3>Writing your first unit test</h3>
+
+<p><a data-t="1363">Yeah, so like a basic unit test is usually what is the result?</a> <a data-t="1368">And what is the expected behavior?</a> <a data-t="1371">So we expect two times two to equal four.</a> <a data-t="1375">So I can just click that button, run the test.</a> <a data-t="1379">Fail, zero, warning, zero, S is, oh my god, I'm blanking right now, okay.</a></p>
+
+<p><a data-t="1389">One test, expect that, that's one unit test, one pass.</a> <a data-t="1392">Cool.</a> <a data-t="1394">S is skip, I think.</a> <a data-t="1395">So it's fail, one, skip, one pass.</a> <a data-t="1397">Skip, yes, that's it, that's it.</a> <a data-t="1398">Thank you.</a> <a data-t="1399">Because you can say, hey, I know this function is going to fail.</a> <a data-t="1402">Just skip it for right now because I want to build my dang package.</a></p>
+
+<p><a data-t="1408">So Jackie could add in there like, hey, let's just like skip this thing.</a> <a data-t="1412">But notice that everything's showing up in a different pane of RStudio than you may have</a> <a data-t="1416">ever seen before if you've never built a package or done testing and that's the build pane.</a></p>
+
+<p><a data-t="1423">So yeah, it might look like a little console down there,</a> <a data-t="1426">but that is actually a whole different pane.</a></p>
+
+<p><a data-t="1428">So let's just say, let's just say, so people can like rate board games from like one to 10,</a> <a data-t="1440">using those integers.</a> <a data-t="1441">And then there's a column in the data that has like average rating.</a> <a data-t="1445">So it could be like 4.6, 9.9, and so forth.</a> <a data-t="1451">So we're just going to recode those.</a> <a data-t="1452">And let's just go through, recode it.</a> <a data-t="1455">So if you expect zero, what do we, what do you expect that to be?</a></p>
+
+<p><a data-t="1462">Oh, by the way, 10 is usually a good game.</a> <a data-t="1464">Zero is like, no, that game sucks.</a> <a data-t="1467">I'm never playing that again.</a> <a data-t="1468">That's my rating for Scythe.</a> <a data-t="1471">Even though it's a top 10 game always.</a> <a data-t="1475">There's worse games, but I get, I gotcha.</a> <a data-t="1478">Libby doesn't like competitive games where people are mean to her.</a> <a data-t="1482">You like the co-op?</a> <a data-t="1484">I like co-op games.</a> <a data-t="1485">Yes.</a> <a data-t="1486">Pandemic, before the pandemic happened, pandemic, it was one of my favorite games.</a> <a data-t="1491">And then I never got to play with anybody again because of the actual pandemic.</a></p>
+
+<p><a data-t="1496">I don't know.</a> <a data-t="1496">It's like a simple way of writing.</a> <a data-t="1498">You can actually just do this pretty interactively.</a> <a data-t="1501">So it's usually, test that.</a> <a data-t="1504">The first thing you do is like, works, when, in, but, is,</a> <a data-t="1511">zero is just basically a basic statement of what you're testing.</a></p>
+
+<p><a data-t="1516">And inside of that is just, you're basically testing some output and what,</a> <a data-t="1524">and comparing it to the expected.</a> <a data-t="1527">So you are giving it your function that you made called categorize ratings.</a> <a data-t="1531">And you're feeding it an argument of zero.</a> <a data-t="1534">And you're making sure, I want to make sure that categorize ratings still works</a> <a data-t="1538">when it receives a zero as a rating.</a></p>
+
+<p><a data-t="1540">So, I mean, expect that should equal this, right?</a> <a data-t="1547">Pretty simple.</a> <a data-t="1551">Oh, God, what did I do?</a> <a data-t="1556">Oh, I know why.</a> <a data-t="1557">It's because it's, when you use cut, it's going to be a factor.</a> <a data-t="1566">So we just want to convert that to a character.</a> <a data-t="1570">There we go.</a></p>
+
+<p><a data-t="1572">So let's just say, we want to do this again.</a> <a data-t="1577">But, what if, we want two to be, likely it won't play this again.</a></p>
+
+<p><a data-t="1612">And while Jackie is thinking, I will point everybody towards the Discord</a> <a data-t="1616">where Shelby has helped answer Connor's question.</a> <a data-t="1618">Because Connor had asked, like, are these package development,</a> <a data-t="1621">RStudio shortcuts available in Positron?</a> <a data-t="1623">And we were thinking like, okay, Positron has like a different experience.</a> <a data-t="1626">How do they compare?</a></p>
+
+<p><a data-t="1627">Oh, I know what I did.</a> <a data-t="1629">That DevTools load all works by default with the keyboard shortcut,</a> <a data-t="1634">Shift Control L, and possibly a few more.</a> <a data-t="1637">And then that she also used custom shortcuts inside of her keybindings.json file.</a> <a data-t="1642">I too put custom keybindings.</a> <a data-t="1645">If anybody else has any more information,</a> <a data-t="1646">I know Nathan has created some custom keybindings.</a> <a data-t="1649">He might be able to share a blog post if he's willing to.</a></p>
+
+<p><a data-t="1655">I, okay, I remember what I was gonna do.</a> <a data-t="1657">I was gonna like give an example.</a> <a data-t="1659">What are some of the arguments?</a> <a data-t="1660">We want to, to be likely, we'll play this again.</a> <a data-t="1664">I removed what I was gonna.</a></p>
+
+<p><a data-t="1668">So I'm like, okay, we know something.</a> <a data-t="1670">We want the behavior to be this category.</a> <a data-t="1673">It's not doing that.</a> <a data-t="1675">So what we want to do is want to add right equals false to this.</a> <a data-t="1680">I'm going to save that.</a> <a data-t="1681">Control Shift L, run this.</a> <a data-t="1684">Okay, cool.</a> <a data-t="1685">That's running as expensive as expected.</a> <a data-t="1688">Wait, what did we do?</a> <a data-t="1689">I missed it.</a> <a data-t="1690">Oh, I'm sorry.</a> <a data-t="1692">Oh, right equals false all the way over on the left.</a> <a data-t="1694">I commented, yeah.</a> <a data-t="1696">Yeah, I was gonna write just a basic function.</a></p>
+
+<p><a data-t="1699">What do we want this to look like?</a> <a data-t="1701">So then, all right, cool.</a> <a data-t="1702">That's working.</a> <a data-t="1703">Let's run all these unit tests.</a> <a data-t="1705">Now, I'm just like, okay, cool, still working.</a> <a data-t="1713">So like, you kind of want to test like that, the endpoints too.</a> <a data-t="1716">So let's do 10, 10.</a></p>
+
+<p><a data-t="1721">We're kind of having a conversation with our function and going like,</a> <a data-t="1724">hey, do you still work when I do this to you?</a> <a data-t="1726">Do you still work when I do this with you?</a> <a data-t="1728">I want to point out that like, I can almost never think of all of the ways</a> <a data-t="1732">I can almost never think of all of the ways that I am able to break my own function beforehand.</a> <a data-t="1738">This often happens iteratively as I am using my app or whatever it is.</a> <a data-t="1742">I'll just break it along the way and then add tests.</a> <a data-t="1745">That is fine.</a></p>
+
+<blockquote><a data-t="1732">I can almost never think of all of the ways that I am able to break my own function beforehand.</a> <a data-t="1738">This often happens iteratively as I am using my app or whatever it is.</a> <a data-t="1742">I'll just break it along the way and then add tests.</a></blockquote>
+
+<p><a data-t="1749">I mean, oh, look, 10, it's broken.</a> <a data-t="1755">Let's just run.</a> <a data-t="1757">Let's see what happens when this tests.</a> <a data-t="1760">It's not what I would expect.</a> <a data-t="1761">Excellent always wants to play it.</a> <a data-t="1763">What the heck?</a> <a data-t="1764">All right.</a> <a data-t="1765">No, the actual is actually NA.</a> <a data-t="1768">Weird, I want it to be 10.</a></p>
+
+<p><a data-t="1773">So the cool thing about when it's a failure, you can actually like, let's just say,</a> <a data-t="1779">that's not open.</a> <a data-t="1779">You could click on this.</a> <a data-t="1781">It actually brings you exactly where that test failed.</a></p>
+
+<p><a data-t="1787">And when you're writing tests, you want them to break.</a> <a data-t="1790">You want to break them out pretty a lot.</a> <a data-t="1793">I guess it's a lot easier when you are something fails.</a> <a data-t="1797">You know exactly which tests fail.</a> <a data-t="1799">So it's OK if you're copying and pasting these unit has like a bunch of times.</a></p>
+<!-- segment separator -->
+<p><a data-t="1803">You just want each thing that you're testing to be</a> <a data-t="1807">It's okay if you're copy and pasting these unit tests a bunch of times. You just want each thing that you're testing to be their own little environment and testing usually one thing at a time.</a></p>
+
+<p><a data-t="1820">Yeah, same thing as your functions. You don't want your test to test a bunch of things. You want your test to just test anything.</a> <a data-t="1828">Yes, and unlike functions, it's okay to copy and paste your unit tests a bunch of times.</a></p>
+
+<p><a data-t="1835">Let's just say we include include lowest equals true. Let's run the test again.</a> <a data-t="1843">Oh, thank God. All right, that's the expected behavior. Okay, so then what do we want? So let's just say some user puts in a negative, negative one.</a></p>
+
+<p><a data-t="1865">Not completely outside of that. You know, it's going to be an A. Let's just say we're doing some analysis. We don't want NAs in this column. Okay.</a> <a data-t="1879">I was going to give you like a couple different ways, but that maybe we could write like a statement to the user, like, get rid of these NAs.</a></p>
+
+<p><a data-t="1888">Aha, so we can yell at them. You get to yell at your user.</a> <a data-t="1892">Yes.</a> <a data-t="1893">Especially if it's you.</a></p>
+
+<p><a data-t="1895">I also want to go over like another way that you can like assert that package. It also has a lot of like nice assertions that you can do.</a> <a data-t="1923">But you have to assert that is not an A. Oh, my gosh.</a></p>
+
+<p><a data-t="1939">Assert. I'm not sure if this will work.</a> <a data-t="1943">I like that no NA exists, though.</a> <a data-t="1946">Is there? Oh, yeah, that's.</a></p>
+
+<p><a data-t="1954">It goes, yeah, message, oops, message.</a> <a data-t="1958">Did everybody light their candles? Because we are live coding.</a> <a data-t="1962">I don't know.</a></p>
+
+<p><a data-t="1964">All right, so let's just see if this assert that works.</a> <a data-t="1969">Okay, no.</a> <a data-t="1971">Let's go with.</a> <a data-t="1973">Let's put our if statement back in there, see if it works.</a> <a data-t="1976">Let's just see if this one will work.</a></p>
+
+<p><a data-t="1978">What?</a> <a data-t="1980">Oh, if.</a> <a data-t="1982">Oh.</a> <a data-t="1984">So it's still counting it as the very lowest, right?</a> <a data-t="1987">Yeah, I don't know. Sure. What am I doing wrong? It's I'm sure somebody knows.</a> <a data-t="1993">Oh, because I'm testing in a I'm in a.</a></p>
+
+<p><a data-t="1999">You are testing negative.</a> <a data-t="2001">Oh, my God.</a> <a data-t="2002">I'll put his NA if rating. Oh, my gosh.</a> <a data-t="2006">If rating.</a></p>
+
+<p><a data-t="2018">Oh, I want to test the NA.</a> <a data-t="2022">I'm going to do it right.</a> <a data-t="2025">Oh, my gosh.</a> <a data-t="2026">If rating.</a> <a data-t="2028">Greater than.</a> <a data-t="2030">10.</a> <a data-t="2032">Or.</a> <a data-t="2034">I'm doing the double works. It's either that.</a> <a data-t="2037">Or.</a> <a data-t="2039">That.</a> <a data-t="2043">Rating is.</a> <a data-t="2046">One through.</a> <a data-t="2047">10.</a> <a data-t="2049">It was like mutually exclusive to.</a></p>
+
+<p><a data-t="2067">We did it. Okay. Outside of one to 10.</a> <a data-t="2069">Like how.</a></p>
+
+<p><a data-t="2083">There is.</a> <a data-t="2086">It's a good package. It's.</a> <a data-t="2091">If this then stop, I can get a bit.</a></p>
+
+<p><a data-t="2098">I would like to point out to everybody.</a> <a data-t="2100">That you can change your vote.</a> <a data-t="2108">A couple of people have gone up and change their votes and are no longer voting.</a></p>
+
+<p><a data-t="2115">I feel like a lot of people, you know, are testing the code.</a> <a data-t="2118">It's just a way of just really formalizing this and writing it down.</a></p>
+
+<blockquote><a data-t="2115">I feel like a lot of people, you know, are testing the code.</a> <a data-t="2118">It's just a way of just really formalizing this and writing it down.</a></blockquote>
+
+<h3>Testing error messages</h3>
+
+<p><a data-t="2145">Sweet. Okay, cool. So then I also want to go over like two ways.</a> <a data-t="2150">How do we like, how can we test.</a> <a data-t="2155">This error message to know that shows up,</a> <a data-t="2157">there's like two ways you can do that.</a> <a data-t="2160">You do expect.</a> <a data-t="2164">Instead of writing this, we expect an error when this function is read,</a> <a data-t="2168">and we expect the error message.</a></p>
+
+<p><a data-t="2174">Gosh, I can't remember which one this I just go.</a> <a data-t="2179">Here.</a> <a data-t="2182">I'm just gonna run this. Sweet, nothing.</a> <a data-t="2192">Yeah.</a> <a data-t="2194">So expect an error when the input is negative one and we expect the error message to be rating is outside one to 10.</a></p>
+
+<p><a data-t="2205">Perfect. And I wanted to point out, Nathan had asked a question.</a> <a data-t="2208">What's nice about using assert that as opposed to using that like, hey, stop, if you didn't do this,</a> <a data-t="2214">and just like have it give you a message syntax.</a> <a data-t="2218">I think that the main thing is just that it, it, I would say packages automates, whatever it is,</a> <a data-t="2225">make sure that you have a clear and clean message and you don't have to do it all separately.</a> <a data-t="2230">Like you could write that if statement without a stop message in there and you could forget that.</a> <a data-t="2234">And then your user would like to have no clue why you were stopping.</a> <a data-t="2237">Well, it could just fail.</a></p>
+
+<p><a data-t="2240">It also makes sure it actually, it tests for it if it isn't, but it actually tests.</a> <a data-t="2246">How do I put it?</a> <a data-t="2250">See here, like you would tell us, like, if it's not an integer.</a> <a data-t="2255">First is an integer.</a> <a data-t="2261">It's a different way of saying how you can test for something.</a> <a data-t="2264">Does that make sense?</a></p>
+
+<p><a data-t="2273">When you use assert that your messages sort of like baked into the.</a> <a data-t="2278">Your function. Yes. Yes. Yeah. Yeah.</a></p>
+
+<p><a data-t="2291">I'm sure we have a question from my chat, which is like,</a> <a data-t="2295">Sharon your MythBusters meme is right on target.</a> <a data-t="2299">The only difference between screwing around and science is writing it down.</a></p>
+
+<p><a data-t="2309">Yeah, this is another cool way to test this.</a> <a data-t="2316">This is like, if you use an LLM, they're like, use this way to test your </a><a href="/software/air/">air</a><a data-t="2316"> messages. Like, okay.</a></p>
+
+<h3>Snapshot testing</h3>
+
+<p><a data-t="2326">We can expect a snapshot. What it, what this does.</a> <a data-t="2329">It'll actually take a snapshot, like a string and it'll save that string somewhere.</a> <a data-t="2333">And when that, if that string were ever to change, it'll let you know.</a> <a data-t="2339">So it'll make more sense if I, I just run these tests here.</a></p>
+
+<p><a data-t="2343">So let's just say, oh, oh yeah. Yeah.</a> <a data-t="2347">I did it right.</a> <a data-t="2348">I have to do air equals.</a> <a data-t="2350">You're clicking the run tests button at the top, right?</a> <a data-t="2353">I did. Okay.</a> <a data-t="2355">Just making sure everyone is seeing what Jackie is doing.</a> <a data-t="2358">You can also do shift control T.</a></p>
+
+<p><a data-t="2361">If you run the run tests, it runs this specific test file.</a> <a data-t="2365">Right.</a> <a data-t="2366">But if you're pressing the test button, it runs all your tests, everything.</a> <a data-t="2371">So I just been clicking this, this button here.</a> <a data-t="2373">It also loads all your packages or your functions into the environment before you run the test.</a> <a data-t="2380">As well.</a> <a data-t="2381">So sometimes you might have category this into your environment, but this actually puts those functions into the environment first.</a> <a data-t="2388">Like when you're loading a package.</a></p>
+
+<p><a data-t="2394">So the first thing it did.</a> <a data-t="2397">So I did a warning, right?</a> <a data-t="2399">So the first thing it does, it says adding a new stop and snapshot for this code and that's it.</a> <a data-t="2405">It's just letting me, you know, it create a snapshot for you.</a> <a data-t="2409">So if you go into your, like the test folder and you click on snapshots, it creates like this MD file.</a> <a data-t="2416">You never added this, but that's just how it kind of stores.</a></p>
+
+<p><a data-t="2422">This is a name of the test.</a> <a data-t="2428">And this is what I don't know.</a> <a data-t="2430">It auto generates this for you.</a> <a data-t="2432">Error in this and that's the error message.</a> <a data-t="2434">So that's pretty cool.</a> <a data-t="2436">Let's just say I'm going to change the error message to something.</a></p>
+
+<p><a data-t="2440">Oh, we got a comment slash question about our error message.</a> <a data-t="2443">Yeah.</a> <a data-t="2444">Amelia says, I think maybe it should be zero to 10 instead of one to 10 because zero isn't allowed.</a> <a data-t="2450">Is allowed, right?</a> <a data-t="2454">Is zero an allowed rating for you?</a> <a data-t="2457">There we go.</a> <a data-t="2458">Good catch.</a> <a data-t="2459">Thank you.</a></p>
+
+<p><a data-t="2460">So then I changed.</a> <a data-t="2462">Good.</a> <a data-t="2464">Good segue.</a> <a data-t="2465">So I changed the error message.</a> <a data-t="2468">I'm going to, I save this.</a> <a data-t="2469">I'm going to do it.</a> <a data-t="2470">Then I'm just going to run tasks.</a> <a data-t="2472">It should load by category that, that change into the environment.</a> <a data-t="2476">I'm going to run the test.</a> <a data-t="2480">Sweet.</a> <a data-t="2481">It failed as expected, but that's only because our message change.</a> <a data-t="2485">It's like, do you want to reveal this?</a> <a data-t="2487">Sure.</a> <a data-t="2488">I'm going to click on review, review this.</a> <a data-t="2493">It's like, this is what changed.</a> <a data-t="2495">I think in the backend test that uses </a><a href="/software/waldo/">waldo</a><a data-t="2495">.</a> <a data-t="2498">So that's how it gives you like these outputs of what has changed.</a></p>
+
+<p><a data-t="2503">And I'm going to go ahead and accept that.</a> <a data-t="2507">Sweet.</a> <a data-t="2508">I like that change.</a> <a data-t="2511">Good catch, Amelia.</a> <a data-t="2512">And waldo is also a super fun package.</a> <a data-t="2516">It just has like really basic stuff that lets you compare things to each other.</a> <a data-t="2521">So if you've ever been like, are these the same thing, but you're looking for a specific way in which they're the same or different.</a> <a data-t="2527">Yeah.</a> <a data-t="2528">Go check out waldo.</a></p>
+
+<p><a data-t="2532">So the snapshot that we took and that we compared to was a string and that string in this instance was our error message,</a> <a data-t="2539">but snapshot testing can be done on all kinds of things, right?</a> <a data-t="2543">Yeah.</a> <a data-t="2544">So I've been using it for like, so I write a bunch of like JavaScript for the e-charts.</a> <a data-t="2551">So I've been writing like unit tests and it'll take the snapshot of the</a> <a data-t="2556">Java, the string, and it'll just save it for you.</a> <a data-t="2558">So if I make any changes that makes that string, although we're good.</a> <a data-t="2562">So you can use it for.</a> <a data-t="2565">You can use it for many other things.</a></p>
+
+<p><a data-t="2577">But that's okay.</a> <a data-t="2578">We don't have to cover everything.</a> <a data-t="2579">This is, this is, this like a lab is definitely a, let's get you interested in unit testing,</a> <a data-t="2585">get you like over the hump of like, I don't know what this is.</a> <a data-t="2587">And I've never done it.</a></p>
+
+<p><a data-t="2589">And Amelia, if you're up for it, let's see if we can, if we can answer it on the fly.</a> <a data-t="2594">Amelia says, can you embed values into a string?</a> <a data-t="2597">So you can embed values into a string.</a> <a data-t="2599">You can embed values into a string.</a> <a data-t="2601">You can embed values into a string.</a> <a data-t="2603">Okay.</a> <a data-t="2604">So let's see if we can answer this on the fly.</a> <a data-t="2606">Amelia says, can you embed values in the error message?</a> <a data-t="2609">And the value being like, you know,</a> <a data-t="2614">Calling it in brackets, like an actual value from here, our session.</a></p>
+
+<p><a data-t="2623">So like input outside of minimum rating to maximum rating.</a> <a data-t="2626">If you've defined minimum rating is zero and you've defined max.</a> <a data-t="2628">I mean, you could.</a> <a data-t="2630">Or like, like, are you able to use like glue inside of it?</a> <a data-t="2634">Like a glue.</a> <a data-t="2635">I'm not sure.</a> <a data-t="2638">Maybe I'm sure there's a package out there for that.</a> <a data-t="2641">I'm not sure if a cert that could have something like that.</a> <a data-t="2643">But that sounds.</a> <a data-t="2645">Nice.</a> <a data-t="2647">I don't know.</a> <a data-t="2648">Somebody go test using like glue inside of your messages.</a> <a data-t="2652">Your error messages.</a> <a data-t="2653">I don't know.</a></p>
+
+<p><a data-t="2656">I'm sure someone watching this video months from now is going to be like, ah, yelling at the screen.</a> <a data-t="2661">Cause they know. And I don't, but that's okay.</a> <a data-t="2663">There's so much.</a></p>
+
+<h3>Introducing cli</h3>
+
+<p><a data-t="2677">I don't use apply a whole lot, but I'll just give you like an example.</a> <a data-t="2689">Like if you have, if you see like a nice.</a> <a data-t="2691">Message.</a> <a data-t="2695">Do you want to describe a client?</a> <a data-t="2698">cli is command line interface.</a> <a data-t="2701">As a.</a> <a data-t="2702">As an abbreviation cli.</a></p>
+<!-- segment separator -->
+<p><a data-t="2704">Or not abbreviation.</a> <a data-t="2705">What is it called an acronym?</a> <a data-t="2706">And then the cli package is one that I.</a> <a data-t="2710">I've never used and have major FOMO about, but it.</a> <a data-t="2714">I know that it helps you with having clear.</a> <a data-t="2717">Error messages, things that show up in your like.</a> <a data-t="2720">Console.</a> <a data-t="2721">When you do things the wrong way.</a></p>
+
+<p><a data-t="2723">Oh, it meals in the chat.</a> <a data-t="2724">He's going to help with cli.</a> <a data-t="2725">Emil says.</a> <a data-t="2726">For messages.</a> <a data-t="2728">Like it has cli underscore abort as a function, which is similar to.</a> <a href="/software/rlang/">rlang</a><a data-t="2732">.</a> <a data-t="2733">And it has all sorts of things.</a> <a data-t="2734">So lots of helpful things built in to make your.</a> <a data-t="2738">Your error messages.</a> <a data-t="2740">Slash potentially warning messages.</a> <a data-t="2742">Make more sense and be more useful to your user.</a></p>
+
+<p><a data-t="2746">Isabella also put in a link to its progress bar because you can have it.</a> <a data-t="2750">Like if you've ever done something in R and you have like a little progress bar.</a> <a data-t="2753">That's loading and interactively like telling you how long things are happening.</a> <a data-t="2756">That could be a cli.</a></p>
+
+<p><a data-t="2760">And then Ryan had mentioned.</a> <a data-t="2762">That a lot of rlang functions could be good helpers for, for these checks.</a> <a data-t="2766">Yes.</a> <a data-t="2767">Correct.</a> <a data-t="2770">rlang is very mysterious and powerful.</a> <a data-t="2772">Like the internal.</a> <a data-t="2774">Ah, okay.</a> <a data-t="2777">rlang functions.</a> <a data-t="2778">Yeah.</a></p>
+
+<p><a data-t="2782">I think that cli might sort of be a little bit more comprehensive.</a> <a data-t="2787">rlang.</a> <a data-t="2790">And more well-described, but probably doesn't cover every single thing.</a> <a data-t="2794">Yeah, I'm not sure what, which one specifically rlang.</a> <a data-t="2797">I'm curious.</a></p>
+
+<h3>Reusing tests and mocking</h3>
+
+<p><a data-t="2808">We had another question from Jonathan that says, how do you think about grouping tests so that they can be reused in other contexts?</a> <a data-t="2815">Often I write lots of very specific tests, but I want to use the same concepts for the next project.</a> <a data-t="2822">Good question.</a> <a data-t="2823">Do you ever reuse your tests, Jackie?</a> <a data-t="2825">Or like pack them up?</a></p>
+
+<p><a data-t="2829">No, I haven't.</a> <a data-t="2832">Good question.</a> <a data-t="2833">If anybody has, and you have a good example of that, let us know.</a> <a data-t="2836">Because in programming, we're like the dry principle, right?</a> <a data-t="2839">Like you do not repeat yourself, but we're sitting here like copying and copying and copying these.</a> <a data-t="2844">It's okay for unit tests, but it's a fault.</a> <a data-t="2849">I don't, I don't have an answer response for that.</a> <a data-t="2852">James had a good response, which was you could, but then there's another point of failure that would benefit from testing.</a> <a data-t="2857">You'd be testing unit tests.</a></p>
+
+<p><a data-t="2863">Oh, Elliot, this is a great point.</a> <a data-t="2865">So Elliot said some of his favorite things about testthat are the mocking functions, which allow you to substitute code for a function that you don't want to actually run inside your test.</a> <a data-t="2876">Like if you ping an API within a function, then in your test, you can tell it to swap that function call for a dummy data set that replaces what the function would have downloaded if you don't want to go ping that API a million times during testing.</a></p>
+
+<blockquote><a data-t="2876">Like if you ping an API within a function, then in your test, you can tell it to swap that function call for a dummy data set that replaces what the function would have downloaded if you don't want to go ping that API a million times during testing.</a></blockquote>
+
+<p><a data-t="2890">Yeah.</a> <a data-t="2892">I know it works something like this.</a> <a data-t="2895">And I think it's dot package.</a> <a data-t="2898">And if it's like DS dot lab, like we expect this output to be.</a> <a data-t="2906">It works something like this.</a> <a data-t="2909">So for testing a function inside that function, like the child function has run API instead of running that function, the child function, we're going to say the output of that is going to be this.</a> <a data-t="2921">And dot package is my this current package.</a> <a data-t="2926">You can also be other packages, functions from other packages as well.</a> <a data-t="2931">Perfect.</a> <a data-t="2932">Something like that.</a> <a data-t="2933">Yeah.</a></p>
+
+<p><a data-t="2934">There was also a good resource in the chat, by the way.</a> <a data-t="2939">With R.</a> <a data-t="2940">From Riffamonis project.</a> <a data-t="2942">Oh, yeah, that's a good one.</a> <a data-t="2945">You can mock like environment variables, file paths.</a> <a data-t="2950">Other things.</a> <a data-t="2953">The local mock bindings.</a> <a data-t="2954">I realized they actually just beefed it up recently.</a> <a data-t="2957">Like before, I was like, don't use this.</a> <a data-t="2959">It's in.</a> <a data-t="2963">We're testing this function.</a> <a data-t="2964">It's new.</a></p>
+
+<p><a data-t="2968">Oh, Ryan's teaching us things about cli.</a> <a data-t="2971">So cli and initialism.</a> <a data-t="2975">Well, cli and acronym initialism.</a> <a data-t="2978">The first letters of a word pronounced letter by letter, like FBI, or an acronym, the first letters of words pronounced as a single word like NASA.</a> <a data-t="2986">Thank you, Ryan.</a></p>
+
+<p><a data-t="2990">I like to use cli sometimes when I'm just running some analysis, like report, and it spits out certain things along the way.</a> <a data-t="2998">For me, it's like I can just like do data checks or something like that.</a> <a data-t="3002">Prints out progress of things.</a> <a data-t="3011">We love progress bars.</a></p>
+
+<p><a data-t="3012">Also, there was a little bit of conversation in the chat about custom assertions.</a> <a data-t="3017">And there are custom expectations inside of testthat, which Emil has linked for us, which is great.</a></p>
+
+<h3>The ensure add-in</h3>
+
+<p><a data-t="3023">Jackie, in the last few minutes, would you mind sharing like how you use AMI?</a> <a data-t="3033">That's right.</a> <a data-t="3034">Yeah.</a> <a data-t="3036">So I forgot.</a> <a data-t="3039">So one way is through a package called Ensure.</a> <a data-t="3045">And it's by </a><a href="/people/simon-couch/">Simon Couch</a><a data-t="3045">.</a> <a data-t="3046">In the back end, it uses Elmer.</a> <a data-t="3048">And you can use it right inside the IDE.</a> <a data-t="3051">So I have it already installed.</a> <a data-t="3053">I have my API key already like connected.</a> <a data-t="3057">So what you would do is you would highlight a function.</a> <a data-t="3062">I go to add-ins.</a> <a data-t="3064">And what it will do is go to the bottom.</a> <a data-t="3067">It'll open up like the test file, and it'll start spinning out unit tests for that function.</a></p>
+
+<p><a data-t="3072">So I'll just go here.</a> <a data-t="3077">And it only works if you're not on Zoom.</a> <a data-t="3080">Okay?</a> <a data-t="3081">I swear.</a> <a data-t="3087">As many things in life.</a> <a data-t="3089">I'm probably doing something wrong.</a> <a data-t="3099">Oh, I closed the test file.</a> <a data-t="3104">I don't know.</a> <a data-t="3105">It should.</a> <a data-t="3106">There we go.</a> <a data-t="3107">It did work.</a> <a data-t="3109">See?</a> <a data-t="3110">It'll spit out a bunch of unit tests for you.</a></p>
+
+<p><a data-t="3114">Whoa.</a> <a data-t="3115">Wait.</a> <a data-t="3116">Okay.</a> <a data-t="3117">Can you run that back and say it like one more time?</a> <a data-t="3119">What you use and what you did?</a> <a data-t="3121">You just highlight the function.</a> <a data-t="3124">And you just go to add-ins, ensure, and it tests our code.</a> <a data-t="3127">It'll open up the test folder.</a> <a data-t="3129">Don't type any keys because it'll mess it up.</a> <a data-t="3132">You just want to wait.</a> <a data-t="3134">And you needed to close it because we already had it open, right?</a> <a data-t="3136">I don't.</a> <a data-t="3138">Yeah, that's what I did.</a> <a data-t="3139">There must be some function behind the scenes.</a> <a data-t="3141">I don't know.</a> <a data-t="3142">That's like open the file.</a> <a data-t="3143">And so it added it in after our cursor, whatever we had for that.</a> <a data-t="3148">Yes.</a> <a data-t="3149">It'll just spit it out at the bottom.</a></p>
+
+<p><a data-t="3151">Did it add useful stuff?</a> <a data-t="3153">Or did it do anything that was just really similar to what we did?</a> <a data-t="3157">So it tested some other number values, like 4 and 6,</a> <a data-t="3160">and made sure that its categories were correct.</a> <a data-t="3164">It tested a rating above 10.</a> <a data-t="3168">It usually spits out more unit tests than this.</a> <a data-t="3170">I'm kind of surprised.</a> <a data-t="3171">Is there anything else under there, like if you scroll?</a> <a data-t="3173">Let's see.</a> <a data-t="3174">There's only three, so.</a></p>
+
+<p><a data-t="3178">Maybe we can go to, do you have another folder of,</a> <a data-t="3182">or file of functions that we could test?</a> <a data-t="3185">Oh, gosh.</a> <a data-t="3186">Ensure against and just see what Ensure does.</a> <a data-t="3195">Sure, this is a basic.</a> <a data-t="3197">Deplier code, all right.</a> <a data-t="3198">Yeah, very basic, summarize something.</a> <a data-t="3205">All right, so it's opened our test file.</a> <a data-t="3207">Did it read it?</a> <a data-t="3208">Let's see.</a> <a data-t="3209">Or is it still thinking?</a> <a data-t="3210">Oh.</a> <a data-t="3211">It's thinking.</a> <a data-t="3213">There you go.</a></p>
+
+<p><a data-t="3216">So, like, it's really nice of giving you, like,</a> <a data-t="3218">a test little data set that you can use.</a> <a data-t="3222">You don't want to, you generally don't want to run tests against,</a> <a data-t="3225">like, an already data, like, a data set you already have,</a> <a data-t="3228">because you're testing the code, not that data set.</a> <a data-t="3232">So it's generally better to write your own little dummy data set.</a> <a data-t="3235">So if you have an enormous data set,</a> <a data-t="3237">testing can end up taking a really long time when you don't need it to.</a> <a data-t="3240">So another good thing is, like,</a> <a data-t="3244">if you do want to use a chunk of your data set,</a> <a data-t="3246">just use, like, five rows of it.</a> <a data-t="3248">Extract those five rows, put them into a little data frame,</a> <a data-t="3251">and then just use that.</a> <a data-t="3253">Yeah, that'll pass.</a> <a data-t="3255">I was doing this, like, a year ago.</a> <a data-t="3256">I was writing, like, family tests.</a> <a data-t="3258">I'm like, am I doing something wrong or are they doing something wrong?</a></p>
+
+<p><a data-t="3265">So that's really useful.</a> <a data-t="3266">This add-in is really useful.</a> <a data-t="3268">Simon writes all kinds of amazing things.</a> <a data-t="3270">If you're ever looking at a package and you're like,</a> <a data-t="3272">is this a useful thing that I've never seen before that's really obscure?</a> <a data-t="3276">It's probably Simon.</a> <a data-t="3279">Simon or Garrick.</a></p>
+
+<p><a data-t="3282">Yeah, I think on the back end,</a> <a data-t="3283">I think he wrote, like, a little, like,</a> <a data-t="3286">like a skills to write unit tests that you can probably edit.</a> <a data-t="3289">This is bound with Elmer,</a> <a data-t="3292">and which model are you using to power Elmer?</a> <a data-t="3296">It says to use CloudSonic 5.</a> <a data-t="3299">Okay.</a> <a data-t="3302">So does that mean that you in the background have already set up Elmer</a> <a data-t="3305">and connected it to CloudSonic 5?</a> <a data-t="3307">I set up an API key, yes.</a> <a data-t="3310">Just in case anybody is wondering.</a> <a data-t="3312">I did.</a> <a data-t="3313">I have a paid subscription and set up the API key.</a> <a data-t="3316">There you go.</a> <a data-t="3317">That means that if you have a local model that you are finding really</a> <a data-t="3322">useful, you could set that up,</a> <a data-t="3323">bind that with Elmer behind the scenes and have that operate your</a> <a data-t="3328">ensure package.</a></p>
+
+<h3>Positron agent skills</h3>
+
+<p><a data-t="3329">Okay.</a> <a data-t="3330">I know we only have two minutes left,</a> <a data-t="3331">but Isabella says that she has a skill for testing R packages that she</a> <a data-t="3335">found in the positive skills folder.</a> <a data-t="3339">Isabella, you want to point that out?</a> <a data-t="3341">I don't know if you wanted to share your screen.</a> <a data-t="3345">Oh, sure.</a> <a data-t="3347">Take it away.</a> <a data-t="3349">We have a ton of skills that you might not know exist.</a> <a data-t="3354">Maybe Isabella can share a little bit.</a> <a data-t="3357">We often get questions of like, how do we find those?</a> <a data-t="3360">Where are they?</a></p>
+
+<p><a data-t="3362">So this one is from the positive dev team.</a> <a data-t="3365">I just put it in the chat.</a> <a data-t="3367">And so as you can see here, it's organized by different folders.</a> <a data-t="3371">And if you click into one folder,</a> <a data-t="3374">the one I clicked into to find this one is our lib.</a> <a data-t="3377">There's one R package development.</a> <a data-t="3379">And then so skill files are markdown files that give instructions to</a> <a data-t="3384">your AI agent to do something like,</a> <a data-t="3387">particularly if you have something repeated, for example,</a> <a data-t="3390">testing R packages at the very top is like the name,</a> <a data-t="3394">the description,</a> <a data-t="3395">and that's what this agent looks for to invoke the skill,</a> <a data-t="3400">like decide whether or not to use it.</a></p>
+
+<p><a data-t="3403">And so the really nice thing about that is like,</a> <a data-t="3405">it's not going to like versus if you have an agents.md file,</a> <a data-t="3410">which is always going to be read by your agent.</a> <a data-t="3413">Skills are only read when it decides like, oh,</a> <a data-t="3416">this is an appropriate thing to invoke right now.</a> <a data-t="3420">And then below that, like it has like the information for your agent.</a> <a data-t="3425">And usually you write skills using AI for AI.</a> <a data-t="3431">So maybe not the most like human friendly thing, but, you know,</a> <a data-t="3436">it's, it lets your,</a> <a data-t="3438">your assistant know exactly what to do with this particular skill.</a> <a data-t="3442">When you're like, I'm writing R package test this,</a> <a data-t="3445">and then I'll load it in and then, you know,</a> <a data-t="3447">check it against whatever you have written in your actual markdown file.</a></p>
+
+<p><a data-t="3451">Nice. And Connor had asked,</a> <a data-t="3453">does Posit Assistant know to go get these skills automatically,</a> <a data-t="3456">or do we have to point to them?</a> <a data-t="3458">Yeah.</a> <a data-t="3459">So I believe the ones from this repo are already automatically installed in</a> <a data-t="3463">Posit Assistant. If there's a whole bunch of other skills,</a> <a data-t="3467">I think if you go to agentskills.io somewhere,</a> <a data-t="3472">there is like some repository of like a whole host of other skills.</a> <a data-t="3476">And usually what I do is like,</a> <a data-t="3478">I just give Posit Assistant the repo URL and I'm like, read this in.</a> <a data-t="3483">And then it adds it. You can have skills on the project level.</a> <a data-t="3487">So if you only need it for a particular project or at the user level,</a> <a data-t="3490">so if you know that you're going to be using a skill across different</a> <a data-t="3493">projects.</a></p>
+
+<p><a data-t="3494">Perfect.</a> <a data-t="3495">And also Garrick Aiden-Bouie joined us for an entire episode of the lab</a> <a data-t="3499">on agent skills, where he talks about that entire repo.</a> <a data-t="3502">So if you're curious about that,</a> <a data-t="3503">we will put that link in the discord chat as well.</a> <a data-t="3506">So you can go watch that episode because Garrick is just amazing.</a></p>
+
+<p><a data-t="3509">Everybody,</a> <a data-t="3510">please say thank you to Jackie for having this like interactive conversation</a> <a data-t="3515">with us about let's just like expand our brains a little bit,</a> <a data-t="3518">do a little bit of exploration into unit testing so that the about half of us</a> <a data-t="3523">who don't do unit testing in R can now start exploring doing that.</a> <a data-t="3527">And we know about the testthat package.</a> <a data-t="3529">We learned about the usethis package. We learned about cli.</a> <a data-t="3532">We learned about using ensure if we want to,</a> <a data-t="3537">as an add-in in RStudio powered by an Elmer binding,</a> <a data-t="3540">so many freaking cool things. Jackie,</a> <a data-t="3543">thank you for hanging out with us.</a> <a data-t="3544">Thank you for being a part of the data science lab crew.</a> <a data-t="3547">I hope you had a good time.</a></p>
+
+<p><a data-t="3549">Thank you.</a> <a data-t="3551">Absolutely. All right. You can find Jackie on discord.</a> <a data-t="3554">She is around.</a> <a data-t="3556">And then also usually in the chat at like the data science lab on Thursday,</a> <a data-t="3561">or the science hangout on Thursdays to part of the whole data science lab and</a> <a data-t="3565">hangout crew. Thank you everybody for hanging out with us.</a> <a data-t="3569">We love you.</a> <a data-t="3570">We'll see you on Thursday at the hangout or next Tuesday at the lab. Bye.</a></p>

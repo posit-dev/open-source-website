@@ -47,7 +47,7 @@ resource_type: video
 resources: []
 software:
 - brand-yml
-- Quarto
+- quarto
 - revealjs
 tags:
 - rstudio
@@ -72,7 +72,6 @@ tags:
 - open source
 - OSS
 - quarto
-- quarto slides
 - quarto presentation
 title: Create slideshows with Markdown & Python Code! (Quarto Tutorial)
 
@@ -125,12 +124,12 @@ external:  # updated automatically, do not edit
   duration: 2410
   has_captions: false
   language: en
-  last_updated: '2026-07-24T14:37:46.614660+00:00'
-  like_count: 248
+  last_updated: '2026-09-18T13:58:09.332717+00:00'
+  like_count: 258
   playlist: ''
   software:
   - brand-yml
-  - Quarto
+  - quarto
   - revealjs
   tags:
   - rstudio
@@ -160,7 +159,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/kWnMc0GwX-U/maxresdefault.jpg
   title: Create slideshows with Markdown & Python Code! (Quarto Tutorial)
   url: https://www.youtube.com/watch?v=kWnMc0GwX-U
-  view_count: 10782
+  view_count: 11773
 ---
 image: thumbnail.jpg
 

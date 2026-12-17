@@ -10,7 +10,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Aymen Waqar
 - rstudio
 - data science
 - machine learning
@@ -66,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1143
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.369588+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 21
   playlist: ''
   software:
@@ -122,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/6_mEgg-Rsxk/hqdefault.jpg
   title: Aymen Waqar | Building an iPad dashboard using plumber & RStudio Connect in Pharma | RStudio (2020)
   url: https://www.youtube.com/watch?v=6_mEgg-Rsxk
-  view_count: 748
+  view_count: 754
 ---
 image: thumbnail.jpg
 

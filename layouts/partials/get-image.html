@@ -4,8 +4,10 @@
   Usage:
     {{ $result := partial "get-image.html" $page }}
     {{ $result := partial "get-image.html" (dict "page" $page "fallback" true) }}
-    {{ $result.image }}  — image resource or false
-    {{ $result.alt }}    — alt text (from image-alt param or title)
+    {{ $result.image }}    — image resource or false
+    {{ $result.alt }}      — alt text (from image-alt param or title)
+    {{ $result.url }}      — remote card URL (non-empty for video pages; mqdefault 320×180)
+    {{ $result.url_full }} — remote full-size URL (non-empty for video pages; maxresdefault)
 
   With fallback: true, checks parent section's image/image-alt params.
   Alt text is sourced from wherever the image came from.
@@ -22,58 +24,79 @@
 {{- $alt := $page.Title -}}
 {{- $color := "" -}}
 {{- $software_images := slice -}}
+{{- $url := "" -}}
+{{- $url_full := "" -}}
 
-{{- /* Special handling for cheatsheets: collect all software logos and colors */ -}}
-{{- if eq $page.Type "resources" -}}
-  {{- if eq $page.Params.resource_type "cheatsheet" -}}
-    {{- with $page.Params.software -}}
-      {{- range . -}}
-        {{- $softwareName := . -}}
-        {{- $softwarePath := printf "/software/%s" ($softwareName | urlize) -}}
-        {{- $softwarePage := site.GetPage $softwarePath -}}
-        {{- with $softwarePage -}}
-          {{- with .Params.image -}}
-            {{- $swImage := $softwarePage.Resources.Get . -}}
-            {{- if $swImage -}}
-              {{- $software_images = $software_images | append (dict "image" $swImage "color" $softwarePage.Params.color "alt" $softwarePage.Title) -}}
+{{- /* Video pages: return YouTube remote URLs instead of loading the local thumbnail.
+       mqdefault (320×180) is always available; url_full is the stored thumbnail
+       (maxresdefault or hqdefault, whichever sync-videos.py recorded).
+       Skip all local-image processing below when video URLs are set. */ -}}
+{{- $is_video := and (eq $page.Params.resource_type "video") (not (not $page.Params.external.url)) -}}
+
+{{- if $is_video -}}
+  {{- $ytURL := $page.Params.external.url -}}
+  {{- $ytID := replaceRE `^.+[?&]v=([^&]+).*$` "$1" $ytURL -}}
+  {{- $url = printf "https://i.ytimg.com/vi/%s/mqdefault.jpg" $ytID -}}
+  {{- $url_full = $page.Params.external.thumbnail | default $url -}}
+  {{- $alt = index $page.Params "image-alt" | default $page.Title -}}
+{{- else -}}
+
+  {{- /* Special handling for cheatsheets: collect all software logos and colors.
+         Only for Posit cheat sheets; community cheat sheets show their own
+         first page, since a package's logo would suggest it's about (or by)
+         that package. */ -}}
+  {{- if eq $page.Type "resources" -}}
+    {{- if and (eq $page.Params.resource_type "cheatsheet") (eq (lower ($page.Params.by | default "")) "posit") -}}
+      {{- with $page.Params.software -}}
+        {{- range . -}}
+          {{- $softwareName := . -}}
+          {{- $softwarePath := printf "/software/%s" ($softwareName | urlize) -}}
+          {{- $softwarePage := site.GetPage $softwarePath -}}
+          {{- with $softwarePage -}}
+            {{- with .Params.image -}}
+              {{- $swImage := $softwarePage.Resources.Get . -}}
+              {{- if $swImage -}}
+                {{- $software_images = $software_images | append (dict "image" $swImage "color" $softwarePage.Params.color "alt" $softwarePage.Title) -}}
+              {{- end -}}
             {{- end -}}
           {{- end -}}
         {{- end -}}
-      {{- end -}}
-      {{- if ge (len $software_images) 1 -}}
-        {{- $first := index $software_images 0 -}}
-        {{- $image = $first.image -}}
-        {{- $alt = $first.alt -}}
-        {{- $color = $first.color -}}
-      {{- end -}}
-    {{- end -}}
-  {{- end -}}
-{{- end -}}
-
-{{- /* 1. Check page's .Params.image (overrides software logo for cheatsheets) */ -}}
-{{- with $page.Params.image -}}
-  {{- $pageImage := $page.Resources.Get . -}}
-  {{- if $pageImage -}}
-    {{- if or (not $image) (not (strings.HasPrefix . "page-")) -}}
-      {{- $image = $pageImage -}}
-      {{- $alt = index $page.Params "image-alt" | default $page.Title -}}
-      {{- $color = $page.Params.color -}}
-      {{- $software_images = slice -}}
-    {{- end -}}
-  {{- end -}}
-{{- end -}}
-
-{{- /* 2. Fallback: check parent's .Params.image */ -}}
-{{- if and (not $image) $fallback -}}
-  {{- $parent := $page.Parent -}}
-  {{- with $parent -}}
-    {{- with .Params.image -}}
-      {{- $image = $parent.Resources.Get . -}}
-      {{- if $image -}}
-        {{- $alt = index $parent.Params "image-alt" | default $parent.Title -}}
+        {{- if ge (len $software_images) 1 -}}
+          {{- $first := index $software_images 0 -}}
+          {{- $image = $first.image -}}
+          {{- $alt = $first.alt -}}
+          {{- $color = $first.color -}}
+        {{- end -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
+
+  {{- /* 1. Check page's .Params.image (overrides software logo for cheatsheets) */ -}}
+  {{- with $page.Params.image -}}
+    {{- $pageImage := $page.Resources.Get . -}}
+    {{- if $pageImage -}}
+      {{- if or (not $image) (not (strings.HasPrefix . "page-")) -}}
+        {{- $image = $pageImage -}}
+        {{- $alt = index $page.Params "image-alt" | default $page.Title -}}
+        {{- $color = $page.Params.color -}}
+        {{- $software_images = slice -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* 2. Fallback: check parent's .Params.image */ -}}
+  {{- if and (not $image) $fallback -}}
+    {{- $parent := $page.Parent -}}
+    {{- with $parent -}}
+      {{- with .Params.image -}}
+        {{- $image = $parent.Resources.Get . -}}
+        {{- if $image -}}
+          {{- $alt = index $parent.Params "image-alt" | default $parent.Title -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
 {{- end -}}
 
-{{- return (dict "image" $image "alt" $alt "color" $color "software_images" $software_images) -}}
+{{- return (dict "image" $image "alt" $alt "color" $color "software_images" $software_images "url" $url "url_full" $url_full) -}}

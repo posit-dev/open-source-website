@@ -5,7 +5,8 @@ description: 'Users often want access to more advanced analytic capabilities in 
 
   Session: Business intelligence'
 image: thumbnail.jpg
-people: []
+people:
+- James Blair
 resource_type: video
 resources: []
 software:
@@ -25,8 +26,10 @@ external:  # updated automatically, do not edit
   duration: 974
   has_captions: true
   language: en
-  last_updated: '2026-07-24T14:37:50.856186+00:00'
+  last_updated: '2026-09-18T13:58:14.088170+00:00'
   like_count: 15
+  people:
+  - James Blair
   playlist: ''
   software:
   - rstudio
@@ -34,7 +37,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/mvjqYHCeRF8/maxresdefault.jpg
   title: 'James Blair | R, Python, and Tableau: A Love Triangle | RStudio (2022)'
   url: https://www.youtube.com/watch?v=mvjqYHCeRF8
-  view_count: 873
+  view_count: 879
 ---
 image: thumbnail.jpg
 

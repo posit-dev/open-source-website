@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.840
+The latest version of Shiny for Python 1.9 has some great new features for app development.
+
+00:00:05.840 --> 00:00:10.800
+Let's take a quick look. First, independent async outputs can wait at the same time.
+
+00:00:10.800 --> 00:00:14.960
+While one request waits, other outputs and users can make progress.
+
+00:00:14.960 --> 00:00:17.520
+A blocking call can still block the event loop though.
+
+00:00:18.160 --> 00:00:21.440
+Next, you can give a sidebar a landmark role and name.
+
+00:00:22.080 --> 00:00:25.520
+Screen readers can then use that information to navigate the page.
+
+00:00:26.240 --> 00:00:31.600
+If you use Shiny Express, a download button can now take an icon and other attributes directly.
+
+00:00:32.320 --> 00:00:35.040
+That means you don't need a separate button just to style it.
+
+00:00:35.759 --> 00:00:39.680
+Background tasks can send UI updates to the browser right away.
+
+00:00:40.560 --> 00:00:45.680
+And data frames serialize faster while nullable numbers and booleans keep their types.
+
+00:00:45.680 --> 00:00:48.240
+We hope that you're excited for Shiny 1.9.
+
+00:00:48.240 --> 00:00:51.360
+Before upgrading, check the breaking changes.
+
+00:00:51.360 --> 00:00:54.639
+For example, sidebars now use a div by default.
+
+00:00:54.639 --> 00:00:59.680
+We have walkthroughs on the Shiny website to show you the details. Try it out today.
+

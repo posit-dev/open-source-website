@@ -38,8 +38,8 @@ resource_type: video
 resources: []
 software:
 - cli
-- Positron
-- Quarto
+- positron
+- quarto
 tags: []
 title: Create a Quarto Document in Positron (Python Example)
 
@@ -82,20 +82,20 @@ external:  # updated automatically, do not edit
   duration: 756
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:45.892683+00:00'
-  like_count: 117
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  like_count: 121
   people:
   - Charlotte Wickham
   playlist: ''
   software:
   - cli
-  - Positron
-  - Quarto
+  - positron
+  - quarto
   tags: []
   thumbnail: https://i.ytimg.com/vi/QU0N--y-skA/maxresdefault.jpg
   title: Create a Quarto Document in Positron (Python Example)
   url: https://www.youtube.com/watch?v=QU0N--y-skA
-  view_count: 5567
+  view_count: 6263
 ---
 image: thumbnail.jpg
 

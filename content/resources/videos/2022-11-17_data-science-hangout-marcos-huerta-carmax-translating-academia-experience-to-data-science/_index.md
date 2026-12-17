@@ -6,7 +6,7 @@ people: []
 resource_type: video
 resources: []
 software:
-- Shiny
+- shiny-r
 tags: []
 title: Data Science Hangout | Marcos Huerta, CarMax | Translating Academia Experience to Data Science
 
@@ -19,16 +19,16 @@ external:  # updated automatically, do not edit
   duration: 3605
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:50.205660+00:00'
-  like_count: 20
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  like_count: 21
   playlist: ''
   software:
-  - Shiny
+  - shiny-r
   tags: []
   thumbnail: https://i.ytimg.com/vi/r7sRsnOPmjA/maxresdefault.jpg
   title: Data Science Hangout | Marcos Huerta, CarMax | Translating Academia Experience to Data Science
   url: https://www.youtube.com/watch?v=r7sRsnOPmjA
-  view_count: 1195
+  view_count: 1205
 ---
 image: thumbnail.jpg
 

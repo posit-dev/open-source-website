@@ -7,11 +7,9 @@ resource_type: video
 resources: []
 software:
 - rstudio
-- Shiny
+- shiny-r
 tags:
 - rstudio::conf(2020)
-- Colin Fay
-- golem
 - rstudio
 - data science
 - machine learning
@@ -67,12 +65,12 @@ external:  # updated automatically, do not edit
   duration: 1351
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.702736+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 86
   playlist: ''
   software:
   - rstudio
-  - Shiny
+  - shiny-r
   tags:
   - rstudio::conf(2020)
   - Colin Fay
@@ -124,7 +122,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/SE6TnUV4nC4/hqdefault.jpg
   title: Colin Fay | Production-grade Shiny Apps with golem | RStudio (2020)
   url: https://www.youtube.com/watch?v=SE6TnUV4nC4
-  view_count: 5221
+  view_count: 5254
 ---
 image: thumbnail.jpg
 

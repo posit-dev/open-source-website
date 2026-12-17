@@ -12,7 +12,6 @@ software:
 - tfdatasets
 tags:
 - rstudio::conf(2020)
-- Daniel Falbel
 - rstudio
 - data science
 - machine learning
@@ -68,7 +67,7 @@ external:  # updated automatically, do not edit
   duration: 1148
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.702688+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 71
   people:
   - Daniel Falbel
@@ -127,7 +126,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Oi8k8_Dyc3k/hqdefault.jpg
   title: Daniel Falbel | What's new in TensorFlow for R | RStudio (2020)
   url: https://www.youtube.com/watch?v=Oi8k8_Dyc3k
-  view_count: 1529
+  view_count: 1534
 ---
 image: thumbnail.jpg
 

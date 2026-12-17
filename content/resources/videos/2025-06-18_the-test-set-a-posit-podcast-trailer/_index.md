@@ -32,8 +32,8 @@ external:  # updated automatically, do not edit
   duration: 61
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:45.893295+00:00'
-  like_count: 52
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  like_count: 51
   people:
   - Hadley Wickham
   - Michael Chow
@@ -42,7 +42,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/4v0rnLN0V3k/maxresdefault.jpg
   title: 'The Test Set: A Posit Podcast Trailer'
   url: https://www.youtube.com/watch?v=4v0rnLN0V3k
-  view_count: 880
+  view_count: 882
 ---
 image: thumbnail.jpg
 

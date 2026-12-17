@@ -25,7 +25,7 @@ people:
 resource_type: video
 resources: []
 software:
-- Great Tables
+- great-tables
 - plotnine
 tags: []
 title: 'Polars: The Blazing Fast Python Framework for Modern Clinical Trial Data Exploration'
@@ -56,20 +56,20 @@ external:  # updated automatically, do not edit
   duration: 6654
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.835835+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 3
   people:
   - Jeroen Janssens
   - Michael Chow
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
-  - Great Tables
+  - great-tables
   - plotnine
   tags: []
   thumbnail: https://i.ytimg.com/vi/SQzJ9I4-uqc/maxresdefault.jpg
   title: 'Polars: The Blazing Fast Python Framework for Modern Clinical Trial Data Exploration'
   url: https://www.youtube.com/watch?v=SQzJ9I4-uqc
-  view_count: 247
+  view_count: 287
 ---
 image: thumbnail.jpg
 

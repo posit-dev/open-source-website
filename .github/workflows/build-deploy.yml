@@ -95,6 +95,12 @@ jobs:
       - name: Build search index
         run: yarn build-search
 
+      - name: Setup uv
+        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+
+      - name: Count published files
+        run: uv run --script scripts/count-published-files.py public --summary "$GITHUB_STEP_SUMMARY"
+
       # A partial index exits 0, so check the page count rather than the status.
       #
       # The floor sits just under the measured count (3235 on 2026-08-04) so that

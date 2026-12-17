@@ -6,7 +6,7 @@ start_date: 2025-06-09
 end_date: 2025-06-13
 image: rmedicine-2025.jpeg
 website: https://rconsortium.github.io/RMedicine_2025/
-description: "The R/Medicine conference provides a forum for sharing R based tools and approaches used to analyze and gain insights from health data."
+description: "A forum for R tools and approaches for analyzing health data."
 people:
 - David Aja
 - Mine Çetinkaya-Rundel
@@ -15,8 +15,8 @@ people:
 - Shannon Pileggi
 software:
 - ellmer
-- Pointblank
-- Quarto
+- pointblank
+- quarto
 - renv
 languages:
 - R

@@ -7,14 +7,12 @@ resource_type: video
 resources: []
 software:
 - rstudio
-- Shiny
+- shiny-r
 tags:
 - Shiny
 - RStudio
 - r programming
 - Visualization (Website Category)
-- r packages
-- Architecture (Industry)
 title: RStudio Shiny Server Professional Architecture
 
 external:  # updated automatically, do not edit
@@ -26,12 +24,12 @@ external:  # updated automatically, do not edit
   duration: 1128
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.835341+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 0
   playlist: ''
   software:
   - rstudio
-  - Shiny
+  - shiny-r
   tags:
   - Shiny
   - RStudio
@@ -42,7 +40,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/p4Yl-FzC1JI/maxresdefault.jpg
   title: RStudio Shiny Server Professional Architecture
   url: https://www.youtube.com/watch?v=p4Yl-FzC1JI
-  view_count: 7997
+  view_count: 8005
 ---
 image: thumbnail.jpg
 

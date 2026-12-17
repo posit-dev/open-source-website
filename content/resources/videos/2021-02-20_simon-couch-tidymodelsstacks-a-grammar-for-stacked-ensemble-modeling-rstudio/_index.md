@@ -64,8 +64,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Simon Couch
-- stacks
 title: 'Simon Couch | tidymodels/stacks: A Grammar for Stacked Ensemble Modeling | RStudio'
 
 external:  # updated automatically, do not edit
@@ -85,7 +83,7 @@ external:  # updated automatically, do not edit
   duration: 255
   has_captions: true
   language: en
-  last_updated: '2026-07-24T14:37:52.991347+00:00'
+  last_updated: '2026-09-18T13:58:16.946295+00:00'
   like_count: 0
   people:
   - Simon Couch
@@ -145,7 +143,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/E7uygsmx3-Y/maxresdefault.jpg
   title: 'Simon Couch | tidymodels/stacks: A Grammar for Stacked Ensemble Modeling | RStudio'
   url: https://www.youtube.com/watch?v=E7uygsmx3-Y
-  view_count: 1495
+  view_count: 1499
 ---
 image: thumbnail.jpg
 

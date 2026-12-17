@@ -6,13 +6,13 @@ start_date: 2026-05-05
 end_date: 2026-05-08
 image: rmedicine-2026.jpeg
 website: https://rconsortium.github.io/RMedicine_website/
-description: "The R/Medicine conference provides a forum for sharing R based tools and approaches used to analyze and gain insights from health data."
+description: "A forum for R tools and approaches for analyzing health data."
 people:
 - Charlotte Wickham
 - François Michonneau
 - Sara Altman
 software:
-- Quarto
+- quarto
 languages:
 - R
 resources:

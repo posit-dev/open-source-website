@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   duration: 1407
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.702578+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 103
   playlist: ''
   software:
@@ -40,7 +40,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/qF2fr-3rslE/hqdefault.jpg
   title: Paige Bailey | Deep Learning with R | RStudio (2020)
   url: https://www.youtube.com/watch?v=qF2fr-3rslE
-  view_count: 4132
+  view_count: 4133
 ---
 image: thumbnail.jpg
 

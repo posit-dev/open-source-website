@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 1143
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.148992+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 267
   people:
   - Thomas Lin Pedersen
@@ -119,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/3UY7Or0v_dI/maxresdefault.jpg
   title: Thomas Lin Pedersen | gganimate live cookbook | RStudio (2019)
   url: https://www.youtube.com/watch?v=3UY7Or0v_dI
-  view_count: 8430
+  view_count: 8433
 ---
 image: thumbnail.jpg
 

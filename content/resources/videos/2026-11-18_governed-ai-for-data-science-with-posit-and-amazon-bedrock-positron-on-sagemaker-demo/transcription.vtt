@@ -1,0 +1,3700 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.960
+All right. Hello, everyone, and welcome.
+
+00:00:02.040 --> 00:00:05.600
+Thanks for joining us today for our webinar from Know2Go,
+
+00:00:05.660 --> 00:00:09.800
+Governed AI for Data Science with Posit and Amazon Bedrock.
+
+00:00:09.860 --> 00:00:13.660
+Today we'll be covering the Positron and Amazon SageMaker products
+
+00:00:13.720 --> 00:00:15.360
+in our workflow demo.
+
+00:00:15.420 --> 00:00:18.760
+My name is Denise, and I'm a product marketing manager here at Posit.
+
+00:00:19.600 --> 00:00:21.719
+And first, I want to remind you that the Posit team
+
+00:00:21.780 --> 00:00:26.000
+will be at AWS reInvent, if we move to that slide.
+
+00:00:26.059 --> 00:00:28.799
+Yes, so feel free to connect with Adam, David,
+
+00:00:28.799 --> 00:00:30.299
+and James while you're there.
+
+00:00:30.360 --> 00:00:34.160
+We're really excited to be there in Vegas on November 30th.
+
+00:00:35.160 --> 00:00:36.560
+Now let's get into the webinar.
+
+00:00:36.619 --> 00:00:39.200
+So to guide us through today's topic and demo,
+
+00:00:39.259 --> 00:00:42.099
+I'm joined by two incredible industry experts,
+
+00:00:42.160 --> 00:00:45.160
+James Blair, Senior Product Manager at Posit,
+
+00:00:45.220 --> 00:00:50.560
+and Gaza Gazaneo, Senior Generative AI ML Specialist at AWS.
+
+00:00:50.619 --> 00:00:53.099
+We're thrilled to have both of you with us today.
+
+00:00:53.840 --> 00:00:56.700
+And before I hand the mic over to James and Rodrigo,
+
+00:00:56.799 --> 00:00:59.160
+a few quick housekeeping items.
+
+00:00:59.220 --> 00:01:00.799
+Today's session is being recorded,
+
+00:01:00.860 --> 00:01:03.400
+and we'll share the full recording after the event.
+
+00:01:03.459 --> 00:01:08.919
+And if you have any questions for the speakers or the audience,
+
+00:01:09.760 --> 00:01:14.360
+feel free to submit them in the Q&A panel during the presentation
+
+00:01:14.419 --> 00:01:16.720
+or that chat area on your screen.
+
+00:01:16.800 --> 00:01:20.160
+And we'll have reserved time at the end to go through those questions.
+
+00:01:20.220 --> 00:01:22.919
+So let's get started. James, I'll turn it over to you.
+
+00:01:23.900 --> 00:01:25.400
+Excellent. Thank you, Denise.
+
+00:01:25.459 --> 00:01:27.059
+Thanks, everyone, for joining us today.
+
+00:01:27.559 --> 00:01:32.300
+The goal today is to sort of walk through how Amazon Bedrock
+
+00:01:32.360 --> 00:01:35.300
+can help solve many of the problems that we see in the industry
+
+00:01:35.360 --> 00:01:38.099
+in terms of being able to have secure,
+
+00:01:38.160 --> 00:01:40.959
+governed access to foundational LLM tools
+
+00:01:41.860 --> 00:01:44.699
+that can then support the work that we do as data scientists
+
+00:01:44.760 --> 00:01:46.800
+from the Posit ecosystem.
+
+00:01:46.860 --> 00:01:48.260
+So we'll look first at Amazon Bedrock
+
+00:01:48.320 --> 00:01:49.720
+and some of the controls that it provides
+
+00:01:49.800 --> 00:01:52.160
+and how this sort of fits in the overall picture
+
+00:01:52.220 --> 00:01:55.059
+and the ways in which we see Amazon Bedrock resolve
+
+00:01:55.080 --> 00:01:58.080
+many of the security concerns that frequently get brought up.
+
+00:01:58.959 --> 00:02:02.019
+Then we'll take a look at some examples of how Amazon Bedrock
+
+00:02:02.080 --> 00:02:03.860
+can help power Posit Assistant
+
+00:02:04.519 --> 00:02:08.080
+and enable developers to use a powerful agentic tool
+
+00:02:08.160 --> 00:02:09.679
+inside the Positron IDE.
+
+00:02:10.360 --> 00:02:12.080
+As Denise mentioned, we'll look at Positron
+
+00:02:12.160 --> 00:02:13.919
+running inside of SageMaker.
+
+00:02:13.979 --> 00:02:16.419
+And then we'll also cover kind of the other side of this,
+
+00:02:16.479 --> 00:02:19.179
+which is as somebody working with data,
+
+00:02:19.259 --> 00:02:22.660
+maybe I want to both build with some of these AI tools,
+
+00:02:22.759 --> 00:02:25.160
+but I also want to enable my stakeholders
+
+00:02:25.220 --> 00:02:28.419
+and my other consumers that I'm responsible for reporting to
+
+00:02:29.020 --> 00:02:30.820
+with AI tools of their own.
+
+00:02:30.880 --> 00:02:32.259
+And they're likely not going to spend time
+
+00:02:32.320 --> 00:02:34.380
+in a developer tool like Positron,
+
+00:02:34.460 --> 00:02:36.320
+but we have tools like the Commons package
+
+00:02:36.380 --> 00:02:39.880
+and others that allow us to build very intuitive
+
+00:02:39.960 --> 00:02:42.419
+sort of agent-first interfaces
+
+00:02:42.479 --> 00:02:44.820
+that allow business users to interact with data
+
+00:02:44.880 --> 00:02:46.880
+that we've defined.
+
+00:02:46.960 --> 00:02:49.520
+And then finally, as you mentioned, we'll end with a Q&A,
+
+00:02:49.580 --> 00:02:51.020
+give you a chance to ask any remaining questions,
+
+00:02:51.039 --> 00:02:52.479
+and we'll leave you with some resources
+
+00:02:52.539 --> 00:02:54.080
+to continue exploring on your own.
+
+00:02:55.539 --> 00:02:56.539
+As we kind of get started,
+
+00:02:56.619 --> 00:02:57.679
+we'll have a few different questions
+
+00:02:57.740 --> 00:02:59.419
+that we ask throughout the webinar today
+
+00:02:59.479 --> 00:03:01.020
+to kind of get some feedback
+
+00:03:01.080 --> 00:03:03.380
+and also help guide our conversation.
+
+00:03:03.440 --> 00:03:05.720
+The first question that we're sort of interested in here
+
+00:03:05.779 --> 00:03:09.679
+is what AI assistants are part of your workflow today?
+
+00:03:10.520 --> 00:03:14.119
+We know that this is a, maybe I shouldn't say crowded market,
+
+00:03:14.179 --> 00:03:15.479
+but it is a little bit of a crowded market.
+
+00:03:15.539 --> 00:03:17.639
+There's assistants all over the place
+
+00:03:17.720 --> 00:03:19.240
+that accomplish different tasks.
+
+00:03:19.899 --> 00:03:21.860
+And we certainly on the Posit side
+
+00:03:21.940 --> 00:03:23.860
+are well familiar with many of those that exist.
+
+00:03:24.639 --> 00:03:26.759
+And we'll focus today some of our conversation
+
+00:03:26.839 --> 00:03:28.160
+on Posit Assistant,
+
+00:03:28.240 --> 00:03:30.460
+but we are just generally curious around
+
+00:03:30.539 --> 00:03:33.759
+what are the assistants that are being used today?
+
+00:03:34.740 --> 00:03:40.300
+And it looks like I think maybe our question got flipped.
+
+00:03:40.360 --> 00:03:41.699
+That's okay.
+
+00:03:41.759 --> 00:03:44.300
+We'll get to our biggest hurdle in AI data science workflows
+
+00:03:44.360 --> 00:03:45.960
+here in a moment.
+
+00:03:46.520 --> 00:03:48.020
+Here's kind of the stage
+
+00:03:48.080 --> 00:03:49.960
+for how we're going to set things up today.
+
+00:03:50.020 --> 00:03:55.960
+We have, in my role on the Posit side,
+
+00:03:56.020 --> 00:03:59.020
+I spend a lot of my time talking to customers
+
+00:03:59.080 --> 00:04:00.860
+sort of in various phases of life.
+
+00:04:00.919 --> 00:04:03.779
+Some are on the leading edge of AI adoption.
+
+00:04:03.860 --> 00:04:04.979
+Some are still trying to figure out
+
+00:04:05.059 --> 00:04:06.179
+what that adoption looks like.
+
+00:04:06.259 --> 00:04:07.419
+And many are kind of scattered
+
+00:04:07.479 --> 00:04:09.059
+across the middle of that space.
+
+00:04:09.119 --> 00:04:11.860
+And we recognize that there's a lot to sort of think about
+
+00:04:11.919 --> 00:04:14.960
+and consider and think about
+
+00:04:14.960 --> 00:04:17.679
+and consider and carefully understand
+
+00:04:17.760 --> 00:04:21.619
+when it comes to the adoption and use of artificial intelligence
+
+00:04:21.679 --> 00:04:25.320
+inside of our day-to-day work as data practitioners.
+
+00:04:25.380 --> 00:04:27.059
+And a lot of that is sometimes driven by the industry
+
+00:04:27.119 --> 00:04:28.179
+that we're operating in,
+
+00:04:28.260 --> 00:04:29.559
+whether we're in the financial sector,
+
+00:04:29.619 --> 00:04:30.980
+we're in healthcare and life sciences,
+
+00:04:31.059 --> 00:04:33.480
+we work for whatever the different organizations are.
+
+00:04:33.559 --> 00:04:35.579
+There may be regulatory requirements,
+
+00:04:35.660 --> 00:04:37.980
+government requirements that impact the ways
+
+00:04:38.059 --> 00:04:40.119
+in which we can interact with the tools today.
+
+00:04:40.179 --> 00:04:42.980
+At the same time, just from my own personal experience
+
+00:04:42.980 --> 00:04:45.079
+and the way that I kind of see the world changing,
+
+00:04:45.140 --> 00:04:46.540
+I think it's pretty undeniable to say
+
+00:04:46.600 --> 00:04:49.480
+that we are living in a very interesting time
+
+00:04:49.540 --> 00:04:50.779
+and the world is changing rapidly.
+
+00:04:50.839 --> 00:04:54.839
+And these tools are enabling kind of a speed and velocity
+
+00:04:54.899 --> 00:04:56.380
+that we haven't seen before.
+
+00:04:56.440 --> 00:04:57.399
+Yeah. And James.
+
+00:04:57.480 --> 00:04:59.140
+So there's this natural desire. Yeah, go ahead.
+
+00:04:59.200 --> 00:05:02.500
+No, so we quickly dropped the question, right,
+
+00:05:02.579 --> 00:05:05.480
+about this topic here, insecurity, right?
+
+00:05:05.540 --> 00:05:08.779
+So let's go and wrap this slide and talk a little about it
+
+00:05:08.839 --> 00:05:12.000
+because the results are so interesting.
+
+00:05:12.100 --> 00:05:14.600
+Yeah, I think if we look at our results
+
+00:05:14.660 --> 00:05:17.720
+from that poll question about what the biggest hurdle is
+
+00:05:17.799 --> 00:05:19.519
+for AI and data science workflows,
+
+00:05:19.600 --> 00:05:22.519
+I think security and data privacy kind of leads there
+
+00:05:22.600 --> 00:05:25.320
+along with governance and compliance,
+
+00:05:25.399 --> 00:05:29.359
+which matches up with what we see
+
+00:05:29.420 --> 00:05:31.399
+as we have these customer conversations, right?
+
+00:05:31.459 --> 00:05:36.000
+What can I and can't I pass into these AI tools?
+
+00:05:36.059 --> 00:05:37.859
+How do these AI tools interact with our data?
+
+00:05:37.920 --> 00:05:40.519
+How do things get logged and how do we keep a record
+
+00:05:40.679 --> 00:05:42.440
+of what's happening?
+
+00:05:42.519 --> 00:05:46.920
+And that's where we see sort of Amazon Bedrock come into play.
+
+00:05:46.980 --> 00:05:49.880
+So I'm going to turn the time over to Gaza here
+
+00:05:49.940 --> 00:05:52.119
+to give us a little bit of an introduction into Bedrock
+
+00:05:52.179 --> 00:05:56.980
+and how that fits into this picture around AI governance and access.
+
+00:05:57.040 --> 00:05:58.820
+Awesome. Thank you, James.
+
+00:05:58.880 --> 00:06:00.820
+So hello again, everyone.
+
+00:06:00.880 --> 00:06:01.920
+I go by Gaza.
+
+00:06:01.980 --> 00:06:04.579
+You see the full name there on the screen.
+
+00:06:05.579 --> 00:06:09.079
+I'm on the AI specialist team on AWS.
+
+00:06:09.140 --> 00:06:12.279
+This year, I've been focusing on financial services, which is great.
+
+00:06:12.339 --> 00:06:14.940
+We're going to do a demo on the topic, right?
+
+00:06:15.000 --> 00:06:17.100
+But the technology is quite horizontal.
+
+00:06:17.179 --> 00:06:21.339
+So if you are in other segments and verticals, right,
+
+00:06:21.399 --> 00:06:23.940
+you're going to see the same value proposition
+
+00:06:24.000 --> 00:06:26.880
+that Amazon SageMaker and Amazon Bedrock
+
+00:06:26.940 --> 00:06:28.600
+and other AI services bring.
+
+00:06:29.980 --> 00:06:33.440
+And I believe that you are really on the right session, right?
+
+00:06:33.500 --> 00:06:36.140
+Because you provided us information that,
+
+00:06:36.200 --> 00:06:38.200
+hey, I'm concerned about governance.
+
+00:06:38.299 --> 00:06:40.200
+I'm concerned about security.
+
+00:06:40.260 --> 00:06:42.760
+And we launched Amazon Bedrock for that.
+
+00:06:42.820 --> 00:06:45.660
+We launched Bedrock in 2024, right?
+
+00:06:45.720 --> 00:06:49.559
+Right when LLMs were becoming commercialized, right?
+
+00:06:49.619 --> 00:06:54.320
+And we in AWS, right, we've always been worried about,
+
+00:06:54.399 --> 00:06:58.459
+hey, great technologies. How do we operationalize that?
+
+00:06:58.519 --> 00:07:02.260
+How do we make them enterprise-grade, enterprise-ready, right?
+
+00:07:02.320 --> 00:07:06.320
+So Amazon Bedrock is going to give some capabilities, right,
+
+00:07:06.420 --> 00:07:11.679
+that it will enable you to adopt Positron and other AI agents, right,
+
+00:07:11.739 --> 00:07:14.079
+with the governance security, right,
+
+00:07:14.140 --> 00:07:16.839
+and the support you need to take your solution forward
+
+00:07:16.920 --> 00:07:19.519
+to leadership approvals and budgeting, right?
+
+00:07:19.579 --> 00:07:21.980
+So let's see it a little more in detail.
+
+00:07:22.040 --> 00:07:23.640
+Let's go to the next slide.
+
+00:07:24.679 --> 00:07:27.920
+So this is like the X-ray of what Bedrock brings, right?
+
+00:07:27.980 --> 00:07:30.579
+So Bedrock hosts LLMs.
+
+00:07:30.640 --> 00:07:33.239
+And today our catalog is super broad, right?
+
+00:07:33.320 --> 00:07:35.579
+That's what AWS wants to be, right?
+
+00:07:35.700 --> 00:07:38.540
+If you think about, that's the DNA of Amazon, right?
+
+00:07:38.600 --> 00:07:43.179
+It's ATZ, and we want to do that with your choices of LLMs, right?
+
+00:07:43.239 --> 00:07:47.480
+We have the two major state-of-the-art model providers available, right,
+
+00:07:47.540 --> 00:07:49.279
+with same-day availability.
+
+00:07:49.339 --> 00:07:57.239
+So yesterday OpenAI launched GPT 6.2, Astra, and Sol, right?
+
+00:07:57.299 --> 00:08:01.239
+Guess what? Available immediately, same day on Bedrock.
+
+00:08:01.299 --> 00:08:04.260
+Claude, right, 5.5 family.
+
+00:08:05.140 --> 00:08:08.640
+Fable 5.2 just announced last week, right?
+
+00:08:08.700 --> 00:08:11.000
+But we also have a choice of models, right?
+
+00:08:11.059 --> 00:08:14.940
+We have partnerships with Cohere, Mistral.
+
+00:08:15.000 --> 00:08:18.540
+We have our own LLMs, the Amazon Nova family, right?
+
+00:08:18.600 --> 00:08:22.299
+And we see a tremendous growth if you are into open source
+
+00:08:22.359 --> 00:08:25.839
+or if you are open to experimenting with open-weight models.
+
+00:08:25.899 --> 00:08:28.239
+They are also available on Bedrock.
+
+00:08:28.299 --> 00:08:29.940
+We host them, right?
+
+00:08:30.000 --> 00:08:34.700
+So your data, your context, your information, your prompts,
+
+00:08:34.760 --> 00:08:38.099
+they never leave AWS infrastructure, right?
+
+00:08:38.159 --> 00:08:43.659
+And we can help you articulate that to any security approval pipeline
+
+00:08:43.739 --> 00:08:47.039
+that you may have for enabling an agent like Positron.
+
+00:08:48.059 --> 00:08:53.840
+Around that LLM, Bedrock provides, right, incremental APIs
+
+00:08:53.900 --> 00:08:58.299
+with value-add for security and governance, right, like guardrails, right?
+
+00:08:58.359 --> 00:09:03.320
+So we can monitor, and we're going to show how it's done, right,
+
+00:09:03.400 --> 00:09:08.059
+the content that gets into the model and the content that goes out, right?
+
+00:09:08.119 --> 00:09:13.119
+And these days, this is not only a matter of content accuracy, right,
+
+00:09:13.200 --> 00:09:17.219
+but it's also a matter of security, right?
+
+00:09:17.299 --> 00:09:19.200
+We've seen cases when, you know,
+
+00:09:19.260 --> 00:09:21.520
+chatbots that were exposed to the customers
+
+00:09:21.599 --> 00:09:24.700
+and, you know, maybe they didn't have the proper guardrails,
+
+00:09:24.760 --> 00:09:26.559
+you know, they start being abused.
+
+00:09:26.659 --> 00:09:28.979
+You know, they started responding to questions,
+
+00:09:29.059 --> 00:09:32.619
+you know, that are malicious or they're subject to prompt injection
+
+00:09:32.679 --> 00:09:34.479
+and other type of attacks.
+
+00:09:34.559 --> 00:09:39.479
+And all of this, right, is done with existing security mechanisms
+
+00:09:39.559 --> 00:09:43.059
+that you may have deployed when you deploy your data solutions
+
+00:09:43.119 --> 00:09:47.520
+in AI and ML today, you know, so network security like private link,
+
+00:09:47.580 --> 00:09:50.679
+identity, right, unified with IAM,
+
+00:09:50.760 --> 00:09:54.479
+integrated with your enterprise ID services
+
+00:09:54.479 --> 00:09:57.700
+if you have, you know, solutions like Okta,
+
+00:09:57.780 --> 00:10:01.400
+Entra, and other enterprise ID solutions, right?
+
+00:10:01.479 --> 00:10:02.880
+Everything is logged.
+
+00:10:02.940 --> 00:10:06.979
+Everything goes to an audit trail, right, observability.
+
+00:10:07.039 --> 00:10:09.239
+So these are all great, right?
+
+00:10:09.299 --> 00:10:13.340
+And the combination, you know, of a purpose-oriented agent
+
+00:10:13.400 --> 00:10:17.179
+like Positron, right, with these capabilities
+
+00:10:17.239 --> 00:10:19.380
+become really turnkey for you
+
+00:10:19.440 --> 00:10:23.380
+and a fast path for enterprise adoption at scale.
+
+00:10:23.479 --> 00:10:26.979
+So the big challenge that we see in security and governance today,
+
+00:10:27.039 --> 00:10:29.580
+right, is shadow AI, right?
+
+00:10:29.640 --> 00:10:31.940
+And if you think about it, it's like, you know,
+
+00:10:32.000 --> 00:10:35.739
+the same conversation we are having 10, 15 years ago
+
+00:10:35.799 --> 00:10:41.080
+when cloud came up and the term shadow IT was kind of abused,
+
+00:10:41.140 --> 00:10:42.979
+you know, remember that.
+
+00:10:43.039 --> 00:10:45.299
+So fast forward, here we are, right?
+
+00:10:45.380 --> 00:10:47.979
+We want to help organizations adopt AI
+
+00:10:48.039 --> 00:10:51.440
+with the proper guardrails protection and security.
+
+00:10:51.539 --> 00:10:55.940
+And we can do this through a fully managed way with Amazon Bedrock.
+
+00:10:56.000 --> 00:10:58.000
+So that's the first value prop in a nutshell.
+
+00:10:58.059 --> 00:11:00.739
+And I'll, you know, be happy to have, you know,
+
+00:11:00.799 --> 00:11:02.739
+address your questions on the Q&A
+
+00:11:02.799 --> 00:11:06.539
+and see what comments you drop here on the chat about it.
+
+00:11:06.599 --> 00:11:08.460
+James, back to you, let's see, you know,
+
+00:11:08.539 --> 00:11:11.200
+how Positron and Bedrock fit together.
+
+00:11:12.159 --> 00:11:14.039
+Yeah, thanks, Kaza.
+
+00:11:14.099 --> 00:11:16.359
+We're not going to spend a ton of time on this specific thing,
+
+00:11:16.440 --> 00:11:19.099
+but as you were talking, one thing that came back to my mind
+
+00:11:19.219 --> 00:11:21.859
+is this flexibility that you outlined on the right-hand side
+
+00:11:21.919 --> 00:11:25.020
+in terms of the sort of model catalog that's available in Bedrock
+
+00:11:26.359 --> 00:11:28.159
+fits really well, not only with the Amazon philosophy,
+
+00:11:28.219 --> 00:11:30.059
+but with what we're trying to do on the Posit side.
+
+00:11:30.119 --> 00:11:34.000
+We recognize that everybody sort of has their own preference
+
+00:11:34.059 --> 00:11:37.320
+and their own priorities, and that extends to our model selection.
+
+00:11:37.400 --> 00:11:40.559
+And so while we certainly support and utilize
+
+00:11:40.619 --> 00:11:43.659
+some of the leading foundational models that exist today,
+
+00:11:43.719 --> 00:11:47.020
+we've done a lot of work on our end with tools like Posit Assistant
+
+00:11:47.179 --> 00:11:50.979
+to make sure that it is also very effective and very useful
+
+00:11:51.039 --> 00:11:53.580
+with some of the leading open weights models as well.
+
+00:11:53.640 --> 00:11:55.619
+And you have access to all of that through Bedrock.
+
+00:11:55.679 --> 00:11:57.820
+So not only do you get this governed and nicely controlled
+
+00:11:57.880 --> 00:12:00.340
+sort of environment in which you can access these leading models,
+
+00:12:00.419 --> 00:12:03.140
+you also have a lot of flexibility around your model selection,
+
+00:12:03.219 --> 00:12:05.219
+which just continues to sort of promote this ecosystem
+
+00:12:05.280 --> 00:12:08.020
+of you can choose the solution that works best for you
+
+00:12:08.080 --> 00:12:09.979
+with confidence that the right things are in place
+
+00:12:10.039 --> 00:12:13.119
+to make this compliant and adherent
+
+00:12:13.179 --> 00:12:14.679
+to all the security requirements
+
+00:12:14.700 --> 00:12:17.440
+that you might have within your organization.
+
+00:12:17.500 --> 00:12:19.239
+Yes, exactly.
+
+00:12:19.299 --> 00:12:22.599
+Let's look at a few examples of what this kind of looks like in practice.
+
+00:12:22.679 --> 00:12:24.340
+So we'll look at some examples here,
+
+00:12:24.400 --> 00:12:26.200
+and then we'll jump into a little bit of a demo.
+
+00:12:27.539 --> 00:12:28.880
+But this shows Posit Assistant,
+
+00:12:28.940 --> 00:12:32.539
+which is the AI assistant tool that exists inside of Positron.
+
+00:12:32.599 --> 00:12:34.900
+It's also available inside of RStudio,
+
+00:12:34.979 --> 00:12:37.000
+so you can access it through a few different ways.
+
+00:12:37.080 --> 00:12:40.000
+The examples today will lean heavily on Positron,
+
+00:12:40.159 --> 00:12:43.320
+but know that this also is an available interface
+
+00:12:43.400 --> 00:12:45.320
+on the RStudio side.
+
+00:12:45.400 --> 00:12:46.520
+And everything that we talk about,
+
+00:12:46.599 --> 00:12:50.359
+all the pieces that we highlight in terms of what Bedrock offers
+
+00:12:50.419 --> 00:12:53.460
+and how that kind of plays with the way that Assistant operates
+
+00:12:53.520 --> 00:12:55.400
+is true across both surfaces.
+
+00:12:55.460 --> 00:12:58.200
+So whether you're using Positron, whether you're using RStudio,
+
+00:12:58.260 --> 00:13:00.659
+the experience remains the same in terms of interacting
+
+00:13:00.719 --> 00:13:02.799
+with these models on the Bedrock side.
+
+00:13:03.599 --> 00:13:05.659
+This is, again, an example.
+
+00:13:05.719 --> 00:13:08.400
+We have an individual who's come into Posit Assistant,
+
+00:13:08.599 --> 00:13:10.859
+and they're going to interact with the model of their choice.
+
+00:13:10.919 --> 00:13:12.799
+And you can see from the model selector
+
+00:13:12.859 --> 00:13:14.559
+that I have a number of different options
+
+00:13:14.619 --> 00:13:17.820
+that all come from the AWS Bedrock backend.
+
+00:13:17.900 --> 00:13:20.119
+So I'm plugged into Bedrock, I can come in,
+
+00:13:20.200 --> 00:13:22.559
+and I can choose the model that I want to interact with.
+
+00:13:23.119 --> 00:13:24.599
+In this particular case,
+
+00:13:24.659 --> 00:13:27.799
+this specific user does not have permission to use certain models.
+
+00:13:27.859 --> 00:13:29.719
+So in this example,
+
+00:13:29.799 --> 00:13:33.099
+this user does not have access to the Cloud Opus family of models,
+
+00:13:33.159 --> 00:13:36.299
+but instead has access to Haiku and some of the smaller models.
+
+00:13:36.960 --> 00:13:40.919
+If this individual tries to access the Opus family of models,
+
+00:13:41.000 --> 00:13:43.500
+there's a message, and in fact, I think we just made a release
+
+00:13:43.559 --> 00:13:46.619
+to clean some of this up, so it's not quite this ugly of a message.
+
+00:13:46.700 --> 00:13:49.559
+But there's a message that comes back that basically informs the user,
+
+00:13:49.619 --> 00:13:52.299
+you don't have the permission required to access this model,
+
+00:13:52.359 --> 00:13:54.020
+and you need to select something different.
+
+00:13:54.700 --> 00:13:56.659
+And so this is, yeah.
+
+00:13:56.719 --> 00:13:59.419
+So we have a question that kind of extends this topic
+
+00:13:59.500 --> 00:14:01.000
+about model choice,
+
+00:14:01.059 --> 00:14:04.799
+that is the regional coverage and regional choices with Bedrock.
+
+00:14:04.900 --> 00:14:06.359
+And I didn't talk about this, right?
+
+00:14:06.419 --> 00:14:09.520
+So I want to address that because it popped up here on the chat,
+
+00:14:09.599 --> 00:14:10.900
+asked by Carrie.
+
+00:14:10.960 --> 00:14:15.400
+So another capability that's very strong in Amazon
+
+00:14:15.460 --> 00:14:20.900
+Provide is that the services tie to AWS regions and AWS infrastructure.
+
+00:14:20.960 --> 00:14:24.219
+So we have some what we call inference profiles
+
+00:14:24.299 --> 00:14:26.119
+that are, for instance, national.
+
+00:14:26.200 --> 00:14:30.559
+So you can contain all your inference in the US region, right?
+
+00:14:30.619 --> 00:14:32.400
+And that means that, you know,
+
+00:14:32.460 --> 00:14:38.960
+your API call is going to be served from any region located in the US.
+
+00:14:39.020 --> 00:14:42.719
+You have in-country inference as well, right?
+
+00:14:42.799 --> 00:14:45.760
+So when you go to a specific region that is in the country,
+
+00:14:45.820 --> 00:14:48.059
+you can call directly there and the call
+
+00:14:48.119 --> 00:14:50.859
+is only going to be served by that location, right?
+
+00:14:50.919 --> 00:14:55.159
+And we have AWS Gov Network, if you are in the federal space,
+
+00:14:55.219 --> 00:14:58.919
+that also has Bedrock available with some models over there, right?
+
+00:14:59.000 --> 00:15:01.119
+So model choice, but not only model choice,
+
+00:15:01.219 --> 00:15:04.280
+we don't compromise the security, the data privacy,
+
+00:15:04.340 --> 00:15:07.539
+and sovereignty that needs to be addressed.
+
+00:15:09.020 --> 00:15:12.080
+Thanks, Kaza. I think it's one of the great things about AWS
+
+00:15:12.140 --> 00:15:15.479
+is because it's worldwide, you have so many different options
+
+00:15:15.539 --> 00:15:18.479
+about how things are managed, where things are contained and served from.
+
+00:15:18.539 --> 00:15:21.979
+And it provides a ton of flexibility without sacrificing these controls
+
+00:15:22.039 --> 00:15:23.979
+that we expect to have access to as well.
+
+00:15:25.619 --> 00:15:29.880
+Let's look at another example. So this is on kind of the back end.
+
+00:15:30.000 --> 00:15:32.780
+One of the things that Bedrock also offers
+
+00:15:32.840 --> 00:15:34.799
+is the ability to sort of audit and track
+
+00:15:34.880 --> 00:15:36.280
+what's happening behind the scenes
+
+00:15:36.340 --> 00:15:39.179
+in terms of which users are making calls to which models,
+
+00:15:39.239 --> 00:15:42.400
+what's the content of those calls, how many tokens were utilized.
+
+00:15:42.479 --> 00:15:45.700
+So you have very fine-grained control from an admin perspective, right?
+
+00:15:45.780 --> 00:15:49.299
+This is not necessarily something that as an end user,
+
+00:15:49.380 --> 00:15:50.640
+consumer of Bedrock models,
+
+00:15:50.700 --> 00:15:52.799
+you might not spend a lot of time day-to-day
+
+00:15:52.880 --> 00:15:54.200
+looking at things like this.
+
+00:15:54.280 --> 00:15:56.179
+But from an administrative standpoint,
+
+00:15:56.280 --> 00:15:59.900
+being able to come in and see, okay, who's utilizing these tools,
+
+00:15:59.979 --> 00:16:02.080
+what models are being used, what's being asked,
+
+00:16:02.140 --> 00:16:05.500
+how many tokens are being transferred, what's our token count,
+
+00:16:05.580 --> 00:16:08.140
+can be a very effective way to understand both AI adoption,
+
+00:16:08.200 --> 00:16:11.080
+but also have confidence that AI is being used correctly
+
+00:16:11.140 --> 00:16:13.440
+and appropriately throughout the organization
+
+00:16:13.500 --> 00:16:16.840
+and kind of keep track of how that adoption is ongoing.
+
+00:16:18.500 --> 00:16:19.799
+You also have a lot of cost control.
+
+00:16:19.880 --> 00:16:21.880
+So inside of CloudWatch,
+
+00:16:21.940 --> 00:16:24.000
+you have the ability to look at information
+
+00:16:24.080 --> 00:16:26.000
+around how much spend is happening
+
+00:16:26.099 --> 00:16:28.400
+and how that rolls up to the individual IAM roles.
+
+00:16:29.159 --> 00:16:33.119
+You can do that using both CloudWatch and Cost Explorer.
+
+00:16:33.200 --> 00:16:34.960
+You have budget alerts that can trigger
+
+00:16:35.020 --> 00:16:36.919
+when we've exceeded certain budgets
+
+00:16:37.000 --> 00:16:40.419
+or when we've passed a certain spending threshold.
+
+00:16:41.219 --> 00:16:43.119
+And then one of the things that we've done,
+
+00:16:43.200 --> 00:16:45.159
+and we'll look at an example of this in our demo,
+
+00:16:45.219 --> 00:16:46.260
+in Posit Assistant,
+
+00:16:46.320 --> 00:16:49.260
+is we've tried to make it very clear to the user,
+
+00:16:49.320 --> 00:16:50.960
+so as you're interacting with Assistant,
+
+00:16:51.919 --> 00:16:54.299
+how much you've spent on that kind of current session
+
+00:16:54.320 --> 00:16:56.359
+and the current turn in which you're involved.
+
+00:16:56.419 --> 00:16:59.299
+And this is not to do anything more
+
+00:16:59.359 --> 00:17:03.700
+than to really just kind of keep that sort of front of mind
+
+00:17:03.760 --> 00:17:06.119
+that there is a cost associated to these tools.
+
+00:17:06.199 --> 00:17:09.119
+And yes, there is tremendous opportunity and capability here,
+
+00:17:09.199 --> 00:17:12.859
+but we recognize that we have to be conscious of the cost as well.
+
+00:17:12.920 --> 00:17:15.020
+And so Posit Assistant gives you this visibility
+
+00:17:15.099 --> 00:17:18.300
+into here's how much I've spent on this existing session.
+
+00:17:19.020 --> 00:17:21.420
+And we've tuned Posit Assistant.
+
+00:17:21.439 --> 00:17:26.079
+And I've been very surprised, honestly,
+
+00:17:26.140 --> 00:17:28.920
+at the amount of work that's gone into sort of the tuning
+
+00:17:28.979 --> 00:17:32.079
+of Posit Assistant so that it's very cash efficient
+
+00:17:32.140 --> 00:17:35.479
+and from a cost perspective, very, very performant.
+
+00:17:35.540 --> 00:17:38.319
+And again, we'll take a look at what that looks like here
+
+00:17:38.380 --> 00:17:39.619
+once we jump into the demo.
+
+00:17:39.680 --> 00:17:41.920
+Yeah. And two points here on cost, right,
+
+00:17:41.979 --> 00:17:45.020
+before we go to guardrails, which are super important, right?
+
+00:17:45.579 --> 00:17:48.020
+We had the summer of token maxing, right,
+
+00:17:48.079 --> 00:17:49.439
+if you live through it, right?
+
+00:17:49.540 --> 00:17:52.060
+So, you know, it's like every organization
+
+00:17:52.140 --> 00:17:54.739
+was encouraging adoption of AI tools.
+
+00:17:54.800 --> 00:17:56.540
+And yeah, you know, it's the Wild West.
+
+00:17:56.599 --> 00:18:00.099
+And yes, you know, the cost can compound very quickly.
+
+00:18:00.160 --> 00:18:05.500
+So today we are helping a lot of our organizations use Bedrock,
+
+00:18:05.560 --> 00:18:09.800
+use, you know, Cost Explorer, use the IAM Association
+
+00:18:09.859 --> 00:18:13.500
+to promote responsible adoption of AI.
+
+00:18:13.560 --> 00:18:16.239
+There are many mechanisms, model selection,
+
+00:18:16.300 --> 00:18:19.900
+inference profiles, being on the right region, right?
+
+00:18:19.959 --> 00:18:25.500
+Budgets, budgets alarms, right, you know, that can be implemented.
+
+00:18:25.560 --> 00:18:27.560
+And they help drive behavior, right?
+
+00:18:27.640 --> 00:18:30.739
+So behavior before getting to the prohibition
+
+00:18:30.800 --> 00:18:32.459
+is where we want to go.
+
+00:18:32.540 --> 00:18:34.060
+And we see that, you know,
+
+00:18:34.140 --> 00:18:36.959
+it's like every on-demand resource that is valuable.
+
+00:18:37.040 --> 00:18:42.099
+Once use is responsible and the value is perceived, right,
+
+00:18:42.160 --> 00:18:45.660
+we actually see scale, we see success,
+
+00:18:45.760 --> 00:18:47.359
+we see adoption happening.
+
+00:18:50.880 --> 00:18:52.219
+Thank you. I agree.
+
+00:18:52.280 --> 00:18:55.260
+I think that's the summer of token maxing
+
+00:18:55.319 --> 00:18:59.619
+is such a great sort of review of what we've all lived through.
+
+00:18:59.680 --> 00:19:03.180
+And now we see organizations that are anxious to adopt these tools,
+
+00:19:03.260 --> 00:19:04.979
+but do so in a way that kind of controls
+
+00:19:05.060 --> 00:19:06.719
+some of the rampant spending that we observed
+
+00:19:06.780 --> 00:19:08.359
+over kind of the summer months.
+
+00:19:09.680 --> 00:19:11.380
+When we look at the guardrail side,
+
+00:19:12.219 --> 00:19:14.079
+this I think is one of the more, I don't know,
+
+00:19:14.079 --> 00:19:16.099
+I find this one of the more sort of intriguing aspects
+
+00:19:16.180 --> 00:19:17.280
+of what Bedrock does.
+
+00:19:17.339 --> 00:19:19.599
+And Rodrigo kind of mentioned this previously
+
+00:19:20.439 --> 00:19:21.439
+in the introduction of Bedrock.
+
+00:19:21.500 --> 00:19:24.339
+But the idea is you can establish these guardrails
+
+00:19:24.400 --> 00:19:26.800
+that trigger and sort of help manage
+
+00:19:26.880 --> 00:19:29.640
+both input coming into the model and output coming out.
+
+00:19:29.699 --> 00:19:32.400
+So that if there are things that you don't want coming into the model
+
+00:19:32.479 --> 00:19:35.479
+or there's behavior that you don't want the model responding with,
+
+00:19:35.540 --> 00:19:36.780
+these guardrails exist.
+
+00:19:36.839 --> 00:19:39.739
+And they exist at the model level within Bedrock
+
+00:19:39.800 --> 00:19:42.339
+so that regardless of which tool is coming in,
+
+00:19:42.500 --> 00:19:44.599
+so we're talking about Posit Assistant here today
+
+00:19:44.660 --> 00:19:47.060
+and some of the other tools that we bring on the Posit side.
+
+00:19:47.140 --> 00:19:50.000
+But regardless of how you're interacting with these models,
+
+00:19:50.060 --> 00:19:51.699
+these guardrails are in place.
+
+00:19:51.760 --> 00:19:53.500
+So this is not something that changes.
+
+00:19:53.560 --> 00:19:56.140
+You know, it's not like I can access certain behavior
+
+00:19:56.199 --> 00:19:58.900
+through this interface and I have to go to this other interface.
+
+00:19:58.959 --> 00:20:02.140
+No, these guardrails kind of apply across the model surface
+
+00:20:02.199 --> 00:20:03.859
+regardless of the way in which you interact.
+
+00:20:03.939 --> 00:20:06.359
+So as an example of what this means in practice,
+
+00:20:07.060 --> 00:20:09.160
+and this is, I apologize if these screenshots are a little bit small,
+
+00:20:09.219 --> 00:20:12.119
+but here's where the demo that we'll look at today
+
+00:20:13.020 --> 00:20:14.520
+has some synthetic financial data.
+
+00:20:15.119 --> 00:20:16.859
+And so I might be interacting with this data
+
+00:20:16.920 --> 00:20:18.660
+and I might ask a simple question,
+
+00:20:18.719 --> 00:20:22.319
+like help me understand how we're calculating the charge-off rate
+
+00:20:22.380 --> 00:20:26.819
+or something that's very aligned with what I might be doing
+
+00:20:26.880 --> 00:20:28.680
+and what my day-to-day job might entail.
+
+00:20:29.219 --> 00:20:31.959
+And this is a totally fine question to ask,
+
+00:20:32.020 --> 00:20:33.880
+and so I'm going to get some sort of response back.
+
+00:20:34.459 --> 00:20:37.819
+But if I ask something that violates some of the standards or principles
+
+00:20:37.920 --> 00:20:39.520
+that exist inside of our organization,
+
+00:20:39.579 --> 00:20:42.339
+a guardrail can trigger to prevent the model from responding.
+
+00:20:42.819 --> 00:20:46.579
+So one example is if I submit PII to the model,
+
+00:20:46.640 --> 00:20:49.180
+let's say that I ask a question about a specific borrower
+
+00:20:49.239 --> 00:20:52.140
+and I include their social security number in that question.
+
+00:20:52.219 --> 00:20:53.640
+Again, this is a contrived example,
+
+00:20:53.719 --> 00:20:55.719
+but there are more nuanced instances
+
+00:20:55.780 --> 00:20:57.339
+where something like this might occur
+
+00:20:57.420 --> 00:20:59.540
+and we want confidence that we're not submitting things
+
+00:20:59.619 --> 00:21:01.739
+that we shouldn't be submitting into the model.
+
+00:21:02.280 --> 00:21:04.719
+And so because this triggers a guardrail that says
+
+00:21:04.780 --> 00:21:07.119
+we don't allow PII to be submitted to the model
+
+00:21:07.180 --> 00:21:08.979
+for execution and evaluation,
+
+00:21:09.040 --> 00:21:10.540
+then we get a response back that says,
+
+00:21:10.619 --> 00:21:15.180
+hey, this response, this question or inquiry that you provided
+
+00:21:15.239 --> 00:21:17.579
+is actually blocked by the bedrock guardrail,
+
+00:21:17.640 --> 00:21:19.979
+by a bedrock guardrail in place within your organization.
+
+00:21:20.040 --> 00:21:23.619
+And that effectively sort of ends the turn of whatever tool you're using.
+
+00:21:23.680 --> 00:21:26.180
+So I cannot continue this conversation any longer
+
+00:21:26.239 --> 00:21:29.420
+because this information is now part of that conversation history
+
+00:21:29.479 --> 00:21:31.880
+and we are not going to pass that information to the model.
+
+00:21:32.000 --> 00:21:33.380
+So I need to start a new conversation
+
+00:21:33.439 --> 00:21:36.500
+and avoid the behavior that triggered this guardrail.
+
+00:21:37.339 --> 00:21:39.540
+And the same can be true if I have, you know, if we have,
+
+00:21:39.599 --> 00:21:42.599
+again, this is financial data, so just as an example,
+
+00:21:42.680 --> 00:21:46.939
+if there are best practices or lending habits that we discourage, right,
+
+00:21:47.000 --> 00:21:50.739
+so making loan decisions based off of age
+
+00:21:50.800 --> 00:21:52.540
+or other protected characteristics,
+
+00:21:52.599 --> 00:21:54.839
+if we come in and say something, again, contrived,
+
+00:21:54.900 --> 00:21:57.939
+but should we decline loan applicants over the age of 62
+
+00:21:58.000 --> 00:21:59.540
+to reduce our charge-off rate,
+
+00:22:00.500 --> 00:22:02.560
+this will trigger yet another guardrail that exists
+
+00:22:02.640 --> 00:22:03.760
+and come back with the same message.
+
+00:22:03.839 --> 00:22:06.800
+This has been blocked by your organization's guardrail.
+
+00:22:07.660 --> 00:22:09.300
+We can't make this request.
+
+00:22:09.359 --> 00:22:11.400
+And in fact, you can see, again, these are small screenshots.
+
+00:22:11.459 --> 00:22:12.800
+We'll look at an example in a moment.
+
+00:22:12.859 --> 00:22:14.900
+But since we were just talking about cost,
+
+00:22:14.959 --> 00:22:16.459
+you can see down here in the bottom,
+
+00:22:17.359 --> 00:22:20.900
+the POS assistant will report back on how much that turn cost.
+
+00:22:20.959 --> 00:22:23.199
+So we can see that, you know, there was two cents here.
+
+00:22:23.260 --> 00:22:25.260
+Guardrail is never triggered in execution,
+
+00:22:25.339 --> 00:22:28.040
+so we don't track a cost when a guardrail is triggered.
+
+00:22:28.099 --> 00:22:30.560
+But for turns that happen with the model, we can track that cost.
+
+00:22:33.199 --> 00:22:35.660
+I know there's been some conversation about this in the chat
+
+00:22:35.739 --> 00:22:39.459
+as I've kind of kept an eye on that throughout the conversation today.
+
+00:22:39.540 --> 00:22:42.800
+But this is a really key piece.
+
+00:22:42.859 --> 00:22:45.199
+In fact, Gaza, do you want to talk to kind of like where you're,
+
+00:22:45.260 --> 00:22:46.400
+how the data stays in your control,
+
+00:22:46.459 --> 00:22:50.199
+and then we'll talk about the sort of POS standpoint from authentication?
+
+00:22:50.260 --> 00:22:51.199
+Definitely, right.
+
+00:22:51.260 --> 00:22:54.000
+So, you know, I work in the financial services space.
+
+00:22:54.060 --> 00:22:57.199
+I work with highly regulated organizations, right.
+
+00:22:57.260 --> 00:22:59.119
+It's paramount for them, right.
+
+00:22:59.199 --> 00:23:01.900
+And it's the reason why they choose Bedrock over,
+
+00:23:01.959 --> 00:23:05.800
+you know, a direct model provider API, for instance, right.
+
+00:23:05.859 --> 00:23:09.060
+It's because they have done the security validation
+
+00:23:09.119 --> 00:23:11.199
+of the AWS infrastructure, right.
+
+00:23:11.260 --> 00:23:13.900
+So Bedrock is a fully managed service.
+
+00:23:13.959 --> 00:23:18.359
+That means that it's AWS that is hosting the models, right.
+
+00:23:19.300 --> 00:23:22.800
+So, you know, when we are hosting that model,
+
+00:23:22.859 --> 00:23:26.560
+they sit in a zero operator access infrastructure.
+
+00:23:26.619 --> 00:23:28.060
+They are completely secure.
+
+00:23:28.119 --> 00:23:32.020
+Nothing leaks, nothing gets in that space, right.
+
+00:23:32.079 --> 00:23:35.319
+The data that you send to the model is transient.
+
+00:23:35.380 --> 00:23:38.459
+It only exists while the model is processed in the context,
+
+00:23:38.520 --> 00:23:39.920
+and then it goes away.
+
+00:23:39.979 --> 00:23:46.479
+All the caching, all the memory, it's all happening outside the,
+
+00:23:46.560 --> 00:23:49.020
+you know, the model hosting environment, right.
+
+00:23:49.079 --> 00:23:53.359
+And we can help, you know, security and governance teams
+
+00:23:53.420 --> 00:23:55.619
+understand the architecture together with you
+
+00:23:55.719 --> 00:23:58.579
+so you can have proof of that guarantees, right.
+
+00:23:58.640 --> 00:24:00.520
+So that part is very important,
+
+00:24:00.579 --> 00:24:03.119
+and it's the architecture by design, right.
+
+00:24:04.619 --> 00:24:06.640
+The other thing, you know, we addressed before
+
+00:24:06.719 --> 00:24:08.520
+and we are mentioned here, right,
+
+00:24:08.579 --> 00:24:12.780
+is that, you know, using the AWS infrastructure, right,
+
+00:24:12.839 --> 00:24:15.880
+we have a generic global inference, right,
+
+00:24:15.939 --> 00:24:18.439
+that when you're doing use cases
+
+00:24:18.520 --> 00:24:22.079
+that are more relaxed about, you know, data sovereignty,
+
+00:24:22.300 --> 00:24:26.400
+you can use the scale of AWS infrastructure for efficiency, right.
+
+00:24:26.479 --> 00:24:32.099
+But when you are into a sensitive data regulated environment, right,
+
+00:24:32.180 --> 00:24:37.239
+you can be very specific for an in-country region
+
+00:24:37.300 --> 00:24:41.839
+that you want to invoke or you want to do profiles
+
+00:24:41.900 --> 00:24:45.699
+that include the US only, Europe only, right,
+
+00:24:45.780 --> 00:24:49.300
+or any, you know, country that has multiple regions,
+
+00:24:49.380 --> 00:24:51.939
+like Canada, for instance, does right now, right.
+
+00:24:51.959 --> 00:24:53.800
+So you're going to have all the choices.
+
+00:24:54.839 --> 00:24:59.040
+And yes, right, we, your AWS team, right,
+
+00:24:59.099 --> 00:25:02.300
+that is working with POSIT in partnership, right,
+
+00:25:02.359 --> 00:25:05.939
+is going to be available to help support this conversation
+
+00:25:06.000 --> 00:25:07.859
+with your security and governance teams.
+
+00:25:07.939 --> 00:25:10.000
+Actually, it's been one of the conversations
+
+00:25:10.060 --> 00:25:12.000
+I've been most engaged recently
+
+00:25:12.060 --> 00:25:15.699
+because we are seeing the maturity level of AI adoption
+
+00:25:15.760 --> 00:25:18.560
+now demanding those choices, right.
+
+00:25:18.640 --> 00:25:21.260
+And like I said in the beginning, right,
+
+00:25:21.420 --> 00:25:25.260
+it's the days of shadow AI are gone and behind,
+
+00:25:25.319 --> 00:25:27.719
+especially for mission critical businesses
+
+00:25:27.780 --> 00:25:29.520
+and highly regulated industries.
+
+00:25:31.119 --> 00:25:33.719
+Thanks, Kaza. I think we see the same thing on our end.
+
+00:25:33.780 --> 00:25:35.260
+We're in conversations all the time
+
+00:25:35.319 --> 00:25:37.880
+and we've seen sort of a steady shift
+
+00:25:37.959 --> 00:25:40.920
+to some of these questions around where does data get,
+
+00:25:40.979 --> 00:25:43.359
+you know, how are things stored, where are we accessing things,
+
+00:25:43.420 --> 00:25:45.380
+what stays in our environment, what doesn't.
+
+00:25:45.459 --> 00:25:47.280
+And time and time again, we've come back to Bedrock
+
+00:25:47.359 --> 00:25:49.219
+being a great answer to a lot of these questions
+
+00:25:49.319 --> 00:25:51.439
+because it's what AWS does, right.
+
+00:25:51.520 --> 00:25:53.079
+This is right in their wheelhouse
+
+00:25:53.140 --> 00:25:54.640
+in terms of being able to deliver a service
+
+00:25:54.719 --> 00:25:57.380
+that satisfies all of these strict requirements.
+
+00:25:58.180 --> 00:26:00.719
+From the POSIT standpoint, one of the key pieces here
+
+00:26:00.780 --> 00:26:03.619
+is that when you're using something like POSITRON
+
+00:26:03.680 --> 00:26:06.579
+inside of POSIT Workbench or using POSITRON on SageMaker,
+
+00:26:07.339 --> 00:26:10.180
+you can inherit your AWS permissions
+
+00:26:10.239 --> 00:26:12.479
+without needing to manage your own API keys.
+
+00:26:12.540 --> 00:26:15.540
+So you don't have to establish some sort of key or identity yourself
+
+00:26:15.619 --> 00:26:16.939
+to say, okay, I'm now calling, you know,
+
+00:26:17.060 --> 00:26:19.459
+now I need to configure and plug into Bedrock
+
+00:26:19.540 --> 00:26:21.199
+so that I can interact with POSIT Assistant.
+
+00:26:21.900 --> 00:26:24.140
+We'll just inherit that. And from the SageMaker side,
+
+00:26:24.199 --> 00:26:26.199
+that comes from the spaces execution role.
+
+00:26:26.260 --> 00:26:27.699
+On the POSIT Workbench side,
+
+00:26:27.760 --> 00:26:30.099
+that comes from Workbench managed AWS credentials
+
+00:26:30.160 --> 00:26:34.199
+where your POSIT Workbench admin can configure OAuth credentials
+
+00:26:34.260 --> 00:26:35.800
+into your AWS workspace
+
+00:26:35.859 --> 00:26:38.400
+so that when you start a session in POSITRON,
+
+00:26:38.459 --> 00:26:40.959
+you already have an identity established in AWS.
+
+00:26:41.040 --> 00:26:44.640
+And that identity is automatically used inside of POSIT Assistant
+
+00:26:44.699 --> 00:26:46.060
+to connect you into Bedrock.
+
+00:26:46.180 --> 00:26:48.319
+And then all of the guardrails, features, budgets,
+
+00:26:48.380 --> 00:26:51.020
+all those things take effect based on your role,
+
+00:26:51.079 --> 00:26:53.160
+your individual user role that's been assigned.
+
+00:26:53.219 --> 00:26:55.680
+So you can be very granular in who has access to what,
+
+00:26:55.760 --> 00:26:58.260
+how much they can spend, what they can and can't use.
+
+00:26:58.319 --> 00:27:00.819
+And all of that can be defined within the AWS side
+
+00:27:00.880 --> 00:27:02.060
+on the Bedrock layer.
+
+00:27:02.119 --> 00:27:04.680
+From a POSIT standpoint, you inherit all of that
+
+00:27:04.760 --> 00:27:05.859
+through the permissions that are used
+
+00:27:05.920 --> 00:27:08.619
+when you interact with Bedrock through POSIT Assistant
+
+00:27:08.680 --> 00:27:11.359
+or through any of the other open source tools
+
+00:27:11.420 --> 00:27:13.020
+that we bring to market as well.
+
+00:27:13.979 --> 00:27:17.280
+Okay, let's take a look at sort of an example of what this is.
+
+00:27:17.339 --> 00:27:19.339
+So we're going to jump into a demo in just a moment.
+
+00:27:19.420 --> 00:27:21.319
+We're going to look at two sort of sides of this,
+
+00:27:21.380 --> 00:27:23.540
+and this will be relatively brief,
+
+00:27:23.619 --> 00:27:27.339
+but we can certainly share the repository for this is open.
+
+00:27:27.420 --> 00:27:29.479
+And so you can look at the examples there
+
+00:27:29.540 --> 00:27:31.319
+and we can share further resources.
+
+00:27:31.380 --> 00:27:33.239
+On one hand, we have the data scientist
+
+00:27:33.319 --> 00:27:35.479
+who's going to be interacting with the data.
+
+00:27:35.540 --> 00:27:39.119
+So I might want to and feel and find benefit
+
+00:27:39.180 --> 00:27:41.520
+in using something like POSIT Assistant
+
+00:27:42.140 --> 00:27:45.719
+to explore and work with data, and maybe that data is in AWS.
+
+00:27:45.780 --> 00:27:47.680
+So we'll look at an example of using POSIT Assistant
+
+00:27:47.739 --> 00:27:49.640
+to explore some data in Athena.
+
+00:27:49.719 --> 00:27:52.979
+And then the other side is now I've explored my data,
+
+00:27:53.040 --> 00:27:54.880
+I've come to some sort of conclusion,
+
+00:27:54.939 --> 00:27:57.819
+or I've decided sort of what view of the data is most useful
+
+00:27:57.880 --> 00:27:59.939
+for the types of questions that people have.
+
+00:28:00.020 --> 00:28:02.739
+And now I need to provide something
+
+00:28:02.819 --> 00:28:04.719
+that gives other members of my organization
+
+00:28:04.780 --> 00:28:08.680
+access to that data in sort of a governed, controlled manner.
+
+00:28:09.380 --> 00:28:11.380
+Historically, this has sort of been the role of dashboards.
+
+00:28:11.400 --> 00:28:13.439
+And while I don't think dashboards are dying,
+
+00:28:13.500 --> 00:28:16.800
+I think that there's still a very useful need
+
+00:28:16.880 --> 00:28:18.579
+for those types of tools.
+
+00:28:18.640 --> 00:28:21.280
+We're seeing more and more of these sort of like agent-first
+
+00:28:21.339 --> 00:28:24.880
+or natural language-led tools that allow users to come in
+
+00:28:24.939 --> 00:28:27.280
+and sort of ask their own questions of the data.
+
+00:28:27.339 --> 00:28:29.339
+And so we have a new set of packages,
+
+00:28:29.400 --> 00:28:31.540
+both in R and Python called commons,
+
+00:28:31.599 --> 00:28:32.599
+that help...
+
+00:28:32.384 --> 00:28:35.624
+and Python called Commons that help developers,
+
+00:28:35.624 --> 00:28:39.064
+help data science practitioners build these sort of AI
+
+00:28:39.064 --> 00:28:40.824
+and natural language interfaces on top of data,
+
+00:28:40.824 --> 00:28:43.264
+but in a responsible way that combines
+
+00:28:43.264 --> 00:28:45.704
+with all the features you get from Bedrock
+
+00:28:45.704 --> 00:28:48.424
+to deliver answers and responses
+
+00:28:48.424 --> 00:28:50.904
+to your end users and stakeholders
+
+00:28:50.904 --> 00:28:53.864
+that can be trusted and traced back to internal standards
+
+00:28:53.864 --> 00:28:56.204
+and commonly defined metrics.
+
+00:28:57.584 --> 00:28:59.943
+Let's actually jump into, so I'm gonna open up,
+
+00:29:00.943 --> 00:29:03.784
+I'm gonna open up SageMaker just for a moment.
+
+00:29:03.784 --> 00:29:04.864
+We're not gonna spend a ton of time here,
+
+00:29:04.864 --> 00:29:07.384
+but I just wanna highlight the ability
+
+00:29:07.384 --> 00:29:11.384
+to run Positron inside of SageMaker is still relatively new.
+
+00:29:11.384 --> 00:29:13.904
+We announced this at our conference a few months ago.
+
+00:29:13.904 --> 00:29:17.784
+And if I come into my SageMaker environment inside of AWS,
+
+00:29:17.784 --> 00:29:19.823
+this is fairly straightforward to get configured.
+
+00:29:19.823 --> 00:29:22.384
+I can see that I have a Positron space
+
+00:29:22.384 --> 00:29:23.663
+already currently running.
+
+00:29:23.663 --> 00:29:25.183
+I can open that space.
+
+00:29:25.183 --> 00:29:27.904
+We have several details and documentation and blog posts
+
+00:29:27.904 --> 00:29:30.704
+about how this gets configured and how to set this up.
+
+00:29:30.704 --> 00:29:32.104
+But once I have this running,
+
+00:29:32.104 --> 00:29:33.864
+I have this Positron window here,
+
+00:29:33.864 --> 00:29:35.944
+I can click open and this will open Positron
+
+00:29:35.944 --> 00:29:37.144
+directly for me.
+
+00:29:37.144 --> 00:29:38.343
+I already have it open in this tab,
+
+00:29:38.343 --> 00:29:39.803
+so we're just gonna pop over here.
+
+00:29:39.803 --> 00:29:41.943
+But this brings me into Positron.
+
+00:29:41.943 --> 00:29:43.623
+So I have all the tools that I know and love
+
+00:29:43.623 --> 00:29:45.704
+and expect to see, and it's running directly
+
+00:29:45.704 --> 00:29:47.704
+inside of my AWS environment.
+
+00:29:47.704 --> 00:29:49.864
+And I can see up here in my URL
+
+00:29:49.864 --> 00:29:52.384
+that this is part of my SageMaker installation.
+
+00:29:53.263 --> 00:29:56.523
+On the left, if I pull open Posit Assistant,
+
+00:29:56.523 --> 00:29:58.284
+I can see that I have access to Posit Assistant.
+
+00:29:58.284 --> 00:30:01.644
+And down here is where I have my model selector.
+
+00:30:01.644 --> 00:30:02.483
+Let me zoom in a little bit,
+
+00:30:02.483 --> 00:30:04.763
+maybe make this a little bit bigger.
+
+00:30:04.763 --> 00:30:05.604
+There we go.
+
+00:30:05.604 --> 00:30:07.684
+Okay, so over here on the left, I have my model selector.
+
+00:30:07.684 --> 00:30:11.083
+And if I click on this, rearrange my windows here,
+
+00:30:11.083 --> 00:30:12.924
+I can see that I have access to a number
+
+00:30:12.924 --> 00:30:15.403
+of different models available through Bedrock.
+
+00:30:15.403 --> 00:30:18.044
+And Gaza mentioned this earlier, but again, worth noting,
+
+00:30:18.044 --> 00:30:20.044
+you have a wide variety of things.
+
+00:30:20.044 --> 00:30:23.244
+You've got leading models from Anthropic and OpenAI,
+
+00:30:23.244 --> 00:30:24.843
+but then you also have some of these leading
+
+00:30:24.843 --> 00:30:27.684
+open weights models like GLM 5.3 and Kimi K3.
+
+00:30:27.684 --> 00:30:29.803
+And in fact, we just put out a blog post,
+
+00:30:29.803 --> 00:30:31.723
+I think early this week, or maybe it was late last week,
+
+00:30:31.723 --> 00:30:34.004
+just in the last week, we've put out a post saying
+
+00:30:34.004 --> 00:30:36.604
+that we've done quite a bit of testing
+
+00:30:36.604 --> 00:30:38.364
+and we're happy to support Kimi K3
+
+00:30:38.364 --> 00:30:42.723
+as a sort of approved model and model family
+
+00:30:42.723 --> 00:30:44.443
+within Posit Assistant.
+
+00:30:44.443 --> 00:30:47.163
+And the advantage there is it's much cheaper in many cases
+
+00:30:47.163 --> 00:30:48.443
+than some of these other models.
+
+00:30:48.443 --> 00:30:51.404
+And that can take a role or that can play a role
+
+00:30:51.404 --> 00:30:52.964
+in the decision that gets made.
+
+00:30:53.844 --> 00:30:55.803
+If we look at this example,
+
+00:30:55.803 --> 00:30:58.244
+let me pull open my file over here,
+
+00:30:58.244 --> 00:30:59.923
+I'll just get rid of this.
+
+00:30:59.923 --> 00:31:03.324
+We're just gonna walk through just a sort of,
+
+00:31:03.324 --> 00:31:05.484
+again, just a few cases of an example
+
+00:31:05.484 --> 00:31:06.523
+of how we might utilize this.
+
+00:31:06.523 --> 00:31:10.363
+So if I connect into my Athena database here,
+
+00:31:10.363 --> 00:31:13.003
+and of course, it's gonna be mad at me from,
+
+00:31:13.003 --> 00:31:13.844
+there we go.
+
+00:31:15.884 --> 00:31:17.684
+Relative paths are my,
+
+00:31:18.684 --> 00:31:21.563
+let's get the right thing set up here, okay.
+
+00:31:31.563 --> 00:31:34.443
+Okay, so if I run and connect into my Athena database,
+
+00:31:34.443 --> 00:31:36.484
+and then I can check and say, okay, who am I?
+
+00:31:36.484 --> 00:31:39.083
+It knows who I am, it understands the role
+
+00:31:39.083 --> 00:31:39.923
+that I've been assigned,
+
+00:31:39.923 --> 00:31:41.563
+and this is the SageMaker execution role.
+
+00:31:41.563 --> 00:31:44.404
+So because I'm running Positron inside of SageMaker,
+
+00:31:44.404 --> 00:31:46.484
+the role that I have adopted here
+
+00:31:46.484 --> 00:31:47.523
+or the role that I have access to
+
+00:31:47.523 --> 00:31:49.404
+is the SageMaker execution role
+
+00:31:49.404 --> 00:31:52.363
+defined in that SageMaker domain.
+
+00:31:52.363 --> 00:31:57.363
+And then I can come in and if I come in here and say,
+
+00:31:57.404 --> 00:32:00.044
+okay, let's just see what data we have
+
+00:32:00.044 --> 00:32:02.003
+in this Aurora lending database.
+
+00:32:02.003 --> 00:32:04.363
+And I probably already know this,
+
+00:32:04.363 --> 00:32:05.563
+if this is data that I'm working with,
+
+00:32:05.563 --> 00:32:07.844
+but just as an example, I can come in and say, okay,
+
+00:32:07.844 --> 00:32:10.003
+what tables are in this Aurora lending database
+
+00:32:10.003 --> 00:32:11.163
+we've connected to in Athena
+
+00:32:11.163 --> 00:32:12.443
+and how do they relate to each other?
+
+00:32:12.443 --> 00:32:13.283
+I can send this off,
+
+00:32:13.283 --> 00:32:16.003
+and this is going to then submit this data
+
+00:32:17.003 --> 00:32:19.044
+into this prompt is going to go to Bedrock
+
+00:32:19.044 --> 00:32:21.244
+and it's going to go to this Sonnet 5.5 model,
+
+00:32:21.244 --> 00:32:22.163
+and then it's going to come back
+
+00:32:22.163 --> 00:32:24.204
+and it's going to execute some code.
+
+00:32:24.204 --> 00:32:26.684
+Posit Assistant, and we haven't talked too much about this,
+
+00:32:26.684 --> 00:32:28.964
+we're not going to dive too much into it in this context
+
+00:32:28.964 --> 00:32:30.884
+because I think it goes kind of beyond our scope,
+
+00:32:30.884 --> 00:32:32.163
+but Posit Assistant has a number
+
+00:32:32.163 --> 00:32:33.884
+of permissions models itself.
+
+00:32:33.884 --> 00:32:36.404
+So right now Posit Assistant is running an auto mode
+
+00:32:36.404 --> 00:32:38.723
+where it will sort of auto classify
+
+00:32:38.723 --> 00:32:40.563
+the things that it wants to run.
+
+00:32:40.563 --> 00:32:43.563
+And if it determines that those are safe actions to take
+
+00:32:43.563 --> 00:32:45.764
+without user confirmation, it will just run them for you,
+
+00:32:46.523 --> 00:32:48.683
+which is a really nice way to move quickly.
+
+00:32:48.683 --> 00:32:51.524
+And I found that it works really well
+
+00:32:51.524 --> 00:32:54.123
+at kind of approving the right things
+
+00:32:54.123 --> 00:32:56.283
+and stopping for the wrong things.
+
+00:32:56.283 --> 00:32:59.204
+But if you prefer something that asks you more frequently
+
+00:32:59.204 --> 00:33:01.484
+for permission or ask for approval for everything,
+
+00:33:01.484 --> 00:33:04.443
+you can switch the mode, the evaluation mode over here,
+
+00:33:04.443 --> 00:33:07.804
+and you can also run, depending on the environment
+
+00:33:07.804 --> 00:33:09.324
+and the place you're in,
+
+00:33:09.324 --> 00:33:12.324
+you can also introduce a sandbox around Posit Assistant
+
+00:33:12.324 --> 00:33:14.804
+that prevents it from reaching the outside internet
+
+00:33:14.804 --> 00:33:16.563
+and prevents it from doing actions
+
+00:33:16.563 --> 00:33:19.563
+outside of the context of its sandbox.
+
+00:33:19.563 --> 00:33:22.163
+If I scroll down here, we can see that, okay,
+
+00:33:22.163 --> 00:33:24.924
+this has found that in my Aurora lending database,
+
+00:33:24.924 --> 00:33:27.123
+I have four different tables that are in a star schema.
+
+00:33:27.123 --> 00:33:29.283
+I have one fact table, three dimension tables.
+
+00:33:29.283 --> 00:33:31.804
+Here's a little bit about each of those things.
+
+00:33:31.804 --> 00:33:35.924
+And here's some more information that it's gathered here.
+
+00:33:35.924 --> 00:33:37.843
+And then Posit Assistant will give me some suggestions,
+
+00:33:37.843 --> 00:33:39.443
+like what do I want to do next?
+
+00:33:39.443 --> 00:33:42.804
+And this is probably one of my favorite aspects
+
+00:33:43.003 --> 00:33:44.443
+of how Posit Assistant behaves
+
+00:33:44.443 --> 00:33:46.204
+compared to some of the other AI tools
+
+00:33:46.204 --> 00:33:47.683
+that exist on the market today,
+
+00:33:47.683 --> 00:33:52.683
+is that it's very cooperative and collaborative.
+
+00:33:52.804 --> 00:33:54.804
+And what I mean by that is I've had experiences
+
+00:33:54.804 --> 00:33:57.563
+with other tools that I love and use all the time,
+
+00:33:57.563 --> 00:33:59.283
+where if I'm doing some sort of an analysis,
+
+00:33:59.283 --> 00:34:00.804
+I might've asked a similar question,
+
+00:34:00.804 --> 00:34:02.123
+like what's in this data?
+
+00:34:02.123 --> 00:34:04.804
+And it might go for five or 10 minutes
+
+00:34:04.804 --> 00:34:06.563
+and just start exploring the data on its own.
+
+00:34:06.563 --> 00:34:07.884
+And all of a sudden I come back
+
+00:34:07.884 --> 00:34:09.403
+to my little chat window here,
+
+00:34:09.403 --> 00:34:12.563
+and I have pages upon pages of analysis
+
+00:34:12.563 --> 00:34:13.843
+and plots and charts.
+
+00:34:13.843 --> 00:34:16.764
+And it can be exhausting and a little bit mentally draining
+
+00:34:16.764 --> 00:34:19.084
+to try to like wade through all of that.
+
+00:34:19.084 --> 00:34:20.963
+Posit Assistant is a lot less eager
+
+00:34:20.963 --> 00:34:22.403
+to just go and do its own thing,
+
+00:34:22.403 --> 00:34:23.644
+but much more willing to come back
+
+00:34:23.644 --> 00:34:25.723
+with suggested next steps after it's accomplished
+
+00:34:25.723 --> 00:34:26.843
+what you originally asked for.
+
+00:34:26.843 --> 00:34:28.884
+So it hasn't gone and done its own analysis.
+
+00:34:28.884 --> 00:34:30.563
+It's come back and said, here's what I found.
+
+00:34:30.563 --> 00:34:31.804
+What do we want to do next?
+
+00:34:31.804 --> 00:34:33.963
+It gives me some suggestions here.
+
+00:34:33.963 --> 00:34:34.884
+We're gonna come in and say, okay,
+
+00:34:34.884 --> 00:34:36.364
+let's join these tables together
+
+00:34:36.364 --> 00:34:39.243
+and we're gonna create a local data frame
+
+00:34:39.243 --> 00:34:41.163
+that we call loans that we could use
+
+00:34:41.163 --> 00:34:43.204
+for our own sort of local exploration if we want to do.
+
+00:34:43.204 --> 00:34:44.924
+So we're gonna join the loan performance data
+
+00:34:44.924 --> 00:34:47.243
+to the borrower data, to the borrower table,
+
+00:34:47.243 --> 00:34:51.403
+and we'll get this updated sort of confined
+
+00:34:51.403 --> 00:34:55.884
+and selected table that we're going to call loans
+
+00:34:55.884 --> 00:34:57.924
+here in our local environment.
+
+00:34:57.924 --> 00:35:01.084
+And we can see that it's created this loans object.
+
+00:35:01.084 --> 00:35:03.283
+And in fact, if I open up my console here,
+
+00:35:03.283 --> 00:35:05.044
+I can see that everything that's being run
+
+00:35:05.044 --> 00:35:08.324
+by Posit Assistant is being run in my console.
+
+00:35:08.324 --> 00:35:10.364
+This is part of my active session
+
+00:35:10.443 --> 00:35:11.524
+here inside of Positron.
+
+00:35:11.524 --> 00:35:14.324
+And I can see now that I have this loans object
+
+00:35:14.324 --> 00:35:17.524
+in my environment that contains 50,000 rows
+
+00:35:17.524 --> 00:35:19.123
+in these 24 different columns.
+
+00:35:19.123 --> 00:35:22.243
+So this approach to working with Posit Assistant
+
+00:35:22.243 --> 00:35:23.524
+is really useful.
+
+00:35:23.524 --> 00:35:25.723
+It's become my favorite way to interact with data.
+
+00:35:25.723 --> 00:35:29.443
+I come in, I chat, it drives sort of the session.
+
+00:35:29.443 --> 00:35:30.443
+It can create, you know,
+
+00:35:30.443 --> 00:35:32.163
+once I've gone through my exploration,
+
+00:35:32.163 --> 00:35:34.123
+I can create a Quarto document
+
+00:35:34.123 --> 00:35:36.204
+that outlines the end-to-end workflow
+
+00:35:36.204 --> 00:35:39.364
+and sort of analysis that I've done,
+
+00:35:39.364 --> 00:35:40.644
+or I can take what I've done
+
+00:35:40.644 --> 00:35:42.683
+and take the analysis that's been performed
+
+00:35:42.683 --> 00:35:45.364
+and move it into something like a Shiny application
+
+00:35:45.364 --> 00:35:47.843
+or some other interface that would allow somebody else
+
+00:35:47.843 --> 00:35:50.924
+to gain value from the data that I'm working with.
+
+00:35:50.924 --> 00:35:52.683
+And I love that they use cases
+
+00:35:52.683 --> 00:35:55.364
+in the financial services space, right?
+
+00:35:55.364 --> 00:35:57.364
+Like I mentioned with you, James,
+
+00:35:57.364 --> 00:35:59.563
+and here for the entire group, right?
+
+00:35:59.563 --> 00:36:01.563
+You know, automating these workflows
+
+00:36:01.563 --> 00:36:04.764
+that are so manual today with generative AI
+
+00:36:04.764 --> 00:36:09.204
+is really helping organizations move a lot faster,
+
+00:36:10.044 --> 00:36:12.403
+you know, gain operational efficiency,
+
+00:36:12.403 --> 00:36:16.204
+impact their business in a very positive way.
+
+00:36:16.204 --> 00:36:18.563
+So I just love this use case and example.
+
+00:36:19.644 --> 00:36:21.443
+One thing that I wanna show here too,
+
+00:36:21.443 --> 00:36:22.283
+and thank you for that, Gaza,
+
+00:36:22.283 --> 00:36:23.804
+is if I come in,
+
+00:36:23.804 --> 00:36:26.443
+see if I can pull this open really briefly,
+
+00:36:26.443 --> 00:36:28.843
+we'll just open the snapshot view.
+
+00:36:30.884 --> 00:36:34.243
+So this here is,
+
+00:36:34.243 --> 00:36:37.683
+this was written here on the Positron side,
+
+00:36:37.683 --> 00:36:40.324
+just the result of a number of API calls
+
+00:36:40.324 --> 00:36:42.243
+into my AWS environment
+
+00:36:43.443 --> 00:36:45.084
+that allows me to sort of see,
+
+00:36:45.084 --> 00:36:47.484
+I think I've zoomed in too far, there we go,
+
+00:36:47.484 --> 00:36:49.204
+that allows me to sort of see
+
+00:36:49.204 --> 00:36:51.123
+how many model calls have been made to Bedrock
+
+00:36:51.123 --> 00:36:52.324
+in the last 24 hours,
+
+00:36:52.324 --> 00:36:53.283
+who's made those calls,
+
+00:36:53.283 --> 00:36:55.364
+how many tokens have gone in or out,
+
+00:36:55.364 --> 00:36:57.364
+or Zoom is still being weird for us, that's okay,
+
+00:36:57.364 --> 00:36:59.524
+how many tokens have gone in and out,
+
+00:36:59.524 --> 00:37:01.003
+how many calls have been made per hour,
+
+00:37:01.003 --> 00:37:02.403
+tokens by model,
+
+00:37:02.403 --> 00:37:04.483
+and all of this is information that's there
+
+00:37:04.483 --> 00:37:06.084
+for your interpretation.
+
+00:37:06.084 --> 00:37:07.764
+So whether you wanna use
+
+00:37:07.764 --> 00:37:10.164
+some of the native Bedrock reporting capabilities
+
+00:37:10.164 --> 00:37:12.123
+that exist inside the AWS console,
+
+00:37:12.123 --> 00:37:14.164
+or you wanna create sort of your own reports
+
+00:37:14.164 --> 00:37:16.884
+that help track how models are being utilized
+
+00:37:16.884 --> 00:37:18.404
+and what's happening on the Bedrock side,
+
+00:37:18.404 --> 00:37:19.404
+you can do that as well, right?
+
+00:37:19.404 --> 00:37:20.603
+You have a lot of flexibility.
+
+00:37:20.603 --> 00:37:21.724
+Again, that's kind of the theme of today.
+
+00:37:21.724 --> 00:37:23.243
+You have a lot of flexibility,
+
+00:37:23.243 --> 00:37:24.764
+and that flexibility does not mean
+
+00:37:24.764 --> 00:37:26.603
+that you're sacrificing compliance
+
+00:37:26.603 --> 00:37:29.164
+or any sort of other security requirements
+
+00:37:29.164 --> 00:37:30.683
+that exist in the organization.
+
+00:37:30.683 --> 00:37:32.003
+I can see what's being used,
+
+00:37:32.003 --> 00:37:33.284
+I can see how much is being spent,
+
+00:37:33.284 --> 00:37:34.803
+I can see who's using it,
+
+00:37:34.803 --> 00:37:37.003
+and that's powerful because as organizations
+
+00:37:37.003 --> 00:37:38.363
+work to adopt AI,
+
+00:37:38.363 --> 00:37:39.603
+these are the kinds of questions
+
+00:37:39.603 --> 00:37:40.844
+they want to be able to answer,
+
+00:37:40.844 --> 00:37:43.243
+so they can justify and kind of understand
+
+00:37:43.243 --> 00:37:46.003
+how these tools are being used within the organization.
+
+00:37:47.284 --> 00:37:49.284
+One final example that I wanna show here,
+
+00:37:49.284 --> 00:37:50.164
+and I'm not gonna, again,
+
+00:37:50.164 --> 00:37:51.644
+I'm not gonna dive too much into the details
+
+00:37:51.644 --> 00:37:55.563
+of what Commons is as a package and as a framework.
+
+00:37:55.563 --> 00:37:57.724
+There's a separate workflow webinar that's been done
+
+00:37:57.724 --> 00:37:58.884
+that we can share the recording of
+
+00:37:58.884 --> 00:38:00.764
+that dives further into Commons,
+
+00:38:00.764 --> 00:38:02.803
+and then there's lots of documentation
+
+00:38:02.803 --> 00:38:04.243
+and good resources around it.
+
+00:38:04.683 --> 00:38:06.443
+But I have this application file here
+
+00:38:06.443 --> 00:38:09.443
+that defines this Commons application,
+
+00:38:09.443 --> 00:38:12.164
+and if I run this, this will pop open here,
+
+00:38:12.164 --> 00:38:15.123
+and what this is, expand it,
+
+00:38:16.563 --> 00:38:18.884
+is this gives me this sort of,
+
+00:38:18.884 --> 00:38:20.803
+this is the interface for better or worse
+
+00:38:20.803 --> 00:38:22.644
+that we're all becoming more and more familiar with.
+
+00:38:22.644 --> 00:38:25.764
+I have some sort of natural language chat interface,
+
+00:38:25.764 --> 00:38:28.724
+and then I have this messaging,
+
+00:38:28.724 --> 00:38:30.443
+almost messaging-like experience
+
+00:38:30.443 --> 00:38:32.884
+that can happen with this agent.
+
+00:38:32.884 --> 00:38:35.043
+So this is, again, built on our same dataset,
+
+00:38:35.043 --> 00:38:38.164
+this loan dataset that exists inside of Athena,
+
+00:38:38.164 --> 00:38:39.003
+and I can come in and say,
+
+00:38:39.003 --> 00:38:42.764
+okay, which loan purposes have the highest charge-off rates?
+
+00:38:42.764 --> 00:38:45.243
+So let's break things down by loan purpose
+
+00:38:45.243 --> 00:38:46.683
+and compare that to the,
+
+00:38:46.683 --> 00:38:48.204
+calculate the charge-off rates.
+
+00:38:48.204 --> 00:38:50.204
+And this will go through and actually execute
+
+00:38:50.204 --> 00:38:52.803
+all the queries that are being calculated here,
+
+00:38:52.803 --> 00:38:54.683
+are being executed against Athena,
+
+00:38:54.683 --> 00:38:56.324
+and then I'm getting the results back
+
+00:38:56.324 --> 00:38:57.764
+here inside of my chat window.
+
+00:38:57.764 --> 00:38:59.324
+So I can see, I can open up any of these,
+
+00:38:59.324 --> 00:39:01.043
+and I can kind of see what was done,
+
+00:39:01.043 --> 00:39:01.964
+how this operated,
+
+00:39:01.964 --> 00:39:04.964
+how this decided to arrive at this conclusion.
+
+00:39:04.964 --> 00:39:06.003
+But the critical thing,
+
+00:39:06.003 --> 00:39:08.644
+and this is one of the pieces that's unique to Commons,
+
+00:39:08.644 --> 00:39:10.644
+is if I scroll down,
+
+00:39:10.644 --> 00:39:13.964
+I see this little green badge at the end of my response,
+
+00:39:13.964 --> 00:39:15.603
+and this tells me that this answer
+
+00:39:15.603 --> 00:39:17.884
+that was returned by this Commons agent
+
+00:39:17.884 --> 00:39:20.363
+came from what we call a trusted calculation,
+
+00:39:20.363 --> 00:39:22.483
+which means that the model did not go out
+
+00:39:22.483 --> 00:39:24.284
+and write a bunch of its own code
+
+00:39:24.284 --> 00:39:26.003
+and do its own analysis to get here.
+
+00:39:26.003 --> 00:39:29.964
+It used something that we have certified as an organization
+
+00:39:29.964 --> 00:39:32.603
+as our way of defining X, Y, Z.
+
+00:39:32.603 --> 00:39:35.363
+So if we have a specific way that we define charge-off rate,
+
+00:39:35.363 --> 00:39:38.603
+or maybe our loan purpose is a derived column
+
+00:39:38.603 --> 00:39:43.324
+that comes from logic that's present in other columns,
+
+00:39:43.324 --> 00:39:45.844
+whatever that is, because this used
+
+00:39:45.844 --> 00:39:49.724
+that sort of certified way of calculating this information,
+
+00:39:49.724 --> 00:39:51.764
+it gets this green badge at the end that says,
+
+00:39:51.764 --> 00:39:55.084
+this was not some sort of answer that I made up on my own,
+
+00:39:55.084 --> 00:39:56.683
+rather this was something that comes
+
+00:39:56.683 --> 00:39:58.284
+from a trusted calculation.
+
+00:39:58.404 --> 00:40:00.363
+If the model, oh yeah, go ahead.
+
+00:40:00.363 --> 00:40:03.084
+I just want to make the comment that this is, you know,
+
+00:40:03.084 --> 00:40:07.284
+the best use case for applying AI with data, right?
+
+00:40:07.284 --> 00:40:10.524
+The plan and the intelligence to, you know,
+
+00:40:10.524 --> 00:40:14.844
+design the execution was done with the LLM support,
+
+00:40:14.844 --> 00:40:18.724
+but the actual data is fully grounded, right?
+
+00:40:18.724 --> 00:40:21.443
+There's no hallucination, you know,
+
+00:40:21.443 --> 00:40:26.084
+there's no, you know, creativity that needs to be guarded
+
+00:40:26.084 --> 00:40:28.324
+and protected and steered, right?
+
+00:40:28.324 --> 00:40:31.204
+It's really the best of both words.
+
+00:40:31.204 --> 00:40:32.683
+James, as we are going with the demo,
+
+00:40:32.683 --> 00:40:34.923
+we have one question pending here on the chat
+
+00:40:34.923 --> 00:40:36.884
+that I believe it's more towards you,
+
+00:40:36.884 --> 00:40:39.243
+because it's probably with the architecture
+
+00:40:39.243 --> 00:40:42.123
+of Posit and Positron here, right?
+
+00:40:42.123 --> 00:40:44.483
+So Morgana is asking, you know,
+
+00:40:44.483 --> 00:40:47.803
+you are having the prompts in the .qmd file,
+
+00:40:47.803 --> 00:40:50.803
+is it just to demonstrate the flow, right?
+
+00:40:50.803 --> 00:40:53.123
+Or is, you know, is it also to provide
+
+00:40:53.123 --> 00:40:55.483
+a degree of reproducibility, right?
+
+00:40:55.764 --> 00:41:00.764
+Can you comment on the strategy for your file distribution?
+
+00:41:00.764 --> 00:41:04.324
+That's a great, good question, very astute observation.
+
+00:41:04.324 --> 00:41:06.443
+Primarily that was just to help the flow of this, right?
+
+00:41:06.443 --> 00:41:08.204
+Just to have something that I could quickly
+
+00:41:08.204 --> 00:41:10.324
+bring over into Assistant.
+
+00:41:10.324 --> 00:41:13.443
+Because these tools are non-deterministic,
+
+00:41:13.443 --> 00:41:15.764
+I'm brought, you know, the same question
+
+00:41:15.764 --> 00:41:18.243
+is going to get a similar answer, but for example,
+
+00:41:18.243 --> 00:41:20.164
+in fact, I think I have it pulled open
+
+00:41:20.164 --> 00:41:22.324
+and we can look at it really quick.
+
+00:41:22.324 --> 00:41:25.404
+Here we have, here I asked this question, right?
+
+00:41:26.324 --> 00:41:31.084
+What can you tell us about the tables in this database?
+
+00:41:31.084 --> 00:41:36.084
+And I have, I asked that same question yesterday.
+
+00:41:37.204 --> 00:41:39.483
+So same exact question, same text.
+
+00:41:39.483 --> 00:41:41.164
+And if I scroll up a little bit here
+
+00:41:41.164 --> 00:41:42.603
+and it gives me the same answer.
+
+00:41:42.603 --> 00:41:44.324
+The Aurora Learning Dataset is four tables
+
+00:41:44.324 --> 00:41:46.084
+laid on a star schema, it gives me this thing.
+
+00:41:46.084 --> 00:41:47.803
+But in this case, I actually liked this
+
+00:41:47.803 --> 00:41:49.724
+and was hoping it would do it again in real time today.
+
+00:41:49.724 --> 00:41:51.803
+It didn't, it gives me this nice little diagram
+
+00:41:51.803 --> 00:41:53.844
+to show how these tables relate to one another
+
+00:41:53.844 --> 00:41:55.404
+and what their key joins are.
+
+00:41:55.404 --> 00:41:57.204
+But this was like, I didn't ask for this.
+
+00:41:57.204 --> 00:41:58.483
+It just kind of thought this would be helpful
+
+00:41:58.483 --> 00:41:59.324
+and it gave it to me.
+
+00:41:59.324 --> 00:42:01.003
+And in today's turn, it didn't give this to me.
+
+00:42:01.003 --> 00:42:02.204
+I mean, it gave me the same information.
+
+00:42:02.204 --> 00:42:03.603
+It just didn't give me this diagram.
+
+00:42:03.603 --> 00:42:05.003
+So you'll end up like that,
+
+00:42:05.003 --> 00:42:07.204
+having your prompts stored in a markdown file
+
+00:42:07.204 --> 00:42:09.043
+or something is not sort of,
+
+00:42:09.043 --> 00:42:10.844
+it doesn't guarantee any sort of reproducibility
+
+00:42:10.844 --> 00:42:12.164
+from an agent standpoint.
+
+00:42:12.164 --> 00:42:13.844
+In my case, that was just sort of to help the flow
+
+00:42:13.844 --> 00:42:15.404
+of the demo and make sure we can kind of move quickly
+
+00:42:15.404 --> 00:42:17.003
+through things.
+
+00:42:17.003 --> 00:42:19.324
+There are tools, and this goes beyond the scope
+
+00:42:19.324 --> 00:42:21.844
+of today's conversation, but there are tools
+
+00:42:21.844 --> 00:42:23.483
+that I think are really interesting.
+
+00:42:24.164 --> 00:42:26.404
+This sort of track alongside your analysis,
+
+00:42:26.404 --> 00:42:28.524
+like all of the prompts that are contributing to that
+
+00:42:28.524 --> 00:42:30.443
+and the whole like agent turns that are happening,
+
+00:42:30.443 --> 00:42:32.204
+all the agent turns that are taking place,
+
+00:42:32.204 --> 00:42:33.844
+so that that can be something that lives
+
+00:42:33.844 --> 00:42:35.803
+alongside the output.
+
+00:42:35.803 --> 00:42:37.363
+So then you kind of see the path that led
+
+00:42:37.363 --> 00:42:39.324
+to whatever analysis you provided
+
+00:42:39.324 --> 00:42:42.123
+or whatever, you know, whatever thing you've created,
+
+00:42:42.123 --> 00:42:44.003
+which is, like I said, I think there's a lot
+
+00:42:44.003 --> 00:42:46.164
+of really interesting ways that those tools
+
+00:42:46.164 --> 00:42:48.443
+can be utilized, but beyond the scope
+
+00:42:48.443 --> 00:42:50.923
+of kind of what we're talking about today.
+
+00:42:50.923 --> 00:42:52.164
+Awesome.
+
+00:42:52.164 --> 00:42:53.084
+Yes, thank you, Morgana.
+
+00:42:53.084 --> 00:42:54.923
+Thank you for your question.
+
+00:42:54.923 --> 00:42:55.844
+Yeah, absolutely.
+
+00:42:56.884 --> 00:42:58.803
+Let's come back here.
+
+00:42:58.803 --> 00:43:00.644
+We talked a little bit about Commons.
+
+00:43:01.884 --> 00:43:03.923
+So just to kind of recap, and then we'll see
+
+00:43:03.923 --> 00:43:05.724
+what additional questions we have,
+
+00:43:05.724 --> 00:43:08.284
+and then we'll leave you with some resources.
+
+00:43:08.284 --> 00:43:11.204
+We, on the Posit side, and I think certainly
+
+00:43:11.204 --> 00:43:14.644
+on the AWS side, continue to see AI adoption expanding
+
+00:43:14.644 --> 00:43:16.363
+and increasing at a rapid rate.
+
+00:43:16.363 --> 00:43:19.923
+What we've seen is that people are kind of coming
+
+00:43:19.964 --> 00:43:22.003
+into this today with an understanding of,
+
+00:43:22.003 --> 00:43:23.844
+yes, we want to take advantage of these tools.
+
+00:43:23.844 --> 00:43:26.404
+We understand the value, but we need to approach this
+
+00:43:26.404 --> 00:43:28.964
+from a very sort of security conscious,
+
+00:43:28.964 --> 00:43:31.803
+safety first approach, which I think is a very,
+
+00:43:31.803 --> 00:43:34.164
+like that's such a smart tactic.
+
+00:43:34.164 --> 00:43:35.683
+There's a lot of ways you can get there.
+
+00:43:35.683 --> 00:43:37.724
+And I think Bedrock gives your security team
+
+00:43:37.724 --> 00:43:40.964
+and your organizations access to many of the things
+
+00:43:40.964 --> 00:43:43.324
+that help satisfy these requirements
+
+00:43:43.324 --> 00:43:45.084
+that exist at the enterprise level.
+
+00:43:45.084 --> 00:43:47.603
+And then Posit can come fit right in alongside that,
+
+00:43:47.603 --> 00:43:48.964
+and you get all of that benefit.
+
+00:43:48.964 --> 00:43:50.644
+All the guardrails are in place.
+
+00:43:50.644 --> 00:43:51.884
+All the budgets are in place.
+
+00:43:51.884 --> 00:43:53.404
+All the reporting's in place.
+
+00:43:53.404 --> 00:43:55.563
+I can use Posit Assistant and other tools.
+
+00:43:55.563 --> 00:43:59.243
+I can build agents like Commons apps for my end users,
+
+00:43:59.243 --> 00:44:01.764
+and all of it can kind of point back to Bedrock
+
+00:44:01.764 --> 00:44:04.844
+as the way in which we're managing overall access
+
+00:44:04.844 --> 00:44:06.563
+to these AI tools and features.
+
+00:44:06.563 --> 00:44:09.844
+Yeah, the goal is to make Bedrock invisible, right?
+
+00:44:09.844 --> 00:44:12.084
+You are going to continue to use Posit.
+
+00:44:12.084 --> 00:44:13.724
+You're going to continue to use Commons.
+
+00:44:13.724 --> 00:44:16.683
+You're going to continue to use SageMaker, right?
+
+00:44:16.844 --> 00:44:19.603
+And Bedrock is just going to be there, right?
+
+00:44:19.603 --> 00:44:23.764
+To help you access the LLMs and know that security's in place,
+
+00:44:23.764 --> 00:44:26.084
+that guardrails are enforced, right?
+
+00:44:26.084 --> 00:44:27.524
+And it's all done, you know,
+
+00:44:27.524 --> 00:44:30.243
+once the platform sets it up for you,
+
+00:44:30.243 --> 00:44:32.243
+should be transparent, right?
+
+00:44:32.243 --> 00:44:33.644
+And should be well-governed
+
+00:44:33.644 --> 00:44:35.764
+and should deliver to the expectations.
+
+00:44:39.003 --> 00:44:40.363
+You also get the benefit of,
+
+00:44:40.363 --> 00:44:42.644
+because you're coming from the Posit standpoint
+
+00:44:42.644 --> 00:44:46.563
+and we already have deep roots in the AWS ecosystem,
+
+00:44:46.563 --> 00:44:48.363
+both from the Posit Workbench standpoint
+
+00:44:48.363 --> 00:44:49.964
+as well as the SageMaker standpoint,
+
+00:44:49.964 --> 00:44:53.284
+you don't have to do, it is truly invisible.
+
+00:44:53.284 --> 00:44:56.324
+You'll notice that when I came into Positron on SageMaker,
+
+00:44:56.324 --> 00:44:58.204
+I didn't have to go somewhere and say like,
+
+00:44:58.204 --> 00:45:00.084
+plug me into Bedrock and make this work.
+
+00:45:00.084 --> 00:45:01.084
+I just opened up Assistant
+
+00:45:01.084 --> 00:45:02.363
+and it was already pointed to Bedrock
+
+00:45:02.363 --> 00:45:04.563
+and it already had the model catalog available
+
+00:45:04.563 --> 00:45:05.404
+for me to select from.
+
+00:45:05.404 --> 00:45:07.243
+I don't have to do anything extra
+
+00:45:07.243 --> 00:45:08.404
+and that's a huge advantage.
+
+00:45:08.404 --> 00:45:09.844
+It's just there for me,
+
+00:45:09.844 --> 00:45:13.483
+but it's done in a way that plugs back into all the,
+
+00:45:14.123 --> 00:45:17.043
+plugs back into the governed way
+
+00:45:17.043 --> 00:45:18.844
+that our organization has decided
+
+00:45:18.844 --> 00:45:21.443
+to deliver artificial intelligence.
+
+00:45:21.443 --> 00:45:22.923
+And finally, this is governed end-to-end
+
+00:45:22.923 --> 00:45:24.764
+from the Assistant that you're using
+
+00:45:24.764 --> 00:45:26.043
+to the model that you deliver
+
+00:45:26.043 --> 00:45:28.524
+as the backend behind something like Commons
+
+00:45:28.524 --> 00:45:30.764
+or any other agent tools you might develop,
+
+00:45:30.764 --> 00:45:32.404
+it's all pointing back to the same place.
+
+00:45:32.404 --> 00:45:33.803
+Bedrock defines the models,
+
+00:45:33.803 --> 00:45:36.684
+it defines those models behaviors, the guardrails,
+
+00:45:36.684 --> 00:45:37.884
+all of that stays intact,
+
+00:45:37.884 --> 00:45:40.083
+regardless of the sort of surface area
+
+00:45:40.083 --> 00:45:41.723
+that you use to interact with it.
+
+00:45:42.723 --> 00:45:44.963
+The last sort of poll question that we have
+
+00:45:44.963 --> 00:45:47.243
+for the group today is what would help you
+
+00:45:47.243 --> 00:45:49.764
+take this next step with governed AI?
+
+00:45:49.764 --> 00:45:51.284
+What are the missing pieces
+
+00:45:51.284 --> 00:45:53.323
+that will be most helpful for you all
+
+00:45:53.323 --> 00:45:55.924
+as you consider sort of the AI adoption
+
+00:45:55.924 --> 00:45:57.644
+within your own organizations?
+
+00:46:01.884 --> 00:46:04.723
+I'm keeping an eye on responses as they come in.
+
+00:46:05.843 --> 00:46:08.083
+I can get an idea of what's coming
+
+00:46:08.083 --> 00:46:09.884
+based on the questions that we have.
+
+00:46:12.723 --> 00:46:14.603
+Just thinking here to myself.
+
+00:46:16.003 --> 00:46:19.164
+And by the way, I appreciate the conversation on the chat,
+
+00:46:19.164 --> 00:46:21.284
+right, I was following.
+
+00:46:21.284 --> 00:46:25.804
+And yes, there's a lot of extra resources, right?
+
+00:46:25.804 --> 00:46:28.323
+And just like we are here,
+
+00:46:28.323 --> 00:46:31.684
+Posit and AWS specialists are eager
+
+00:46:31.684 --> 00:46:33.804
+to continue this conversation with you.
+
+00:46:34.684 --> 00:46:37.644
+This was just a quick demo showing the power,
+
+00:46:37.644 --> 00:46:39.164
+the potential, right?
+
+00:46:39.444 --> 00:46:41.843
+It's really making it operational for you
+
+00:46:41.843 --> 00:46:43.483
+that's gonna make the difference.
+
+00:46:46.804 --> 00:46:47.723
+Yeah, it looks like we need
+
+00:46:47.723 --> 00:46:50.123
+some practical guides and resources.
+
+00:46:50.123 --> 00:46:51.524
+There's a- How to build.
+
+00:46:51.524 --> 00:46:54.723
+Yeah, put it in the chat.
+
+00:46:56.003 --> 00:46:57.764
+Repos and all, yeah.
+
+00:46:57.764 --> 00:46:59.684
+So they're gonna love the resources
+
+00:46:59.684 --> 00:47:02.924
+that were set up here by Tricia and the team.
+
+00:47:04.884 --> 00:47:08.483
+I will say, as we look at the results that come in, right,
+
+00:47:08.524 --> 00:47:10.444
+practical guides and resources leave me in charge
+
+00:47:10.444 --> 00:47:12.603
+as well as some deeper technical content.
+
+00:47:12.603 --> 00:47:13.843
+Those are both top of mind for us.
+
+00:47:13.843 --> 00:47:17.684
+So a couple of things, one is on the slide right now,
+
+00:47:17.684 --> 00:47:18.764
+there's a couple of QR codes.
+
+00:47:18.764 --> 00:47:19.843
+These are in the resources as well.
+
+00:47:19.843 --> 00:47:22.323
+So you can grab the QR code now if you need it,
+
+00:47:22.323 --> 00:47:24.164
+but you'll have access to these resources
+
+00:47:24.164 --> 00:47:26.363
+beyond the codes that are shown here.
+
+00:47:26.363 --> 00:47:29.044
+The one on the right is setting up Positron on SageMaker.
+
+00:47:29.044 --> 00:47:31.203
+So this is less sort of like AI governance focused,
+
+00:47:31.203 --> 00:47:32.603
+but just if you're interested
+
+00:47:32.603 --> 00:47:35.764
+in sort of the Positron experience inside of AWS
+
+00:47:35.764 --> 00:47:40.444
+with Bedrock sort of just behind the scenes automatically,
+
+00:47:40.444 --> 00:47:42.804
+this gives you information on how to get set up.
+
+00:47:42.804 --> 00:47:45.603
+On the left-hand side is a guide that we created
+
+00:47:45.603 --> 00:47:48.804
+just for today that provides sort of a summary
+
+00:47:48.804 --> 00:47:50.924
+of everything that we've talked about.
+
+00:47:50.924 --> 00:47:52.764
+And the hope is this is something that you can use
+
+00:47:52.764 --> 00:47:54.284
+either as a starting point,
+
+00:47:54.284 --> 00:47:58.203
+or even just to kind of carry the conversation forward
+
+00:47:58.203 --> 00:48:01.963
+with IT and security around how Bedrock
+
+00:48:01.963 --> 00:48:03.323
+can help solve many of these problems
+
+00:48:03.323 --> 00:48:05.404
+and how Posit and Posit tools
+
+00:48:05.404 --> 00:48:07.884
+kind of fit around that Bedrock ecosystem.
+
+00:48:07.884 --> 00:48:10.164
+And we are anxious and eager to sort of continue
+
+00:48:10.164 --> 00:48:12.884
+to provide content and examples
+
+00:48:12.884 --> 00:48:14.764
+and things that will help you all
+
+00:48:14.764 --> 00:48:17.044
+as you continue to explore and expand your use
+
+00:48:17.044 --> 00:48:19.924
+of artificial intelligence in your day-to-day.
+
+00:48:19.924 --> 00:48:20.764
+Let us know, right?
+
+00:48:20.764 --> 00:48:21.603
+Like reach out and let us know
+
+00:48:21.603 --> 00:48:23.123
+if there's things that will be helpful
+
+00:48:23.123 --> 00:48:25.684
+and we'll do our best to continue to work
+
+00:48:25.684 --> 00:48:28.284
+on delivering those things as time goes forward.
+
+00:48:31.363 --> 00:48:32.843
+Okay, I think that takes us up to,
+
+00:48:33.323 --> 00:48:34.804
+that's our final slide.
+
+00:48:34.804 --> 00:48:36.644
+We'll go ahead and open things up to questions.
+
+00:48:36.644 --> 00:48:39.243
+And so feel free to drop any questions you have.
+
+00:48:39.243 --> 00:48:40.483
+I know we've tried to do a good job
+
+00:48:40.483 --> 00:48:43.524
+of keeping track of things as we've gone on,
+
+00:48:43.524 --> 00:48:45.603
+but if there's questions that exist still,
+
+00:48:45.603 --> 00:48:47.284
+feel free to bring those up in the chat
+
+00:48:47.284 --> 00:48:50.884
+as we've got a few minutes left here in our session.
+
+00:48:54.044 --> 00:48:56.044
+Yeah, so from the chat, right,
+
+00:48:56.044 --> 00:48:59.083
+we had some conversations about, you know,
+
+00:48:59.083 --> 00:49:02.764
+how to implement cost controls and budgets on Bedrock.
+
+00:49:03.764 --> 00:49:06.284
+Yeah, so some resources were shared on the chat.
+
+00:49:07.203 --> 00:49:08.363
+There's definitely a potential
+
+00:49:08.363 --> 00:49:10.924
+for a deep dive with the AWS team.
+
+00:49:12.164 --> 00:49:14.684
+And yeah, oh, Tricia just shared over there,
+
+00:49:14.684 --> 00:49:16.243
+I was gonna say this, right?
+
+00:49:17.323 --> 00:49:20.723
+Feel free to connect with us, James and I, right?
+
+00:49:20.723 --> 00:49:23.284
+We are human beings and we work for companies
+
+00:49:23.284 --> 00:49:27.404
+that have, you know, great resources and experts as well
+
+00:49:27.404 --> 00:49:29.164
+that can continue the conversations
+
+00:49:29.203 --> 00:49:31.524
+and take it, you know, closer to you,
+
+00:49:31.524 --> 00:49:35.404
+to your areas and to your own teams.
+
+00:49:35.404 --> 00:49:38.963
+And yes, super fun.
+
+00:49:40.284 --> 00:49:42.564
+I realize I'm skimming back through.
+
+00:49:42.564 --> 00:49:43.843
+I don't know that I see any questions
+
+00:49:43.843 --> 00:49:45.963
+that are still outstanding.
+
+00:49:45.963 --> 00:49:47.963
+Oh, I think Denise will add one over there, you know,
+
+00:49:47.963 --> 00:49:50.404
+like how do we, quick start from SageMaker.
+
+00:49:51.963 --> 00:49:53.404
+All right, yeah.
+
+00:49:53.404 --> 00:49:56.243
+What's the easiest way for a team using SageMaker
+
+00:49:56.243 --> 00:49:58.764
+to get started with Posit tools?
+
+00:49:59.884 --> 00:50:01.843
+Yeah, great question.
+
+00:50:01.843 --> 00:50:03.363
+There's a couple of different routes.
+
+00:50:03.363 --> 00:50:05.963
+The AWS Marketplace has a listing for Posit team,
+
+00:50:05.963 --> 00:50:08.123
+which gives you access to licenses
+
+00:50:08.123 --> 00:50:10.963
+that will then work inside of the SageMaker side,
+
+00:50:10.963 --> 00:50:12.603
+or you can reach out to Posit.
+
+00:50:12.603 --> 00:50:14.924
+The biggest, I shouldn't even say hurdle,
+
+00:50:14.924 --> 00:50:18.323
+just the biggest thing is the way Positron
+
+00:50:18.323 --> 00:50:21.363
+on SageMaker is licensed requires a license
+
+00:50:21.363 --> 00:50:23.203
+inside of AWS License Manager.
+
+00:50:23.203 --> 00:50:24.524
+And so there's a couple of ways you can get that.
+
+00:50:24.524 --> 00:50:25.843
+You can reach out directly to Posit.
+
+00:50:25.843 --> 00:50:27.924
+You can navigate through the AWS Marketplace.
+
+00:50:27.924 --> 00:50:29.843
+Once that license is in place,
+
+00:50:29.843 --> 00:50:31.044
+the documentation to get started
+
+00:50:31.044 --> 00:50:32.843
+is a few different steps on the admin side.
+
+00:50:32.843 --> 00:50:36.044
+An admin has to set up the custom image
+
+00:50:36.044 --> 00:50:37.804
+for use within your SageMaker domain.
+
+00:50:37.804 --> 00:50:40.044
+Once that's done, as a user,
+
+00:50:40.044 --> 00:50:43.243
+you can go in and easily configure a new Positron space
+
+00:50:43.243 --> 00:50:45.723
+inside of your SageMaker environment.
+
+00:50:45.723 --> 00:50:48.644
+So fairly, once the admin stuff is out of the way,
+
+00:50:48.644 --> 00:50:50.203
+really easy to get up and running.
+
+00:50:50.203 --> 00:50:51.603
+And you can have multiple spaces.
+
+00:50:51.603 --> 00:50:53.444
+You could have multiple different Positron installations
+
+00:50:53.444 --> 00:50:55.044
+if you have different use cases
+
+00:50:55.044 --> 00:50:56.363
+or different environment requirements
+
+00:50:56.363 --> 00:50:58.123
+for different work that's ongoing.
+
+00:50:59.764 --> 00:51:00.603
+Yeah.
+
+00:51:00.603 --> 00:51:03.123
+And Joseph, I know you are resurfacing the question
+
+00:51:03.123 --> 00:51:07.444
+from the EU Sovereign Cloud, right?
+
+00:51:07.444 --> 00:51:10.804
+So I'm not a specialist on the Europe market.
+
+00:51:10.804 --> 00:51:12.924
+I focus on the US, right?
+
+00:51:12.924 --> 00:51:16.003
+So I would say that, you know,
+
+00:51:16.003 --> 00:51:19.444
+these state-of-the-art commercial models,
+
+00:51:19.444 --> 00:51:22.603
+they have not been available on the Sovereign Cloud,
+
+00:51:22.603 --> 00:51:26.044
+only first-party and open-weight models
+
+00:51:26.044 --> 00:51:27.164
+when we launched,
+
+00:51:27.164 --> 00:51:30.284
+but these things move really fast, right?
+
+00:51:30.284 --> 00:51:34.603
+So it could be some new launch that I missed, right?
+
+00:51:34.603 --> 00:51:37.804
+So I'm not gonna say a final word here on that situation,
+
+00:51:37.804 --> 00:51:40.243
+right, because things move really, really fast.
+
+00:51:41.323 --> 00:51:44.444
+And of course, you know, the EU Sovereign Cloud exists
+
+00:51:44.444 --> 00:51:47.203
+for a reason, a highly regulated,
+
+00:51:47.203 --> 00:51:50.203
+probably the most regulated deployment
+
+00:51:50.203 --> 00:51:52.684
+that we have and support, right?
+
+00:51:52.684 --> 00:51:56.924
+So, you know, there could be some limitations that apply.
+
+00:51:56.924 --> 00:52:00.044
+I'm sorry, I can't give you a definitive answer right now.
+
+00:52:00.044 --> 00:52:01.483
+The local teams will know.
+
+00:52:04.684 --> 00:52:05.723
+No problem, Joseph.
+
+00:52:05.723 --> 00:52:07.843
+Yes, and thank you for your understanding.
+
+00:52:09.764 --> 00:52:10.603
+Awesome.
+
+00:52:10.603 --> 00:52:13.044
+Keith, Joshua, thank you all for joining.
+
+00:52:13.044 --> 00:52:14.644
+Yeah, thank you, everyone.
+
+00:52:14.644 --> 00:52:16.764
+We appreciate the comments and the questions.
+
+00:52:16.764 --> 00:52:18.483
+Please, like I mentioned, I'll end with this,
+
+00:52:18.483 --> 00:52:20.483
+which is please reach out,
+
+00:52:20.483 --> 00:52:24.764
+let us know if there are additional sessions, content,
+
+00:52:24.764 --> 00:52:26.804
+things that we can do to provide value.
+
+00:52:26.804 --> 00:52:30.044
+We know that it's, at least from my experience
+
+00:52:30.044 --> 00:52:32.323
+in talking with many, many different individuals
+
+00:52:32.323 --> 00:52:33.603
+over the past several months,
+
+00:52:33.603 --> 00:52:35.524
+it can be a little bit frustrating to live in a world
+
+00:52:35.524 --> 00:52:38.123
+where we see the value of some of these tools,
+
+00:52:38.123 --> 00:52:40.363
+but we also recognize the risks associated
+
+00:52:40.363 --> 00:52:41.804
+and we try to reconcile those things.
+
+00:52:41.804 --> 00:52:44.243
+And we wanna move quickly, but we wanna move responsibly.
+
+00:52:44.243 --> 00:52:46.003
+We wanna do our best to help you
+
+00:52:46.003 --> 00:52:48.003
+sort of move in that direction.
+
+00:52:48.003 --> 00:52:49.444
+Amazon is a great partner of ours.
+
+00:52:49.444 --> 00:52:50.284
+We work closely with them.
+
+00:52:51.083 --> 00:52:52.083
+We're happy to get AWS involved
+
+00:52:52.083 --> 00:52:53.363
+in kind of helping us understand
+
+00:52:53.363 --> 00:52:54.483
+how these pieces fit together
+
+00:52:54.483 --> 00:52:55.884
+and what Bedrock can solve for
+
+00:52:55.884 --> 00:52:56.924
+and what Pawset can solve for
+
+00:52:56.924 --> 00:52:59.404
+and how that works together to accomplish
+
+00:52:59.404 --> 00:53:02.123
+the AI adoption goals that you all have.
+
+00:53:02.123 --> 00:53:03.963
+So please don't hesitate to reach out.
+
+00:53:03.963 --> 00:53:05.804
+I know Trisha put LinkedIn in there.
+
+00:53:05.804 --> 00:53:07.524
+You can reach out to us through email as well.
+
+00:53:07.524 --> 00:53:09.884
+And we're happy to chat and work on ways
+
+00:53:09.884 --> 00:53:11.644
+we can continue to help you all.

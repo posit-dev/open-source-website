@@ -66,8 +66,8 @@ external:  # updated automatically, do not edit
   duration: 3170
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.703330+00:00'
-  like_count: 99
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  like_count: 100
   people:
   - Jenny Bryan
   playlist: ''
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/vgYS-F8opgE/hqdefault.jpg
   title: Jenny Bryan | Object of type ‘closure’ is not subsettable | RStudio (2020)
   url: https://www.youtube.com/watch?v=vgYS-F8opgE
-  view_count: 4970
+  view_count: 5049
 ---
 image: thumbnail.jpg
 

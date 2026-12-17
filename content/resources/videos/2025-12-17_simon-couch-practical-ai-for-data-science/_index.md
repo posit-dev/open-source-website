@@ -36,7 +36,7 @@ software:
 - btw
 - ellmer
 - mcptools
-- Positron
+- positron
 - tidymodels
 - tidyverse
 - tidyverse.org
@@ -79,7 +79,7 @@ external:  # updated automatically, do not edit
   duration: 2428
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.835977+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 10
   people:
   - Simon Couch
@@ -88,7 +88,7 @@ external:  # updated automatically, do not edit
   - btw
   - ellmer
   - mcptools
-  - Positron
+  - positron
   - tidymodels
   - tidyverse
   - tidyverse.org
@@ -97,7 +97,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/isLtPxWNNIA/maxresdefault.jpg
   title: Simon Couch - Practical AI for data science
   url: https://www.youtube.com/watch?v=isLtPxWNNIA
-  view_count: 197
+  view_count: 211
 ---
 image: thumbnail.jpg
 

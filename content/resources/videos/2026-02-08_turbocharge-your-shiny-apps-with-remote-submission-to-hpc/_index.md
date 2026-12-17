@@ -14,7 +14,7 @@ people: []
 resource_type: video
 resources: []
 software:
-- Shiny
+- shiny-r
 tags: []
 title: Turbocharge your Shiny Apps with remote submission to HPC
 
@@ -35,16 +35,16 @@ external:  # updated automatically, do not edit
   duration: 7393
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.835847+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 5
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
-  - Shiny
+  - shiny-r
   tags: []
   thumbnail: https://i.ytimg.com/vi/9SrM4ZEt3bc/maxresdefault.jpg
   title: Turbocharge your Shiny Apps with remote submission to HPC
   url: https://www.youtube.com/watch?v=9SrM4ZEt3bc
-  view_count: 136
+  view_count: 148
 ---
 image: thumbnail.jpg
 

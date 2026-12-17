@@ -9,7 +9,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Gergely Daroczi
 - rstudio
 - data science
 - machine learning
@@ -65,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 1332
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.369767+00:00'
-  like_count: 27
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  like_count: 28
   playlist: ''
   software:
   - rstudio
@@ -120,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/_rUuBbml9dU/hqdefault.jpg
   title: Gergely Daroczi | Getting things logged | RStudio (2020)
   url: https://www.youtube.com/watch?v=_rUuBbml9dU
-  view_count: 828
+  view_count: 837
 ---
 image: thumbnail.jpg
 

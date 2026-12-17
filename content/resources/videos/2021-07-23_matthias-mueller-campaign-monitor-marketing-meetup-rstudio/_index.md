@@ -55,7 +55,7 @@ external:  # updated automatically, do not edit
   duration: 2754
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:52.286906+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 52
   playlist: ''
   software:
@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Y2zoRCXgPwk/maxresdefault.jpg
   title: Matthias Mueller - Campaign Monitor | Marketing Meetup | RStudio
   url: https://www.youtube.com/watch?v=Y2zoRCXgPwk
-  view_count: 2086
+  view_count: 2087
 ---
 image: thumbnail.jpg
 

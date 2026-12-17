@@ -10,7 +10,6 @@ software:
 - rstudio
 tags:
 - Yihui Xie
-- pagedown
 - rstudio
 - data science
 - machine learning
@@ -65,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 1259
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.149599+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 401
   playlist: ''
   software:
@@ -120,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/GCmnvXXrpRk/maxresdefault.jpg
   title: Yihui Xie | pagedown Creating beautiful PDFs with R Markdown and CSS | RStudio (2019)
   url: https://www.youtube.com/watch?v=GCmnvXXrpRk
-  view_count: 17790
+  view_count: 17799
 ---
 image: thumbnail.jpg
 

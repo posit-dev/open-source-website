@@ -18,7 +18,8 @@ people:
 - Max Kuhn
 resource_type: video
 resources: []
-software: []
+software:
+- tabpfn
 tags: []
 title: 'Max Kuhn - TabPFN: A Deep-Learning Solution for Tabular Data'
 
@@ -43,16 +44,18 @@ external:  # updated automatically, do not edit
   duration: 1334
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.835966+00:00'
-  like_count: 24
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  like_count: 27
   people:
   - Max Kuhn
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
+  software:
+  - tabpfn
   tags: []
   thumbnail: https://i.ytimg.com/vi/vJVB5N8-21c/maxresdefault.jpg
   title: 'Max Kuhn - TabPFN: A Deep-Learning Solution for Tabular Data'
   url: https://www.youtube.com/watch?v=vJVB5N8-21c
-  view_count: 952
+  view_count: 1165
 ---
 image: thumbnail.jpg
 

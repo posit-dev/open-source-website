@@ -8,8 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Alex Hayes
-- broom
 - rstudio
 - data science
 - machine learning
@@ -62,7 +60,7 @@ external:  # updated automatically, do not edit
   duration: 1231
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.149451+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 58
   playlist: ''
   software:
@@ -114,7 +112,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/gLZyvY5_kWQ/maxresdefault.jpg
   title: Alex Hayes | Solving the model representation problem with broom | RStudio (2019)
   url: https://www.youtube.com/watch?v=gLZyvY5_kWQ
-  view_count: 1894
+  view_count: 1895
 ---
 image: thumbnail.jpg
 

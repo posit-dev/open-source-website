@@ -32,8 +32,18 @@
   {{ end }}
 {{ end }}
 {{ $typeLabel := "" }}
+{{ if and (eq $itemType "courses") (eq $page.Params.course_type "learning path") }}
+  {{ $itemType = "learning-paths" }}
+{{ end }}
 {{ with index site.Data.items $itemType }}
   {{ $typeLabel = .badge_text }}
+{{ end }}
+
+{{/* Books with a subtitle show the subtitle instead of the description (see item.html) */}}
+{{ if eq $itemType "books" }}
+  {{ with $page.Params.subtitle }}
+    {{ $description = . | strings.TrimSpace | strings.TrimSuffix "." | truncate 200 "" }}
+  {{ end }}
 {{ end }}
 
 {{/* Section flags */}}
@@ -44,6 +54,10 @@
 
 {{/* Tags — combination of software, categories, tags taxonomies (as arrays) */}}
 {{ $softwareTerms := slice }}
+{{/* other_software: names without a page on this site (see item.html) */}}
+{{ range $page.Params.other_software }}
+  {{ $softwareTerms = $softwareTerms | append . }}
+{{ end }}
 {{ range $page.GetTerms "software" }}
   {{ $softwareTerms = $softwareTerms | append .LinkTitle }}
 {{ end }}
@@ -76,6 +90,12 @@
       {{ end }}
     {{ end }}
   {{ end }}
+  {{/* Authors without a people page or photo get the default avatar */}}
+  {{ if not $authorImage }}
+    {{ with resources.Get "images/person-placeholder.svg" }}
+      {{ $authorImage = .RelPermalink }}
+    {{ end }}
+  {{ end }}
   {{ $authors = $authors | append (dict "name" $person.LinkTitle "image" $authorImage) }}
 {{ end }}
 
@@ -90,11 +110,12 @@
 {{ else if or $is_blog $is_resource }}
   {{ with $page.Params.date }}
     {{ $date = time.Format "2006-01-02" . }}
-    {{ $dateFormatted = time.Format "Jan 2, 2006" . }}
+    {{/* Books show only month and year (see item.html) */}}
+    {{ $dateFormatted = time.Format (cond (eq $itemType "books") "January 2006" "Jan 2, 2006") . }}
   {{ end }}
 {{ end }}
 
-{{/* Image — process at 640px wide for JS rendering */}}
+{{/* Image — process at 640px (1x) and 1280px (2x) wide for JS rendering */}}
 {{ $imageData := dict }}
 {{ $img_result := partial "get-image.html" (dict "page" $page "fallback" true) }}
 {{ $image := $img_result.image }}
@@ -103,15 +124,29 @@
   {{ if or (eq $image.MediaType.SubType "svg") (eq $image.MediaType.SubType "gif") }}
     {{ $imageData = dict "src" $image.RelPermalink "alt" $imageAlt "width" 0 "height" 0 }}
   {{ else if eq (getenv "HUGO_PROCESS_IMAGES") "true" }}
+    {{/* 1x: 640px — clamp to source */}}
     {{ $w := 640 }}
     {{ if gt $w $image.Width }}
       {{ $w = $image.Width }}
     {{ end }}
-    {{ $processed := $image.Resize (printf "%dx webp" $w) }}
-    {{ $imageData = dict "src" $processed.RelPermalink "alt" $imageAlt "width" $processed.Width "height" $processed.Height }}
+    {{/* Two-step resize matches responsive_image_container.html grande 1x cache entries */}}
+    {{ $resized := $image.Resize (printf "%dx" $w) }}
+    {{ $processed := $resized.Process "webp" }}
+    {{/* 2x: 1280px — matches grande 2x cache entries (Resize "1280x" → Process "webp"),
+         so Hugo reuses existing files and adds no new _hu_ files */}}
+    {{ $w2x := 1280 }}
+    {{ if gt $w2x $image.Width }}
+      {{ $w2x = $image.Width }}
+    {{ end }}
+    {{ $resized2x := $image.Resize (printf "%dx" $w2x) }}
+    {{ $processed2x := $resized2x.Process "webp" }}
+    {{ $imageData = dict "src" $processed.RelPermalink "src2x" $processed2x.RelPermalink "alt" $imageAlt "width" $processed.Width "height" $processed.Height }}
   {{ else }}
     {{ $imageData = dict "src" $image.RelPermalink "alt" $imageAlt "width" $image.Width "height" $image.Height }}
   {{ end }}
+{{ else if $img_result.url }}
+  {{/* Video page: mqdefault (320×180) for 1x, external.thumbnail for 2x */}}
+  {{ $imageData = dict "src" $img_result.url "src2x" $img_result.url_full "alt" $imageAlt "width" 320 "height" 180 }}
 {{ end }}
 
 {{/* Color */}}
@@ -138,6 +173,12 @@
 {{ if eq ($page.Params.resource_type | default "") "video" }}
   {{ with $page.Params.external.duration }}
     {{ $durationFormatted = partial "format-duration.html" . }}
+  {{ end }}
+{{ else if eq ($page.Params.resource_type | default "") "course" }}
+  {{ with $page.Params.courses }}
+    {{ $durationFormatted = printf "%d %s" (len .) (cond (eq (len .) 1) "course" "courses") }}
+  {{ else }}
+    {{ $durationFormatted = $page.Params.duration | default "" }}
   {{ end }}
 {{ end }}
 
@@ -201,6 +242,12 @@
   {{ end }}
 {{ end }}
 
+{{/* Cheatsheet-specific: origin for the "By" filter; no `by` means community */}}
+{{ if eq ($page.Params.resource_type | default "") "cheatsheet" }}
+  {{ $by := cond (eq (lower ($page.Params.by | default "")) "posit") "Posit" "Community" }}
+  {{ $entry = merge $entry (dict "by" $by) }}
+{{ end }}
+
 {{/* Video-specific */}}
 {{ if eq ($page.Params.resource_type | default "") "video" }}
   {{ with $page.Params.external.view_count }}
@@ -211,6 +258,16 @@
   {{ end }}
   {{ with $page.Params.external.duration }}
     {{ $entry = merge $entry (dict "duration" (int .)) }}
+  {{ end }}
+  {{ with $durationFormatted }}
+    {{ $entry = merge $entry (dict "durationFormatted" .) }}
+  {{ end }}
+{{ end }}
+
+{{/* Course-specific */}}
+{{ if eq ($page.Params.resource_type | default "") "course" }}
+  {{ with $page.Params.weight }}
+    {{ $entry = merge $entry (dict "weight" .) }}
   {{ end }}
   {{ with $durationFormatted }}
     {{ $entry = merge $entry (dict "durationFormatted" .) }}

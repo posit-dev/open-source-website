@@ -9,9 +9,6 @@ software:
 - rstudio
 - webinars
 tags:
-- Rcpp
-- RcppParallel
-- Rcpp R
 - RStudio Webinar
 - RStudio
 title: RcppParallel Overview | RStudio Webinar - 2016
@@ -25,7 +22,7 @@ external:  # updated automatically, do not edit
   duration: 2921
   has_captions: false
   language: en
-  last_updated: '2026-07-24T14:37:54.480306+00:00'
+  last_updated: '2026-09-18T13:58:19.005456+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -40,7 +37,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/C4nUnublO-U/hqdefault.jpg
   title: RcppParallel Overview | RStudio Webinar - 2016
   url: https://www.youtube.com/watch?v=C4nUnublO-U
-  view_count: 616
+  view_count: 621
 ---
 image: thumbnail.jpg
 

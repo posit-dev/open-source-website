@@ -6,11 +6,11 @@ start_date: 2026-06-16
 end_date: 2026-06-18
 image: recontres-r-2026.jpeg
 website: https://rr2026.sciencesconf.org/
-description: "The Recontres R conference provides the French-speaking community with a venue for exchanging ideas regarding the use of the R language across all disciplines. "
+description: "A conference for the French-speaking R community across all disciplines."
 people:
   - Christophe Dervieux
 software:
-  - Quarto
+  - quarto
 languages:
 - R
 ---

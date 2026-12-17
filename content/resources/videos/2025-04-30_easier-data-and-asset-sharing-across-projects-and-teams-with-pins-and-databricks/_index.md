@@ -22,7 +22,7 @@ external:  # updated automatically, do not edit
   duration: 2087
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:46.287093+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 36
   people:
   - Edgar Ruiz
@@ -35,7 +35,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ab4CIlafsbo/maxresdefault.jpg
   title: Easier data and asset sharing across projects and teams with {pins} and Databricks
   url: https://www.youtube.com/watch?v=ab4CIlafsbo
-  view_count: 1582
+  view_count: 1591
 ---
 image: thumbnail.jpg
 

@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3673
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:44.440060+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 39
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/Yjmu18r_j64/maxresdefault.jpg
   title: 'Emily Riederer: Column selectors, data quality, and learning in public'
   url: https://www.youtube.com/watch?v=Yjmu18r_j64
-  view_count: 1036
+  view_count: 1069
 ---
 image: thumbnail.jpg
 

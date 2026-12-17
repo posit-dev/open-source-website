@@ -8,7 +8,6 @@ resources: []
 software: []
 tags:
 - rstudio::conf(2020)
-- Mr. Gordon Shotwell
 - rstudio
 - data science
 - machine learning
@@ -64,7 +63,7 @@ external:  # updated automatically, do not edit
   duration: 1296
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.369165+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 13
   playlist: ''
   tags:
@@ -117,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Hk3m_mLDzpY/hqdefault.jpg
   title: Gordon Shotwell | Technical Debt is a Social Problem | Posit (2020)
   url: https://www.youtube.com/watch?v=Hk3m_mLDzpY
-  view_count: 422
+  view_count: 426
 ---
 image: thumbnail.jpg
 

@@ -3,9 +3,9 @@
   <!-- Hidden Pagefind Image -->
   {{- $img_result := partial "get-image.html" . -}}
   {{- with $img_result.image -}}
-    {{- if ne .MediaType.SubType "svg" -}}
+    {{- if and (ne .MediaType.SubType "svg") (ne .MediaType.SubType "gif") -}}
       {{- if eq (getenv "HUGO_PROCESS_IMAGES") "true" -}}
-        {{- $pagefindImg := .Fit "128x128" -}}
+        {{- $r := .Resize "320x" -}}{{- $pagefindImg := $r.Process "webp" -}}
         <img src="{{ $pagefindImg.RelPermalink }}" alt="{{ $img_result.alt }}" class="hidden" data-pagefind-meta="image[src]">
       {{- else -}}
         <img src="{{ .RelPermalink }}" alt="{{ $img_result.alt }}" class="hidden" data-pagefind-meta="image[src]">

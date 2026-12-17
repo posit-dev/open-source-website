@@ -34,7 +34,8 @@ description: 'Timestamps:
 
   In this joint event, James Blair, Product Manager of Cloud Integrations at Posit, and Rafi Kurlansik, Lead Product Specialist from Databricks, will be sharing a live demo covering how data teams can build and share data-driven content more easily with the joint power of Posit and Databricks, along with an exciting look into the future of the partnership.'
 image: thumbnail.jpg
-people: []
+people:
+- James Blair
 resource_type: video
 resources: []
 software:
@@ -83,8 +84,10 @@ external:  # updated automatically, do not edit
   duration: 4054
   has_captions: false
   language: en
-  last_updated: '2026-07-24T14:37:49.146144+00:00'
-  like_count: 94
+  last_updated: '2026-09-18T13:58:12.485233+00:00'
+  like_count: 92
+  people:
+  - James Blair
   playlist: ''
   software:
   - odbc
@@ -92,7 +95,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/iShpyDxzMeE/maxresdefault.jpg
   title: Databricks x Posit | Improved Productivity for your Data Teams
   url: https://www.youtube.com/watch?v=iShpyDxzMeE
-  view_count: 5701
+  view_count: 5741
 ---
 image: thumbnail.jpg
 

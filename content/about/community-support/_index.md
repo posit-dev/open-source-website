@@ -26,9 +26,9 @@ If you're organizing an event or initiative, you can also apply for direct suppo
 - **Social media promotion** — sharing your event with our community.
 - **Volunteers** — Posit team members to speak, mentor, or staff a booth.
 - **Posit product access**
-  - Tiers of [Posit Cloud](https://posit.cloud/) for teaching workshops
+  - Tiers of [Posit Cloud](https://posit.cloud/) for teaching workshops in RStudio or Positron
   - Tiers of [Posit Connect Cloud](https://connect.posit.cloud/) for publishing and sharing content
-  - [Posit AI](https://posit.ai/home) credits
+  - [Posit AI Pass](https://posit.ai/) credits
   - [Positron Server for Jupyter](https://positron.posit.co/education.html) and [Posit Workbench for Education](https://positron.posit.co/education.html) licenses for academic institutions
 
 ### What we look for
@@ -54,21 +54,26 @@ We support events through various partnerships, from major conference sponsorshi
 {{< insert-items hide-badge=true >}}
 - events/r-en-buenos-aires-2026/
 - events/ghana-r-users-2026/
+- events/open-science-civic-engagement-2026/
 {{< /insert-items>}}
 
 ## Events
 
 {{< insert-items hide-badge=true >}}
+- events/cascadiar-2027/
+- events/rainbowr-2027/
+- events/kindlepath-meetup-2026/
+- events/data-adventure-day-2026/
+- events/peshawar-ai-builders-day-2026/
 - events/pycon-africa-2026/
 - events/pydata-amsterdam-2026/
 - events/datacon-la-2026/
 - events/bioc2026/
 - events/jsm-mixer-2026/
 - events/congresso-abraji-2026/
-- events/young-statisticians-meeting-2026/
 - events/scipy-2026/
-- events/user-2026/
 - events/bioinformatics-community-pl-2026/
+- events/user-2026/
 - events/recontres-r-2026/
 - events/pydata-london-2026/
 - events/ai-in-production-2026/

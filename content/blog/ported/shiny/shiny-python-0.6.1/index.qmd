@@ -3,6 +3,13 @@ title: Shiny for Python 0.6.1
 description: Templates, an improved debugger, and a sneak peek at Shiny Express
 people:
   - Shiny Team
+  - Gordon Shotwell
+  - Joe Cheng
+  - Winston Chang
+  - Barret Schloerke
+  - Garrick Aden-Buie
+  - Carson Sievert
+  - Karan Gathani
 date: '2023-12-22'
 image: shiny-061.png
 image-alt: Shiny for Python 0.6.1
@@ -26,7 +33,10 @@ Shiny for Python 0.6.1 is out! You can read the full [changelog](https://github.
 As the number of Shiny components grows, it becomes harder to find the component you want. 
 We've created a [Shiny Component gallery](https://shiny.posit.co/py/components/) which gives you an interactive example of each component, as well as additional documentation about when and how to use it. 
 
-![](component-gallery.gif)
+<video autoplay loop muted playsinline controls preload="metadata" aria-label="Screen recording of the Shiny for Python component gallery: scrolling to the Inputs cards, then opening the Action Button page with example code and relevant functions.">
+  <source src="component-gallery.mp4" type="video/mp4">
+  Your browser does not support embedded videos.
+</video>
 
 Currently, this gallery contains mostly inputs and outputs. In the near future, we'll add layouts, navigation, and other types of visual components.
 

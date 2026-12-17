@@ -9,8 +9,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Jon Harmon
-- R4DS
 - rstudio
 - data science
 - machine learning
@@ -66,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 282
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.703122+00:00'
+  last_updated: '2026-09-18T13:58:17.861499+00:00'
   like_count: 15
   playlist: ''
   software:

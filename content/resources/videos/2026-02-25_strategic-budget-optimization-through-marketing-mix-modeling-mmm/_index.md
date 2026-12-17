@@ -50,8 +50,8 @@ people:
 resource_type: video
 resources: []
 software:
-- Quarto
-- Shiny
+- quarto
+- shiny-r
 - tidymodels
 tags: []
 title: Strategic Budget Optimization through Marketing Mix Modeling (MMM)
@@ -108,20 +108,20 @@ external:  # updated automatically, do not edit
   duration: 1261
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:44.439840+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 14
   people:
   - Isabella Velásquez
   playlist: ''
   software:
-  - Quarto
-  - Shiny
+  - quarto
+  - shiny-r
   - tidymodels
   tags: []
   thumbnail: https://i.ytimg.com/vi/7yMwT4likZU/maxresdefault.jpg
   title: Strategic Budget Optimization through Marketing Mix Modeling (MMM)
   url: https://www.youtube.com/watch?v=7yMwT4likZU
-  view_count: 482
+  view_count: 526
 ---
 image: thumbnail.jpg
 

@@ -56,9 +56,9 @@ people:
 resource_type: video
 resources: []
 software:
-- Great Tables
+- great-tables
 - plotnine
-- Positron
+- positron
 tags: []
 title: 'Exploring Web APIs | PydyTuesday Uncut #1'
 
@@ -119,21 +119,21 @@ external:  # updated automatically, do not edit
   duration: 6079
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:45.893249+00:00'
-  like_count: 42
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  like_count: 41
   people:
   - Jeroen Janssens
   - Michael Chow
   playlist: ''
   software:
-  - Great Tables
+  - great-tables
   - plotnine
-  - Positron
+  - positron
   tags: []
   thumbnail: https://i.ytimg.com/vi/u9DvqN47l40/maxresdefault.jpg
   title: 'Exploring Web APIs | PydyTuesday Uncut #1'
   url: https://www.youtube.com/watch?v=u9DvqN47l40
-  view_count: 1706
+  view_count: 1712
 ---
 image: thumbnail.jpg
 

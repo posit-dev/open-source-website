@@ -6,7 +6,7 @@ people: []
 resource_type: video
 resources: []
 software:
-- Quarto
+- quarto
 tags: []
 title: Testing Quarto outside of Connect
 
@@ -19,16 +19,16 @@ external:  # updated automatically, do not edit
   duration: 156
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:44.718181+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 3
   playlist: ''
   software:
-  - Quarto
+  - quarto
   tags: []
   thumbnail: https://i.ytimg.com/vi/KLYiv6-4Wc0/maxresdefault.jpg
   title: Testing Quarto outside of Connect
   url: https://www.youtube.com/watch?v=KLYiv6-4Wc0
-  view_count: 94
+  view_count: 95
 ---
 image: thumbnail.jpg
 

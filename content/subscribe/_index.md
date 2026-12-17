@@ -1,3 +1,5 @@
 ---
 title: "Subscribe"
+outputs:
+  - html
 ---

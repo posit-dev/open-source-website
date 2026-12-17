@@ -9,7 +9,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Karl Feinauer
 - rstudio
 - data science
 - machine learning
@@ -65,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 710
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.369608+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 27
   playlist: ''
   software:
@@ -120,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/30oPT43Y4-I/hqdefault.jpg
   title: Karl Feinauer | Using Jupyter with RStudio Server Pro | RStudio (2020)
   url: https://www.youtube.com/watch?v=30oPT43Y4-I
-  view_count: 1820
+  view_count: 1831
 ---
 image: thumbnail.jpg
 

@@ -66,8 +66,8 @@ external:  # updated automatically, do not edit
   duration: 1162
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.703560+00:00'
-  like_count: 110
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  like_count: 109
   people:
   - Edgar Ruiz
   playlist: ''
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/aVI4YZ1CB2c/maxresdefault.jpg
   title: Edgar Ruiz | Databases using R The latest | RStudio (2019)
   url: https://www.youtube.com/watch?v=aVI4YZ1CB2c
-  view_count: 4436
+  view_count: 4440
 ---
 image: thumbnail.jpg
 

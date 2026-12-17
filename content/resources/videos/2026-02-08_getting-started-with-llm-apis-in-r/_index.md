@@ -49,8 +49,8 @@ external:  # updated automatically, do not edit
   duration: 5872
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:54.835806+00:00'
-  like_count: 11
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  like_count: 12
   people:
   - Sara Altman
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/1efPTy4TQ4Q/maxresdefault.jpg
   title: Getting Started with LLM APIs in R
   url: https://www.youtube.com/watch?v=1efPTy4TQ4Q
-  view_count: 429
+  view_count: 510
 ---
 image: thumbnail.jpg
 

@@ -27,11 +27,12 @@ description: 'Modern data engineering demands more. Move beyond the limitations 
 
   Talk to us about integrating Posit & Databricks: https://posit.co/schedule-a-call/'
 image: thumbnail.jpg
-people: []
+people:
+- James Blair
 resource_type: video
 resources: []
 software:
-- Positron
+- positron
 tags:
 - rstudio
 - data science
@@ -113,11 +114,13 @@ external:  # updated automatically, do not edit
   duration: 2306
   has_captions: false
   language: en
-  last_updated: '2026-07-24T14:37:44.440040+00:00'
+  last_updated: '2026-09-18T13:58:07.250174+00:00'
   like_count: 19
+  people:
+  - James Blair
   playlist: ''
   software:
-  - Positron
+  - positron
   tags:
   - rstudio
   - data science
@@ -166,7 +169,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/UKX6lcgka-w/maxresdefault.jpg
   title: 'AI-Powered Data Engineering Workflows: Positron for Databricks Users'
   url: https://www.youtube.com/watch?v=UKX6lcgka-w
-  view_count: 922
+  view_count: 964
 ---
 image: thumbnail.jpg
 

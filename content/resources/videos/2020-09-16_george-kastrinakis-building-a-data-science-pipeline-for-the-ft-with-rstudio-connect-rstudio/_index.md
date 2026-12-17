@@ -11,7 +11,6 @@ resources: []
 software:
 - rstudio
 tags:
-- George Kastrinakis
 - rstudio::conf(2020)
 - rstudio
 - data science
@@ -71,7 +70,7 @@ external:  # updated automatically, do not edit
   duration: 1009
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:53.703421+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 25
   playlist: ''
   software:
@@ -126,7 +125,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/3sKTdh-xciY/hqdefault.jpg
   title: George Kastrinakis | Building a data science pipeline for the FT with RStudio Connect | RStudio
   url: https://www.youtube.com/watch?v=3sKTdh-xciY
-  view_count: 1287
+  view_count: 1289
 ---
 image: thumbnail.jpg
 

@@ -18,12 +18,9 @@ tags:
 - knn podcast
 - ken's nearest neighbors podcast
 - Alex Gold
-- Alex Gold interview
 - DevOps
-- Solutions Engineering
 - Posit
 - RStudio
-- political data science
 title: How Can Data Teams Get Out of Their Own Way (Alex Gold) - KNN Ep. 196
 
 external:  # updated automatically, do not edit
@@ -35,8 +32,8 @@ external:  # updated automatically, do not edit
   duration: 3483
   has_captions: false
   language: en
-  last_updated: '2026-07-24T14:37:55.537037+00:00'
-  like_count: 21
+  last_updated: '2026-09-18T13:58:20.753499+00:00'
+  like_count: 22
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   tags:
   - ken jee
@@ -59,7 +56,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/uWDKc4iCP5c/maxresdefault.jpg
   title: How Can Data Teams Get Out of Their Own Way (Alex Gold) - KNN Ep. 196
   url: https://www.youtube.com/watch?v=uWDKc4iCP5c
-  view_count: 934
+  view_count: 1024
 ---
 image: thumbnail.jpg
 

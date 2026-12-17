@@ -35,7 +35,7 @@ resource_type: video
 resources: []
 software:
 - flexdashboard
-- Shiny
+- shiny-r
 tags: []
 title: 'Jorge Valente Hernández Castelán | Algunas formas de ver a Uber en datos: Shiny en acción'
 
@@ -76,17 +76,17 @@ external:  # updated automatically, do not edit
   duration: 2443
   has_captions: false
   language: ''
-  last_updated: '2026-07-24T14:37:51.575977+00:00'
+  last_updated: '2026-11-12T12:18:01.684986+00:00'
   like_count: 31
   playlist: ''
   software:
   - flexdashboard
-  - Shiny
+  - shiny-r
   tags: []
   thumbnail: https://i.ytimg.com/vi/wXiNaKxEbNI/maxresdefault.jpg
   title: 'Jorge Valente Hernández Castelán | Algunas formas de ver a Uber en datos: Shiny en acción'
   url: https://www.youtube.com/watch?v=wXiNaKxEbNI
-  view_count: 706
+  view_count: 707
 ---
 image: thumbnail.jpg
 
