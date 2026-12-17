@@ -7,9 +7,9 @@ description: >
   Whether you use Positron every day, tried it and stopped, or have never
   opened it, we'd like to hear how it's going. The survey takes about five
   minutes, and the Positron team reads every response.
-image: "header.png"
+image: "header.jpg"
 image-alt: >-
-  On a dark navy background, the words "3-minute survey", "Help shape
+  On a dark navy background, the words "5-minute survey", "Help shape
   Positron" and "The Data Science IDE" with the Positron logo, next to a
   screenshot of Positron with Posit Assistant beside a Python notebook and a
   bar chart of monthly electricity usage.
