@@ -68441,3 +68441,388 @@ has_captions = false
 definition = "hd"
 publish = true
 last_updated = "2026-12-15T05:11:19.430734+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=pmRyb2ns2Dc"
+title = "Reusing 'ggplot2' code: how to design better plot helper functions | Cynthia Huang"
+slug = "2026-12-17_reusing-ggplot2-code-how-to-design-better-plot-helper-functions-cynthia-huang"
+date = "2026-12-17T18:33:59Z"
+description = "Reusing 'ggplot2' code: how to design better plot helper functions\n\n💬 Speaker(s): Cynthia Huang, LMU Munich\n\n📝 Abstract:\n\nCreating 'ggplot2' helper functions can help avoid repeatedly copying and pasting long and complex 'ggplot2' code chunks. However, if helper functions are not carefully designed, the initial convenience can often turn into frustration. While helper functions can reduce the amount of code needed to remake a complicated plot, they often mask the underlying layered grammar of graphics, complicating further customisation and tweaking of the plot. This talk addresses how to design effective 'ggplot2' plot helper functions that maximise reuse convenience whilst preserving access to the elegant flexibility of layered plot composition.\n\nTimestamps: \n\n0:00 Introduction\n0:54 Existing ggplot2 calendar packages\n2:53 A 124-line calendar plot script\n7:11 Principle 1: separate\n8:28 Principle 2: expose\n10:47 Principle 3: document\n12:55 ggTileCal and ggtime\n16:39 Q&A\n\n📁 Materials: https://github.com/cynthiahqy/positconf2026\n\nposit::conf(2026)\n\nKeywords: #ggplot2\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Three principles for writing reusable ggplot2 helper functions: separate, expose and document. Using a long calendar plot script as the example, Cynthia Huang (LMU Munich) shows how to save copy-pasting while keeping the flexibility of ggplot2's layered grammar of graphics."
+duration = 1133
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 404
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/pmRyb2ns2Dc/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=uJ89B7SyXU0"
+title = "Where Do Notebooks Come From? | Wasim Lorgat | posit::conf(2026)"
+slug = "2026-12-17_where-do-notebooks-come-from-wasim-lorgat-positconf2026"
+date = "2026-12-17T14:00:27Z"
+description = "Where Do Notebooks Come From?\n\n💬 Speaker(s): Wasim Lorgat, Posit\n\n📝 Abstract:\n\nQuarto and Jupyter are two of the most widely used tools in computational notebooks, but they offer very different experiences. Why is that? This talk traces two threads of development that led to where we are today, from Donald Knuth's vision of writing code as narrative, a tradition that eventually led to Quarto, as well as John McCarthy's interactive LISP paradigm whose legacy inspired the scientific Python tools that led to Jupyter. These threads are now converging, with the Positron IDE at the intersection, bringing the literate program and the interactive notebook together in one environment. I hope this talk gives you a new way to think about the tools you use every day, and the confidence to try the ones you don't. \n\nTimestamps:\n\n0:00 Introduction\n0:18 Personal history with computers\n2:06 Do we still need notebooks?\n2:47 Lisp, interpreters and time sharing\n6:39 Knuth and literate programming\n10:31 Consoles and documents become notebooks\n12:28 RStudio and Jupyter notebooks\n16:02 Positron\n17:11 Notebooks and coding agents\n\n posit::conf(2026)\n\n Keywords: #Jupyter #Python #Quarto #Positron #RStudio #Rstats\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Where do computational notebooks come from? Wasim Lorgat (Posit) traces them from Donald Knuth's literate programming to John McCarthy's interactive Lisp, explains why Quarto and Jupyter notebooks feel so different, and shows how the two traditions now meet in the Positron IDE and where notebooks fit alongside AI coding agents."
+duration = 1174
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 203
+like_count = 4
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/uJ89B7SyXU0/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=u7rETf7M7IU"
+title = "AI Governance: Bringing Posit Assistant to the enterprise | Tom Mock | posit::conf(2026)"
+slug = "2026-12-17_ai-governance-bringing-posit-assistant-to-the-enterprise-tom-mock-positconf2026"
+date = "2026-12-17T14:00:24Z"
+description = "AI Governance: Bringing Posit Assistant to the enterprise\n\n💬 Speaker(s): Tom Mock, Posit\n\n📝 Abstract:\n\nAs data science teams rapidly integrate AI, the challenge lies not merely in achieving correct analysis, but in demonstrating that results are trustworthy and compliant. While tools like Posit Assistant bring powerful, code-first, and session-aware data science assistance to RStudio and Positron, many organizations struggle with implementation by retrofitting governance as a separate, friction-heavy layer. This presentation explores a shift toward architectural governance, integrating oversight directly into the infrastructure rather than applying it as an external control. We will demonstrate a model built on four core pillars: code-first design, human-in-the-loop workflows, session-aware data privacy, and governed environments. By leveraging unified infrastructure, we can align the needs of data scientists with the requirements of IT, compliance, and security teams. Attendees will learn how to move governance from an administrative burden to a seamless, inherent feature of the data science lifecycle.\n\nTimestamps:\n\n0:00 Introduction\n3:42 Posit Assistant overview\n4:56 Permission system for users\n6:22 Governance in Workbench\n9:50 Defaults, enforcement and MCP allow lists\n12:58 Connect as MCP host and AI gateway\n14:56 Usage, cost and audit data\n17:42 Summary and handoff\n\nposit::conf(2026)\n\nKeywords: #Positron #RStudio #MCP #PositConnect #llm\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Govern Posit Assistant across an enterprise by building oversight into the infrastructure. Tom Mock (Posit) covers user permissions, admin defaults and enforcement in Posit Workbench, MCP allow lists, Posit Connect as an MCP host and AI gateway, and the usage, cost and audit data IT and compliance teams need."
+duration = 1129
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 166
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/u7rETf7M7IU/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=eOrS_Krc0iU"
+title = "Slideware Is Dead - Long Live Quarto | Emil Hvitfeldt | posit::conf(2026)"
+slug = "2026-12-17_slideware-is-dead-long-live-quarto-emil-hvitfeldt-positconf2026"
+date = "2026-12-17T14:00:22Z"
+description = "Slideware Is Dead - Long Live Quarto\n\n💬 Speaker(s): Emil Hvitfeldt, Posit \n\n📝 Abstract:\n\nThere have been, over the years, many reasons why one would use PowerPoint, Canva, and Keynote over Quarto for making slides.\n\nDespite many of the core features from quarto, such as code results and humanly readable file formats, there are still some tactile elements that  makes slideware favourable to the code-focused Quarto slides.\n\nThis will go over the changes in Quarto itself and the slide-specific features that make the experience of creating slides in Quarto just as nice as in any other software.\n\nThis includes, but is not limited to: allowing you to move and center images, add arrows, and fix typos directly in the slides.\n\nTimestamps:\n\n0:00 Introduction\n1:26 Positioning images in Quarto\n2:37 Introducing an editable slides extension\n5:43 Updated menu bar and adding text and arrows\n8:37 Quarto 2 and Quarto Hub \n11:52 Collaboration with non-coders\n13:31 Beyond slides to HTML\n15:03 Q&A\n\n📁 Materials:\n\nRepo: https://github.com/EmilHvitfeldt/talk-quarto-editable \nSlides: https://emilhvitfeldt.github.io/talk-quarto-editable/#/section\n\nposit::conf(2026) \n\nKeywords: #Quarto \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Quarto slides can now be as easy to edit as PowerPoint or Keynote. Emil Hvitfeldt (Posit) shows how to position images, add arrows and text, and fix typos directly in your slides with the editable slides extension, plus what Quarto 2 and Quarto Hub mean for collaborating with people who do not code."
+duration = 1051
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 879
+like_count = 17
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/eOrS_Krc0iU/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=GizZ2d0ZUC4"
+title = "From chats to workflows to “agents”: Demystifying LLM jargon by example | Timothy Keyes"
+slug = "2026-12-17_from-chats-to-workflows-to-agents-demystifying-llm-jargon-by-example-timothy-keyes"
+date = "2026-12-17T14:00:19Z"
+description = "From chats to workflows to “agents”: Demystifying LLM jargon by example\n\n💬 Speaker(s): Timothy Keyes, Not recorded in tracking sheet\n\n📝 Abstract: \n\n If the phrase \"agentic AI\" has ever made you scratch your head (or roll your eyes), this talk is for you. The AI field is awash in jargon that sounds precise but isn't—and when every technology is branded as an \"agent\" or \"agentic,\" it’s pretty hard to know what anyone is talking about. So, let's fix that. In this gentle, no-experience-required introduction to LLM systems, I'll demystify the jargon by building up from first principles. Using a single running example—turning messy clinical notes into a structured summary—we'll walk through three levels of LLM system design: conversations, workflows, and agents. You'll leave with a better understanding of agentic design patterns and how to try them out for yourself.\n\nTimestamps:\n\n0:00 Introduction\n2:13 Building a patient summarizer\n4:19 Simple conversation with an LLM\n6:05 What a harness is\n7:47 Harness one: LLM workflow\n11:04 Tools and agent definition\n15:53 Agent demo\n16:45 Comparing the three systems\n19:44 Q&A\n\nposit::conf(2026)\n\nKeywords: #LLM #Python\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Confused by \"agentic AI\"? Timothy Keyes explains the difference between an LLM chat, an LLM workflow and an AI agent from first principles, using one running example that turns messy clinical notes into a structured summary in Python. Learn what a harness is, when a workflow is enough, and how tools turn an LLM workflow into an agent. No prior AI experience needed."
+duration = 1273
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 230
+like_count = 4
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/GizZ2d0ZUC4/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=-VA3gziEQuw"
+title = "Better Python Notebooks with Marimo | Tom Shafer | posit::conf(2026)"
+slug = "2026-12-17_better-python-notebooks-with-marimo-tom-shafer-positconf2026"
+date = "2026-12-17T14:00:07Z"
+description = "Better Python Notebooks with Marimo\n\n💬 Speaker(s): Tom Shafer, Elder Research\n\n📝 Abstract: \n\nInteractive notebooks are foundational to applied data science, but notebook-based workflows can be plagued by out-of-order execution, difficult storage formats, and unwanted input-output mixing. Marimo is a modern, batteries-included Python notebook system that tackles these problems head-on, and this talk will discuss how some of Marimo’s core features make notebook workflows safer and more productive. We’ll highlight features that make notebooks both safer to use and fit more naturally into data science workflow, from Marimo’s reactive execution model to its script-based format and native support for sandboxed environments.\n\nTimestamps:\n\n0:00 Introduction\n0:55 Problems with notebooks\n4:38 Introducing Marimo\n6:10 Out of order execution\n10:00 Version control and file format\n12:31 Dependencies, testing and reactivity\n16:29 Takeaways\n17:38 Q&A\n\nposit::conf(2026)\n\nKeywords: #Python #Rstats #Quarto\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Fix common Jupyter notebook problems with marimo, a modern Python notebook. Tom Shafer (Elder Research) shows how reactive execution prevents out-of-order bugs, how marimo's script-based format works with Git and version control, and how sandboxed environments handle dependencies and testing."
+duration = 1150
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 239
+like_count = 5
+comment_count = 1
+thumbnail = "https://i.ytimg.com/vi/-VA3gziEQuw/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=XMDb0m8u3r8"
+title = "A Grammar of Graphics for SQL | Thomas Lin Pedersen | posit::conf(2026)"
+slug = "2026-12-17_a-grammar-of-graphics-for-sql-thomas-lin-pedersen-positconf2026"
+date = "2026-12-17T14:00:07Z"
+description = "A Grammar of Graphics for SQL\n\n💬 Speaker(s): Thomas Lin Pedersen, Posit\n\n📝 Abstract:\n\nSQL has been with us for many years, but despite its age it is still a cornerstone of data-analysis everywhere. The quick success of DuckDB shows this more than ever. However,  SQL is often used as the first step to extract data, delegating any search for insight to a different programming language or environment. I would like to present ggsql, an extension of SQL that provides a grammar of graphics on top of SQL and allows you to create visualisations directly within your query. ggsql is a modular tool, build to interface directly with your data source and optimised for use by an LLM based data analysis workflow due to its lack of runtime. \n\nTimestamps:\n\n0:00 Introduction\n0:22 Background of ggsql\n2:21 Shared traits of ggplot2 and SQL\n5:42 Recreating Minard's map in ggsql\n11:58 Short example and command line\n12:55 Recent additions: ODBC and ADBC\n14:29 Tables and tabulate\n16:53 Q&A\n\nposit::conf(2026)\n\nKeywords: #SQL #ggplot2 #LLM #Rstats #DuckDB\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Meet ggsql, a grammar of graphics for SQL that lets you build data visualizations directly inside your query. Thomas Lin Pedersen (Posit) shows how ggplot2 ideas map onto SQL, how to run ggsql from the command line, how it connects to DuckDB through ODBC and ADBC, and why its design suits LLM-based data analysis."
+duration = 1107
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 225
+like_count = 5
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/XMDb0m8u3r8/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=aDjHwSGZKOE"
+title = "Friends till the End(-to-end): Moving R and Python Projects into Pipelines | Cory Adkins"
+slug = "2026-12-17_friends-till-the-end-to-end-moving-r-and-python-projects-into-pipelines-cory-adkins"
+date = "2026-12-17T14:00:06Z"
+description = "Friends till the End(-to-end): Moving R and Python Projects into Pipelines with targets and Hamilton\n\n💬 Speaker(s): Cory Adkins, Consilio / Apple\n\n📝 Abstract: \n\nUsing R and Python within the same project liberates data scientists to work with whoever and whatever (software) they want. But moving these projects from notebooks into production can feel like picking a favorite child: which language should control the pipeline?\n\nI want to empower polyglot data scientists to face this choice head-on by sharing my experience building mixed language pipelines with R's 'targets' package and Python's 'Hamilton' package. Because these packages share similar, \"functional\" syntax to define pipelines, data scientists can use the same logic in both languages! I demonstrate the pros and cons of each choice by showing how I moved a ‘targets’ pipeline into ‘Hamilton’ to solve collaborative and technical challenges.\n\nTimestamps:\n\n0:00 Introduction\n0:44 Dataflow orchestrators and DAGs\n4:03 targets and Hamilton\n7:23 Functions declare nodes, arguments draw edges\n13:37 Function factories and decorators\n15:22 Hamilton decorators and subDAG\n17:30 Limits for ETL workloads\n18:59 Q&A\n\nposit::conf(2026)\n\nKeywords: #Python #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Build production pipelines for mixed R and Python projects with R's targets package and Python's Hamilton. Cory Adkins explains how dataflow orchestrators build DAGs from functions, how he moved a targets pipeline into Hamilton, and the limits of each for ETL workloads."
+duration = 1182
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 222
+like_count = 10
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/aDjHwSGZKOE/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=lUT_N4eEAkM"
+title = "Do This Instead: 4 Alternatives to Common Charts | Zan Armstrong | posit::conf(2026)"
+slug = "2026-12-17_do-this-instead-4-alternatives-to-common-charts-zan-armstrong-positconf2026"
+date = "2026-12-17T14:00:01Z"
+description = "Do This Instead: 4 Alternatives to Common Charts\n\n💬 Speaker(s): Zan Armstrong, Independent data viz specialist\n\n📝 Abstract:\n \nEven in “good” charts, it’s easy to miss or misinterpret key patterns in the data. Common best practices — continuous color scales, equally spaced gridlines, month-level aggregation, etc — leave critical leaps from numbers to meaning up to visual perception and unexamined assumptions. “Do This Instead” offers 4 specific before/after replacements for common analysis situations. For example, grouping continuous values into meaningful categories lets us use facet_wrap to create small multiples instead of relying on color perception. And, explicitly defining what counts as “high” creates a shared, expertise-grounded interpretation. Techniques are tool-agnostic.\n\nTimestamps:\n\n0:00 Introduction\n0:32 Anscombe's datasets and graphs\n2:46 Plotting daily data as points\n5:37 Four alternative charts\n6:53 Discrete color categories and small multiples\n10:41 Differences between two lines\n14:47 Slope charts grouped by change\n18:29 Q&A\n\n📁 Materials: https://www.figma.com/deck/aENM9bKVFhgj3VsBYguhDf Zine_DoThisInstead_ZanArmstrong.pdf: https://github.com/user-attachments/files/33169513/Zine_DoThisInstead_ZanArmstrong.pdf  \n\nposit::conf(2026)\n\nKeywords: #datavisualization #dataviz \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Four better alternatives to common data charts. Independent data visualization specialist Zan Armstrong shows when to group continuous values into categories and use small multiples with facet_wrap instead of color scales, how to show the difference between two lines directly, and how to group slope charts by change. The techniques work in ggplot2 or any charting tool."
+duration = 1183
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 829
+like_count = 27
+comment_count = 2
+thumbnail = "https://i.ytimg.com/vi/lUT_N4eEAkM/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=zZF7W6XvBts"
+title = "Clickable 3D Solar System at 30 FPS in Python"
+slug = "2026-12-16_clickable-3d-solar-system-at-30-fps-in-python"
+date = "2026-12-16T22:00:24Z"
+description = "Python animates four 3D planets 30 times a second and reads every click. Try this pythreejs orrery in the shinywidgets gallery.\n\n#python #3d #threejs #coding #shinywidgets"
+duration = 48
+channel = "Posit PBC"
+playlist = ""
+tags = [
+    "rstudio",
+    "data science",
+    "machine learning",
+    "python",
+    "stats",
+    "tidyverse",
+    "data visualization",
+    "data viz",
+    "ggplot",
+    "technology",
+    "coding",
+    "connect",
+    "server pro",
+    "shiny",
+    "rmarkdown",
+    "package manager",
+    "CRAN",
+    "interoperability",
+    "serious data science",
+    "dplyr",
+    "forcats",
+    "ggplot2",
+    "tibble",
+    "readr",
+    "stringr",
+    "tidyr",
+    "purrr",
+    "github",
+    "data wrangling",
+    "tidy data",
+    "odbc",
+    "rayshader",
+    "plumber",
+    "blogdown",
+    "gt",
+    "lazy evaluation",
+    "tidymodels",
+    "statistics",
+    "debugging",
+    "programming education",
+    "rstats",
+    "open source",
+    "OSS",
+    "reticulate",
+]
+view_count = 195
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/zZF7W6XvBts/maxresdefault.jpg"
+language = "en"
+has_captions = false
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=5hI-n8k9oiA"
+title = "Positron Notebooks: Built Around How You Actually Work | Nick Strayer | posit::conf(2026)"
+slug = "2026-12-15_positron-notebooks-built-around-how-you-actually-work-nick-strayer-positconf2026"
+date = "2026-12-15T14:19:24Z"
+description = "Positron Notebooks: Built Around How You Actually Work\n\n💬 Speaker(s): Nick Strayer, Posit\n\n📝 Abstract:\n\nAt this conference you will find no shortage of presentations on what Positron does, but I want to focus on the why of the Positron Notebook Editor. We talked to data scientists across a variety of data science teams about how they work in notebooks day to day. Those conversations shaped how we built the Positron Notebook Editor. The goal is the feeling you loved in RStudio, where everything you need is right at your fingertips, extended into notebooks: the features you need where they feel natural. IDE features like the interactive data explorer and kernel-aware AI assistant live right inside your notebook workflow. We'll demo the full loop live: exploring data, visualizing it, and sharing results out to stakeholders. \n\nTimestamps:\n\n0:00 Introduction\n1:03 Why build tools into a notebook editor\n3:54 Where traditional notebooks interrupt flow\n6:51 Data explorer demo\n8:58 Variables pane demo\n10:27 Posit Assistant demo\n12:56 Sharing a Quarto report\n16:11 Ongoing work and closing\n\nposit::conf(2026)\n\nKeywords: #Positron #Quarto #Jupyter #RStudio #Python #Rstats\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Why did Posit build the Positron Notebook Editor? Nick Strayer (Posit) shows live how the Data Explorer, Variables pane and Posit Assistant work right inside a Python or R notebook, and how to share results as a Quarto report, bringing the RStudio feeling into notebook workflows."
+duration = 1137
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 1235
+like_count = 10
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/5hI-n8k9oiA/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=c6bGnfZYfII"
+title = "What context do your AI agents actually need? | Sharon Wang | posit::conf(2026)"
+slug = "2026-12-15_what-context-do-your-ai-agents-actually-need-sharon-wang-positconf2026"
+date = "2026-12-15T14:00:14Z"
+description = "What context do your AI agents actually need?\n\n💬 Speaker(s): Sharon Wang, Posit\n\n📝 Abstract:\n\nContext window! AGENTS.md! Custom instructions! Agent skills! Max tokens?? \n\nIf you use AI agents in your data science work, you've probably heard tips about these things and already use some of them. But does it actually feel like your agents have the context they need about your data, packages, and analysis? Or do you find yourself re-explaining your data, spending more time editing agent output than doing the actual task, or using up tokens faster than you'd like?\n\nDrawing on experience building Positron's agent features, this talk covers how to manage context: what kinds matter (from data to project structure), how to include them (files you write in advance vs. fetching info on the fly), and how to get results you don't have to rewrite. \n\nTimestamps:\n\n0:00 Introduction\n2:23 What has changed in the last year\n4:39 Why your own understanding matters\n6:43 Tips for building your understanding\n8:14 Types of context for AI agents\n11:37 Starting a new chat\n12:49 Building collaboratively as a team\n17:53 Q&A\n\n📁 Materials: https://blog.sharons.site/what-context-do-your-ai-agents-actually-need\n\nClick/tap-through-able slides here: https://sharons.site/speaking/slides/posit-conf-2026\n\nposit::conf(2026)\n\nKeywords: #Positron\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: What context do AI agents actually need for data science work? Drawing on building Positron's agent features, Sharon Wang (Posit) explains which types of context matter, from data to project structure, when to write files like AGENTS.md in advance versus fetching context on the fly, and when to start a new chat."
+duration = 1138
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 798
+like_count = 6
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/c6bGnfZYfII/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=DIIVV3PPVBA"
+title = "SQL Without Writing SQL: dbplyr for Serious Shiny Apps | Brendan Broderick | posit::conf(2026)"
+slug = "2026-12-15_sql-without-writing-sql-dbplyr-for-serious-shiny-apps-brendan-broderick-positconf2026"
+date = "2026-12-15T14:00:07Z"
+description = "SQL Without Writing SQL: dbplyr for Serious Shiny Apps\n\n💬 Speaker(s): Brendan Broderick, Mayo Clinic\n\n📝 Abstract:\n\nYou don't need to be an SQL expert or a DBA to build high-performance Shiny apps on large datasets. With dbplyr, you can write familiart dplyr code while it translates your pipelines into optimized SQL beind the scenes. In this talk we will explore how integrating Shiny with Postgres SQL and how the dplyr you write today can translate to better performing applications. We will cover practical patterns to keep computation in the database to create production-ready apps without leaving R.\n\nTimestamps:\n\n0:00 Introduction\n0:25 Nursing workload project\n1:56 Scaling the project and architecture\n4:55 Back end database versus pins\n7:54 dbplyr overview\n10:11 Hours per patient day example\n14:28 Conclusions\n15:40 Q&A\n\nposit::conf(2026) \n\nKeywords: #SQL #Shiny #dplyr #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Build fast R Shiny apps on large datasets without writing SQL. Brendan Broderick (Mayo Clinic) shows how dbplyr translates dplyr code into optimized SQL for Postgres, when to use a database backend versus pins, and patterns that keep computation in the database for production-ready Shiny apps."
+duration = 1081
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 543
+like_count = 5
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/DIIVV3PPVBA/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=nD4aAgfc8OA"
+title = "Positron and the Three Bears: Teaching Python with Positron | Marc Dotson | posit::conf(2026)"
+slug = "2026-12-15_positron-and-the-three-bears-teaching-python-with-positron-marc-dotson-positconf2026"
+date = "2026-12-15T14:00:07Z"
+description = "Positron and the Three Bears: Teaching Python with Positron\n\n💬 Speaker(s): Marc Dotson, Utah State University\n\n📝 Abstract: \n\nFor polyglot data science, RStudio is too specific, VS Code is too general, but Positron is just right. However, it’s not without friction. With two years of experience teaching Python with Positron, I’ll discuss how Positron fits in the data stack and how it helps address the “three bears” of teaching Python:\n\n1. Installing Python and managing virtual environments\n2. Creating GitHub-friendly notebook workflows\n3. Accessing scalable compute resources\n\nI hope my experience with Positron can help other attendees in their professional and personal efforts as instructors and mentors.\n\nTimestamps:\n\n0:00 Introduction\n1:05 Overview of Positron\n2:20 The three bears of teaching Python\n2:33 Installing Python with uv\n6:00 GitHub-friendly workflows with Quarto\n9:49 Scaling compute\n12:58 Summary\n14:13 Q&A\n\nposit::conf(2026) \n\nKeywords: #Positron #Python #GitHub #Quarto #Jupyter #RStudio \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Two years of teaching Python with Positron. Marc Dotson (Utah State University) shows how Positron handles the three hardest parts of teaching Python: installing Python and managing environments with uv, GitHub-friendly notebook workflows with Quarto, and giving students scalable compute."
+duration = 965
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 472
+like_count = 10
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/nD4aAgfc8OA/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=8FeioycK5bE"
+title = "MCP, or not MCP | Neal Richardson | posit::conf(2026)"
+slug = "2026-12-15_mcp-or-not-mcp-neal-richardson-positconf2026"
+date = "2026-12-15T14:00:04Z"
+description = "MCP, or not MCP\n💬 Speaker(s): Neal Richardson, Posit\n\n📝 Abstract:\n\nModel Context Protocol is a standard for defining tools that can be made available to LLMs and AI applications. There’s a lot of noise out there about what you should use to get the best results from AI, so in this talk, I will provide some guidance on when you should use MCP, and when you should reach for some other tool. I will describe cases where MCP is the right tool for the job, and when other things, like skills or other context files, are better. I will also devote attention to questions of security and authentication, which are important for MCP. Some critics of MCP have argued that they are risky, and I’ll discuss why. Then, I will show how you can use MCP in a way that actually improves your security and will delight IT admins.\n\nTimestamps:\n\n0:00 Introduction\n0:14 Posit support tickets and Zendesk\n3:37 What is MCP\n5:46 MCP, CLIs and skills\n9:42 Agent risks and the lethal trifecta\n11:41 Best practices for MCP servers\n14:31 Zendesk MCP server on Posit Connect\n18:38 Q&A\n\n📁 Materials:\n\nSlides: https://enpiar.com/mcp-posit-conf-2026/#/section\nConnect MCP user guide: https://docs.posit.co/connect/user/mcp-servers/\n\nposit::conf(2026)\n\nKeywords: #MCP #Claude #GitHub #LLM #PositConnect \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: When should you use the Model Context Protocol (MCP), and when do skills, CLIs or context files work better for AI agents? Neal Richardson (Posit) covers the security risks to watch for, including the lethal trifecta, best practices for MCP servers, and how to host an MCP server securely on Posit Connect."
+duration = 1179
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 574
+like_count = 7
+comment_count = 1
+thumbnail = "https://i.ytimg.com/vi/8FeioycK5bE/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=72QFyAVlozI"
+title = "AI/ML SOS IDK | Olivia Hebner and Kathryn Cronquist | posit::conf(2026)"
+slug = "2026-12-15_aiml-sos-idk-olivia-hebner-and-kathryn-cronquist-positconf2026"
+date = "2026-12-15T14:00:02Z"
+description = "AI/ML SOS IDK\n\n💬 Speaker(s): Olivia Hebner and Kathryn Cronquist, Summit\n\n📝 Abstract: \n\nMany data scientists working in R are comfortable with regression but feel overwhelmed when getting started with machine learning. Often the challenge isn’t the algorithms, it’s knowing how to structure a clean, reproducible workflow. In this session, we’ll provide a beginner-friendly on-ramp to machine learning using tidymodels within Posit tools. Through a simple random forest example, we’ll demonstrate how data splitting, preprocessing, model specification, and evaluation fit together. Attendees will leave with a clear starting framework they can immediately apply to their own ML projects in R.\n\nTimestamps:\n\n0:00 Introduction\n1:48 Prediction question and data\n3:15 Split and data leakage\n4:58 Preprocess with a recipe\n6:19 Specify a random forest\n8:06 Workflow and fit\n11:25 Evaluate on 2025 data\n13:41 Refit and predict 2026\n\n📁 Materials: https://github.com/summitllc/posit-ai-ml\n\nposit::conf(2026)\n\nKeywords: #tidymodels #rstats\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: A beginner-friendly introduction to machine learning in R with tidymodels. Olivia Hebner and Kathryn Cronquist (Summit) follow one random forest example step by step: splitting data and avoiding data leakage, preprocessing with a recipe, specifying the model, fitting a workflow, evaluating on new data, then refitting and predicting. A clear starting framework for R users who know regression but are new to machine learning."
+duration = 1098
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 250
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/72QFyAVlozI/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=3fQw3uFiaF8"
+title = "In conversation: Analysis Workflows - Hadley Wickham, Damjan Vukcevic & Cynthia Huang @ WOMBAT 2026"
+slug = "2026-12-14_in-conversation-analysis-workflows-hadley-wickham-damjan-vukcevic-cynthia-huang-wombat-2026"
+date = "2026-12-14T04:49:00Z"
+description = "Artificial intelligence is reshaping how we think about software, data analysis, and the relationship between developers and users. In this conversation, Cynthia Huang asks Hadley Wickham and Damjan Vukcevic what AI means for data-driven work, how it may change the way we build and use tools, and what it asks of us as mentors, leaders and collaborators.\n\nHost: Cynthia Huang, Postdoctoral Research Fellow, LMU Munich\nPanellists: Hadley Wickham, Chief Scientist at Posit; Damjan Vukcevic, Associate Professor, Monash University\n\nAt the end, Cynthia invites experts to take part in her study on how experts do exploratory data analysis with an AI assistant: scan the QR code shown in the video to sign up.\n\n🔗 Session page: https://wombat.numbat.space/2026/program/workshops/GVZ9AP.html\n\nRecorded at WOMBAT 2026 (Workshop Organised by the Monash Business Analytics Team), Melbourne, 1 December 2026.\nProgram: https://wombat.numbat.space/2026/program/schedule/\n\n#rstats #datascience #AI"
+duration = 3049
+channel = "WOMBAT AU"
+playlist = "PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati"
+tags = []
+view_count = 15
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/3fQw3uFiaF8/maxresdefault.jpg"
+language = ""
+has_captions = false
+definition = "hd"
+publish = true
+last_updated = "2026-12-18T05:08:17.036864+00:00"

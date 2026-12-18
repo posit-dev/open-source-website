@@ -1,0 +1,1478 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:01.440
+So my name's Kristen Bott.
+
+00:00:01.440 --> 00:00:02.880
+I'm an educator at Posit.
+
+00:00:02.880 --> 00:00:05.760
+We're going to kick off the penultimate session
+
+00:00:05.760 --> 00:00:09.040
+of the afternoon with Posit's own Max Kuhn.
+
+00:00:09.040 --> 00:00:10.400
+Please welcome Max.
+
+00:00:10.400 --> 00:00:15.400
+Okay, thanks.
+
+00:00:16.400 --> 00:00:18.160
+I'm gonna be talking, this is another,
+
+00:00:18.160 --> 00:00:20.320
+yet another AI session.
+
+00:00:20.320 --> 00:00:23.639
+The title there might give some of it away.
+
+00:00:23.639 --> 00:00:25.620
+So Role for Wisdom is something you would probably hear
+
+00:00:25.620 --> 00:00:27.879
+if you've ever played Dungeons and Dragons,
+
+00:00:27.879 --> 00:00:30.000
+which I did when I was like nine,
+
+00:00:30.000 --> 00:00:33.279
+and honestly have since Baldur's Gate 3 came out.
+
+00:00:33.279 --> 00:00:36.040
+But D&D is really interesting in the fact
+
+00:00:36.040 --> 00:00:37.279
+that it was the first time,
+
+00:00:37.279 --> 00:00:39.000
+especially as like a young person,
+
+00:00:39.000 --> 00:00:41.840
+I thought about the different aspects of cognition
+
+00:00:41.840 --> 00:00:43.799
+and intelligence and wisdom.
+
+00:00:43.799 --> 00:00:46.439
+And so that's mostly gonna be the framing here
+
+00:00:46.439 --> 00:00:48.439
+about what is the difference between them
+
+00:00:48.439 --> 00:00:50.340
+and how does that relate to AI.
+
+00:00:52.160 --> 00:00:54.520
+So there's a lot of deep thoughts in this talk.
+
+00:00:55.520 --> 00:00:59.799
+You know, this is, if you look at the first one,
+
+00:00:59.799 --> 00:01:01.560
+that's how we usually introduce it.
+
+00:01:01.560 --> 00:01:03.400
+That if, you might be really smart
+
+00:01:03.400 --> 00:01:05.239
+if you know that tomato's a fruit,
+
+00:01:05.239 --> 00:01:08.160
+but you're very wise not to put it in your fruit salad.
+
+00:01:08.160 --> 00:01:10.199
+And then the bottom one is really
+
+00:01:10.199 --> 00:01:12.279
+also another aspect of wisdom
+
+00:01:12.279 --> 00:01:16.519
+is that often it's avoiding a problem
+
+00:01:16.519 --> 00:01:18.980
+or knowing what not to do, right?
+
+00:01:18.980 --> 00:01:21.279
+Just because something's doable or there,
+
+00:01:21.279 --> 00:01:22.720
+doesn't mean you should do it.
+
+00:01:22.720 --> 00:01:24.480
+And I think that's a pretty significant
+
+00:01:24.480 --> 00:01:26.580
+and relevant component of wisdom.
+
+00:01:28.080 --> 00:01:30.480
+So when you think about intelligence and wisdom,
+
+00:01:30.480 --> 00:01:34.000
+we usually see these adjectives or nouns,
+
+00:01:34.000 --> 00:01:36.559
+like we think of intelligence as being factual
+
+00:01:36.559 --> 00:01:40.680
+or book smart, cognitive or cerebral.
+
+00:01:40.680 --> 00:01:44.919
+And wisdom is more about like intuition or street smarts
+
+00:01:44.919 --> 00:01:47.440
+or like just having like good judgment.
+
+00:01:47.440 --> 00:01:51.760
+And so they really historically mean two different things.
+
+00:01:51.760 --> 00:01:53.599
+And there's no really debating
+
+00:01:53.599 --> 00:01:55.519
+that AIs are very intelligent.
+
+00:01:55.519 --> 00:01:57.519
+I mean, they're literally just memorizing facts.
+
+00:01:57.519 --> 00:01:59.519
+They're like a, for everything they are,
+
+00:01:59.519 --> 00:02:02.680
+they're just like a really complicated lookup table.
+
+00:02:02.680 --> 00:02:05.239
+And so they really fit the bill for that,
+
+00:02:05.239 --> 00:02:08.639
+but at least so far, you know,
+
+00:02:08.639 --> 00:02:10.960
+I wouldn't say their intelligence is on par
+
+00:02:10.960 --> 00:02:14.240
+or their wisdom is on par with their intelligence.
+
+00:02:14.240 --> 00:02:16.440
+So I'm gonna basically talk a little bit
+
+00:02:16.440 --> 00:02:19.300
+about this aspect, like wisdom versus intelligence
+
+00:02:19.300 --> 00:02:22.660
+for like software, like coding with an agent.
+
+00:02:22.660 --> 00:02:24.259
+And then I'll talk a little bit more,
+
+00:02:24.259 --> 00:02:27.000
+a lot more about data analysis and what happens there.
+
+00:02:28.039 --> 00:02:30.839
+So int versus wisdom in software.
+
+00:02:32.820 --> 00:02:35.740
+I'm quoting both Sid Hartha and Amy Mann in one slide,
+
+00:02:35.740 --> 00:02:37.820
+and I think that's a record.
+
+00:02:37.820 --> 00:02:40.779
+The point of the first one is,
+
+00:02:40.779 --> 00:02:42.500
+like how do we become wise?
+
+00:02:42.500 --> 00:02:44.100
+Like how do we learn wisdom?
+
+00:02:44.100 --> 00:02:47.139
+Like it's easy to teach people facts and knowledge,
+
+00:02:47.139 --> 00:02:49.059
+but how do you teach them wisdom?
+
+00:02:49.820 --> 00:02:51.940
+And then, you know, the thing I thought about
+
+00:02:51.940 --> 00:02:53.860
+related to this was, you know,
+
+00:02:53.860 --> 00:02:55.740
+I've told my children, like, you know,
+
+00:02:55.740 --> 00:02:57.820
+they look at a saucepan on top of a stove
+
+00:02:57.820 --> 00:02:59.779
+and they don't know that it's hot.
+
+00:02:59.779 --> 00:03:00.899
+You tell them not to touch it,
+
+00:03:00.899 --> 00:03:02.139
+but very often they don't learn
+
+00:03:02.139 --> 00:03:04.139
+until they experience the pain of it.
+
+00:03:04.139 --> 00:03:06.220
+So, you know, how do you impart wisdom to somebody?
+
+00:03:06.220 --> 00:03:08.619
+A lot of times it's just by making mistakes,
+
+00:03:08.619 --> 00:03:09.699
+is how you learn.
+
+00:03:12.300 --> 00:03:14.339
+So there's some things that drive me crazy
+
+00:03:14.339 --> 00:03:16.100
+when I see LM generate code.
+
+00:03:17.020 --> 00:03:18.259
+There's things that it does,
+
+00:03:18.259 --> 00:03:19.619
+I'll show one example,
+
+00:03:19.619 --> 00:03:22.059
+that are like legal, like they compile,
+
+00:03:22.059 --> 00:03:24.300
+they do what they're supposed to do,
+
+00:03:24.300 --> 00:03:25.779
+but they kind of drive me crazy.
+
+00:03:25.779 --> 00:03:29.139
+And the biggest offender for me is this pattern
+
+00:03:29.139 --> 00:03:32.500
+where you're assigning something to an object in R,
+
+00:03:32.500 --> 00:03:35.020
+and it's an inline if then.
+
+00:03:35.020 --> 00:03:36.500
+And this is, I mean, this is fine.
+
+00:03:36.500 --> 00:03:38.740
+It's not like I haven't seen this before.
+
+00:03:38.740 --> 00:03:42.259
+I detest it because it's not really something that's,
+
+00:03:42.259 --> 00:03:43.779
+it just seems fragile to me,
+
+00:03:43.779 --> 00:03:45.539
+that if you have to update this logic at all,
+
+00:03:45.539 --> 00:03:47.339
+you just have to rewrite the whole thing.
+
+00:03:47.339 --> 00:03:49.020
+And it really should look something like this,
+
+00:03:49.020 --> 00:03:53.220
+which is arguably more verbose and less clever,
+
+00:03:53.220 --> 00:03:55.059
+but it's the kind of cleverness that I think
+
+00:03:55.059 --> 00:03:57.860
+is not really robust to changes down the line.
+
+00:03:57.860 --> 00:03:59.699
+So we see things like this all the time,
+
+00:03:59.699 --> 00:04:01.779
+and I've been trying to, you know,
+
+00:04:01.779 --> 00:04:02.979
+prompt my way out of this.
+
+00:04:02.979 --> 00:04:04.899
+When you see this pattern, just don't do it.
+
+00:04:04.899 --> 00:04:07.619
+Another thing I see is like L apply or map statements
+
+00:04:07.619 --> 00:04:12.619
+where there's like a 30 line anonymous function in there,
+
+00:04:12.740 --> 00:04:14.619
+which is like super hard to debug.
+
+00:04:14.619 --> 00:04:16.339
+Like it saves you having more functions
+
+00:04:16.339 --> 00:04:17.179
+and things like that,
+
+00:04:18.019 --> 00:04:19.540
+but if there's anything wrong within that function,
+
+00:04:19.540 --> 00:04:23.779
+just tracking that down in the debugger is not easy.
+
+00:04:25.700 --> 00:04:27.179
+So, you know, but you think about it like,
+
+00:04:27.179 --> 00:04:31.779
+well, you know, the PR worked, like the test passed.
+
+00:04:31.779 --> 00:04:33.100
+Why should I care about this?
+
+00:04:33.100 --> 00:04:34.899
+And you can make the argument that,
+
+00:04:34.899 --> 00:04:37.779
+well, okay, like Cloud's gonna be managing
+
+00:04:37.779 --> 00:04:39.899
+problems anyway, so if Cloud's writing code
+
+00:04:39.899 --> 00:04:41.420
+that you don't like, why do you care?
+
+00:04:41.420 --> 00:04:44.480
+Because you might very well not be the one fixing it.
+
+00:04:45.320 --> 00:04:48.519
+So why should we care about this?
+
+00:04:48.519 --> 00:04:51.200
+There's one or two people in the company
+
+00:04:51.200 --> 00:04:53.959
+that I feel like give out the best advice
+
+00:04:53.959 --> 00:04:57.480
+about code patterns, and, you know,
+
+00:04:57.480 --> 00:04:59.679
+Jenny's talked about code smells quite a bit.
+
+00:04:59.679 --> 00:05:02.380
+She approved this message, if she's here.
+
+00:05:03.359 --> 00:05:05.000
+And we were talking about this.
+
+00:05:05.000 --> 00:05:08.040
+It's not too long of a quote,
+
+00:05:08.040 --> 00:05:10.119
+but basically what she's saying is like, you know,
+
+00:05:10.119 --> 00:05:12.440
+it's, it is, it's not a big deal,
+
+00:05:12.480 --> 00:05:14.640
+but over time it will become a big deal,
+
+00:05:14.640 --> 00:05:16.480
+especially like how we read our code,
+
+00:05:16.480 --> 00:05:20.160
+how we interact with our code, when new people read it,
+
+00:05:20.160 --> 00:05:22.920
+you know, and eventually it would probably
+
+00:05:22.920 --> 00:05:25.839
+end up, like, affecting, like, design patterns.
+
+00:05:25.839 --> 00:05:27.820
+So I tend to think of it like a garden.
+
+00:05:27.820 --> 00:05:29.720
+Like, you know, the code I just showed you
+
+00:05:29.720 --> 00:05:31.359
+is kind of like a weed.
+
+00:05:31.359 --> 00:05:32.839
+You can let it grow and leave it there.
+
+00:05:32.839 --> 00:05:34.279
+You're still gonna, your tomatoes are still
+
+00:05:34.279 --> 00:05:36.279
+gonna taste good, but eventually
+
+00:05:36.279 --> 00:05:38.679
+it will become a problem for you.
+
+00:05:38.679 --> 00:05:42.519
+And since this is really 80s themed kind of conference,
+
+00:05:42.519 --> 00:05:46.480
+I thought this was a nice distillation of her comments.
+
+00:05:49.559 --> 00:05:52.160
+So that software, I think that,
+
+00:05:52.160 --> 00:05:54.160
+I think maybe especially in this community,
+
+00:05:54.160 --> 00:05:56.559
+we're pretty cognizant of the idea that,
+
+00:05:56.559 --> 00:05:59.160
+you know, writing software, like general software,
+
+00:05:59.160 --> 00:06:01.880
+is very different than writing data analysis software.
+
+00:06:01.880 --> 00:06:03.399
+And so that's really true, and hopefully
+
+00:06:03.399 --> 00:06:07.000
+I'll hit that mark as we go through.
+
+00:06:07.920 --> 00:06:09.399
+So these are two things I think,
+
+00:06:09.399 --> 00:06:11.459
+when I was, like, a budding statistician,
+
+00:06:11.459 --> 00:06:13.519
+I don't think I would have conceptualized
+
+00:06:13.519 --> 00:06:16.000
+what's going on in these quotes.
+
+00:06:16.000 --> 00:06:17.899
+Like, the first one is basically,
+
+00:06:17.899 --> 00:06:20.600
+once you start to optimize on something,
+
+00:06:20.600 --> 00:06:22.200
+it's no longer really all that useful,
+
+00:06:22.200 --> 00:06:24.959
+because, you know, people either game the system,
+
+00:06:24.959 --> 00:06:28.420
+or, you know, typically you pick something to optimize,
+
+00:06:28.420 --> 00:06:30.320
+maybe it's not exactly what you want,
+
+00:06:30.320 --> 00:06:33.000
+and there tend to be, like, sometimes pretty big,
+
+00:06:33.000 --> 00:06:34.519
+like, unintended consequences.
+
+00:06:34.519 --> 00:06:36.760
+And probably the best example of this is, like,
+
+00:06:37.519 --> 00:06:39.839
+optimizing for engagement in social media, right?
+
+00:06:39.839 --> 00:06:43.000
+It'll make you more money, but it might also destroy society.
+
+00:06:44.279 --> 00:06:46.119
+And then the bottom part is basically,
+
+00:06:46.119 --> 00:06:47.559
+you know, Hallie mentioned this one the other day,
+
+00:06:47.559 --> 00:06:49.440
+is, you know, if you have a data set
+
+00:06:49.440 --> 00:06:51.000
+with a bunch of groups in it,
+
+00:06:51.000 --> 00:06:53.480
+and you just keep running tests for p-values,
+
+00:06:53.480 --> 00:06:55.160
+eventually one will come up significant,
+
+00:06:55.160 --> 00:06:57.040
+doesn't mean it's real.
+
+00:06:57.040 --> 00:06:58.839
+So these aspects are things that,
+
+00:06:58.839 --> 00:07:00.200
+like, we might think about now,
+
+00:07:00.200 --> 00:07:02.200
+especially if you had any training or experience
+
+00:07:02.200 --> 00:07:03.799
+in, like, statistics or data analysis,
+
+00:07:03.799 --> 00:07:06.480
+but I think me, as, like, a young statistician,
+
+00:07:06.480 --> 00:07:08.679
+wouldn't have thought, really,
+
+00:07:08.679 --> 00:07:09.519
+I wouldn't have understood
+
+00:07:09.519 --> 00:07:11.799
+what these things were really about.
+
+00:07:11.799 --> 00:07:13.320
+So I think that wisdom is, like,
+
+00:07:13.320 --> 00:07:15.679
+the biggest deal in data analysis.
+
+00:07:15.679 --> 00:07:18.279
+There's so many things that you, like, you can do.
+
+00:07:18.279 --> 00:07:20.279
+In fact, historically, you know,
+
+00:07:20.279 --> 00:07:21.720
+there's a lot of things that we discovered,
+
+00:07:21.720 --> 00:07:23.799
+wow, I can compute this one thing really fast.
+
+00:07:23.799 --> 00:07:25.320
+Like, a great example that's not listed here
+
+00:07:25.320 --> 00:07:28.299
+is stepwise regression in, like, SAS.
+
+00:07:28.299 --> 00:07:30.200
+It's a terrible idea,
+
+00:07:30.200 --> 00:07:31.799
+but I was just talking to somebody yesterday
+
+00:07:31.799 --> 00:07:33.200
+from a pharma company,
+
+00:07:33.200 --> 00:07:34.920
+and they're still trying to wean people off
+
+00:07:34.920 --> 00:07:36.920
+of SAS's use of that.
+
+00:07:36.920 --> 00:07:38.640
+So there's things like, you know,
+
+00:07:38.640 --> 00:07:40.440
+in statistics, we talk about type one errors
+
+00:07:40.440 --> 00:07:41.279
+and type two errors,
+
+00:07:41.279 --> 00:07:44.399
+which are, like, false negatives and false positives.
+
+00:07:44.399 --> 00:07:46.399
+We jokingly talk about a type three errors.
+
+00:07:46.399 --> 00:07:49.000
+Like, that's not the right question at all.
+
+00:07:49.000 --> 00:07:50.079
+And so, like, you know,
+
+00:07:50.079 --> 00:07:52.600
+getting some wisdom to make sure
+
+00:07:52.600 --> 00:07:56.440
+that you're addressing what people really need is important.
+
+00:07:56.440 --> 00:08:00.040
+You know, the XKCD green jellybean comic
+
+00:08:00.040 --> 00:08:01.399
+is really good to talk about, like,
+
+00:08:01.399 --> 00:08:04.559
+multiple testing over and over again in p-values.
+
+00:08:05.200 --> 00:08:06.640
+I'll talk about training set stuff in a minute.
+
+00:08:06.640 --> 00:08:08.079
+Information leakage is kind of funny
+
+00:08:08.079 --> 00:08:10.440
+because you see so many, like, Kaggle data sets
+
+00:08:10.440 --> 00:08:12.820
+where, you know, there's some predictor,
+
+00:08:12.820 --> 00:08:16.119
+and then there's some columns that are actually outcomes.
+
+00:08:16.119 --> 00:08:17.880
+Like, if you look at, like, the Ames housing data
+
+00:08:17.880 --> 00:08:19.739
+where you're trying to predict sale price,
+
+00:08:19.739 --> 00:08:23.739
+there's some predictors like quality of the garage.
+
+00:08:23.739 --> 00:08:24.640
+That's an outcome,
+
+00:08:24.640 --> 00:08:26.760
+and it's very highly correlated with sale price
+
+00:08:26.760 --> 00:08:29.059
+because it's, like, directly related to that.
+
+00:08:29.059 --> 00:08:31.160
+So there's things like that.
+
+00:08:31.160 --> 00:08:33.719
+The selection bias, if you get a chance,
+
+00:08:33.719 --> 00:08:35.479
+look at that link if you're interested.
+
+00:08:35.479 --> 00:08:38.359
+It's probably, like, the most insidious thing
+
+00:08:38.359 --> 00:08:40.119
+I've dealt with in machine learning.
+
+00:08:40.119 --> 00:08:43.000
+Basically, you know, if you have, like, a lot of predictors
+
+00:08:43.000 --> 00:08:44.679
+and you want to whittle them down to, like,
+
+00:08:44.679 --> 00:08:47.719
+the small subset of the ones that are just informative,
+
+00:08:47.719 --> 00:08:49.960
+there's a bunch of different ways of doing that.
+
+00:08:49.960 --> 00:08:52.559
+And if you don't basically, like,
+
+00:08:52.559 --> 00:08:54.840
+validate your model in the right way,
+
+00:08:54.840 --> 00:08:57.599
+you could believe that you have, like, zero errors.
+
+00:08:57.599 --> 00:08:59.000
+Like, there's a great published example
+
+00:08:59.000 --> 00:09:00.679
+that they go through where somebody says,
+
+00:09:00.719 --> 00:09:02.880
+oh, we had 1,000 things and we got it down to three
+
+00:09:02.880 --> 00:09:04.599
+and we're, like, perfect.
+
+00:09:04.599 --> 00:09:06.159
+But they did the feature selection
+
+00:09:06.159 --> 00:09:07.640
+and validated it inappropriately,
+
+00:09:07.640 --> 00:09:11.840
+and it turns out that, no, you were 0% accurate.
+
+00:09:11.840 --> 00:09:14.479
+And so this is something, the problem with this one is
+
+00:09:14.479 --> 00:09:15.960
+you don't know that you made a mistake
+
+00:09:15.960 --> 00:09:17.559
+until you get new data.
+
+00:09:17.559 --> 00:09:19.000
+And if you've ever been in any training we have,
+
+00:09:19.000 --> 00:09:20.000
+I usually talk about this,
+
+00:09:20.000 --> 00:09:23.159
+that I had a really high-profile project in my first job
+
+00:09:23.159 --> 00:09:25.200
+that was, like, three quarters of our R&D budget,
+
+00:09:25.200 --> 00:09:27.239
+and we accidentally did this and didn't know.
+
+00:09:27.239 --> 00:09:29.679
+We thought we had, like, 85% accuracy.
+
+00:09:29.679 --> 00:09:31.280
+Then we started getting more patient data in
+
+00:09:31.280 --> 00:09:32.640
+and missed them all.
+
+00:09:32.640 --> 00:09:34.479
+And so we spent, like, a week just digging through
+
+00:09:34.479 --> 00:09:37.200
+and finally figured out that we fell into this trap.
+
+00:09:37.200 --> 00:09:39.119
+So there are things that just aren't obvious.
+
+00:09:39.119 --> 00:09:41.239
+And you, in, like, in this particular case,
+
+00:09:41.239 --> 00:09:43.479
+I know this and I think about it a lot
+
+00:09:43.479 --> 00:09:45.320
+because it was a big deal.
+
+00:09:45.320 --> 00:09:47.239
+Like, having to go to my boss and say,
+
+00:09:47.239 --> 00:09:50.200
+actually, not so great.
+
+00:09:50.200 --> 00:09:51.559
+You remember those things.
+
+00:09:52.400 --> 00:09:54.599
+So scientific skepticism really pays off.
+
+00:09:54.599 --> 00:09:57.119
+And so this is something I kind of learned
+
+00:09:57.119 --> 00:09:58.239
+from machine learning.
+
+00:09:58.239 --> 00:10:00.159
+We put it into some of our workshop slides
+
+00:10:00.159 --> 00:10:01.880
+a few years ago that,
+
+00:10:01.880 --> 00:10:03.840
+especially on the machine learning side,
+
+00:10:03.840 --> 00:10:05.960
+anything you think you're convinced is true,
+
+00:10:05.960 --> 00:10:08.799
+you should always have some other piece of data
+
+00:10:08.799 --> 00:10:12.119
+that can judge unbiased whether that is true or not.
+
+00:10:12.119 --> 00:10:13.919
+So, like, that's why we have test sets, right?
+
+00:10:13.919 --> 00:10:15.760
+That's, like, we reserve data
+
+00:10:15.760 --> 00:10:18.119
+that wasn't used to build a model to validate a model.
+
+00:10:18.119 --> 00:10:19.479
+We don't want to double dip.
+
+00:10:21.799 --> 00:10:23.799
+And unlike software, like Slop,
+
+00:10:23.799 --> 00:10:24.799
+or whatever we want to call it,
+
+00:10:24.799 --> 00:10:26.880
+like, you know, just poor coding,
+
+00:10:26.919 --> 00:10:28.559
+these things have real consequences.
+
+00:10:28.559 --> 00:10:31.359
+So I used to work in molecular diagnostics
+
+00:10:31.359 --> 00:10:32.479
+where, you know, we're predicting
+
+00:10:32.479 --> 00:10:35.239
+whether somebody has tuberculosis or something.
+
+00:10:35.239 --> 00:10:37.760
+I was doing antibacterial susceptibility testing.
+
+00:10:37.760 --> 00:10:39.320
+I worked in drug discovery.
+
+00:10:39.320 --> 00:10:40.640
+Like, we can't, we can't,
+
+00:10:40.640 --> 00:10:42.000
+we have to pay attention to these things.
+
+00:10:42.000 --> 00:10:44.000
+We can't just be like, oops, it was,
+
+00:10:44.000 --> 00:10:45.799
+I didn't realize that was a problem.
+
+00:10:45.799 --> 00:10:49.159
+A great example of that is, like, pre-AI,
+
+00:10:49.159 --> 00:10:51.520
+where the Duke proteomics scandal,
+
+00:10:52.479 --> 00:10:54.520
+this failed in every possible way.
+
+00:10:54.520 --> 00:10:56.760
+The researchers failed in coding.
+
+00:10:57.599 --> 00:10:58.440
+They failed in data.
+
+00:10:58.440 --> 00:11:02.039
+They switched their cases and their controls.
+
+00:11:02.039 --> 00:11:03.479
+They didn't make the data available.
+
+00:11:03.479 --> 00:11:06.960
+They didn't, it was just in every possible way a failure,
+
+00:11:06.960 --> 00:11:08.719
+and it was eventually stopped in,
+
+00:11:08.719 --> 00:11:10.599
+in, like, the third clinical trial.
+
+00:11:10.599 --> 00:11:14.239
+So people's therapies were altered by the results,
+
+00:11:14.239 --> 00:11:16.520
+and it turns out it was absolute garbage.
+
+00:11:16.520 --> 00:11:19.840
+So if you want to see the 60 Minutes episode on that,
+
+00:11:19.840 --> 00:11:22.520
+it's, like, the first time I saw statisticians
+
+00:11:22.520 --> 00:11:24.280
+on, like, national TV.
+
+00:11:26.760 --> 00:11:27.679
+So here's a good example.
+
+00:11:27.679 --> 00:11:30.039
+So when DataBot was really young,
+
+00:11:30.039 --> 00:11:33.000
+we were playing around with, like, data analysis prompts,
+
+00:11:33.000 --> 00:11:34.599
+and I was playing around with it a little bit,
+
+00:11:34.599 --> 00:11:37.000
+and it, if you've used it,
+
+00:11:37.000 --> 00:11:39.239
+it tends to leverage tiny models quite a bit.
+
+00:11:40.119 --> 00:11:41.919
+And so it's stochastic,
+
+00:11:41.919 --> 00:11:44.039
+so when I was measuring its effectiveness,
+
+00:11:44.039 --> 00:11:46.479
+I was running it, like, 10 times.
+
+00:11:46.479 --> 00:11:48.599
+And so, like, nine out of 10 times,
+
+00:11:48.599 --> 00:11:50.039
+it did exactly what it should do,
+
+00:11:50.039 --> 00:11:53.159
+which is, you know, ask somebody later,
+
+00:11:53.159 --> 00:11:54.719
+like, after they've done a couple models,
+
+00:11:54.719 --> 00:11:56.080
+if they want to look at the test set.
+
+00:11:56.400 --> 00:11:58.119
+But on the 10th time, it just did it.
+
+00:11:58.119 --> 00:12:02.159
+It just said, oh, it fit a Bayesian adaptive regression tree,
+
+00:12:02.159 --> 00:12:04.760
+a BART model, and then it just showed me the test set.
+
+00:12:04.760 --> 00:12:06.960
+I'm like, what, why did you do that?
+
+00:12:06.960 --> 00:12:11.080
+And, you know, its response had, like, two arguments.
+
+00:12:11.080 --> 00:12:13.479
+The first argument is, well,
+
+00:12:13.479 --> 00:12:15.640
+I'm using this function from the dbarts package,
+
+00:12:15.640 --> 00:12:17.919
+and it's used to fit the model,
+
+00:12:17.919 --> 00:12:19.840
+but, and this is a terrible idea,
+
+00:12:19.840 --> 00:12:23.000
+but the function also has an argument for the test set.
+
+00:12:23.000 --> 00:12:25.000
+So it was there, and I just kind of did it.
+
+00:12:25.000 --> 00:12:26.039
+I mean, it was sitting right there.
+
+00:12:26.039 --> 00:12:27.840
+Why wouldn't I pick it up, right?
+
+00:12:27.840 --> 00:12:30.280
+And so it was a situation where, kind of,
+
+00:12:30.280 --> 00:12:32.640
+I mean, the person who wrote that package is wonderful,
+
+00:12:32.640 --> 00:12:34.960
+but that was maybe a bad design choice.
+
+00:12:34.960 --> 00:12:38.960
+So, you know, it just, like, it escaped its, you know,
+
+00:12:38.960 --> 00:12:41.520
+programming because it saw a nice shiny thing
+
+00:12:41.520 --> 00:12:42.679
+and it thought it'd use it.
+
+00:12:42.679 --> 00:12:45.200
+And then the other part is also kind of important.
+
+00:12:45.200 --> 00:12:47.640
+It was basically saying, hey, man,
+
+00:12:47.640 --> 00:12:51.359
+do you know how many bad Medium articles I've consumed?
+
+00:12:51.359 --> 00:12:53.280
+Right, how many times I've seen articles
+
+00:12:53.320 --> 00:12:55.320
+where people just, like, build a model
+
+00:12:55.320 --> 00:12:56.919
+and just predict the test set.
+
+00:12:56.919 --> 00:12:59.559
+So, you know, sometimes it's there.
+
+00:12:59.559 --> 00:13:02.119
+Like, it's almost like an anti-pattern for wisdom.
+
+00:13:03.039 --> 00:13:05.359
+So, you know, we are sort of fighting a battle here
+
+00:13:05.359 --> 00:13:07.559
+where we're trying to have something overwhelm
+
+00:13:07.559 --> 00:13:10.280
+its environment or disregard maybe its environment
+
+00:13:10.280 --> 00:13:12.159
+or how it was sort of, like, brought up
+
+00:13:12.159 --> 00:13:14.119
+to do what we think is the right thing.
+
+00:13:15.080 --> 00:13:16.760
+So how do we, like, we level up on wisdom?
+
+00:13:16.760 --> 00:13:18.119
+How do we increase that up?
+
+00:13:18.119 --> 00:13:21.520
+And I have three, and none of them are novel,
+
+00:13:21.520 --> 00:13:23.520
+but three ideas that are from, like,
+
+00:13:23.520 --> 00:13:25.960
+I think most effective to least effective.
+
+00:13:25.960 --> 00:13:30.960
+And the first one is to have APIs that have guardrails.
+
+00:13:31.280 --> 00:13:34.440
+And Julie and I gave a keynote at Posit Conf
+
+00:13:34.440 --> 00:13:36.280
+a few years ago about tiny models,
+
+00:13:36.280 --> 00:13:38.719
+and a lot of that was about the safety of it,
+
+00:13:38.719 --> 00:13:41.200
+that we have deliberately designed the system
+
+00:13:41.200 --> 00:13:43.039
+to where even if you don't know
+
+00:13:43.039 --> 00:13:45.520
+what these type of methodological errors are,
+
+00:13:45.520 --> 00:13:47.039
+you will not make them.
+
+00:13:47.039 --> 00:13:48.599
+So, like, if you want to do feature selection
+
+00:13:48.599 --> 00:13:51.119
+in tiny models, there is absolutely no way
+
+00:13:51.159 --> 00:13:53.880
+using our APIs that you will do it the wrong way.
+
+00:13:53.880 --> 00:13:56.080
+You have to go out of your way to do it wrong.
+
+00:13:56.080 --> 00:13:58.359
+And there's a reason why the code we have
+
+00:13:58.359 --> 00:14:01.000
+to evaluate your test set is called last fit.
+
+00:14:01.000 --> 00:14:02.239
+Like, even the name of it's, like,
+
+00:14:02.239 --> 00:14:04.200
+this is the last thing you do.
+
+00:14:04.200 --> 00:14:06.679
+So guardrails are really important.
+
+00:14:06.679 --> 00:14:09.559
+I added little parenthetical trusted tools
+
+00:14:10.559 --> 00:14:12.359
+related to commons.
+
+00:14:12.359 --> 00:14:14.559
+And the one time that out of those 10
+
+00:14:14.559 --> 00:14:17.080
+that it didn't do well, it did the wrong thing,
+
+00:14:17.080 --> 00:14:20.039
+was when it didn't use the tiny models interface to BART,
+
+00:14:20.039 --> 00:14:21.719
+it just went to the function
+
+00:14:21.719 --> 00:14:24.880
+and had that one argument that it looked at.
+
+00:14:24.880 --> 00:14:26.599
+So basically, you know, I talked to,
+
+00:14:26.599 --> 00:14:27.799
+I used to be in pharma.
+
+00:14:27.799 --> 00:14:30.440
+I still talk to and see a lot of stuff from pharma.
+
+00:14:30.440 --> 00:14:32.080
+And both on the non-clinical side
+
+00:14:32.080 --> 00:14:34.320
+and the clinical side, historically,
+
+00:14:34.320 --> 00:14:36.679
+when Shiny came out, that was really liberating for them
+
+00:14:36.679 --> 00:14:38.919
+because they could take, like,
+
+00:14:38.919 --> 00:14:40.280
+I was a non-clinical statistician,
+
+00:14:40.280 --> 00:14:42.440
+and I had, like, on average,
+
+00:14:42.440 --> 00:14:44.520
+like 300 scientists I supported.
+
+00:14:44.520 --> 00:14:46.119
+And so we can't be there for everything.
+
+00:14:46.119 --> 00:14:48.320
+So what we would do is we would build a Shiny app
+
+00:14:48.320 --> 00:14:50.320
+for a very specific experimental design
+
+00:14:50.320 --> 00:14:52.359
+and a very specific analysis.
+
+00:14:52.359 --> 00:14:55.599
+And pharma's done that, like, to a large degree.
+
+00:14:55.599 --> 00:14:58.559
+And so I think the people I've talked to,
+
+00:14:58.559 --> 00:15:01.400
+you know, their usage of AI in-house
+
+00:15:01.400 --> 00:15:02.960
+is they're basically trying to extract
+
+00:15:02.960 --> 00:15:05.320
+and take all that knowledge either out of Shiny
+
+00:15:05.320 --> 00:15:07.640
+or using that code base to have, like,
+
+00:15:07.640 --> 00:15:10.080
+trust what their idea of trusted tools would be.
+
+00:15:10.080 --> 00:15:11.200
+So the APIs matter.
+
+00:15:11.200 --> 00:15:14.679
+Like, how you give access to the data
+
+00:15:14.679 --> 00:15:18.599
+and how you interface to, like, an LLM
+
+00:15:18.599 --> 00:15:20.880
+is very effective sometimes.
+
+00:15:21.760 --> 00:15:24.119
+Now, another sort of weird thing that happened is
+
+00:15:24.119 --> 00:15:25.960
+I was trying to think, you know, back then,
+
+00:15:25.960 --> 00:15:27.599
+I remember talking to Joe about this.
+
+00:15:27.599 --> 00:15:29.440
+I was like, how do I get to stop doing something?
+
+00:15:29.440 --> 00:15:30.919
+He's, well, it's tricky.
+
+00:15:30.919 --> 00:15:33.039
+If you tell it not to, that doesn't work.
+
+00:15:33.039 --> 00:15:35.039
+In fact, that might make it worse.
+
+00:15:35.039 --> 00:15:37.200
+And so I was trying to think of other ways
+
+00:15:37.200 --> 00:15:39.599
+I could tell it not or encourage it
+
+00:15:39.599 --> 00:15:41.359
+not to use a test set right away.
+
+00:15:41.359 --> 00:15:43.760
+And the thing that seemed to really work is,
+
+00:15:43.799 --> 00:15:45.359
+you know, I put something in the prompt that says,
+
+00:15:45.359 --> 00:15:46.880
+well, every time you use a test set,
+
+00:15:46.880 --> 00:15:49.880
+you have to say how many times you've already used it.
+
+00:15:49.880 --> 00:15:52.840
+And I think that was, like, a somewhat oblique nudge
+
+00:15:52.840 --> 00:15:56.200
+to the LLM to realize, like, well, don't do that.
+
+00:15:56.200 --> 00:15:57.520
+And even if it did do that,
+
+00:15:57.520 --> 00:15:59.719
+hopefully a user would be, like, astute enough to say,
+
+00:15:59.719 --> 00:16:02.640
+like, should I not use a test set seven times?
+
+00:16:02.640 --> 00:16:05.000
+You know, so that's something that sort of, like,
+
+00:16:05.000 --> 00:16:07.679
+indirectly seemed to help a bit.
+
+00:16:07.679 --> 00:16:10.880
+And then the third thing is, and this isn't great,
+
+00:16:10.880 --> 00:16:13.919
+it's, like, encode as much wisdom as you can via rules.
+
+00:16:13.919 --> 00:16:16.799
+So this is, like, a skill file or things in your prompt.
+
+00:16:16.799 --> 00:16:18.799
+But the problems with this is, like,
+
+00:16:18.799 --> 00:16:23.159
+writing all that down is kind of verbose and it's expensive.
+
+00:16:23.159 --> 00:16:25.599
+Like, if you're an imposter assistant, you know,
+
+00:16:25.599 --> 00:16:27.840
+you're passing data along constantly
+
+00:16:27.840 --> 00:16:29.400
+and you don't want to carry, like,
+
+00:16:29.400 --> 00:16:31.520
+Max's set of, like, proper machine learning
+
+00:16:31.520 --> 00:16:32.919
+with you the whole time.
+
+00:16:32.919 --> 00:16:35.159
+So it's inelegant and it's not cheap.
+
+00:16:35.159 --> 00:16:38.880
+So that's a thing, but I don't know how effective it is
+
+00:16:38.880 --> 00:16:41.280
+and I don't think it's cheap to do either.
+
+00:16:42.760 --> 00:16:46.200
+So it's funny, like, I wrote this talk a while back,
+
+00:16:46.200 --> 00:16:50.840
+but since then, the people that I work with
+
+00:16:50.840 --> 00:16:52.599
+have had the same quotes in their talks.
+
+00:16:52.599 --> 00:16:53.960
+So I was like, do I take them out?
+
+00:16:53.960 --> 00:16:57.119
+I was talking to Simon Couch about this,
+
+00:16:57.119 --> 00:16:59.119
+like, maybe, like, two or three weeks ago,
+
+00:16:59.119 --> 00:17:00.919
+and he said this in their keynote earlier.
+
+00:17:00.919 --> 00:17:02.719
+He's like, ah, just wait.
+
+00:17:02.719 --> 00:17:04.000
+Like, these things are getting better.
+
+00:17:04.000 --> 00:17:06.400
+It's true, like, we don't see as many,
+
+00:17:06.400 --> 00:17:09.479
+by far, as many hallucinations as we used to.
+
+00:17:09.479 --> 00:17:12.719
+You know, I'm seeing, like, less M-dashes.
+
+00:17:12.719 --> 00:17:15.479
+I don't know about you, but, like, they are proceeding,
+
+00:17:15.479 --> 00:17:17.000
+but, like, some of the data analysis stuff
+
+00:17:17.000 --> 00:17:19.079
+is really kind of, like, you know,
+
+00:17:19.079 --> 00:17:20.119
+I use the word insidious.
+
+00:17:20.119 --> 00:17:21.719
+It's really hard to understand sometimes,
+
+00:17:21.719 --> 00:17:24.319
+even as somebody, like, with training and statistics.
+
+00:17:24.319 --> 00:17:27.040
+So I feel like we have to still be really on guard
+
+00:17:27.040 --> 00:17:30.160
+for, like, these pitfalls.
+
+00:17:30.160 --> 00:17:32.439
+So basically, in everybody, well, not everybody,
+
+00:17:32.439 --> 00:17:34.839
+but most people have been saying something to this effect
+
+00:17:34.839 --> 00:17:37.479
+is, like, we are the ones with the expertise,
+
+00:17:37.479 --> 00:17:39.359
+and whether we're encoding that in the system
+
+00:17:39.359 --> 00:17:42.479
+or we're, like, the human in the loop or what have you,
+
+00:17:42.479 --> 00:17:45.199
+like, we have to make sure we know enough about the problem
+
+00:17:45.199 --> 00:17:47.160
+that we can stop it from doing something bad
+
+00:17:47.160 --> 00:17:48.560
+or at least be in the loop
+
+00:17:48.560 --> 00:17:50.000
+when you see it doing something bad
+
+00:17:50.000 --> 00:17:51.920
+or instruct it not to do those bad things.
+
+00:17:51.920 --> 00:17:53.479
+So, like, we are the only solution
+
+00:17:53.479 --> 00:17:57.239
+that I think is gonna be useful for the time being.
+
+00:17:57.239 --> 00:17:59.520
+And if I have any wisdom about any of this stuff,
+
+00:17:59.520 --> 00:18:02.079
+it's because I have touched the hot sauce pan.
+
+00:18:02.079 --> 00:18:04.319
+Like, I've made these mistakes in my job,
+
+00:18:04.319 --> 00:18:07.040
+and so I'm very, very aware that they can happen
+
+00:18:07.040 --> 00:18:08.760
+and kind of how much they hurt.
+
+00:18:08.760 --> 00:18:12.359
+So that, in a way, weird way, kind of helps out a lot, too.
+
+00:18:12.359 --> 00:18:14.760
+So, yeah, thank you.
+
+00:18:14.760 --> 00:18:22.160
+-♪
+
+00:18:22.160 --> 00:18:23.680
+Max, I was totally expecting you
+
+00:18:23.680 --> 00:18:25.400
+to run beyond the end of your time,
+
+00:18:25.400 --> 00:18:27.800
+so you caught me by surprise.
+
+00:18:27.800 --> 00:18:32.359
+So you talked about, and we'll let Sam get set up
+
+00:18:32.359 --> 00:18:33.880
+while Max and I are chatting.
+
+00:18:33.880 --> 00:18:37.959
+So you talked about the anti-pattern of wisdom
+
+00:18:37.959 --> 00:18:40.800
+that LLMs may experience, one of your examples.
+
+00:18:40.800 --> 00:18:45.760
+So what recommendations do you have to help navigate that?
+
+00:18:45.760 --> 00:18:48.160
+I don't...
+
+00:18:48.160 --> 00:18:50.160
+So, okay, it's hard to say, as we know,
+
+00:18:50.160 --> 00:18:53.920
+because, like, when a model changes, who knows?
+
+00:18:53.920 --> 00:18:57.040
+So, you know, like, in that one instance, like, Joe,
+
+00:18:57.040 --> 00:18:58.800
+I just remember talking to Joe and him saying,
+
+00:18:58.800 --> 00:19:01.000
+like, if you do that, you might make it.
+
+00:19:01.000 --> 00:19:02.520
+It's like, don't look at that thing over there.
+
+00:19:02.560 --> 00:19:03.959
+People look at it.
+
+00:19:03.959 --> 00:19:06.599
+And so, yeah, the thing over there, you didn't...
+
+00:19:06.599 --> 00:19:08.439
+Okay, never mind.
+
+00:19:08.439 --> 00:19:10.199
+I don't know that I have a good answer for that.
+
+00:19:10.199 --> 00:19:14.479
+I think, again, the thing is, if you can provide tools
+
+00:19:14.479 --> 00:19:16.239
+and have the machine recognize
+
+00:19:16.239 --> 00:19:19.239
+when they're in the applicability zone of that tool,
+
+00:19:19.239 --> 00:19:21.239
+then your problems are pretty much over,
+
+00:19:21.239 --> 00:19:23.000
+because it's probably going to do the right thing.
+
+00:19:23.000 --> 00:19:24.719
+And that's probably the best I could say.
+
+00:19:24.719 --> 00:19:25.719
+Okay, fantastic.
+
+00:19:25.719 --> 00:19:28.199
+Let's thank Max and welcome Sam, same time.
+

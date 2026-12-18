@@ -1,0 +1,461 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:07.680
+Thank you, Carlos. Good afternoon. My name is Julia Silge, and I'm an engineering manager at Posit.
+
+00:00:07.680 --> 00:00:10.320
+My name is Brian Lambert. I'm a developer at Posit.
+
+00:00:10.320 --> 00:00:15.200
+Let's switch. I'm going to be on this side. Awesome. So, we both work on the Positron
+
+00:00:15.200 --> 00:00:22.639
+team, and we are really excited to be here today talking to you about SQL as like a first-class
+
+00:00:22.639 --> 00:00:29.200
+language in your data science IDE. SQL is hugely important to the work of data practice. If you're
+
+00:00:29.200 --> 00:00:34.880
+in here, you probably don't need to be convinced of that, but I think there are like three main
+
+00:00:34.880 --> 00:00:41.279
+reasons why SQL has really stood the test of time, why we're still here talking about SQL decades and
+
+00:00:41.279 --> 00:00:48.799
+decades after its development. The first one is that SQL is declarative. You say what you want,
+
+00:00:48.799 --> 00:00:53.680
+and then the query engine on the back is kind of the one that's in charge of like how exactly are
+
+00:00:53.680 --> 00:00:59.840
+we going to do any given query. So, it's declarative. It has a really stable interface.
+
+00:01:00.400 --> 00:01:07.839
+You effectively only have to learn SQL one time. There are some minor differences from database to
+
+00:01:07.839 --> 00:01:15.919
+database, but effectively, it's like a portable. You can learn SQL to use with one database,
+
+00:01:15.919 --> 00:01:19.919
+and then you're able to use it with different databases, even though the actual mechanics
+
+00:01:20.080 --> 00:01:25.279
+about how the queries happen are actually very different on the other side. So, it's declarative.
+
+00:01:25.279 --> 00:01:32.639
+It has a stable interface, and then third, it rests on this theoretical foundation that is
+
+00:01:32.639 --> 00:01:38.800
+actually a really like right, excellent abstraction for dealing with rectangular data.
+
+00:01:39.760 --> 00:01:46.239
+This set of math, like this set of theories called relational algebra, and even if you've
+
+00:01:46.480 --> 00:01:50.959
+never heard that term before, you may be kind of familiar about these rules because it's the same
+
+00:01:50.959 --> 00:01:58.400
+set of ideas that the tidyverse sits on. So, the tidy data manifesto is also about relational
+
+00:01:58.400 --> 00:02:07.120
+algebra, and it's like the same set of ideas for why SQL works, why SQL is such a great tool for
+
+00:02:07.120 --> 00:02:13.759
+dealing with tables that are related to each other and you need to do queries for. So, amazing.
+
+00:02:13.759 --> 00:02:20.800
+SQL, we love it. However, when I talk sometimes to people about how they actually use SQL,
+
+00:02:20.800 --> 00:02:26.639
+like their daily workflows when it comes to SQL, and sometimes it makes me think about how many
+
+00:02:26.639 --> 00:02:31.600
+grocery stores I end up going to every week. I like to go to Trader Joe's because they have
+
+00:02:31.600 --> 00:02:36.639
+some things that I like, and then I go to Costco because I need to get the big things there,
+
+00:02:36.639 --> 00:02:40.720
+and I always end up having to go to another grocery store somewhere because there are things
+
+00:02:40.720 --> 00:02:46.080
+that aren't at either of those first stores. Sometimes I think it would be better if I could
+
+00:02:46.080 --> 00:02:53.119
+just go to one store. Brian, how many stores do you go to every week? I do the same thing.
+
+00:02:53.119 --> 00:02:58.800
+I'm at Fry's for the main stuff, Whole Foods for ice cream, and Costco for everything else.
+
+00:03:01.440 --> 00:03:06.320
+When it comes to working with data using SQL, people often have to use three or four different
+
+00:03:06.320 --> 00:03:12.320
+tools to get their job done. You build and refine your queries in a dedicated database tool
+
+00:03:12.320 --> 00:03:18.000
+or a data warehouse console, and these tools are great because they often have features like schema
+
+00:03:18.000 --> 00:03:24.639
+browsing and autocomplete, but when you run a query, you often only get back a preview of the data,
+
+00:03:24.639 --> 00:03:31.360
+usually the first hundred rows and a count of what's left. Then you copy that query out of
+
+00:03:31.360 --> 00:03:36.880
+that environment and paste it into a Python or R script or notebook cell because that's where the
+
+00:03:36.880 --> 00:03:43.360
+actual analysis happens. The moment the query moves, it often stops being SQL code and becomes
+
+00:03:43.360 --> 00:03:50.399
+a string in quotes instead. So everything that made your SQL feel like a first-class language
+
+00:03:50.399 --> 00:03:56.720
+is sometimes gone. No syntax highlighting, no schema awareness, and no way to run the query
+
+00:03:56.720 --> 00:04:03.919
+where it sits. Changing your query often means editing text inside quotes and hoping you haven't
+
+00:04:03.919 --> 00:04:10.880
+broken it, or it means the round trip again. Back to the database tool, change your query, run it,
+
+00:04:10.880 --> 00:04:16.480
+copy it, and paste it again. Also, each script needs its own connection to the data,
+
+00:04:16.480 --> 00:04:21.519
+its own credentials, its own idea of what it's allowed to reach.
+
+00:04:21.920 --> 00:04:26.640
+This results in multiple pathways into the same data, and you're the one keeping those
+
+00:04:26.640 --> 00:04:32.799
+configurations consistent. In Positron, we're building all of this into one environment,
+
+00:04:32.799 --> 00:04:40.239
+a one-stop shop for working with data using SQL. Being a one-stop shop starts with managing your
+
+00:04:40.239 --> 00:04:45.920
+connections themselves. So connections come in a lot of different flavors, from dealing with a
+
+00:04:46.239 --> 00:04:54.239
+local file, to a database on a server somewhere, to these big cloud data warehouses. So in Positron,
+
+00:04:54.239 --> 00:05:00.079
+we treat your connection, your connection object, whether that's to a Databricks cluster somewhere
+
+00:05:00.079 --> 00:05:08.000
+or to a local .db file, we treat that connection as a first-class object, like a first-class thing
+
+00:05:08.079 --> 00:05:15.359
+in the IDE that the rest of the IDE can know about and integrate with. Brian, can you walk us
+
+00:05:15.359 --> 00:05:20.959
+through, how does Positron let us manage connections in a language-agnostic way?
+
+00:05:22.399 --> 00:05:28.799
+Yeah, well, people who might be familiar with this, Positron used to have two distinct tools
+
+00:05:28.799 --> 00:05:35.839
+for connecting to data. Oops. Just go for it. Okay, the connections pane for connecting to Python
+
+00:05:35.839 --> 00:05:41.600
+and R, Python and R, and the catalog explorer for connecting to data warehouses. We've combined
+
+00:05:41.600 --> 00:05:46.239
+these two tools into a new tool called Data Connections, and Data Connections allows you
+
+00:05:46.239 --> 00:05:53.040
+to create secure, durable, and language-agnostic connections to all your data. Language-agnostic
+
+00:05:53.040 --> 00:05:59.200
+means the connection is defined once with no language attached. You choose your language,
+
+00:06:00.000 --> 00:06:09.440
+Python, R, or SQL, later, at the point you use your connection in code. Data Connections includes
+
+00:06:09.440 --> 00:06:18.239
+a set of dedicated drivers for a range of backends, from DuckDB and SQLite to Postgres on a server to...
+
+00:06:20.799 --> 00:06:25.519
+Sorry, our video isn't playing. Go for it.
+
+00:06:25.839 --> 00:06:31.279
+...to Redshift and Snowflake in the cloud. For anything that we don't have a dedicated driver for,
+
+00:06:31.279 --> 00:06:38.000
+we support ODBC. You add connections through one simple dialogue. In it, you pick a provider,
+
+00:06:38.000 --> 00:06:43.440
+you decide how to connect when there are multiple ways to do so, and then you configure the
+
+00:06:43.440 --> 00:06:49.679
+connection itself. It's always the same dialogue, regardless of where your data lives. Apologies for
+
+00:06:49.839 --> 00:06:56.640
+this video. Let me see if we're going to have this problem multiple times.
+
+00:07:02.160 --> 00:07:09.679
+I am going to... Any apologies? Okay, let's see what we can do here. So, being a one-stop shop
+
+00:07:09.679 --> 00:07:14.640
+starts with managing your connections, but it also means being able to explore your data.
+
+00:07:14.640 --> 00:07:20.399
+I remember, from my days as a data scientist, how incredibly frustrating it was to feel like
+
+00:07:20.399 --> 00:07:25.200
+there's data somewhere, like it's in the database somewhere, but I can't get my hands on it. I can't
+
+00:07:25.200 --> 00:07:31.760
+really see it. I can't really explore it. In Positron, one of our flagship features that
+
+00:07:31.760 --> 00:07:39.839
+people say is a reason why they use Positron is our Data Explorer. It's this performant feature
+
+00:07:40.079 --> 00:07:46.079
+rich, spreadsheet-like interface to be able to look at your data, and we originally built it
+
+00:07:46.079 --> 00:07:52.880
+for Python and for R. Our SQL support involves building some rich UI, both to connect,
+
+00:07:53.440 --> 00:07:59.519
+to see and deal with the connection, including all the hierarchy, and to explore, to be able to see
+
+00:07:59.519 --> 00:08:05.839
+the structure of the data itself in that same Data Explorer. Brian is going to talk a little bit
+
+00:08:05.839 --> 00:08:15.839
+about how we're talking about how we do this. We have both UI for being able to see your connection
+
+00:08:15.839 --> 00:08:23.440
+itself, and then also to be able to see what's going on in the database. So, we're talking about
+
+00:08:23.440 --> 00:08:33.039
+how we do this. We have both UI for being able to see your connection itself, and then also to be
+
+00:08:33.599 --> 00:08:44.320
+able to see what's going on in the database. So, let's move on and talk about, once we get to that
+
+00:08:45.119 --> 00:08:53.440
+exploration side, when we are able to do that exploration, then it's another step for doing
+
+00:08:53.440 --> 00:09:01.039
+that first class. One-stop shop is also for iteration. When I was first introduced to RStudio,
+
+00:09:01.919 --> 00:09:08.640
+one of the things that really struck me about that was how I was able to do a truly iterative
+
+00:09:09.599 --> 00:09:16.239
+exploratory process of executing code, so that I was able to see the output of one piece of code
+
+00:09:16.239 --> 00:09:22.000
+before I was able to run the next one. My first computational experiences a long time ago were
+
+00:09:22.000 --> 00:09:27.119
+more like software engineering, and when I stepped into data science as a role, one of the things I
+
+00:09:27.119 --> 00:09:36.000
+really absorbed was how different that was, like how I could not be productive unless I kind of
+
+00:09:36.000 --> 00:09:42.400
+had that truly iterative experience. So, Brian, you are one of the main architects behind that
+
+00:09:42.400 --> 00:09:49.520
+beautiful data explorer that we are able to use to see data, but actually you're also one of the
+
+00:09:49.520 --> 00:09:57.119
+important architects behind our console. Can you walk through how is Positron's console
+
+00:09:57.119 --> 00:09:59.760
+different from other ways folks can work with SQL?
+
+00:10:03.520 --> 00:10:09.679
+That's right, Julia, and the console in Positron is the REPL for data science,
+
+00:10:10.320 --> 00:10:14.320
+and you create console sessions for the languages that you want to work with.
+
+00:10:14.960 --> 00:10:23.919
+We support Python, R, and now SQL through GGSQL. GGSQL is SQL extended with the grammar of graphics,
+
+00:10:24.479 --> 00:10:32.159
+and it's covered in the next talk. A console is a live session, persistent, and not a shell,
+
+00:10:32.719 --> 00:10:39.599
+and it's wired into every tool in Positron, data connections, data explorer variables, plots,
+
+00:10:39.599 --> 00:10:46.000
+and AI agents, and we don't have a way to show this, but once you've set up a data connection,
+
+00:10:46.000 --> 00:10:51.440
+there's a feature called connect with, and connect with is how you get to a console from your data
+
+00:10:51.440 --> 00:10:57.440
+connection that you've defined. So, you can pick any connection in data connections, choose connect
+
+00:10:57.440 --> 00:11:05.280
+with, and then pick Python, R, or GGSQL. This gives you a console with the same configuration
+
+00:11:05.280 --> 00:11:10.799
+in your choice of language. This is the language agnostic part I mentioned earlier,
+
+00:11:10.799 --> 00:11:14.880
+so your connections are not bound to a particular language like they used to be.
+
+00:11:15.599 --> 00:11:20.400
+This also means there's really no more handwritten connection code in your scripts,
+
+00:11:21.200 --> 00:11:25.200
+and when you work in GGSQL, the code you write is first-class SQL,
+
+00:11:26.000 --> 00:11:31.840
+with syntax highlighting, completion, and schema awareness, and it runs right where it sits,
+
+00:11:32.400 --> 00:11:39.599
+so it's no longer a string in quotes anymore, and you and your agent can work on the same
+
+00:11:39.599 --> 00:11:46.640
+console side-by-side. Definitely, if we're talking about being a one-stop shop for SQL in 2026, we
+
+00:11:46.640 --> 00:11:51.919
+really do want to talk about, like, what does it mean to have agent, like, agentic workflows with
+
+00:11:51.919 --> 00:11:58.880
+SQL? I, honestly, one thing that's really funny to me about SQL is that it is so old, like, it is so
+
+00:11:58.960 --> 00:12:03.919
+tried and true. It's actually one of the oldest languages that's in daily use for data work now,
+
+00:12:05.039 --> 00:12:10.239
+but at the same time, it's one of the first things that, like, any new AI product promises that it's
+
+00:12:10.239 --> 00:12:14.719
+going to, like, solve for you is working with SQL, and that promise there is typically, like,
+
+00:12:14.719 --> 00:12:20.960
+natural language to SQL. Often, we think, oh, how that's going to work is because of language
+
+00:12:20.960 --> 00:12:27.280
+encoded in the LLM, or, like, knowledge is encoded in the LLM, but in practice, how happy you are
+
+00:12:27.280 --> 00:12:33.359
+with what comes back often depends less on is this model better than this model, but actually
+
+00:12:33.359 --> 00:12:39.359
+the harness that's around the model, and by that, I mean, like, what can the model see? What can it
+
+00:12:39.359 --> 00:12:46.559
+run? What can it verify? So, Brian, based on our experiences, like, how is it that you can get an
+
+00:12:46.559 --> 00:12:53.919
+AI agent to write actually good generated SQL? Well, I mean, as most of us know, every SQL query
+
+00:12:53.919 --> 00:13:00.080
+starts the same way, no matter who's writing it. It's a blinking cursor in an empty editor,
+
+00:13:00.719 --> 00:13:05.520
+and you can't really write that query until you know what's in the database, right? So,
+
+00:13:05.520 --> 00:13:10.080
+you need to understand what tables and views exist, what the columns are actually called,
+
+00:13:10.640 --> 00:13:15.280
+whether that date field that you're looking at is a date data type or a string somebody typed in,
+
+00:13:16.559 --> 00:13:22.479
+and a human figures that out by poking around. You browse the schema. You run test queries to
+
+00:13:22.479 --> 00:13:28.479
+see what comes back, and eventually, you write enough, you learn enough to write the real query
+
+00:13:28.479 --> 00:13:33.840
+that you need, and we build tools for all of that for people. That's what data connections,
+
+00:13:33.840 --> 00:13:40.719
+data explorer, and the console are, and an agent sits down to that exact same empty editor, and it
+
+00:13:40.719 --> 00:13:47.039
+needs exactly the same information you do, the same schema, the same sample rows, and the same
+
+00:13:47.039 --> 00:13:52.239
+ability to run queries to see what comes back. The difference is where the agent gets that
+
+00:13:52.239 --> 00:13:59.039
+information. Data connections is the agent's pathway into your databases. It's how the agent
+
+00:13:59.039 --> 00:14:05.679
+sees what connections you have, pulls schema for those connections, and then runs its queries to
+
+00:14:05.679 --> 00:14:10.880
+learn about the database, and this is the connection you've already made, which we would
+
+00:14:10.880 --> 00:14:16.000
+have showed you. Unfortunately, we couldn't. Same dialogue, same auth, same place, so it's a very
+
+00:14:16.000 --> 00:14:21.039
+simple configuration. You define your data connections once and reuse them throughout
+
+00:14:21.039 --> 00:14:27.200
+all of your sessions, and the key thing is you don't have to set up database access twice, once
+
+00:14:27.200 --> 00:14:33.840
+for yourself and once for an agent. In many environments, that second setup for an agent lives
+
+00:14:33.840 --> 00:14:39.520
+in a config file somewhere with its own credentials and its own idea of what it's allowed to reach,
+
+00:14:40.159 --> 00:14:44.719
+so now the way we've built this with data connections, an agent can reach whatever you
+
+00:14:44.719 --> 00:14:51.359
+can reach, and this includes the ODBC backend that nobody ever wrote an AI integration for,
+
+00:14:51.359 --> 00:14:57.840
+and the data warehouse you signed into using SSO, so everything that we learned building these tools
+
+00:14:57.840 --> 00:15:03.280
+for people is what taught us how to build them for agents, and because all of this happens inside
+
+00:15:03.280 --> 00:15:09.520
+Positron, you can trust the work, yours and the agent's. You can see every query and every line
+
+00:15:09.520 --> 00:15:15.359
+of code that ran, inspect what came back, and check the results against the data without leaving
+
+00:15:15.359 --> 00:15:22.320
+Positron. That's what makes the results valid, and the code you keep is what makes them reproducible.
+
+00:15:24.719 --> 00:15:30.640
+I think it's interesting, like our aspiration is that Positron is going to be the one-stop shop
+
+00:15:30.640 --> 00:15:35.760
+for SQL for you, and that's whether you want to execute a query or you want to write a report
+
+00:15:35.760 --> 00:15:39.919
+or you want to create beautiful visualizations, which the next talk is going to be about.
+
+00:15:41.599 --> 00:15:46.880
+It's going to dig into that more here, but as we wrap up, we want to thank you for your patience
+
+00:15:46.880 --> 00:15:52.400
+with our technical issues, and we do want to invite you to try out Positron for your SQL work,
+
+00:15:52.400 --> 00:15:59.919
+whether that's with Snowflake or DuckDB or databases that you connect to via ODBC. We
+
+00:15:59.919 --> 00:16:05.039
+would love it if you tell us what is and isn't working for you, and I'm excited that there's
+
+00:16:05.039 --> 00:16:10.159
+new things coming out very soon to do with your SQL work, and that's rich LSP support,
+
+00:16:10.159 --> 00:16:15.200
+so you can do things like interactive porto authoring and more details exposed to the
+
+00:16:15.200 --> 00:16:22.640
+assistant. The new data connection support works better than Google Slides, and it is
+
+00:16:22.640 --> 00:16:29.919
+available in preview right now, and we are excited for you to try it. Thank you.
+

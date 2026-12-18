@@ -1,0 +1,626 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:06.240
+Hey everyone, welcome to my talk. This is going to be on moving from dplyr to Polars and migrating
+
+00:00:06.240 --> 00:00:13.200
+languages without losing the tidy model. So, I've just been told that we're moving from R to Python.
+
+00:00:13.200 --> 00:00:18.799
+I get pip installed somehow on my personal laptop and I run that first command that you see on the
+
+00:00:18.799 --> 00:00:24.000
+screen to install some library I saw on Reddit that's apparently very popular. It's called
+
+00:00:24.000 --> 00:00:29.920
+Polars. You might have heard of it. So, by the way, this is real. I ran this in my terminal
+
+00:00:29.920 --> 00:00:34.799
+yesterday. So, what you see on the screen is actually what your Mac would show. Now, after
+
+00:00:34.799 --> 00:00:39.119
+I'm bombarded with information in this error, I have to start looking this up on the internet.
+
+00:00:40.880 --> 00:00:49.360
+I'm introduced to concepts like pip, conda, pyenv. Do I have to install these? Is this like cran?
+
+00:00:49.360 --> 00:00:55.840
+How is this different from Python or from R? What's an interpreter? How does the fact Python
+
+00:00:55.840 --> 00:01:03.279
+is interpreted affect my life? What's a path? There's a Windows path. It's a bash profile.
+
+00:01:03.279 --> 00:01:07.839
+I'm learning way more about Unix and about my laptop than I really care to know about. I just
+
+00:01:07.839 --> 00:01:13.839
+want to write the code. VS Code has Python, right? If I just install VS Code, we should be good.
+
+00:01:14.639 --> 00:01:23.120
+Wait, it's only an IDE? What is an IDE? I want to show you the famed Python
+
+00:01:23.120 --> 00:01:29.680
+install decision tree. It's a little bit outdated now in 2026, but it's very close to reality still,
+
+00:01:29.680 --> 00:01:36.239
+and during my migration, it was reality. So, like I said, we're being told to migrate to Python,
+
+00:01:36.239 --> 00:01:40.480
+and that was my first ten minutes with Python. If you look around the room,
+
+00:01:41.279 --> 00:01:46.400
+anyone who's used Python or a non-trivial language, that's basically how their experience
+
+00:01:46.400 --> 00:01:50.959
+probably started, and I'm not necessarily just talking about Python. I want to widen this to
+
+00:01:50.959 --> 00:01:55.680
+something like C++. I know some of the Arrow guys are here. They just confirmed that they
+
+00:01:55.680 --> 00:01:59.680
+experienced the same thing when they were trying to work with the C++ tool chain.
+
+00:02:01.440 --> 00:02:08.240
+The thing is, no one who's planned a migration ever sat through those first ten minutes,
+
+00:02:08.240 --> 00:02:13.360
+and that's the point I want to make. So, my name is Tyler. I've lived through several migrations,
+
+00:02:13.360 --> 00:02:17.600
+multiple companies, across multiple teams, and here are the lessons that I've learned from them.
+
+00:02:18.240 --> 00:02:22.160
+I want to be clear, the views expressed are my own. They don't represent my employer
+
+00:02:22.160 --> 00:02:30.720
+or past employer. So, who plans a migration? Let's create a fake JIRA ticket. We've got a reporter,
+
+00:02:30.720 --> 00:02:36.479
+an approver, a watcher, and a due date. The thing is, we have an assignee. The assignee is
+
+00:02:36.479 --> 00:02:41.199
+unassigned, and that's the one field that names the person who actually has to write the code.
+
+00:02:42.800 --> 00:02:48.960
+So, when that JIRA ticket was being made, no one actually asked the data scientist. Like I said,
+
+00:02:48.960 --> 00:02:53.199
+we've got reporters, approvers, and watchers. The one field that was blank was the person who
+
+00:02:53.199 --> 00:02:58.160
+actually has to write the code, the data scientist, who has to perform the migration. No one really
+
+00:02:58.160 --> 00:03:07.039
+consulted them. I know because my tickets, I had my name on it. I was the assignee. In other cases,
+
+00:03:07.039 --> 00:03:11.839
+I've been the reporter. Sometimes I've even been the watcher. I've occasionally been the approver,
+
+00:03:11.839 --> 00:03:16.559
+and this talk, I want it to be a synthesis of all of those opinions and look at this holistically,
+
+00:03:16.559 --> 00:03:23.600
+but really from the perspective of a data scientist. So, every migration, you kind of get
+
+00:03:23.600 --> 00:03:28.960
+a litany of opinions. It turns into like a chorus, and this is happening before anyone even touches
+
+00:03:28.960 --> 00:03:33.440
+the code. So, I want to call out four stakeholders you usually get when you're doing a large-scale
+
+00:03:33.440 --> 00:03:40.160
+language migration. Finance department. Finance usually cares about the cheapest option. It's
+
+00:03:40.160 --> 00:03:44.399
+like a combination of headcount, general cost against the department budget. Sometimes we're
+
+00:03:44.399 --> 00:03:49.119
+caring about, well, is it proprietary versus open source, and now we're thinking about licensing.
+
+00:03:49.119 --> 00:03:53.119
+I've always found this to be really complicated, and it works completely different at every company.
+
+00:03:54.160 --> 00:03:58.960
+I don't want people to discount it because the price of things legitimately drives decision-making
+
+00:03:58.960 --> 00:04:06.559
+in personal life. It is what it is. Something to call out here is usually the language is a
+
+00:04:06.559 --> 00:04:11.039
+rounding error next to the salaries it would actually take to support the language. So,
+
+00:04:11.039 --> 00:04:16.399
+we might have really strong opinions about maybe R or Python. That doesn't really matter to a
+
+00:04:16.399 --> 00:04:23.200
+finance department. This brings me to my next stakeholder, which is your leadership. Leadership
+
+00:04:23.200 --> 00:04:28.160
+is usually just caring about resourcing. How do we resource and staff to support a new language? Do
+
+00:04:28.160 --> 00:04:34.239
+we need to remodel our organization for it? Who can we hire for it? For people hiring in the R space,
+
+00:04:34.239 --> 00:04:37.760
+they probably experience this firsthand, but not a lot of people coming out of school
+
+00:04:38.320 --> 00:04:43.839
+kind of like know R like they would know Python. It just is what it is. So, many times, like,
+
+00:04:43.839 --> 00:04:48.720
+the hiring market can actually determine what language or framework you're moving towards.
+
+00:04:48.720 --> 00:04:53.279
+Another thing we like to say at my current job is, like, something breaks on Christmas morning,
+
+00:04:54.000 --> 00:05:00.399
+who wakes up and fixes it? It really shouldn't be a data scientist. Do we have to hire engineers
+
+00:05:00.399 --> 00:05:05.679
+to do that? Do we shell out half a million dollars and have McKinsey try and fix it for us?
+
+00:05:06.399 --> 00:05:08.959
+These are kind of the questions you have to care about, unfortunately.
+
+00:05:10.880 --> 00:05:15.119
+The third stakeholder is tech. This is your IT org. They're caring about infrastructure
+
+00:05:15.119 --> 00:05:19.920
+compatibility. What integrates with our stack? This is where you start hearing things like,
+
+00:05:19.920 --> 00:05:24.480
+should the data scientist start using Java? Should they start using Scala? Maybe Spark?
+
+00:05:25.279 --> 00:05:29.200
+Does it fit in the containers? Can we run it in CI? Can we use it with auto assist and talent
+
+00:05:29.200 --> 00:05:34.079
+and Airflow and all the schedulers that we're already running? Some people might, like, roll
+
+00:05:34.079 --> 00:05:37.920
+their eyes when they hear about using Java or Scala, but these are usually some pretty interesting
+
+00:05:37.920 --> 00:05:42.799
+conversations. Like, you have to start thinking about, do we need to pre-build our binaries?
+
+00:05:42.799 --> 00:05:48.320
+Can we host R on Docker, on ECR? These are the types of things that your IT org is really
+
+00:05:48.320 --> 00:05:55.920
+caring about. And now cyber. Cyber security is caring about, like, what's the most secure option?
+
+00:05:55.920 --> 00:06:02.000
+This has become really important in the age of AI and CVE proliferation. So, the way cyber is
+
+00:06:02.000 --> 00:06:07.279
+going to view a language is every open source package is an attack surface. That's just the
+
+00:06:07.279 --> 00:06:12.399
+way it is now. It wasn't really that way before. And if you're in any sort of large enterprise,
+
+00:06:12.399 --> 00:06:18.079
+you're probably hearing about SBOMs at this point. And an SBOM is a software bill of material.
+
+00:06:18.079 --> 00:06:23.359
+It tells you what's in a language or in a framework or in a series of packages that
+
+00:06:23.359 --> 00:06:29.519
+might be a vulnerability or it might be a licensing concern. So, these are the types
+
+00:06:29.519 --> 00:06:35.040
+of things that unfortunately AI has made very hard and introduced a lot of friction when it
+
+00:06:35.040 --> 00:06:38.959
+comes to language migrations because all of a sudden there are a lot of considerations from
+
+00:06:38.959 --> 00:06:43.679
+cyber security that weren't really there before. So, I want to pose a question to the audience.
+
+00:06:44.559 --> 00:06:50.079
+Who's missing? And it's the person who is just installing Python, sweating bullets,
+
+00:06:50.079 --> 00:06:57.920
+trying to figure out why Anaconda even exists as a concept. So, here's my thesis. A language
+
+00:06:57.920 --> 00:07:03.040
+migration should optimize for the easiest option for the person who has to write the code. It
+
+00:07:03.040 --> 00:07:07.519
+should be easier than the cheapest. It should be easier than the best staff. It should be easier
+
+00:07:07.519 --> 00:07:12.799
+than the most compatible with your tech stack. Arguably, it should be easier than the most secure.
+
+00:07:14.079 --> 00:07:18.799
+I think a good migration combines quick productivity, mental familiarity, and it
+
+00:07:18.799 --> 00:07:22.720
+creates confidence and morale in your team. And for the next ten minutes, I want to show you some
+
+00:07:22.720 --> 00:07:28.399
+examples that I hope prove this combination. I want to be clear, this is not a Polar's talk. This
+
+00:07:28.399 --> 00:07:33.279
+isn't even really a dplyr talk. I want you to walk away from this and be able to map this to
+
+00:07:33.279 --> 00:07:39.920
+any language migration. If it's SQL to Spark, SAS to R, you can swap it in. The argument I'm
+
+00:07:39.920 --> 00:07:44.720
+making is about the choices you make, not necessarily the tool or even the technology.
+
+00:07:44.720 --> 00:07:48.959
+You're going to have the same fights. You're going to have different logos. The stakeholders are going
+
+00:07:48.959 --> 00:07:53.200
+to be basically the same. The only thing that's changing is the tool, which at this point has
+
+00:07:53.200 --> 00:08:00.559
+become abstract. So, I'm going to walk through dplyr to Polar's just because that's what I know,
+
+00:08:00.559 --> 00:08:05.440
+but I want to just use it to demonstrate the thinking here. Again, swap in your own.
+
+00:08:07.359 --> 00:08:11.519
+Another word I want to fence in, which is language. Language is really just anything
+
+00:08:11.519 --> 00:08:18.480
+you want it to be. R, Python, SQL, Java, Rust, C++, those are languages unequivocally. My book,
+
+00:08:19.359 --> 00:08:26.880
+dplyr, my bad, dplyr is a language. It's a grammar. Ggplot, I think that's a language.
+
+00:08:26.880 --> 00:08:32.640
+It's a grammar of graphics. Polar's is a language. It's a specific grammar. You can be fluent in
+
+00:08:32.640 --> 00:08:37.520
+them. You can be lost in them. So, I think dplyr to Polar's is a language migration,
+
+00:08:37.520 --> 00:08:42.880
+even though it's also R to Python. I think that's kind of just another set of the migration.
+
+00:08:44.719 --> 00:08:49.840
+So, going back to my thesis, I'm calling for optimization of the easiest migration.
+
+00:08:50.719 --> 00:08:57.679
+This is what I mean by easy. Start with pillar one. Use a football analogy. Score on the first
+
+00:08:57.679 --> 00:09:02.400
+drive of the game. If you're not a football fan, scoring on the first drive often sets the tone
+
+00:09:02.400 --> 00:09:07.200
+and the expectations for the rest of the game. Kirby Smart, which is a two-time national
+
+00:09:07.200 --> 00:09:11.359
+championship said it best when he said every coach in America would love a fast start.
+
+00:09:11.359 --> 00:09:16.559
+It's the most trivial thing ever said. Why would you not like a fast start? For us, this means
+
+00:09:16.559 --> 00:09:21.679
+getting data scientists productive early. It's not just cosmetic. I think it reflects execution
+
+00:09:21.679 --> 00:09:27.280
+and it sets the tone. Now, in our context, that means writing real code that can run on day one
+
+00:09:27.280 --> 00:09:33.200
+before anyone has to care about environments, about classes, about a type system. Not only does
+
+00:09:33.200 --> 00:09:38.239
+this impress your superiors, but it actually feels really good to accomplish things. And I know this
+
+00:09:38.239 --> 00:09:41.840
+is like pretty self-evident to probably most of the people in this room, but studies repeatedly
+
+00:09:41.840 --> 00:09:47.359
+find self-efficacy drives self-esteem and other positive feelings. Other studies expand this to
+
+00:09:47.359 --> 00:09:52.640
+work. Being seen at work drives performance and even other life positive outcomes.
+
+00:09:54.559 --> 00:10:00.320
+Closely related is the thin slice effect. It's another established psychological phenomenon.
+
+00:10:00.320 --> 00:10:06.799
+First impressions have massive predictive power. And persistence, it's a lot more than we'd like
+
+00:10:06.799 --> 00:10:13.359
+to admit. We are very judgmental animals. My first 10 minutes installing Python, that was my thin
+
+00:10:13.359 --> 00:10:19.760
+slice. Everyone has had that. It's not limited to programming, like it includes dating, healthcare,
+
+00:10:20.400 --> 00:10:24.960
+teacher evaluations, you name it. There's even evidence that other primates like chimps
+
+00:10:24.960 --> 00:10:30.559
+suffer from this problem too. It's not fair. But it's very real and it's just something that you
+
+00:10:30.559 --> 00:10:36.799
+have to manage during a migration, especially early on. So the test here is, can the data
+
+00:10:36.799 --> 00:10:41.760
+scientists start representing basic operations on day one? So let's take a look at some code.
+
+00:10:41.760 --> 00:10:46.799
+We're going to use deep IR and polar's example to test our theory. First one, which everyone in this
+
+00:10:46.799 --> 00:10:51.760
+room is probably loosely familiar with, is deep IR. It's got familiar data frame DSL, really light
+
+00:10:51.760 --> 00:10:57.760
+syntax, deferred evaluation of expressions and vectorization. Polar's, we're getting the verbs
+
+00:10:57.760 --> 00:11:03.599
+almost one to one. So I'm going to walk through the verbs very quickly. So filter, it's the same
+
+00:11:03.599 --> 00:11:10.239
+verb, same predicate. It became a dot. Looks exactly the same. We want to add a column from
+
+00:11:10.239 --> 00:11:15.280
+a string test. The mutate became with column. String detect became string contains. Data
+
+00:11:15.280 --> 00:11:22.960
+scientists can read this without a manual. Sum across rule selected set of columns. So the across
+
+00:11:22.960 --> 00:11:28.799
+starts with became a selector. Row sums became sum horizontal. It's a new name, but it's basically
+
+00:11:28.799 --> 00:11:35.280
+the same sentence. And I want to call out here, so anyone who uses Python in the audience is
+
+00:11:35.280 --> 00:11:40.159
+probably cringing when they saw the import star. I did that on purpose. So the people who don't
+
+00:11:40.159 --> 00:11:45.440
+use Python, this is an anti-pattern. It's an anti-pattern for things like the LSP, which is
+
+00:11:45.440 --> 00:11:51.919
+like how your IDE interacts with Python, or the type system. The reason I put it in here is that
+
+00:11:51.919 --> 00:11:57.119
+on day one, data scientists do not care about the type system, and they don't care about a language
+
+00:11:57.119 --> 00:12:03.359
+server protocol. They probably don't really know what it is. So we can just have it do what R does,
+
+00:12:03.359 --> 00:12:07.520
+where we import the entire library, and we just go from there. I think it's completely fine.
+
+00:12:08.479 --> 00:12:15.039
+So I want to ask the audience, does this pass pillar one's muster? What percentage of data
+
+00:12:15.039 --> 00:12:21.200
+scientists can do the same work they did in dplyr in pollers on day one? My guess would be
+
+00:12:21.840 --> 00:12:29.039
+it's really high. Now, it's a great quote. We have to change our mind about a person. We hold
+
+00:12:29.039 --> 00:12:34.159
+the inconvenience that causes us very much against them. Now, Nitra was talking about people, but I
+
+00:12:34.159 --> 00:12:41.200
+think it's true of tools as well. So this brings us to pillar two. It's often not worth it to
+
+00:12:41.200 --> 00:12:46.080
+change your thinking during a migration. We're already affecting one change. It probably is a
+
+00:12:46.080 --> 00:12:50.479
+detrimental task. Data scientists change their entire philosophy of data. So my second pillar
+
+00:12:50.479 --> 00:12:55.919
+is don't change your thinking. Syntax often reflects underlying philosophy. These are opinions
+
+00:12:56.479 --> 00:13:02.000
+and their way of thinking. The way we all think about data in this room probably is the tidy way,
+
+00:13:02.000 --> 00:13:07.599
+and if you don't believe me, why don't you go onto your laptop and turn a data frame from a
+
+00:13:07.599 --> 00:13:13.440
+dictionary of vectors to a vector of dictionaries, which is sort of how JavaScript may represent it.
+
+00:13:13.440 --> 00:13:18.799
+You will become very frustrated very quickly, and it's super demoralizing. So I've seen this break
+
+00:13:18.799 --> 00:13:23.919
+across multiple migrations where data scientists are forced to decompose a problem completely
+
+00:13:23.919 --> 00:13:28.880
+differently than before they had to type anything. One time a data scientist I was working with
+
+00:13:28.880 --> 00:13:34.159
+looked at me, and I'm trying to help them convert their code, and they said, I've been writing it
+
+00:13:34.159 --> 00:13:40.960
+this way since before you were born, and she has like a pretty good point. So in that sense, many
+
+00:13:40.960 --> 00:13:45.599
+people can feel like they're starting over. So it's important to pick a DSL or a framework or a language
+
+00:13:45.599 --> 00:13:51.200
+that just makes it feel like you're migrating. This leads into my second point, which is consistency.
+
+00:13:52.320 --> 00:13:56.080
+Don't have 10 migrations at once. Just pick a convention and try running with it.
+
+00:13:56.080 --> 00:14:01.119
+This is how we emphasize knowledge sharing, collaboration, cross-team partnership, and all
+
+00:14:01.119 --> 00:14:08.719
+the benefits that come from it. And it's a lot easier to do diffs, code reviews, work together
+
+00:14:08.719 --> 00:14:13.679
+when you're just being consistent and choosing the same work. Now I want to walk through a few
+
+00:14:13.679 --> 00:14:18.960
+examples of what we did carry over, what I think was a poor choice that could have been. So if I
+
+00:14:18.960 --> 00:14:25.599
+just want to filter some data, this is how we do it in DeepLyer and Polars. Very easy. This is how we
+
+00:14:25.599 --> 00:14:31.119
+could have done it if we used Spark in Java. Now here, nothing is wrong. This is like completely
+
+00:14:31.119 --> 00:14:35.840
+correct, but we have to learn about the type system. We have to learn about serialization,
+
+00:14:35.840 --> 00:14:41.359
+encoders, generics, casting. This is actually a very good option if you were to talk to your
+
+00:14:41.359 --> 00:14:46.239
+IT department. Java tends to integrate well with the rest of the stack, and it's using Spark, and
+
+00:14:46.239 --> 00:14:53.679
+everybody uses Spark, right? So if you're a data scientist having a bad day, and you convert some
+
+00:14:53.679 --> 00:14:59.119
+super elegant R code that's in the top left into a Java class, then you compile it, and if you've
+
+00:14:59.119 --> 00:15:04.880
+ever worked with Spark, and you've read the errors, you might just quit on the spot. Like it's totally
+
+00:15:04.880 --> 00:15:10.159
+reasonable. So a lot of people, they look at that, and I'm not reading all that. So this is back to
+
+00:15:10.159 --> 00:15:15.200
+the thesis. This is the thesis in a nutshell. The migration should be hyper-focused on
+
+00:15:15.200 --> 00:15:20.960
+enabling data scientists to drive business value very quickly. Some days, you don't have to learn
+
+00:15:20.960 --> 00:15:27.599
+anything new, and I want to use another football analogy real quick. Back in 2001, Bill Belichick's
+
+00:15:27.599 --> 00:15:31.679
+first season as the Patriots head coach, he had to install a new defense that most people had never
+
+00:15:31.679 --> 00:15:37.359
+played in. It wasn't working, and it was becoming information overload. So they asked him about it,
+
+00:15:37.359 --> 00:15:41.919
+and he said, we're going to cut down a lot of stuff that we had at the beginning of the year.
+
+00:15:41.919 --> 00:15:46.320
+We're going to go to just a fraction of what we were running, and I think this point cuts across
+
+00:15:46.320 --> 00:15:51.280
+programming and sports and life. Just execute what you already know. By the way, he went on to
+
+00:15:51.280 --> 00:15:57.919
+win six rings with that defense, so it did work. But the moral of the story is don't worry about
+
+00:15:57.919 --> 00:16:02.960
+typing, classes, magic methods, and the finer things a language has to offer. Through each migration,
+
+00:16:02.960 --> 00:16:07.359
+this has always been the most rewarding part, and it's when data scientists start to realize the art
+
+00:16:07.359 --> 00:16:12.479
+of the possible. It starts small. At first, someone gets interested in exception handling, and they
+
+00:16:12.479 --> 00:16:16.640
+write their own exceptions. Then they ask the question, what if this object threw the exact
+
+00:16:16.640 --> 00:16:21.599
+same exception that I just wrote, and it's super specific to our team? All of a sudden, they're
+
+00:16:21.599 --> 00:16:25.919
+diving into custom objects, they're hacking around the type system, they're doing all the fun stuff
+
+00:16:25.919 --> 00:16:31.440
+that Python is, and it starts there. It starts with the frustration, the PIP errors, the 10 minutes,
+
+00:16:31.440 --> 00:16:37.119
+the conda questions, and if you pick the easiest option, it turns into this on its own. You don't
+
+00:16:37.119 --> 00:16:41.679
+have to schedule curiosity, but you also don't really have to kill it on day one. This is the
+
+00:16:41.679 --> 00:16:46.479
+best part is seeing this frustration turn into curiosity organically, when they can start
+
+00:16:47.039 --> 00:16:51.280
+introducing the more interesting parts of the language. So bringing it back to the thesis,
+
+00:16:52.640 --> 00:16:57.039
+a migration should be optimizing for the easiest option a person who has to write the code.
+
+00:16:57.679 --> 00:17:02.559
+By easiest, we're talking about two things. Probably productivity, so the syntax is working
+
+00:17:02.559 --> 00:17:09.040
+on day one. Familiarity, staying true to yourself and your philosophy. Migrate, don't start over.
+
+00:17:10.000 --> 00:17:15.920
+This creates confidence. Confidence is a thing that the migration actually runs on. It's talent.
+
+00:17:15.920 --> 00:17:21.119
+It drives talent. Good teams are made of talent, and low morale is how you use it. So if you choose
+
+00:17:21.119 --> 00:17:25.920
+the easiest option, ideally, you're keeping both. So the next time you're in this room,
+
+00:17:26.560 --> 00:17:31.439
+you're planning a migration, you have all the stakeholders assembled, ask yourself, one,
+
+00:17:32.560 --> 00:17:37.599
+is this going to work on day one, the language we're moving to? Can we write really useful code
+
+00:17:38.079 --> 00:17:44.560
+before people have mastered environments, types, not a toy example, can we actually start working
+
+00:17:44.560 --> 00:17:54.000
+on day one? Point two, does my old sentence still work? For me, it was filter on a paid row and flag
+
+00:17:54.000 --> 00:17:59.280
+the customers and some of the revenue columns. That was from the line from the day one slide.
+
+00:18:00.000 --> 00:18:04.800
+In Polars, it looks almost exactly the same as dplyr. I don't have to learn about classes,
+
+00:18:04.800 --> 00:18:10.239
+encoders, casting, et cetera, et cetera. So if your everyday sentence needs to detour
+
+00:18:10.239 --> 00:18:15.439
+in a new language, that's probably your answer. Let's go back to where we started. We have the
+
+00:18:15.439 --> 00:18:20.719
+litany of opinions, finance, leadership, tech, cyber, and I want to add the missing row,
+
+00:18:21.680 --> 00:18:24.560
+which is data scientists. We should be optimizing for the easiest thing.
+
+00:18:25.520 --> 00:18:27.040
+Thank you. Happy to take questions.
+
+00:18:27.040 --> 00:18:37.040
+Thank you.
+
+00:18:40.160 --> 00:18:45.359
+How do you handle cases where the migration is intended to get two teams that use very
+
+00:18:45.359 --> 00:18:50.319
+different systems to work better with one another? That is very interesting.
+
+00:18:51.280 --> 00:18:55.760
+So the question was, you have two teams using different languages. This is I'm interpreting
+
+00:18:55.760 --> 00:18:59.359
+the questions. You have two teams using different languages or different frameworks, and you need to
+
+00:19:00.160 --> 00:19:06.319
+sort of combine them. I mean, if the intention of the migration is collaboration, I think the
+
+00:19:06.319 --> 00:19:15.439
+question you would want to ask yourself is, why are we using a language to do that necessarily?
+
+00:19:16.160 --> 00:19:19.920
+I think that might be sort of a broader question.
+
+00:19:22.000 --> 00:19:24.719
+So I would answer that with a question of my own, I guess.
+
+00:19:27.280 --> 00:19:32.160
+Makes sense. Thank you.
+

@@ -1,0 +1,2386 @@
+WEBVTT
+
+00:00:00.640 --> 00:00:06.160
+Hello everyone, welcome to today's workshop. My name is Sam Edwards and I'm a Product Manager
+
+00:00:06.160 --> 00:00:11.520
+here at Posit. I'm the Product Manager for Platform Governance, which means I'm focused
+
+00:00:11.520 --> 00:00:17.040
+on building features across Workbench, Connect, and Package Manager that give organizations
+
+00:00:17.040 --> 00:00:23.360
+better control to govern all aspects of usage. And as you can imagine, in today's age, a lot
+
+00:00:23.360 --> 00:00:28.879
+of that focus is around AI and controlling how your organization can use AI. So in today's
+
+00:00:28.879 --> 00:00:33.040
+workshop, we're going to look at a complete example of how to have an end-to-end governed
+
+00:00:33.040 --> 00:00:38.799
+AI setup with Workbench, Connect, and Package Manager. If you joined the workshop in August,
+
+00:00:38.799 --> 00:00:43.200
+this workshop is really an extension of that. We're going to revisit some of the same tools
+
+00:00:43.200 --> 00:00:49.840
+and then also look at a bunch of new things we've built since then. Okay, so we're going to look at
+
+00:00:49.840 --> 00:00:55.040
+an example AI policy and then we're going to look at how we can use Workbench, Connect, and Package
+
+00:00:55.040 --> 00:01:01.680
+Manager to enforce that policy. The policy has seven main components and we're going to look at
+
+00:01:01.680 --> 00:01:06.320
+each of these one by one. So I'm not going to go through them all right now, but we'll see them
+
+00:01:06.320 --> 00:01:13.680
+come up as we go through the workshop. First, a little bit of an overview about the architecture.
+
+00:01:14.400 --> 00:01:18.559
+As I already mentioned, there's three products we'll look at, Workbench, Connect, and Package
+
+00:01:18.559 --> 00:01:26.000
+Manager. Workbench is where your data scientists start their Positron and RStudio sessions is where
+
+00:01:26.000 --> 00:01:32.160
+they author the code, they develop their programs, they do their analysis. And within Posit Workbench,
+
+00:01:32.160 --> 00:01:41.120
+users can use the Posit Assistant to do their work with AI. Posit Connect is where users deploy
+
+00:01:41.120 --> 00:01:46.800
+their work to. So it could be a Shiny app, it could be a Commons app, we'll look at an example of that,
+
+00:01:46.800 --> 00:01:50.959
+it could be a Streamlit app, it could be a static report like an R Markdown or a Quota report,
+
+00:01:51.599 --> 00:01:56.320
+that all lives in Posit Connect. So users deploy their work to Connect and then viewers can come
+
+00:01:56.320 --> 00:02:01.680
+and view that. So someone with no data science or technical skills can come in and use a Shiny app.
+
+00:02:02.320 --> 00:02:07.760
+Something new that we'll see today that we haven't shown before is the AI gateway. We've built an AI
+
+00:02:07.760 --> 00:02:14.320
+gateway into Posit Connect that captures all agent activity. So from Workbench, that means the Posit
+
+00:02:14.320 --> 00:02:20.000
+Assistant, all the traffic goes through the gateway and then you can deploy Shiny apps or
+
+00:02:20.000 --> 00:02:26.639
+Commons apps that are using, or sorry, the Commons that are using the gateway. And the value of having
+
+00:02:26.639 --> 00:02:32.399
+this gateway here is all the activity gets recorded so we can see who is using AI, we can set and
+
+00:02:32.399 --> 00:02:38.559
+enforce budgets on users and on content, and we can understand how AI is being used across the
+
+00:02:38.559 --> 00:02:45.279
+organization within the context of your Posit environment. Posit Package Manager serves R and
+
+00:02:45.279 --> 00:02:52.720
+Python packages to both Workbench and Connect. It can also host AI plugins, so if you need a way to
+
+00:02:52.720 --> 00:02:59.199
+distribute skills to all users or particular sets of users, you can do that with AI plugins in Posit
+
+00:02:59.199 --> 00:03:04.479
+Package Manager. And Posit Package Manager also has an MCP server so agents can learn about the
+
+00:03:04.479 --> 00:03:09.520
+packages available. Posit Assistant running in Workbench can talk to the MCP server to understand
+
+00:03:09.520 --> 00:03:16.960
+what R and Python packages it has available to use. And then lastly, outside of the software that
+
+00:03:16.960 --> 00:03:22.880
+Posit's providing are the model providers. So right now the AI gateway has support for Anthropic
+
+00:03:22.880 --> 00:03:28.160
+and Bedrock, more to come in the future, and if you're not using the gateway, the Posit Assistant
+
+00:03:28.160 --> 00:03:34.160
+has support for many different providers. So this is the architecture that we will be working with
+
+00:03:34.240 --> 00:03:39.600
+today, and this is just one example of how you could do this. There's lots of choices to be made,
+
+00:03:39.600 --> 00:03:40.960
+but we'll stick with this example.
+
+00:03:44.960 --> 00:03:51.839
+Okay, so before we look at any more specifics of how to set this up, I want to give a quick
+
+00:03:51.839 --> 00:03:59.199
+demo of the new AI gateway. So we're going to start in Posit Connect, and I'm an admin, so I'm
+
+00:03:59.279 --> 00:04:05.360
+going to be able to see all the settings here. If I go to System, and then AI Gateway, you can see
+
+00:04:05.360 --> 00:04:10.320
+here that I have the gateway enabled. I have three different models configured that are going to be
+
+00:04:10.320 --> 00:04:15.039
+available to users. I'm able to set a default budget for everyone, so I have users with a
+
+00:04:15.039 --> 00:04:23.040
+default budget of $5, content, a default budget of $10. I can see some very basic usage statistics.
+
+00:04:23.839 --> 00:04:28.320
+This resets daily, so nothing has come. Oh, here we can see my user, and this resets daily,
+
+00:04:28.320 --> 00:04:34.799
+so nothing has appeared here yet. And we have a much more detailed usage view that's deployed
+
+00:04:34.799 --> 00:04:42.320
+as a gallery app. So if I go over to the gallery here, AI Gateway, I can open this.
+
+00:04:44.720 --> 00:04:49.200
+And in this application, we're going to see really detailed usage data.
+
+00:04:49.760 --> 00:04:53.279
+So I have a high-level consumption overview. I can see usage by day.
+
+00:04:55.760 --> 00:05:04.640
+I can see how successful the cache is being. I can see adoption, so I see how many users,
+
+00:05:05.200 --> 00:05:09.839
+which harnesses are being used, which models are being used. And then under attribution,
+
+00:05:09.839 --> 00:05:14.880
+this is where I can see usage by users, as well as by content. So if I go over to the
+
+00:05:14.880 --> 00:05:20.000
+And then under attribution, this is where I can see usage by users, as well as by content on
+
+00:05:20.000 --> 00:05:25.920
+Connect. So in this little demo server, I only have two users. You can see this user has spent
+
+00:05:25.920 --> 00:05:31.359
+$6. This user has spent only two cents. I can see the top model. And if I click on a user,
+
+00:05:31.359 --> 00:05:37.679
+I can see more information about their usage over time. We can also look at content.
+
+00:05:37.920 --> 00:05:42.959
+I have one application on Connect that is using AI. This is a commons agent,
+
+00:05:43.760 --> 00:05:46.559
+and I can see the spend over time, as well.
+
+00:05:50.559 --> 00:05:59.119
+Let's also look at the Gateway from the Workbench perspective. So all the content in Connect that's
+
+00:05:59.119 --> 00:06:04.320
+using the Gateway will show up in here, and also my Workbench sessions will show up as well.
+
+00:06:04.320 --> 00:06:09.920
+So this is in Posit Workbench. I have the Posit Assistant up and running here.
+
+00:06:13.679 --> 00:06:18.880
+And if I click on the model selection box here, I can see the Posit Connect LLM Gateway,
+
+00:06:18.880 --> 00:06:24.880
+and I see the three models that I have access to. And you can see in here, if I look at the
+
+00:06:24.880 --> 00:06:30.239
+AI provider settings, I'm connected to the AI Gateway. We make this really easy for users.
+
+00:06:30.480 --> 00:06:35.519
+They log into Workbench, and if everything is configured, the Gateway is used by default,
+
+00:06:35.519 --> 00:06:39.760
+and you're already logged in, and it all just works. So we'll come back, and we'll look at
+
+00:06:39.760 --> 00:06:45.760
+more details about how to set this up. But the key thing to understand right now is back to this
+
+00:06:45.760 --> 00:06:50.959
+diagram. All of your Workbench sessions are going through the Gateway. All of your Shiny apps,
+
+00:06:50.959 --> 00:06:55.440
+Streamlit apps, anything that's enabled with AI is going through the Gateway, and then we're able
+
+00:06:55.600 --> 00:06:59.200
+to get that really detailed reporting about usage in the Gateway.
+
+00:07:03.040 --> 00:07:09.440
+Okay, so let's start with the first question of the policy, was who gets AI? And we're going to
+
+00:07:09.440 --> 00:07:15.040
+look at this in Workbench. So in Workbench, there's this Etsy or Studio profiles file,
+
+00:07:15.600 --> 00:07:20.959
+and you can think of this as the top-level set of rules to decide which rules apply to which people.
+
+00:07:21.040 --> 00:07:24.720
+So under the star section here, these are rules that will apply to everyone,
+
+00:07:24.720 --> 00:07:29.279
+and so we're saying the assistant is enabled for all users. And then we're providing some
+
+00:07:29.279 --> 00:07:33.279
+default settings, so we're saying the providers that people are allowed to use by default.
+
+00:07:33.279 --> 00:07:39.119
+We'll look more at this. We're doing some Posit Assistant-enforced settings, so we can control
+
+00:07:39.119 --> 00:07:43.040
+things like the tools that users are allowed to use, and then we also have some Positron-enforced
+
+00:07:43.040 --> 00:07:47.920
+settings. So these apply to every single user. So we're going to look at this in Workbench,
+
+00:07:48.880 --> 00:07:54.239
+so these apply to every single user. And then as you come down, we can customize it by group
+
+00:07:54.239 --> 00:07:59.440
+and also by specific users. So in this example, I'm saying anyone in the contractors group
+
+00:07:59.440 --> 00:08:05.119
+does not have access to AI features. We set it to zero, and then for Sam, this user,
+
+00:08:06.079 --> 00:08:11.760
+we're giving them specific provider settings. So maybe this user has a use case where they need to
+
+00:08:11.760 --> 00:08:17.440
+use something other than the Connect AI Gateway, so we're giving them special permissions to use
+
+00:08:17.440 --> 00:08:22.720
+Claw directly or OpenAI directly, whatever the scenario might be. So these files can be pretty
+
+00:08:22.720 --> 00:08:26.799
+simple. You might only have the star section and you apply the same rules to every user,
+
+00:08:27.359 --> 00:08:31.359
+or you might have a pretty complex file here where you're applying many different rule sets
+
+00:08:31.359 --> 00:08:35.200
+to different users or different groups. It's very flexible based on what your needs are.
+
+00:08:36.640 --> 00:08:40.559
+So this is the first part of the policy, how we control who gets access to AI.
+
+00:08:40.880 --> 00:08:45.679
+Next, we're going to talk about which models they can use. You might want to enforce which
+
+00:08:45.679 --> 00:08:50.080
+models users can use based on the agreements you have with your model providers,
+
+00:08:51.520 --> 00:08:56.320
+what they're doing with the data that goes into that model, or cost might be a factor as well.
+
+00:08:57.840 --> 00:09:03.599
+So a few things to look at here. In this example, we're going to force all traffic
+
+00:09:03.840 --> 00:09:10.559
+through the Connect Gateway. So how are we doing that? If we look back at our Etsy,
+
+00:09:10.559 --> 00:09:17.119
+our studio profiles file here, I have an example group called AI Approved. So you can imagine in
+
+00:09:17.119 --> 00:09:22.320
+this scenario, only people in this group have access to AI. And then it's pointing to this AI
+
+00:09:22.320 --> 00:09:31.119
+providers enforced JSON file. That's this file here. And here we're forcing all of the
+
+00:09:31.359 --> 00:09:36.880
+traffic to go through the gateway. So we're turning all providers off by default. And then
+
+00:09:36.880 --> 00:09:41.919
+we have this key PositConnect, which is the AI gateway and PositConnect. We're enabling it.
+
+00:09:42.719 --> 00:09:46.159
+So the only provider that's going to be available to the Posit Assistant
+
+00:09:46.159 --> 00:09:50.400
+is the AI gateway. And then we're also setting some custom metadata here.
+
+00:09:50.960 --> 00:09:54.719
+We'll look at how this shows up in the gateway later, but you can set some custom headers
+
+00:09:54.799 --> 00:09:59.520
+in the gateway later, but you can set some custom headers if you need more specific tracking.
+
+00:10:01.039 --> 00:10:04.799
+And you can use that data to do aggregations when you're looking at AI usage.
+
+00:10:05.599 --> 00:10:10.559
+And then lastly, at the top here, we have this rserver.conf file. And this is what is going to
+
+00:10:10.559 --> 00:10:16.479
+make it really easy for users to use the gateway on Workbench. So we're providing it with the URL
+
+00:10:16.479 --> 00:10:21.679
+here, so it knows where to find it. And then we're also setting up federated auth. So users log in
+
+00:10:22.400 --> 00:10:28.880
+to Connect, they log into Workbench, and things just work. There's no extra login hoops. So this
+
+00:10:28.880 --> 00:10:33.840
+is all the Workbench configuration side. What we've done is we've said you can only use the
+
+00:10:33.840 --> 00:10:40.000
+Connect gateway. We haven't yet said which models you can use. That's where the Connect side of
+
+00:10:40.000 --> 00:10:45.760
+things comes in. So there's a few things you'll do. You'll have set up the gateway. So I've enabled
+
+00:10:45.760 --> 00:10:49.760
+it here in true in the Connect configuration file. And then importantly, there's a decision
+
+00:10:49.760 --> 00:10:54.479
+to make on how you want to enforce model selection. So I've said unlisted model enforcement
+
+00:10:54.479 --> 00:11:00.640
+equals reject. That means if a user tries to use a model that you've not explicitly allowed,
+
+00:11:00.640 --> 00:11:06.080
+they won't be allowed to. Conversely, you can set another setting that is going to allow them to use
+
+00:11:06.080 --> 00:11:11.679
+models even if you haven't explicitly allowed it. So it depends on your stance there on how strict
+
+00:11:11.679 --> 00:11:18.559
+you want to be. And then to actually enforce which models are used, this is where you go to the
+
+00:11:18.559 --> 00:11:23.599
+Connect UI and you set up the models you want access for. And I'll show you what that looks
+
+00:11:23.599 --> 00:11:33.200
+like. If we go back to Connect here, I go to system, AI gateway. I can come here and I can
+
+00:11:33.200 --> 00:11:39.599
+edit the price for a model. So we pull in default pricing. But if you have an agreement that has
+
+00:11:39.599 --> 00:11:47.359
+custom pricing, you can set that here. I'll add a new model. I'll add Fable. I'll go with the
+
+00:11:47.359 --> 00:11:54.239
+default pricing. And now any user who has access to the gateway and Workbench will be able to
+
+00:11:54.239 --> 00:12:00.239
+choose from Fable. And I can remove it. And now they'll no longer be able to use Fable. And you
+
+00:12:00.239 --> 00:12:05.119
+can see that's configured here. Unconfigured models are rejected and unavailable.
+
+00:12:08.960 --> 00:12:13.359
+Okay. So with these settings, we forced all traffic to the gateway and we've said you can
+
+00:12:13.359 --> 00:12:18.159
+only use these three models. So we've now controlled which models users have access to.
+
+00:12:18.799 --> 00:12:23.840
+And I want to call out there's more than one way you could do this. If you're using the Connect AI
+
+00:12:23.840 --> 00:12:29.440
+gateway, I would suggest doing it this way. If you're not using the Connect AI gateway,
+
+00:12:29.440 --> 00:12:37.440
+the providers.json file here has more fields where you can allow, block, or disallow certain models.
+
+00:12:37.440 --> 00:12:41.520
+So multiple ways to go about it. If you're using the Connect gateway, I think this is the best way
+
+00:12:41.520 --> 00:12:46.320
+to do it. If you're not using it, you'd say which models you want to allow or disallow in this file.
+
+00:12:52.159 --> 00:12:56.640
+Okay. Next, I want to spend a moment and talk about where does your data go?
+
+00:12:57.520 --> 00:13:02.640
+It's very common for organizations to have policies that they don't want data to leave
+
+00:13:02.640 --> 00:13:09.599
+their network or any data that does can only go to very specific places. So when you're using this AI
+
+00:13:09.599 --> 00:13:15.359
+gateway, none of your data is coming to Posit. The gateway actually runs in Connect. Posit Connect
+
+00:13:15.359 --> 00:13:20.320
+is running on-premise in your network, like we saw in the diagram earlier. The only traffic that
+
+00:13:20.320 --> 00:13:24.880
+leaves your network is what's going to your configured model provider. So maybe Bedrock,
+
+00:13:24.880 --> 00:13:30.400
+maybe Anthropic. In the case of Bedrock, that's on your network as well. So the gateway is
+
+00:13:32.080 --> 00:13:36.559
+doing a few things. It's looking at a budget and deciding if the user's gone over a budget,
+
+00:13:36.559 --> 00:13:41.119
+it might reject the request. And if not, it's recording a few pieces of metadata and then
+
+00:13:41.119 --> 00:13:46.239
+passing the prompt and all of the tool calls and everything along to the provider.
+
+00:13:46.239 --> 00:13:48.320
+But none of your data goes to Posit.
+
+00:13:52.239 --> 00:13:59.599
+Next, we're going to look at cost. I think a year ago, even six months ago, a lot of
+
+00:13:59.599 --> 00:14:05.760
+organizations were really focused on increasing AI usage. And that still is the case. They want
+
+00:14:05.760 --> 00:14:11.359
+to encourage their users to experiment, find new ways to work. But more and more organizations are
+
+00:14:11.359 --> 00:14:19.840
+needing to control cost. As AI usage is growing, so is the bill. So we've built some tools into the
+
+00:14:19.840 --> 00:14:26.960
+gateway that give you a lot of control over monitoring cost, as well as preventing runaway
+
+00:14:26.960 --> 00:14:34.400
+bills. So we're now looking at the Connect configuration file. And we have a few budget-related
+
+00:14:34.400 --> 00:14:39.359
+settings configured here. So we have the gateway enabled. We've set the budget period to daily.
+
+00:14:39.359 --> 00:14:43.440
+So there's a few different options here. The budget can reset every day, every week, every month.
+
+00:14:44.080 --> 00:14:49.599
+And then we've set a user budget. So users get $5. Once they've gone over the budget, we're
+
+00:14:49.599 --> 00:14:54.320
+actually going to reject the request. And you can be less strict here. You can do things like warn
+
+00:14:54.320 --> 00:15:01.679
+instead of reject. And same for content on Connect. We've set a budget of $10 and we've set it to
+
+00:15:01.679 --> 00:15:06.559
+reject. And here's that same setting we looked at earlier about models that you haven't specifically
+
+00:15:06.559 --> 00:15:12.320
+configured. So once the user goes over their budget, it will be rejected and they won't be
+
+00:15:12.320 --> 00:15:17.280
+able to work anymore. And I've seen a few different patterns here that I think make sense for
+
+00:15:17.280 --> 00:15:24.719
+organizations to consider. It depends on how worried you are about controlling cost.
+
+00:15:25.440 --> 00:15:31.520
+Some organizations want to just make sure they're controlling for extreme cost overruns. So maybe
+
+00:15:31.520 --> 00:15:38.640
+you warn at a certain threshold, but then the budget is $15,000, which is pretty high, but you're
+
+00:15:38.640 --> 00:15:42.799
+just trying to prevent someone from making a mistake. Maybe they have a model running in
+
+00:15:42.799 --> 00:15:48.159
+some kind of loop and they don't realize and they could incur a huge bill. So you can take a strategy
+
+00:15:48.159 --> 00:15:53.200
+of setting a pretty strict budget, or maybe your strategy is just to prevent runaway cost and then
+
+00:15:53.200 --> 00:16:00.799
+you're still monitoring everything as well. Here's a few screenshots of what happens when a user is
+
+00:16:00.799 --> 00:16:07.440
+outside of compliance. So in this case, a user is trying to use a model with a positive assistant
+
+00:16:07.440 --> 00:16:13.599
+that they don't have access to. So you can see they're trying to use HYCU 4.5 and it says error
+
+00:16:13.599 --> 00:16:17.599
+making request. And if you were to expand that details button, it would say you don't have access
+
+00:16:17.599 --> 00:16:24.400
+to this model. Here is a screenshot of what happens when a user has exceeded their budget
+
+00:16:24.400 --> 00:16:30.719
+with a positive system. They tried to make a request and then it says your usage limit has
+
+00:16:30.719 --> 00:16:40.159
+been exceeded and it tells you when it's reset. And then this is what a admin would see in PositConnect.
+
+00:16:40.159 --> 00:16:47.039
+They could see Sam Edwards, this user has exceeded their budget. So I just set this as an example to
+
+00:16:47.039 --> 00:16:51.840
+show the budget of one cent and they're over. So you'd be able to monitor that here.
+
+00:16:54.400 --> 00:17:03.440
+Okay, so we looked at what enforcement looks like and how we can control cost.
+
+00:17:06.000 --> 00:17:11.359
+We also are providing some tooling for users to help better understand their cost. So this is a
+
+00:17:11.359 --> 00:17:18.079
+new feature in Posit Workbench called agent activity. This is a screenshot of it here.
+
+00:17:18.079 --> 00:17:22.719
+Let's take a look at it in practice. So I'll open Workbench again
+
+00:17:25.280 --> 00:17:29.199
+and on the Workbench landing page, there's a new section, agent activity.
+
+00:17:30.959 --> 00:17:37.920
+And I can come here and I can understand more about my users specific agent use. So I can see
+
+00:17:37.920 --> 00:17:43.119
+recent sessions. There's some trends about how I work. So the models I'm using, the tools that I'm
+
+00:17:43.119 --> 00:17:48.719
+calling, and then there's also some analysis of the quality of your work. So it looks at your
+
+00:17:49.599 --> 00:17:57.119
+prompting habits. It gives you a few suggestions. So the last dashboard I showed you over here,
+
+00:17:59.520 --> 00:18:04.640
+this is for admins to understand usage across your Posit environment. This is traffic going
+
+00:18:04.640 --> 00:18:10.400
+through the gateway. In contrast, agent activity in Workbench, this is scoped to users. So it's
+
+00:18:10.400 --> 00:18:16.640
+not something admins can see, users can see their own activity. And this actually captures even more
+
+00:18:16.640 --> 00:18:22.959
+than the gateway does. Right now, the gateway is only configured for Anthropic and Bedrock,
+
+00:18:22.959 --> 00:18:27.839
+support for more to come soon. But agent activity captures pretty much every harness,
+
+00:18:28.800 --> 00:18:33.119
+and every model provider as well. So it's capturing a lot of activity and it's giving
+
+00:18:33.119 --> 00:18:37.920
+users tools to better understand how they work with AI and improve their habits.
+
+00:18:38.079 --> 00:18:45.439
+So how do you turn this on as admins? This is a Workbench setting. We have to enable agents
+
+00:18:45.439 --> 00:18:50.239
+view in our server.conf. And then we also have to make sure we set this setting here, session use
+
+00:18:50.239 --> 00:18:56.000
+file storage equals zero. Once these are set, users will be able to see their agent activity.
+
+00:18:58.479 --> 00:19:03.599
+And then one more user view that I want to show you is an agent view. So this is a
+
+00:19:04.560 --> 00:19:09.119
+And then one more user view that I want to show as well in Workbench.
+
+00:19:11.359 --> 00:19:14.400
+If we come back to our session here in Workbench,
+
+00:19:18.079 --> 00:19:25.119
+and if I click on this little box down here, this gives me information about my active session. So
+
+00:19:26.400 --> 00:19:33.119
+I can see how much context I've used, the cost of it. I can see which MCP servers are available.
+
+00:19:34.400 --> 00:19:39.119
+I can see my message history. So this is really helpful to understand the context
+
+00:19:39.119 --> 00:19:44.400
+of your current session. If the cache is not being efficient, that's a sign that maybe you
+
+00:19:44.400 --> 00:19:48.800
+should start a new conversation because it's getting expensive. And I can see if my conversation
+
+00:19:48.800 --> 00:19:52.319
+is getting really large and we give you some warnings and indicators around that.
+
+00:19:56.800 --> 00:20:01.920
+Okay, so users have agent activity on the Workbench homepage. And also in the positive
+
+00:20:01.920 --> 00:20:05.280
+assistant, we give them some tools to understand their current session.
+
+00:20:08.400 --> 00:20:13.199
+Next, I want to talk about setting up the AI gateway in Connect and Workbench,
+
+00:20:13.199 --> 00:20:16.479
+because there's a few different steps. So I have the steps listed out here,
+
+00:20:16.479 --> 00:20:20.640
+and I hope this would be a helpful resource for people as they're actually setting it up.
+
+00:20:20.640 --> 00:20:23.839
+So I've called it where you need to do each step and what's required.
+
+00:20:23.839 --> 00:20:26.560
+So we're going to look at this in a little bit more detail now.
+
+00:20:27.439 --> 00:20:32.880
+So the first thing to do in Posit Connect is turn the gateway on. So that involves editing
+
+00:20:32.880 --> 00:20:39.199
+the configuration file. We enable the gateway. I also suggest that you set up identity federation.
+
+00:20:39.199 --> 00:20:43.119
+This is what is going to make it seamless for users on Workbench to use the gateway.
+
+00:20:43.119 --> 00:20:46.800
+This is optional. You don't have to do this, but it's the best user experience.
+
+00:20:46.800 --> 00:20:50.079
+And then specifically, if you're using Bedrock instead of Anthropic,
+
+00:20:50.079 --> 00:20:53.040
+you need to set this setting as well for identity federation.
+
+00:20:53.040 --> 00:20:56.079
+After you do these settings, you restart Connect.
+
+00:20:57.680 --> 00:21:03.920
+Next, you need to go into the Connect UI and set up a few integrations.
+
+00:21:04.719 --> 00:21:08.000
+So we need to set up the Posit Workbench integration for federation.
+
+00:21:08.000 --> 00:21:12.800
+And then you also need to set up an integration either for Bedrock or Anthropic,
+
+00:21:12.800 --> 00:21:15.199
+the two providers we support as of right now.
+
+00:21:15.760 --> 00:21:19.599
+Let's go back to Connect. The gateway is already enabled,
+
+00:21:19.920 --> 00:21:22.800
+but I also need to set up an integration.
+
+00:21:24.239 --> 00:21:28.800
+So here's my integrations page. You can see I already have a Workbench integration
+
+00:21:28.800 --> 00:21:33.920
+and an Anthropic integration. So these are the two pieces required for the gateway to work.
+
+00:21:35.119 --> 00:21:38.079
+I'll show you what it would look like to add one. I click on add integration.
+
+00:21:39.280 --> 00:21:44.239
+I'm going to choose Anthropic. I would put in an API key here.
+
+00:21:45.199 --> 00:21:51.920
+And keep in mind, this API key is how Posit Connect is accessing Anthropic,
+
+00:21:51.920 --> 00:21:54.319
+but users never see this API key.
+
+00:21:54.880 --> 00:21:59.680
+And all the usage of the gateway is still attributed to users or content.
+
+00:21:59.680 --> 00:22:02.400
+So we're accessing it through a single API key,
+
+00:22:02.400 --> 00:22:07.839
+but all the usage is really granularly tracked and attributed to users or content.
+
+00:22:07.839 --> 00:22:09.520
+So this makes it really easy to set up.
+
+00:22:09.920 --> 00:22:13.439
+Optionally, I can control which users have access to this integration.
+
+00:22:13.439 --> 00:22:15.680
+I'm going to make it available to everyone in this case.
+
+00:22:16.719 --> 00:22:20.479
+So that's what I set up here. And then on the Workbench Federation side,
+
+00:22:21.599 --> 00:22:24.239
+this is what's making that seamless login experience.
+
+00:22:24.239 --> 00:22:29.439
+So I can give it any name I want. And then importantly, you need to give it the issuer.
+
+00:22:29.439 --> 00:22:34.719
+So in my case, I'm using Okta and the client ID for the Posit Workbench Okta application.
+
+00:22:35.359 --> 00:22:38.160
+This is going to allow Connect and Workbench to trust each other
+
+00:22:38.400 --> 00:22:39.199
+and seamless login.
+
+00:22:39.839 --> 00:22:41.359
+So I set up these two pieces.
+
+00:22:42.400 --> 00:22:46.560
+One thing I want to call out too, that some people get tripped up on is
+
+00:22:48.079 --> 00:22:53.920
+any Anthropic or Bedrock integration automatically goes through the gateway.
+
+00:22:53.920 --> 00:22:57.760
+So once you have the gateway enabled and you set up an Anthropic
+
+00:22:57.760 --> 00:23:01.920
+or an AWS Bedrock integration, it automatically goes through the gateway.
+
+00:23:01.920 --> 00:23:04.000
+There's nothing extra you need to do to set up.
+
+00:23:04.400 --> 00:23:07.760
+So once you've set up this, users can actually start using the gateway.
+
+00:23:08.800 --> 00:23:15.359
+On Connect, I have this Commons agent here, and it is using the gateway.
+
+00:23:15.359 --> 00:23:19.520
+And I know that because if I go to the settings and then runtime,
+
+00:23:20.239 --> 00:23:22.640
+I can see I have the Anthropic integration set up.
+
+00:23:23.439 --> 00:23:27.760
+So because it's using the integration, all the traffic is going through the gateway.
+
+00:23:27.760 --> 00:23:28.800
+And we can see that happen.
+
+00:23:28.800 --> 00:23:32.160
+So I'll ask it a question.
+
+00:23:55.359 --> 00:23:57.359
+Okay, so we can see I got a question.
+
+00:23:58.880 --> 00:24:00.000
+A response.
+
+00:24:00.000 --> 00:24:03.119
+And then let's go back and look at the usage.
+
+00:24:06.560 --> 00:24:09.040
+And if you remember before, there was nothing here.
+
+00:24:09.040 --> 00:24:11.280
+Now I'm seeing something show up under content.
+
+00:24:11.280 --> 00:24:12.560
+So we just use $0.02.
+
+00:24:13.359 --> 00:24:18.959
+And if I go back to the user, that conversation will also be attributed to my user.
+
+00:24:18.959 --> 00:24:21.359
+And I made a few calls from the positive system as well,
+
+00:24:21.359 --> 00:24:23.280
+which are going to be contributing to the spend.
+
+00:24:23.599 --> 00:24:28.479
+Okay, so we set up the Workbench federation and the Anthropic integration.
+
+00:24:31.040 --> 00:24:33.599
+Next, we need to add some models.
+
+00:24:34.400 --> 00:24:36.880
+So again, if we go back to the Connect gateway,
+
+00:24:39.040 --> 00:24:40.079
+I've already done this.
+
+00:24:42.319 --> 00:24:44.800
+But here's where we control the models that we want to allow.
+
+00:24:44.800 --> 00:24:46.239
+So I've already added three.
+
+00:24:46.239 --> 00:24:47.199
+I could add another.
+
+00:24:47.199 --> 00:24:49.760
+I can go with the default pricing, or I can customize it.
+
+00:24:53.599 --> 00:24:56.800
+Next, there's a few settings we need to do on Workbench
+
+00:24:56.800 --> 00:24:58.800
+if you're going to be using the gateway from Workbench.
+
+00:24:59.760 --> 00:25:02.880
+So first, we need to be using OpenID
+
+00:25:03.920 --> 00:25:08.319
+from the same Okta instance that I showed there.
+
+00:25:08.319 --> 00:25:11.839
+So I've configured Workbench to log in with OpenID.
+
+00:25:11.839 --> 00:25:13.119
+In my case, Okta.
+
+00:25:13.119 --> 00:25:14.959
+We do need an offline access scope.
+
+00:25:15.680 --> 00:25:16.640
+This is a new setting.
+
+00:25:16.640 --> 00:25:18.880
+We're giving it deposit connect URL.
+
+00:25:19.839 --> 00:25:21.599
+And then we're also doing a deposit connect.
+
+00:25:22.560 --> 00:25:24.400
+And then we're also turning on the federated auth.
+
+00:25:26.000 --> 00:25:27.839
+Next, we've already seen some examples of this,
+
+00:25:28.400 --> 00:25:30.160
+but I am being really strict,
+
+00:25:30.160 --> 00:25:32.479
+and I'm saying all providers are off by default,
+
+00:25:33.040 --> 00:25:34.239
+except for deposit connect.
+
+00:25:34.239 --> 00:25:35.119
+I'm enabling that.
+
+00:25:35.920 --> 00:25:37.839
+And then lastly, in deposit assistant,
+
+00:25:37.839 --> 00:25:39.439
+to use the AI gateway,
+
+00:25:39.439 --> 00:25:42.239
+you do need to turn on this experimental feature here.
+
+00:25:42.239 --> 00:25:44.800
+So I recommend setting that for all users,
+
+00:25:45.439 --> 00:25:47.680
+or all users that you want to go through the gateway
+
+00:25:47.680 --> 00:25:49.119
+so that it just works out of the box.
+
+00:25:52.560 --> 00:25:55.280
+Lastly, you want to verify that this all works.
+
+00:25:55.280 --> 00:25:57.520
+You'd ask users to log into Workbench,
+
+00:25:58.400 --> 00:25:59.680
+start a new session.
+
+00:25:59.680 --> 00:26:02.400
+And if you go to settings,
+
+00:26:03.599 --> 00:26:04.880
+configure AI providers,
+
+00:26:05.920 --> 00:26:07.839
+you should see the deposit connect AI gateway
+
+00:26:07.839 --> 00:26:08.640
+and that it's connected.
+
+00:26:10.239 --> 00:26:12.800
+And then down here in the model dropdown,
+
+00:26:12.800 --> 00:26:14.160
+you should see the AI gateway
+
+00:26:14.160 --> 00:26:16.319
+and all the models that the users have access to.
+
+00:26:19.040 --> 00:26:20.160
+On the deposit connect side,
+
+00:26:20.560 --> 00:26:22.239
+to verify that it's working,
+
+00:26:22.239 --> 00:26:26.880
+you would deploy an app like chatless or commons,
+
+00:26:26.880 --> 00:26:28.400
+something that's using AI,
+
+00:26:28.400 --> 00:26:30.160
+and then set it up with the integration.
+
+00:26:30.160 --> 00:26:31.599
+I'll just show that really quickly again,
+
+00:26:31.599 --> 00:26:32.319
+what it looks like.
+
+00:26:33.599 --> 00:26:38.000
+So this commons agent settings under runtime,
+
+00:26:38.000 --> 00:26:40.000
+I can see it's using the anthropic integration,
+
+00:26:40.000 --> 00:26:41.199
+which will go through the gateway.
+
+00:26:42.079 --> 00:26:42.719
+And here you can see,
+
+00:26:42.719 --> 00:26:44.800
+actually there's a budget for this piece of content.
+
+00:26:44.800 --> 00:26:46.959
+The default's 10, and I can change it if I want to.
+
+00:26:47.839 --> 00:26:50.479
+These slides will be available after the presentation.
+
+00:26:50.479 --> 00:26:53.359
+So you can reference them as you're setting this up.
+
+00:26:53.359 --> 00:26:54.640
+And if you run into any problems.
+
+00:26:56.400 --> 00:26:58.800
+Okay, now we're going to switch gears.
+
+00:26:58.800 --> 00:27:00.160
+The AI gateway has been set up
+
+00:27:00.160 --> 00:27:02.479
+and we're going to look at some more deposit assistant
+
+00:27:02.479 --> 00:27:03.439
+specific settings.
+
+00:27:04.560 --> 00:27:06.319
+Now we're going to look at how you can enforce
+
+00:27:06.319 --> 00:27:09.680
+the MCP servers that your users are allowed to use.
+
+00:27:11.040 --> 00:27:11.680
+Like with all this,
+
+00:27:11.680 --> 00:27:13.760
+there's a few different approaches you can take.
+
+00:27:13.760 --> 00:27:15.520
+You can decide how you want to set it up.
+
+00:27:16.079 --> 00:27:18.719
+You can decide how strict or lenient you want to be.
+
+00:27:19.920 --> 00:27:22.880
+This is the deposit assistant enforced settings file.
+
+00:27:22.880 --> 00:27:26.160
+So anything I set here will be applied to all users
+
+00:27:26.160 --> 00:27:27.760
+or all users who it's been scoped to.
+
+00:27:28.719 --> 00:27:31.920
+Under the MCP key, there's an access key.
+
+00:27:31.920 --> 00:27:34.000
+And I'm going to go with the most strict approach,
+
+00:27:34.000 --> 00:27:35.199
+which is an allow list.
+
+00:27:35.839 --> 00:27:39.040
+So unless an MCP server is defined here,
+
+00:27:39.040 --> 00:27:40.560
+users will not be allowed to use it.
+
+00:27:41.359 --> 00:27:43.599
+In my case, I'm allowing two MCP servers,
+
+00:27:44.319 --> 00:27:48.079
+both package manager and connect ship with their own MCP server.
+
+00:27:48.079 --> 00:27:49.839
+And I'm allowing both of them.
+
+00:27:50.800 --> 00:27:53.680
+You could be less strict and you could have a block list
+
+00:27:53.680 --> 00:27:55.839
+if there are specific ones that you do not want to allow.
+
+00:27:58.800 --> 00:28:00.640
+And then I'll show you what that looks like.
+
+00:28:01.760 --> 00:28:03.439
+If we go to the deposit assistant,
+
+00:28:04.959 --> 00:28:06.319
+if we look at our current session,
+
+00:28:07.040 --> 00:28:08.959
+we can see there's two MCP servers.
+
+00:28:08.959 --> 00:28:10.959
+It looks like I need to relog into connect.
+
+00:28:13.760 --> 00:28:16.800
+And then I can now use the connect MCP server.
+
+00:28:17.599 --> 00:28:22.560
+And I'll say what content is deployed to deposit connect.
+
+00:28:28.560 --> 00:28:31.199
+And you can see the connect MCP server being called.
+
+00:28:31.199 --> 00:28:35.359
+And again, as a user, I didn't have to do anything to set this up.
+
+00:28:35.359 --> 00:28:36.800
+I opened the deposit assistant
+
+00:28:36.800 --> 00:28:40.000
+and I automatically have access to both of these MCP servers.
+
+00:28:43.920 --> 00:28:47.760
+Okay, let's look at a similar related topic.
+
+00:28:47.760 --> 00:28:51.040
+We want to control what plugins our users can use.
+
+00:28:51.040 --> 00:28:53.920
+Plugins are most commonly used to distribute skills
+
+00:28:53.920 --> 00:28:57.199
+and Posit Package Manager is where you can host your AI plugins.
+
+00:28:58.160 --> 00:29:00.160
+So let's first look at Posit Package Manager.
+
+00:29:02.160 --> 00:29:04.160
+I have this AI plugins repository.
+
+00:29:06.319 --> 00:29:08.560
+There's a bunch of plugins in here that I've set up.
+
+00:29:08.880 --> 00:29:10.319
+There's one for Posit Connect.
+
+00:29:10.319 --> 00:29:11.839
+There's one for GGSQL.
+
+00:29:11.839 --> 00:29:13.119
+There's one for Simple English.
+
+00:29:13.839 --> 00:29:18.959
+The Simple English plugin rewrites your prose and technical English.
+
+00:29:19.680 --> 00:29:23.760
+I find it's really helpful for writing clear and concise instructions.
+
+00:29:25.040 --> 00:29:29.119
+So all these plugins I want to make available to my users.
+
+00:29:29.680 --> 00:29:34.160
+So the way I do that is this is a Posit Assistant.
+
+00:29:34.319 --> 00:29:39.520
+So the way I do that is this is a Posit Assistant enforced settings file.
+
+00:29:40.479 --> 00:29:42.160
+First, there's a few keys I have to set up.
+
+00:29:43.040 --> 00:29:45.439
+First is extra known marketplaces.
+
+00:29:45.439 --> 00:29:48.880
+And I'm going to add the Posit Package Manager marketplace here.
+
+00:29:49.599 --> 00:29:52.640
+And if I were to go to setup instructions for the repository,
+
+00:29:53.200 --> 00:29:58.360
+If I were to go to Setup Instructions for the Repository, this is the URL that I'm providing
+
+00:29:58.360 --> 00:30:01.160
+it with.
+
+00:30:01.160 --> 00:30:06.080
+This is going to make it aware of the Marketplace, and then here we're being really strict and
+
+00:30:06.080 --> 00:30:10.640
+we're saying you're only allowed to install plugins from a Marketplace that matches this
+
+00:30:10.640 --> 00:30:11.640
+pattern.
+
+00:30:11.640 --> 00:30:13.400
+This is the more strict approach.
+
+00:30:13.400 --> 00:30:18.339
+You could set it up to be available by default, but allow users to add other things too.
+
+00:30:18.339 --> 00:30:22.880
+I'm going for a more lockdown approach, and then I'm being even more strict and I'm saying
+
+00:30:22.880 --> 00:30:29.020
+you're only allowed to take skills, commands, and MCP servers from AI plugins.
+
+00:30:29.020 --> 00:30:34.540
+AI plugins can distribute more things like hooks as well, but in this case I'm being
+
+00:30:34.540 --> 00:30:38.020
+a little more terse and only allowing these things.
+
+00:30:38.020 --> 00:30:42.619
+Okay, let's take a look at what this looks like in practice for a user.
+
+00:30:42.619 --> 00:30:49.900
+So if I go back to Workbench, and I'm going to go to my settings over here.
+
+00:30:50.900 --> 00:30:53.959
+Actually, what do I want?
+
+00:30:53.959 --> 00:31:00.200
+Settings up here, and then if I go to Plugins, there's a few things I want to point out here.
+
+00:31:00.200 --> 00:31:03.159
+So first is the Available Marketplaces.
+
+00:31:03.159 --> 00:31:11.560
+You can see this AI Plugins Marketplace that I added is showing up by default for my user,
+
+00:31:11.560 --> 00:31:13.420
+and there's no way for me to remove it.
+
+00:31:13.420 --> 00:31:17.119
+So we're enforcing this to be available for all users.
+
+00:31:17.119 --> 00:31:21.680
+And this marketplace includes nine plugins, so I can look and see the ones that are not
+
+00:31:21.680 --> 00:31:23.119
+yet installed.
+
+00:31:23.119 --> 00:31:27.479
+This ties back to the list I was showing in Package Manager, and I've opted to install
+
+00:31:27.479 --> 00:31:29.240
+a few.
+
+00:31:29.240 --> 00:31:35.000
+One thing to call out that will be addressed in a future release, right now we don't enforce
+
+00:31:35.000 --> 00:31:37.159
+the installation of a plugin.
+
+00:31:37.159 --> 00:31:42.000
+We do enforce that it is made available, but a user still has to come in and install it.
+
+00:31:42.000 --> 00:31:46.079
+In a future release, it will be possible to enforce the installation.
+
+00:31:46.079 --> 00:31:50.759
+So my user has decided to install the Simple English plugin, and I could install another
+
+00:31:50.759 --> 00:31:53.479
+one if I wish as well.
+
+00:31:53.479 --> 00:31:54.479
+Now I have three installed.
+
+00:31:54.479 --> 00:31:58.880
+In a future release, you can enforce the installation.
+
+00:31:58.880 --> 00:32:04.479
+Okay, so this is how we're distributing skills in my case.
+
+00:32:17.080 --> 00:32:24.119
+Okay, next we're going to look at supply chain security.
+
+00:32:24.119 --> 00:32:26.979
+So there's nothing really new here actually for agents.
+
+00:32:26.979 --> 00:32:32.839
+A lot of the primitives that we built for supply chain security with humans using packages
+
+00:32:32.839 --> 00:32:35.640
+apply to AI as well.
+
+00:32:35.640 --> 00:32:39.860
+So this is a little script that shows me setting up a few different types of repositories.
+
+00:32:39.860 --> 00:32:47.420
+I'm setting up a curated CRAN repository, a curated PyPI repository, and a curated VSX
+
+00:32:47.420 --> 00:32:49.619
+repository as well.
+
+00:32:49.619 --> 00:32:53.819
+And what I'm doing here is I'm going with the most strict approach, and I'm only allowing
+
+00:32:53.819 --> 00:32:56.660
+certain R and Python packages.
+
+00:32:56.660 --> 00:33:00.060
+So I have lots of examples in this package manager deployment.
+
+00:33:00.060 --> 00:33:06.020
+Here's a curated CRAN repository.
+
+00:33:06.020 --> 00:33:08.739
+And in here, you can see I have a minimum set of packages.
+
+00:33:08.739 --> 00:33:12.580
+I only have 102 packages that have been allowed.
+
+00:33:12.580 --> 00:33:14.459
+So you can take a few different approaches.
+
+00:33:14.459 --> 00:33:18.580
+You can have a curated approach where you have basically an allow list of R and Python
+
+00:33:18.580 --> 00:33:23.020
+packages that your users can use, and everything else will be rejected.
+
+00:33:23.020 --> 00:33:27.420
+Or you can go for a less strict approach where you allow everything, but then you have a
+
+00:33:27.420 --> 00:33:28.860
+block list.
+
+00:33:28.860 --> 00:33:30.860
+And you can block on all sorts of different rules.
+
+00:33:30.860 --> 00:33:34.220
+You can block based on license type.
+
+00:33:34.220 --> 00:33:37.459
+You can block packages with critical vulnerabilities.
+
+00:33:37.459 --> 00:33:40.039
+You can also block based on a cooldown period.
+
+00:33:40.039 --> 00:33:45.459
+So you can say a package should be live for at least 24 hours before we'll use it.
+
+00:33:45.459 --> 00:33:50.020
+And this will allow if there's anything malicious that happens to get into a package, it might
+
+00:33:50.020 --> 00:33:52.179
+be identified within 24 hours.
+
+00:33:52.179 --> 00:33:58.379
+So you slow down, wait for someone else to find it, it will get yanked, and then the
+
+00:33:58.379 --> 00:34:03.619
+idea is you wouldn't be exposed to that finding.
+
+00:34:03.619 --> 00:34:08.539
+So all the same considerations when you're setting up repositories for humans apply here
+
+00:34:08.539 --> 00:34:09.539
+as well.
+
+00:34:09.539 --> 00:34:13.659
+You make a decision about how strict you want to be on blocking and allowing, and then your
+
+00:34:13.659 --> 00:34:17.460
+users and agents have access to all the same packages.
+
+00:34:17.460 --> 00:34:23.620
+Okay, next we're going to look at more about what can the agent actually do.
+
+00:34:23.620 --> 00:34:26.939
+So these are Posit Assistant settings again.
+
+00:34:26.939 --> 00:34:34.020
+And the Posit Assistant has lots of different controls where you can allow or deny certain
+
+00:34:34.020 --> 00:34:35.599
+actions.
+
+00:34:35.599 --> 00:34:39.539
+So this is enforced settings that we're going to apply to all users.
+
+00:34:39.539 --> 00:34:44.140
+I think a lot of organizations don't need to set anything here.
+
+00:34:44.140 --> 00:34:49.300
+The defaults are reasonable and pretty safe, but you can be a little more verbose and add
+
+00:34:49.300 --> 00:34:50.900
+more instructions.
+
+00:34:50.900 --> 00:34:54.099
+So here I've set the default approval mode to auto.
+
+00:34:54.099 --> 00:35:01.580
+So commands the Assistant deems safe will automatically run, higher risk ones will be
+
+00:35:01.580 --> 00:35:04.819
+raised to a user to verify.
+
+00:35:04.819 --> 00:35:08.499
+And then we're going to be a little bit verbose about some actions that we're going to specifically
+
+00:35:08.499 --> 00:35:09.879
+deny.
+
+00:35:09.879 --> 00:35:15.259
+So my organizations typically store secrets in a .env file or a secrets directory, so
+
+00:35:15.259 --> 00:35:17.620
+we're going to prevent the agent from ever reading these.
+
+00:35:17.620 --> 00:35:19.580
+We're also going to prevent them from ever editing them.
+
+00:35:19.580 --> 00:35:23.900
+And then we're going to block a few bash commands that we know might be dangerous.
+
+00:35:23.900 --> 00:35:27.580
+So we're never going to allow a sudo command, even though users should not be able to do
+
+00:35:27.580 --> 00:35:28.580
+that anyways.
+
+00:35:28.580 --> 00:35:32.099
+If you've set up Workbench correctly, we're going to be really verbose here to make sure
+
+00:35:32.099 --> 00:35:33.099
+an agent never does.
+
+00:35:33.099 --> 00:35:38.539
+And we're also going to prevent them from deleting a whole bunch of files.
+
+00:35:38.539 --> 00:35:43.020
+And then we can also require the Assistant to ask the user for permission for certain
+
+00:35:43.020 --> 00:35:44.020
+commands.
+
+00:35:44.020 --> 00:35:48.300
+So any curl or wget command that's reaching out to the public internet, downloading a
+
+00:35:48.300 --> 00:35:52.180
+file, we're going to make sure that the user is aware, put them in the loop, and they have
+
+00:35:52.180 --> 00:35:54.499
+to approve it.
+
+00:35:54.499 --> 00:35:58.300
+And then there's also some settings you can set with Positron as well that do similar
+
+00:35:58.300 --> 00:36:00.420
+things.
+
+00:36:00.420 --> 00:36:06.059
+So this gives us really granular control over what the Assistant can do or cannot do, and
+
+00:36:06.059 --> 00:36:09.140
+we can enforce this upon users.
+
+00:36:09.140 --> 00:36:15.860
+Okay, we're going to switch gears again and look at a new package that we've released
+
+00:36:15.860 --> 00:36:16.860
+called Commons.
+
+00:36:16.860 --> 00:36:24.180
+I've already hinted at this, but basically the idea of Commons is you can deploy a chatbot
+
+00:36:24.180 --> 00:36:29.580
+to Connect that has trusted calculations, so the end users of the application can have
+
+00:36:29.580 --> 00:36:34.939
+a higher level of trust in the results.
+
+00:36:34.939 --> 00:36:37.779
+You can learn more about the Commons package here.
+
+00:36:37.779 --> 00:36:42.539
+We have one for R and one for Python.
+
+00:36:42.539 --> 00:36:44.860
+And then I want to show what it looks like in practice.
+
+00:36:44.860 --> 00:36:47.939
+So I've deployed one to Connect already.
+
+00:36:47.939 --> 00:36:55.700
+This is a Commons agent that has expert knowledge about the reality TV show alone.
+
+00:36:55.700 --> 00:37:02.379
+So if I start a new conversation, actually let's, so I'll show you a few examples.
+
+00:37:02.379 --> 00:37:06.740
+So this is a question that I already asked, and you can see it searched for a trusted
+
+00:37:06.740 --> 00:37:07.740
+calculation.
+
+00:37:07.740 --> 00:37:12.039
+It couldn't find one, but then it found some relevant data, and then it wrote some code
+
+00:37:12.039 --> 00:37:13.700
+to answer my question.
+
+00:37:13.700 --> 00:37:19.259
+So it's providing this quotation here that says, I didn't have a trusted calculation,
+
+00:37:19.259 --> 00:37:21.659
+but I have some data I was able to use to answer this.
+
+00:37:21.659 --> 00:37:25.460
+So it gives the end user some level of confidence.
+
+00:37:25.460 --> 00:37:27.580
+It didn't hallucinate the answer to this question.
+
+00:37:27.580 --> 00:37:33.740
+It wrote code to do it, but this answer has also not been actually verified by a person.
+
+00:37:33.740 --> 00:37:42.259
+And then you can contrast that to a question like this.
+
+00:37:42.259 --> 00:37:45.740
+I believe we should have a trusted calculation for this one.
+
+00:37:45.740 --> 00:37:50.580
+So yeah, search for a trusted calculation.
+
+00:37:50.580 --> 00:37:53.939
+It found one, and then it's going to answer my question.
+
+00:37:53.939 --> 00:37:58.379
+And then I get a little green badge here to give me a higher level of confidence that
+
+00:37:58.379 --> 00:38:00.499
+this is actually correct.
+
+00:38:00.499 --> 00:38:04.740
+It was not hallucinated, and it didn't even have to write code because it had an existing
+
+00:38:04.740 --> 00:38:08.460
+function it was able to use to answer this question.
+
+00:38:08.460 --> 00:38:12.499
+So why do I bring this up in the AI Governance Workshop?
+
+00:38:12.499 --> 00:38:18.099
+A really common challenge organizations have is how do they know they can trust the results
+
+00:38:18.099 --> 00:38:20.039
+from an AI agent?
+
+00:38:20.039 --> 00:38:22.580
+And this is one of our answers to that challenge.
+
+00:38:22.580 --> 00:38:25.379
+So you can create a commons agent.
+
+00:38:25.379 --> 00:38:31.780
+You define functions for trusted answers, and then the agent is able to use it.
+
+00:38:31.780 --> 00:38:38.059
+And then again, all this activity is going through the AI gateway.
+
+00:38:38.059 --> 00:38:40.859
+So back to our slideshow.
+
+00:38:40.859 --> 00:38:48.980
+Okay, a few more things to show about the complete governance story here.
+
+00:38:48.980 --> 00:38:52.660
+So next, I want to talk about the records that exist, and there's a few different places
+
+00:38:52.660 --> 00:38:55.100
+you're going to find usage activity.
+
+00:38:55.100 --> 00:38:59.900
+But first, we're going to talk specifically about Positron.
+
+00:38:59.900 --> 00:39:05.939
+Positron has long had the ability, and same with RStudio, to capture console activity.
+
+00:39:05.939 --> 00:39:12.859
+So anything that a user writes in the console, if you have console auditing on, is recorded.
+
+00:39:12.859 --> 00:39:18.059
+And what is relatively new is we're now able to attribute whether a person wrote that code
+
+00:39:18.059 --> 00:39:20.499
+or it was run by an agent.
+
+00:39:20.499 --> 00:39:37.059
+Let's go back to our session here, and I will say print, hi, I am an agent in the console.
+
+00:39:37.059 --> 00:39:41.980
+One of the values of the Posit Assistant is it's able to integrate really natively with
+
+00:39:41.980 --> 00:39:42.980
+Positron.
+
+00:39:42.980 --> 00:39:47.259
+So it can actually run code and see the results of what's being run in the console.
+
+00:39:47.259 --> 00:39:49.559
+So we can see that ran here.
+
+00:39:49.619 --> 00:39:53.600
+And if you were to look at the audit log, it would be attributed to, this output would
+
+00:39:53.600 --> 00:39:57.439
+be attributed to my user, this code, and this code would be attributed to the agent.
+
+00:39:57.439 --> 00:40:02.840
+So we know what humans are running and what agents are running.
+
+00:40:02.840 --> 00:40:07.239
+And then another place where we're going to get really detailed activity is if you are
+
+00:40:07.239 --> 00:40:13.480
+using the AI gateway, I want to show a little bit more about what that looks like.
+
+00:40:13.480 --> 00:40:19.040
+So I showed this dashboard here that is showing the detailed usage data, and you're able to
+
+00:40:19.520 --> 00:40:24.720
+export the raw data here, and I'll give an example of what this looks like.
+
+00:40:24.720 --> 00:40:29.319
+So we're capturing much of the metadata associated with the request.
+
+00:40:29.319 --> 00:40:36.600
+So where it came from, the user it's associated with, if it's for Posit Connect content, you'll
+
+00:40:36.600 --> 00:40:40.840
+see the content that it's associated with and the viewer.
+
+00:40:40.840 --> 00:40:44.799
+I mentioned before you're able to set headers, so you can do more detailed analysis on the
+
+00:40:44.799 --> 00:40:45.799
+data.
+
+00:40:45.799 --> 00:40:49.160
+So here we see some of the headers that are being enforced.
+
+00:40:49.160 --> 00:40:54.119
+If it's Workbench, there's more Workbench metadata.
+
+00:40:54.119 --> 00:40:58.359
+So there's all sorts of metadata that gets captured here that you can use for an audit
+
+00:40:58.359 --> 00:41:01.600
+or some kind of analysis of agent activity.
+
+00:41:01.600 --> 00:41:05.780
+One thing that is specifically not captured right now is the message data.
+
+00:41:05.780 --> 00:41:10.400
+So that includes the actual prompt, tool calls that might've been used, skills that have
+
+00:41:10.400 --> 00:41:11.400
+been loaded.
+
+00:41:11.400 --> 00:41:16.280
+In a future release, we will make it optionally possible to capture the message data.
+
+00:41:16.280 --> 00:41:21.679
+So if you want that level of detail for auditing or for understanding usage, you'll be able
+
+00:41:21.679 --> 00:41:23.040
+to capture it.
+
+00:41:23.040 --> 00:41:26.359
+Or if you don't want to record that data specifically, you can turn it off.
+
+00:41:26.359 --> 00:41:29.559
+That will be available in a future release.
+
+00:41:29.559 --> 00:41:34.160
+So in terms of what audit records exist, we can attribute all console activity to an agent
+
+00:41:34.160 --> 00:41:39.040
+or a person, and then we're also recording very granular activity in the gateway as well,
+
+00:41:39.040 --> 00:41:41.040
+which is optional.
+
+00:41:41.040 --> 00:41:43.919
+Okay.
+
+00:41:43.919 --> 00:41:45.480
+So a quick recap.
+
+00:41:45.480 --> 00:41:47.720
+We looked at a whole bunch of things in today's workshop.
+
+00:41:47.720 --> 00:41:54.160
+It was a grab bag of different settings and things you can do to have a very governed
+
+00:41:54.160 --> 00:41:57.140
+AI deposit setup.
+
+00:41:57.140 --> 00:41:59.040
+So we looked at who can use AI.
+
+00:41:59.040 --> 00:42:03.879
+We had the assistant enabled setting and were able to assign it to specific users or groups.
+
+00:42:03.879 --> 00:42:05.859
+We looked at models and controlling cost.
+
+00:42:05.859 --> 00:42:10.700
+So we use the Connect AI gateway to control which provider we're using.
+
+00:42:10.700 --> 00:42:14.340
+In my example here, it was Anthropic, and we only allowed three models.
+
+00:42:14.340 --> 00:42:22.280
+We set up Sonnet, Opus, and Haiku as available, version 5 for both of them.
+
+00:42:22.280 --> 00:42:23.280
+We looked at data.
+
+00:42:23.280 --> 00:42:26.580
+We talked about how Posit does not receive any of your data.
+
+00:42:26.580 --> 00:42:30.340
+Everything stays on your network and with your trusted model provider.
+
+00:42:30.340 --> 00:42:32.819
+We looked at setting up tools.
+
+00:42:32.819 --> 00:42:34.619
+So we had an MCP allow list.
+
+00:42:34.619 --> 00:42:40.980
+We only allowed users to use the Connect MCP and the Package Manager MCP.
+
+00:42:40.980 --> 00:42:41.980
+We looked at plugins.
+
+00:42:41.980 --> 00:42:47.540
+We set up a few AI plugins in Posit Package Manager, and then we enforced all those plugins
+
+00:42:47.540 --> 00:42:51.840
+to be available to users on Workbench.
+
+00:42:51.840 --> 00:42:54.020
+We looked at access.
+
+00:42:54.020 --> 00:43:00.100
+So controlling what the agent can actually do in terms of tool calls, reading different
+
+00:43:00.100 --> 00:43:01.100
+files.
+
+00:43:01.100 --> 00:43:03.859
+We turned off some telemetry.
+
+00:43:04.100 --> 00:43:07.059
+And then we also looked at record keeping.
+
+00:43:07.059 --> 00:43:12.780
+So there's a big data export you can get from the AI gateway, and then we also have console
+
+00:43:12.780 --> 00:43:17.499
+logging.
+
+00:43:17.499 --> 00:43:20.419
+So that's a whole bunch of information.
+
+00:43:20.419 --> 00:43:24.140
+I mentioned some of this already, but I want to call out what we're working on next as
+
+00:43:24.140 --> 00:43:25.140
+well.
+
+00:43:25.140 --> 00:43:29.460
+So we're working on more robust agent sandboxing to make sure the agent is only working in
+
+00:43:29.460 --> 00:43:32.340
+the session that you're expecting.
+
+00:43:32.340 --> 00:43:36.540
+We're looking at the enforced installation of Posit Assistant plugins so that a user
+
+00:43:36.540 --> 00:43:39.859
+doesn't have to actually go and install a plugin where desired.
+
+00:43:39.859 --> 00:43:42.059
+You can enforce a plugin.
+
+00:43:42.059 --> 00:43:44.020
+We're also looking at the enforcement of hooks.
+
+00:43:44.020 --> 00:43:46.299
+This is not possible yet today.
+
+00:43:46.299 --> 00:43:50.379
+Users can install their own hooks, but an admin can't yet enforce a hook.
+
+00:43:50.379 --> 00:43:53.059
+And this is a good example, I think, of why you might want to do that.
+
+00:43:53.059 --> 00:43:57.580
+You could enforce a hook like the destructive command guard, which is going to prevent many
+
+00:43:57.580 --> 00:44:01.819
+known dangerous actions, and that is done through a hook.
+
+00:44:01.819 --> 00:44:03.619
+And then lastly, message capture.
+
+00:44:03.619 --> 00:44:06.179
+So today the gateway does not capture messages.
+
+00:44:06.179 --> 00:44:10.619
+In the future, you can optionally configure that.
+
+00:44:10.619 --> 00:44:12.299
+Thank you for joining today's presentation.
+
+00:44:12.299 --> 00:44:16.900
+We covered a huge range of topics, so now we are available to take any questions that
+
+00:44:16.900 --> 00:44:21.660
+you have, and then feel free to reach out to me after the workshop as well over LinkedIn
+
+00:44:21.660 --> 00:44:24.020
+or email, and I'm happy to take more questions.
+
+00:44:32.819 --> 00:44:36.259
+All right, thank you, everyone, for joining us.
+
+00:44:36.259 --> 00:44:41.100
+My name is Nick Rorbaugh, I'm part of our product marketing team here at Posit, and
+
+00:44:41.100 --> 00:44:46.179
+I am joined by our speaker, Sam Edwards, as well as Tom Mock, also from our product team.
+
+00:44:46.179 --> 00:44:49.140
+Thanks for joining us, guys.
+
+00:44:49.140 --> 00:44:54.379
+A quick reminder to everyone who joined us today to watch, if you have questions and
+
+00:44:54.379 --> 00:44:58.739
+you haven't been sending them already, you can send those to us through the Q&A panel
+
+00:44:58.739 --> 00:45:00.179
+in Zoom.
+
+00:45:00.220 --> 00:45:05.980
+So at the bottom, in one of your many options down there, you should have a Q&A section.
+
+00:45:05.980 --> 00:45:08.819
+You can submit your questions through there.
+
+00:45:08.819 --> 00:45:10.179
+So let's go to the list.
+
+00:45:10.179 --> 00:45:12.660
+We have a couple already coming through.
+
+00:45:12.660 --> 00:45:17.379
+So first up, Sam, with the Connect AI gateway, does this mean that a Workbench user needs
+
+00:45:17.379 --> 00:45:21.379
+to ensure that Connect services are available if they want to proceed with this route, or
+
+00:45:21.379 --> 00:45:24.020
+else they won't be able to use Posit Assistant?
+
+00:45:24.020 --> 00:45:29.739
+Yeah, the answer is, it depends on how you've configured everything.
+
+00:45:29.739 --> 00:45:35.100
+So the Posit Assistant supports many different model providers, one of them being the Connect
+
+00:45:35.100 --> 00:45:36.100
+AI gateway.
+
+00:45:36.100 --> 00:45:41.939
+So, yes, to use the Connect AI gateway, Connect needs to be up and running, but that doesn't
+
+00:45:41.939 --> 00:45:46.660
+mean you can't use Posit Assistant if you don't have the Connect AI gateway, or if it's
+
+00:45:46.660 --> 00:45:49.580
+down for some reason.
+
+00:45:49.580 --> 00:45:51.460
+Awesome.
+
+00:45:51.460 --> 00:45:57.340
+And a somewhat related question from Lawrence Chen, does the AI gateway also monitor other
+
+00:45:57.340 --> 00:46:01.660
+harnesses like Cloud Code, Codex, or are you only able to route Posit Assistant traffic
+
+00:46:01.660 --> 00:46:02.660
+through it?
+
+00:46:02.660 --> 00:46:05.900
+No, other traffic can be routed through it as well.
+
+00:46:05.900 --> 00:46:10.859
+So we do have documentation specifically on setting up Cloud Code.
+
+00:46:10.859 --> 00:46:16.939
+And if users have requests for support for other harnesses, we would love to hear that.
+
+00:46:16.939 --> 00:46:21.059
+So Lawrence, I see you gave Codex as an example.
+
+00:46:21.059 --> 00:46:27.299
+So we'd love to hear from you if that is something you use and would like to go through the gateway.
+
+00:46:27.819 --> 00:46:28.819
+Awesome.
+
+00:46:28.819 --> 00:46:33.179
+I see another anonymous question in here about using Bedrock.
+
+00:46:33.179 --> 00:46:39.739
+So Amazon Bedrock is one of the popular providers of large language models, something we use
+
+00:46:39.739 --> 00:46:41.299
+here at Posit.
+
+00:46:41.299 --> 00:46:45.780
+When someone's using Bedrock, will new models be added automatically in the AI gateway or
+
+00:46:45.780 --> 00:46:50.980
+is there like an update step that an administrator would have to follow there?
+
+00:46:50.980 --> 00:46:58.019
+Right now in the November release of the AI gateway, new prices for each models are
+
+00:46:58.019 --> 00:46:59.899
+pulled in with each new release.
+
+00:46:59.899 --> 00:47:04.819
+That's something that we are working on right now is to be able to pull in new pricing live
+
+00:47:04.819 --> 00:47:07.939
+so it doesn't require an update.
+
+00:47:07.939 --> 00:47:11.779
+And in terms of the model actually being available or not, that's something I'll have to follow
+
+00:47:11.779 --> 00:47:12.779
+up on.
+
+00:47:12.779 --> 00:47:16.700
+I know the pricing right now requires an update, in the future we'll be live in terms of an
+
+00:47:16.700 --> 00:47:20.620
+actual new model, I'll have to follow up.
+
+00:47:20.620 --> 00:47:21.620
+Awesome.
+
+00:47:21.620 --> 00:47:25.059
+Let's see, we have a few more questions here.
+
+00:47:25.059 --> 00:47:28.819
+Again, if you have additional questions you haven't sent in yet, please feel free to send
+
+00:47:28.819 --> 00:47:34.899
+those through the Q&A at the bottom of your screen.
+
+00:47:34.899 --> 00:47:39.620
+Joseph asked about being able to govern or control the agent's tool use through Bash.
+
+00:47:39.620 --> 00:47:43.299
+Can you tell us about how that works and the possibilities there?
+
+00:47:43.299 --> 00:47:49.500
+Yeah, so there's a few different levels of control and monitoring here.
+
+00:47:49.500 --> 00:47:55.299
+So first I'll start on the topic of monitoring, so the ability to look back and see what has
+
+00:47:55.299 --> 00:47:56.299
+happened.
+
+00:47:56.299 --> 00:48:01.220
+So right now, the gateway does not capture any of that data.
+
+00:48:01.220 --> 00:48:04.980
+There's message data, which includes the prompt and the response and the tool calls that were
+
+00:48:04.980 --> 00:48:05.980
+made.
+
+00:48:05.980 --> 00:48:07.700
+Currently, the gateway doesn't collect that.
+
+00:48:07.700 --> 00:48:12.620
+In a future release, we plan to make that optional so you would be able to collect and
+
+00:48:12.620 --> 00:48:15.260
+report on that kind of data.
+
+00:48:15.299 --> 00:48:22.059
+In terms of controlling what the agent can actually do, later in the presentation you
+
+00:48:22.059 --> 00:48:27.220
+saw there was that JSON file that described some rules around what the agent can and cannot
+
+00:48:27.220 --> 00:48:28.220
+do.
+
+00:48:28.220 --> 00:48:33.539
+For example, I disabled the ability for the agent to run the rm-rf command, which would
+
+00:48:33.539 --> 00:48:36.240
+delete everything in the directory.
+
+00:48:36.240 --> 00:48:40.380
+So those are the kind of controls we provide right now.
+
+00:48:40.380 --> 00:48:44.340
+Positive Assistant supports hooks as well, so you could set up something like the command
+
+00:48:44.340 --> 00:48:45.340
+guard that I showed.
+
+00:48:45.340 --> 00:48:51.260
+Also, Tom, I don't know if there's anything more you want to add about this topic.
+
+00:48:51.260 --> 00:48:57.539
+Yeah, I would say that there are the existing enforcements that Sam just talked through.
+
+00:48:57.539 --> 00:49:03.380
+Workbench itself on the roadmap, so more forward-looking, is going to be doing a little bit more around
+
+00:49:03.380 --> 00:49:09.159
+sandboxing of environments beyond what is available with these enforcements.
+
+00:49:09.159 --> 00:49:13.340
+So stay tuned on that front, and if you have feedback or desires around sandboxing, we'd
+
+00:49:13.340 --> 00:49:16.700
+love to hear them in the future as well.
+
+00:49:16.700 --> 00:49:20.899
+Awesome, thanks guys.
+
+00:49:20.899 --> 00:49:21.899
+Let's see.
+
+00:49:21.899 --> 00:49:27.220
+Anchor asks, we saw the Posit AI Gateway dashboard, which was from Kinect.
+
+00:49:27.220 --> 00:49:31.220
+If they're really interested in proceeding with Workbench without Kinect, can they get
+
+00:49:31.220 --> 00:49:36.620
+that similar functionality, or do they really need Kinect to have that gateway?
+
+00:49:36.620 --> 00:49:40.340
+So the AI Gateway is built into Kinect.
+
+00:49:40.340 --> 00:49:44.740
+So that dashboard that I showed where you could see several users and their usage, that
+
+00:49:44.740 --> 00:49:47.779
+does require Posit Kinect as well.
+
+00:49:47.779 --> 00:49:51.139
+There was another view that I showed that was specific to Workbench.
+
+00:49:51.139 --> 00:49:56.220
+I went to the homepage and then the agent activity, and that view is scoped for a user
+
+00:49:56.220 --> 00:49:58.100
+to understand their usage.
+
+00:49:58.100 --> 00:50:01.299
+So that is something you can use with just Workbench.
+
+00:50:01.299 --> 00:50:04.779
+Awesome, thanks for the answer.
+
+00:50:04.779 --> 00:50:07.100
+Let's see.
+
+00:50:07.260 --> 00:50:10.980
+Michael asks, so there's obviously a lot of great stuff here for administrators who are
+
+00:50:10.980 --> 00:50:12.580
+managing these products.
+
+00:50:12.580 --> 00:50:18.380
+For someone who is an individual data scientist, analyst, someone who's using Positron themself,
+
+00:50:18.380 --> 00:50:21.980
+what do they need to know to set up Posit Assistant safely?
+
+00:50:21.980 --> 00:50:25.539
+And how would you recommend doing it on their own versus approaching someone in IT at their
+
+00:50:25.539 --> 00:50:28.139
+organization about some of these topics?
+
+00:50:28.139 --> 00:50:31.380
+Yeah, thanks for the question.
+
+00:50:31.380 --> 00:50:36.700
+I agree this was geared towards IT admins and the people who are actually setting up
+
+00:50:36.700 --> 00:50:40.580
+Kinect and Workbench.
+
+00:50:40.580 --> 00:50:45.179
+For someone who is using Positron on an individual basis, oh, sorry, I was looking back at the
+
+00:50:45.179 --> 00:50:46.179
+question.
+
+00:50:46.179 --> 00:50:50.179
+I found it, I think.
+
+00:50:50.179 --> 00:50:55.059
+Yeah, so we have lots of documentation, almost too much.
+
+00:50:55.059 --> 00:50:59.539
+So there's the Positron docs, and that will give you all sorts of information about how
+
+00:50:59.539 --> 00:51:01.819
+to use and configure Positron.
+
+00:51:01.819 --> 00:51:06.260
+And then separately, there's Posit Assistant docs, and that will walk you through all the
+
+00:51:06.260 --> 00:51:12.019
+specifics of using the Posit Assistant, doing things like setting up skills, setting up
+
+00:51:12.019 --> 00:51:13.019
+MCP servers.
+
+00:51:13.019 --> 00:51:16.899
+Tom, do you have more to add?
+
+00:51:16.899 --> 00:51:22.580
+Yeah, I think in general, I agree with what Sam was saying, like the documentation goes
+
+00:51:22.580 --> 00:51:27.019
+through some of the permissions model, right?
+
+00:51:27.059 --> 00:51:33.139
+And again, kind of what Sam has outlined with the presentation today is how to set kind
+
+00:51:33.139 --> 00:51:39.500
+of enterprise-wide or user group-wide kind of constraints so that there's a minimum bar
+
+00:51:39.500 --> 00:51:41.139
+you have to reach.
+
+00:51:41.139 --> 00:51:46.220
+You as a user can apply the same thing to your own work on a daily basis, you can constrain
+
+00:51:46.220 --> 00:51:51.139
+certain projects, you can make other projects more permissive, but you're in control.
+
+00:51:51.139 --> 00:51:53.840
+And so you get to make those decisions.
+
+00:51:53.840 --> 00:52:00.220
+The other half of this is Assistant itself, we try to make it follow best practices.
+
+00:52:00.220 --> 00:52:05.720
+So there's a link I responded to Michael with that is talking about like auto mode as the
+
+00:52:05.720 --> 00:52:11.779
+new default in Posit Assistant, where auto mode uses actually a second model to classify
+
+00:52:11.779 --> 00:52:15.439
+commands as safe or unsafe, and kind of go forward in that.
+
+00:52:15.439 --> 00:52:23.240
+So again, whether it's auto mode versus restrictive mode versus a YOLO mode, or kind of do it
+
+00:52:23.240 --> 00:52:30.240
+all, you can kind of tune it yourself in terms of how much power you want to give to
+
+00:52:30.240 --> 00:52:35.039
+the agent, how much you want to constrain it, or your comfortability, and that might
+
+00:52:35.039 --> 00:52:39.720
+change on a day-to-day basis or a project-by-project basis.
+
+00:52:39.720 --> 00:52:47.200
+Awesome, and I think we've just about gotten to all of the questions.
+
+00:52:47.200 --> 00:52:51.399
+Really quickly, I saw there were a few that I think we touched on this some in the presentation,
+
+00:52:51.399 --> 00:52:56.600
+and also I saw you answered in the chat, but just in case anyone missed, about the
+
+00:52:56.600 --> 00:52:58.240
+budgeting of the token.
+
+00:52:58.240 --> 00:53:03.120
+So is there a per-user budget control, and what time frame does that cover?
+
+00:53:03.120 --> 00:53:07.880
+Is it daily, weekly, monthly, what can we say about both of those?
+
+00:53:07.880 --> 00:53:11.120
+Yeah, so there's two default budgets that you set.
+
+00:53:11.120 --> 00:53:16.559
+You set a default user budget, so $100, and then you also set a default content budget,
+
+00:53:16.559 --> 00:53:22.039
+so each app on Kinect that's using AI can get $50, whatever your preference is, and
+
+00:53:22.039 --> 00:53:24.039
+then everything is overridable.
+
+00:53:24.039 --> 00:53:30.439
+So Tom's a power user, I can increase his budget to $1,000, and he deployed a Shiny
+
+00:53:30.439 --> 00:53:35.279
+app that's using a lot of tokens, so I can increase the budget for that specific app.
+
+00:53:35.279 --> 00:53:36.279
+Awesome.
+
+00:53:36.279 --> 00:53:43.360
+All right, I think we addressed all the remaining ones, so let's end it.
+
+00:53:43.360 --> 00:53:49.399
+Oh, sorry, we just had one more come through.
+
+00:53:49.399 --> 00:53:53.600
+About consolidating, building a report of every user's usage in Workbench without that
+
+00:53:53.600 --> 00:53:57.200
+Kinect gateway, is there any thoughts on how someone might do that?
+
+00:53:57.200 --> 00:54:02.200
+I know the gateway itself is doing a lot of that collection of the traffic, so.
+
+00:54:02.200 --> 00:54:04.559
+Yeah, there's a few other ways.
+
+00:54:04.559 --> 00:54:10.159
+So a lot of customers that I speak with already have an AI gateway in place.
+
+00:54:10.159 --> 00:54:17.279
+So if you're using an existing AI gateway, like LightLM, all the data is being captured
+
+00:54:17.279 --> 00:54:21.319
+in there, and you'd be able to, there's reports built into that, you'd be able to run your
+
+00:54:21.319 --> 00:54:22.319
+own reports.
+
+00:54:22.319 --> 00:54:27.600
+If you're using AWS Bedrock, they provide a layer of reporting as well.
+
+00:54:27.600 --> 00:54:32.319
+So that's one answer, is use your existing tooling.
+
+00:54:32.319 --> 00:54:38.720
+The idea of the AI gateway is we're trying to make it really easy to monitor and control
+
+00:54:38.720 --> 00:54:42.880
+specifically within your Posit Workbench and Posit Kinect environment.
+
+00:54:42.880 --> 00:54:48.240
+So we wanted to integrate well with your existing tooling, but also provide an easy in-built
+
+00:54:48.240 --> 00:54:49.240
+solution.
+
+00:54:49.240 --> 00:54:50.240
+Awesome.
+
+00:54:50.240 --> 00:54:53.720
+There are a few more questions I see, too, Nick, that.
+
+00:54:53.720 --> 00:54:56.360
+Oh, yes, here we go.
+
+00:54:56.360 --> 00:54:57.360
+Anything else?
+
+00:54:57.360 --> 00:55:01.600
+Yeah, so sandboxing, how will that help contain usage?
+
+00:55:01.600 --> 00:55:06.480
+I think relatedly, how will we kind of ensure that the AI isn't hacking into their internal
+
+00:55:06.480 --> 00:55:07.480
+systems?
+
+00:55:07.480 --> 00:55:10.880
+Is there anything else you can say about kind of the security model that we're enforcing
+
+00:55:10.880 --> 00:55:14.519
+here around each individual user's use of the agent?
+
+00:55:14.519 --> 00:55:15.519
+Yeah.
+
+00:55:15.519 --> 00:55:22.039
+Tom, maybe you want to talk about what already exists for sandboxing, and then what's next?
+
+00:55:22.039 --> 00:55:29.880
+Yeah, the core idea around sandboxing as basics is file system constraints and network constraints,
+
+00:55:29.880 --> 00:55:36.200
+meaning it can only access the folder within, like the actual folder you're working in,
+
+00:55:36.200 --> 00:55:39.519
+as opposed to like adjacent folders.
+
+00:55:39.519 --> 00:55:43.880
+And with network constraints, it can or cannot leave like your network.
+
+00:55:43.880 --> 00:55:47.360
+So does it have access to the broader internet?
+
+00:55:47.360 --> 00:55:52.100
+There are further constraints, and some of those are kind of out of the realm of the
+
+00:55:52.100 --> 00:55:54.439
+agent harness or Workbench itself.
+
+00:55:54.439 --> 00:56:00.439
+Like we have certain customers that have a virtual private cloud, and other customers
+
+00:56:00.439 --> 00:56:07.120
+that are air-gapped, and other customers that are using locally hosted models, as opposed
+
+00:56:07.120 --> 00:56:10.120
+to a cloud-based deployment.
+
+00:56:10.120 --> 00:56:14.319
+All of those are kind of part of the risk and security posture that a company takes
+
+00:56:14.319 --> 00:56:15.319
+on.
+
+00:56:15.319 --> 00:56:20.659
+And what we're trying to provide is that one, again, Posit Assistant follows best practices
+
+00:56:20.659 --> 00:56:26.840
+around kind of how things are provided to the user in terms of permissions model.
+
+00:56:26.840 --> 00:56:33.319
+Agencies can then enforce certain permissions or settings for their users.
+
+00:56:33.319 --> 00:56:38.139
+Sandboxing to constrain what things it has access to, as well as the gateway in terms
+
+00:56:38.139 --> 00:56:43.580
+of controlling which providers will be able to audit actions after the fact.
+
+00:56:43.580 --> 00:56:48.840
+Because some of this is the same as like, you can imagine, you have to plan for malicious
+
+00:56:48.840 --> 00:56:53.220
+actors that are humans, as well as you have to plan for malicious actors that could be
+
+00:56:53.220 --> 00:56:59.059
+an agent acting accidentally or maliciously from an external source.
+
+00:56:59.059 --> 00:57:04.939
+So that security posture is kind of customer specific, but we are providing a lot of tooling
+
+00:57:04.939 --> 00:57:09.460
+on top for y'all.
+
+00:57:09.460 --> 00:57:17.299
+Sam, anything else to add or any other questions you guys are seeing that we may have missed
+
+00:57:17.299 --> 00:57:18.299
+here?
+
+00:57:18.380 --> 00:57:21.059
+Yeah, there's a question.
+
+00:57:21.059 --> 00:57:24.939
+Does the assistant deny commands?
+
+00:57:24.939 --> 00:57:30.260
+For example, the JSON pseudo RMRF command I showed works with Cloud Code.
+
+00:57:30.260 --> 00:57:35.659
+The file that I showed on screen was the enforced Posit Assistant settings file.
+
+00:57:35.659 --> 00:57:40.100
+So as an admin, I was defining that no one can change these rules.
+
+00:57:40.100 --> 00:57:42.980
+That only applies to the Posit Assistant.
+
+00:57:42.980 --> 00:57:45.559
+But Cloud Code has all the same concepts.
+
+00:57:45.559 --> 00:57:52.519
+They have the ability to allow or block or make a certain command require a user to approve
+
+00:57:52.519 --> 00:57:53.519
+it.
+
+00:57:53.519 --> 00:57:57.240
+So you could do something similar with Cloud Code.
+
+00:57:57.240 --> 00:57:58.240
+Awesome.
+
+00:57:58.240 --> 00:58:01.559
+I'm just checking one more time.
+
+00:58:01.559 --> 00:58:04.279
+I don't think I see any last questions coming in.
+
+00:58:04.279 --> 00:58:06.000
+And we're just about that time.
+
+00:58:06.000 --> 00:58:07.760
+So let's end it there.
+
+00:58:07.760 --> 00:58:12.039
+Thank you again, Sam, for a very informative presentation and showing us all these new
+
+00:58:12.039 --> 00:58:13.039
+controls.
+
+00:58:13.039 --> 00:58:16.399
+Thank you, everyone, for joining us and asking questions.
+
+00:58:16.399 --> 00:58:20.600
+You'll be able to catch the recording afterwards, which we'll send to all of you by email.
+
+00:58:20.600 --> 00:58:23.120
+And then it'll be up on YouTube not too long after that.
+
+00:58:23.120 --> 00:58:27.639
+If you have any questions going forward afterwards, please reach out.
+
+00:58:27.639 --> 00:58:31.580
+We'd love to chat to you more about what this looks like at your organization.
+
+00:58:31.580 --> 00:58:32.580
+Thank you all.
+
+00:58:32.580 --> 00:58:33.080
+And I hope everyone has a good day.
