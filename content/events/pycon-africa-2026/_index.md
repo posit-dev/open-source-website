@@ -17,7 +17,7 @@ software:
 
 PyCon Africa 2026 is the continent's premier annual gathering of the Python community, bringing together developers, researchers, students, industry professionals, and open-source contributors from Africa and beyond.
 
-We are proud to be sponsoring PyCon Africa through our [Community Support Application](/about/community-support/) and supporting developers, open-source contributors, and the vibrant Python community across the continent.
+We were proud to sponsor PyCon Africa through our [Community Support Application](/about/community-support/) and supporting developers, open-source contributors, and the vibrant Python community across the continent.
 
 ## Tutorial
 

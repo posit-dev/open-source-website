@@ -20,10 +20,10 @@ languages:
 - Python
 ---
 
-PyData Boston 2025 is a three-day conference bringing together the international community of data scientists, engineers, and developers working with Python and data analysis tools. The event takes place December 8-10, 2025 at the Microsoft NERD Center in Cambridge, Massachusetts.
+PyData Boston 2025 is a three-day conference bringing together the international community of data scientists, engineers, and developers working with Python and data analysis tools. The event took place December 8-10, 2025 at the Microsoft NERD Center in Cambridge, Massachusetts.
 
-The conference features a tutorial day on Monday, December 8, followed by two days of talks, keynote presentations, lightning talks, and networking opportunities on December 9-10. PyData Boston provides an excellent opportunity for attendees to learn about the latest developments in the PyData ecosystem, share knowledge, and connect with peers from around the world.
+The conference featured a tutorial day on Monday, December 8, followed by two days of talks, keynote presentations, lightning talks, and networking opportunities on December 9-10. PyData Boston provided an excellent opportunity for attendees to learn about the latest developments in the PyData ecosystem, share knowledge, and connect with peers from around the world.
 
-Keynote speakers include Lisa Amini from IBM and Isabel Zimmerman from Posit, who will share insights on the future of data science and development tools. The event is supported by major sponsors including Microsoft (host), Anaconda, NVIDIA, Snowflake, and Posit, demonstrating strong industry backing for the Python data community.
+Keynote speakers included Lisa Amini from IBM and Isabel Zimmerman from Posit, who shared insights on the future of data science and development tools. The event was supported by major sponsors including Microsoft (host), Anaconda, NVIDIA, Snowflake, and Posit, demonstrating strong industry backing for the Python data community.
 
-PyData conferences are community-driven events that foster collaboration and knowledge-sharing within the open-source data science ecosystem. Whether you're working on machine learning, data visualization, statistical analysis, or building data infrastructure, PyData Boston offers valuable sessions and connections to advance your work.
+PyData conferences are community-driven events that foster collaboration and knowledge-sharing within the open-source data science ecosystem. Whether you're working on machine learning, data visualization, statistical analysis, or building data infrastructure, PyData Boston offered valuable sessions and connections to advance your work.

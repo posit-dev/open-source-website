@@ -25,7 +25,7 @@ languages:
 
 R/Pharma is a scientifically & industry oriented, collegial online conference focused on the use of R in the development of pharmaceuticals, with breakout in-person and APAC satellite events.
 
-R/Pharma 2026 workshops run September 28 - October 1. The R/Pharma conference runs October 20 - 21.
+R/Pharma 2026 workshops ran September 28 - October 1. The R/Pharma conference ran October 20 - 21.
 
 ## Monday, September 28
 

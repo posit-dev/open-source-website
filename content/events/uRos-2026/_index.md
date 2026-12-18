@@ -18,7 +18,7 @@ languages:
 - R
 ---
 
-The annual conference on the Use of R in Official Statistics will be organized as an on-site event hosted by INSEE at the premises of the Ministry of Economics, Finance and Industrial and Digital Sovereignty, at the Pierre Mendès France Conference Center, November 18-20, 2026.
+The annual conference on the Use of R in Official Statistics was organized as an on-site event hosted by INSEE at the premises of the Ministry of Economics, Finance and Industrial and Digital Sovereignty, at the Pierre Mendès France Conference Center, November 18-20, 2026.
 
 ## Schedule
 

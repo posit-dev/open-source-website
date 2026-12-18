@@ -17,7 +17,7 @@ languages:
 
 LatinR (Latin American Conference About the Use of R in Research and Development) is an annual regional conference dedicated to the use, research, and development of the R programming language across Latin America.
 
-Emil Hvitfeldt, Senior Software Engineer, will present a keynote and workshop.
+Emil Hvitfeldt, Senior Software Engineer, presented a keynote and workshop.
 
 ## Keynote
 

@@ -18,7 +18,7 @@ languages:
 ---
 
 Computing and graphics are vital areas of statistical practice,  especially important for today's data-driven practices.
-The Statistical Computing and Visualisation section of the Statistical Society of Australia proudly presents an Invited Speaker webinar titled "Async and Parallel R: Building the Open Source Tools" delivered by Charlie Gao, Senior Software Engineer at Posit (formerly RStudio).
+The Statistical Computing and Visualisation section of the Statistical Society of Australia proudly presented an Invited Speaker webinar titled "Async and Parallel R: Building the Open Source Tools" delivered by Charlie Gao, Senior Software Engineer at Posit (formerly RStudio).
 
 <details><summary>Read the abstract here.</summary>
 

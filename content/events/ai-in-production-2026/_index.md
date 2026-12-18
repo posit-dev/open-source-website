@@ -17,7 +17,7 @@ resources:
 - videos/2026-07-06_effective-agents-a-builders-guide-to-working-with-ai-george-stagg-ai-in-production-2026/
 ---
 
-The first Jumping Rivers AI in Production conference will delve into the world of AI and Machine Learning.
+The first Jumping Rivers AI in Production conference delved into the world of AI and Machine Learning.
 
 George Stagg presented on "Effective Agents: A Builder's Guide to Working with AI".
 
