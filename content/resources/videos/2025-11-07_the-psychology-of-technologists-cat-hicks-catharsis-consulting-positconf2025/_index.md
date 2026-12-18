@@ -84,5 +84,4 @@ external:  # updated automatically, do not edit
   url: https://www.youtube.com/watch?v=B-bMX_l3nkk
   view_count: 2113
 ---
-image: thumbnail.jpg
 

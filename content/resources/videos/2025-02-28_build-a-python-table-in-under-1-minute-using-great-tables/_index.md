@@ -120,5 +120,4 @@ external:  # updated automatically, do not edit
   url: https://www.youtube.com/watch?v=MErvmw-LUDE
   view_count: 3168
 ---
-image: thumbnail.jpg
 

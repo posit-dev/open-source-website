@@ -137,5 +137,4 @@ external:  # updated automatically, do not edit
   url: https://www.youtube.com/watch?v=OGMLpioGmog
   view_count: 967
 ---
-image: thumbnail.jpg
 
