@@ -1,0 +1,617 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:06.240
+All right, great. I'm here to talk about AI agents for data science, but it'd probably be more
+
+00:00:06.240 --> 00:00:12.640
+accurate to think of this talk as the appendix to Sarah and Simon's wonderful keynote this morning.
+
+00:00:12.640 --> 00:00:15.920
+There's just some things that they didn't have time to talk about that I'll talk about today.
+
+00:00:17.440 --> 00:00:21.200
+I'll talk about three agents today, and the first one I want to focus on is Posit Assistant,
+
+00:00:21.200 --> 00:00:25.760
+which is kind of our flagship mainstream data science agent. And the main thing that I want
+
+00:00:25.760 --> 00:00:31.520
+you to take away, well, one thing I hope you take away from this conference is that Posit
+
+00:00:31.520 --> 00:00:38.480
+Assistant is very, very good. It is like a really nice piece of software that we really think that
+
+00:00:38.480 --> 00:00:44.799
+a lot of people should be using today for their data science and coding work. So I will just show
+
+00:00:44.799 --> 00:00:48.959
+you a couple of things that other talks may not have covered that Posit Assistant can do.
+
+00:00:49.919 --> 00:00:56.400
+You probably know by this point that like any other kind of coding agent, it can read and edit
+
+00:00:56.400 --> 00:01:03.360
+files, can execute bash commands, and more importantly, it can execute code in your live R
+
+00:01:03.360 --> 00:01:09.599
+or Python session within RStudio or Positron. And you can see here that when it does so,
+
+00:01:09.599 --> 00:01:14.000
+you can clearly see the code and you can see the plots that were generated.
+
+00:01:14.160 --> 00:01:18.160
+Now, a couple things that are different than last year when we were talking about data science
+
+00:01:18.160 --> 00:01:24.239
+agents. A year ago, we were saying that we found that only Anthropx agents were really good enough
+
+00:01:24.239 --> 00:01:30.400
+for us to be able to recommend to be used with our agents, and now that's no longer the case.
+
+00:01:30.400 --> 00:01:36.080
+A year later, there are many models from all different providers that are quite good for doing
+
+00:01:36.080 --> 00:01:42.000
+all sorts of different coding and data tasks. We've talked about Kimi K3 a lot. That is one
+
+00:01:42.080 --> 00:01:45.040
+that, especially on the open source side of the house, I think people are very excited about
+
+00:01:45.040 --> 00:01:53.040
+within Posit, and certainly the GPT 5.6 various models have been really excellent as well.
+
+00:01:56.639 --> 00:02:03.279
+Now, if you caught Winston's talk earlier today, he talked about the exploding cost of using these
+
+00:02:03.279 --> 00:02:10.880
+models when we have these like heavily agentic programs that we're running, and he talked about
+
+00:02:11.520 --> 00:02:18.000
+and Posit Assistant takes this very seriously. So, we have a feature where right in the bottom,
+
+00:02:18.000 --> 00:02:24.240
+right under your input, we're showing you the cost of this conversation so far. We actually
+
+00:02:24.240 --> 00:02:29.839
+really debated whether to include this. We thought it might be a little too anxiety inducing,
+
+00:02:29.839 --> 00:02:34.000
+but on balance, it seems like it's really useful. So, this is what it shows you if you hover over
+
+00:02:34.000 --> 00:02:41.119
+it, and if you click it, you get this like incredibly geeky, very, very detailed illustration
+
+00:02:41.119 --> 00:02:49.919
+of where all your tokens are going and what things are costing you money. There's like almost too
+
+00:02:49.919 --> 00:02:54.559
+much understanding you need in order to make a lot of sense out of this, so we are going to be
+
+00:02:54.559 --> 00:02:59.279
+putting out a blog post and there'll probably be a webinar on sort of how to really process this.
+
+00:02:59.279 --> 00:03:04.639
+We thought about really dumbing this down, but honestly, a lot of us are spending hundreds and
+
+00:03:04.639 --> 00:03:12.240
+thousands of dollars on tokens. I think it's worth it becoming expert in where are those tokens going
+
+00:03:12.240 --> 00:03:18.559
+and learning how to wield these tools better. So, no apologies for the geekiness of this
+
+00:03:18.559 --> 00:03:24.240
+user interface. One of the things that we've all figured out now are after model choice,
+
+00:03:24.240 --> 00:03:28.399
+probably the next most important driver of cost is whether the cache is working,
+
+00:03:29.039 --> 00:03:34.559
+and I won't really go into this to explain it other than if you wait too long after your last
+
+00:03:34.559 --> 00:03:40.639
+response from your model to ask your next question, it could be the difference between whether your
+
+00:03:40.639 --> 00:03:47.600
+request costs X or 10X. That's how big of a difference it is. So, we in another anxiety
+
+00:03:47.600 --> 00:03:53.039
+inducing move, we've also added a little timer that shows you how much time you have before your
+
+00:03:53.039 --> 00:03:59.119
+next request is going to cost 10X, and we've gone even further than that by actually sending dummy
+
+00:03:59.119 --> 00:04:05.199
+requests to the LLM just to keep the cache warm, which seems counterintuitive because it costs
+
+00:04:05.199 --> 00:04:10.000
+money every time you do that, but we did our analysis and we think that on balance it saves
+
+00:04:10.000 --> 00:04:18.880
+most people quite a bit. And finally, we have a bunch of new modes. So, we've had normal and
+
+00:04:18.880 --> 00:04:24.399
+planned mode in Posit Assistant for quite some time. Those work the way you would kind of expect
+
+00:04:24.399 --> 00:04:30.799
+them to, but normal mode asks for approval whenever Posit Assistant wants to do anything like
+
+00:04:30.799 --> 00:04:40.000
+run commands or edit code or run code. Auto mode uses an LLM to answer those approval prompts,
+
+00:04:40.000 --> 00:04:46.640
+which, all right, on the face of it, that doesn't sound awesome, like asking the LLM to watch over
+
+00:04:46.640 --> 00:04:53.920
+the LLM, but in practice this actually turns out to be the best trade-off for, I think, the vast
+
+00:04:53.920 --> 00:04:58.720
+majority of people. So, I can't believe I'm saying that, but it does empirically seem to be true.
+
+00:04:59.359 --> 00:05:03.679
+And we also have this data cleaning mode that they showed this morning and a new ask mode
+
+00:05:03.679 --> 00:05:08.480
+if you really want to make sure that, hey, we're just talking, don't go do anything.
+
+00:05:09.200 --> 00:05:15.279
+Hopefully, you've heard now that Posit Assistant is available not only in Positron, but in RStudio.
+
+00:05:15.279 --> 00:05:21.440
+It works exactly the same way. What is less likely for you to have heard is that Posit Assistant
+
+00:05:21.440 --> 00:05:28.160
+also works in the terminal. We do have a Tui mode. Now, that may seem weird when we're so focused on
+
+00:05:28.160 --> 00:05:35.359
+plots and visualizations, so I'm still surprised to tell you that plots completely work in Posit
+
+00:05:36.079 --> 00:05:42.559
+Assistant in the terminal. If you are interested in this, this is almost like an easter egg level
+
+00:05:42.559 --> 00:05:47.679
+of support for the Tui, but it does work and it is useful. So, you can google Posit Assistant Tui
+
+00:05:47.679 --> 00:05:50.720
+and you can download that for Mac, Windows, and Linux.
+
+00:05:54.239 --> 00:06:01.279
+Now, as much as I really enjoy Posit Assistant, there's one thing about it that's both a blessing
+
+00:06:01.839 --> 00:06:06.559
+and a curse, and that's the fact that it is so tightly coupled to these IDEs that we have. Now,
+
+00:06:06.559 --> 00:06:12.079
+obviously, there are real advantages in putting the agent in the space where you already do your
+
+00:06:12.079 --> 00:06:19.119
+data work, but it also means that all of your interactions with your agent are happening inside
+
+00:06:19.119 --> 00:06:28.079
+of this rectangle, and there's all this space that's being devoted to letting the human directly
+
+00:06:28.559 --> 00:06:34.160
+interact with the R session. You're writing code, you're executing commands, you're looking at
+
+00:06:35.119 --> 00:06:43.040
+session variables, and things like that. And not everyone, but some people are finding themselves
+
+00:06:43.040 --> 00:06:49.920
+spending less and less time directly interacting with R and more and more time interacting with
+
+00:06:50.640 --> 00:06:57.679
+the agent. So, it kind of leads to the natural next question of what might be next, if that is
+
+00:06:57.679 --> 00:07:05.279
+the trajectory that you're on. So, we have this project called Canvas. It is, I would say,
+
+00:07:06.000 --> 00:07:10.160
+sort of like an early prototype. This all works. Everything I'm going to show you is a screen
+
+00:07:10.160 --> 00:07:15.600
+recording. These are not mock-ups. But I will disappoint you up front and say it is not
+
+00:07:16.320 --> 00:07:21.679
+available to use just yet. We are very, very close. We were literally debating this 10 hours ago,
+
+00:07:21.679 --> 00:07:28.720
+but yeah, it is not available for download today, but it will be soon. So, this is what Canvas
+
+00:07:28.720 --> 00:07:32.799
+looks like. It starts you out in the screen. You have so much more room to be looking at things
+
+00:07:32.799 --> 00:07:39.760
+that are relating to working with the agent. So, you start typing something, and it puts you into
+
+00:07:39.760 --> 00:07:43.600
+a conversation. And again, you can see, like, there's just so much more to it than you can
+
+00:07:43.679 --> 00:07:49.040
+And again, you can see, like, there's just so much more space for us to do interesting things with.
+
+00:07:50.799 --> 00:07:53.839
+So, now it's going to start to do work, and you can see that the tool calls
+
+00:07:54.399 --> 00:07:58.559
+appear quite different than they do in Positive Assistant. They're pretty recessed. They're
+
+00:07:58.559 --> 00:08:03.440
+collapsed. We even coalesce multiple actions and say, like, four actions happened here.
+
+00:08:04.239 --> 00:08:09.279
+And the sort of assumption behind Canvas is that if you're using Canvas, you care
+
+00:08:09.279 --> 00:08:16.799
+less about how things are being done and more in the sort of the conclusions and which way to
+
+00:08:16.799 --> 00:08:22.880
+steer and things like that. Now, very importantly, all of that stuff is still there. Like, this is
+
+00:08:22.880 --> 00:08:30.160
+still the same type of analysis being executed using an R or Python process, and all of the
+
+00:08:30.160 --> 00:08:35.520
+code is behind those little gray lines. You can click them and see the code for yourself.
+
+00:08:36.400 --> 00:08:39.280
+But by default, we start them out collapsed.
+
+00:08:43.119 --> 00:08:48.960
+And other than that, it does feel similar to Positive Assistant in the core agentic loop.
+
+00:08:48.960 --> 00:08:53.599
+It has pretty much the same personality. It shows the same skepticism, the same
+
+00:08:54.239 --> 00:08:59.760
+sensitivity to data cleaning issues and things like that, and it makes similar types of suggestions.
+
+00:09:00.320 --> 00:09:04.320
+Now, one thing that is quite different is that when you ask it to plot something,
+
+00:09:05.119 --> 00:09:09.760
+instead of showing that inline in the conversation, we have a dedicated artifacts pane now
+
+00:09:10.400 --> 00:09:15.840
+where we put the plot instead. And that gives us more room, and it also helps you at a glance
+
+00:09:15.840 --> 00:09:20.719
+see all the different artifacts and plots that are created during your conversation.
+
+00:09:21.840 --> 00:09:26.479
+Now, in this case, it's created this list of countries. This is James Hoffman's cappuccino
+
+00:09:27.119 --> 00:09:32.239
+index, and I might not be happy with this just showing, you know, these are means,
+
+00:09:32.239 --> 00:09:34.960
+and I want to see something that's more like a distribution.
+
+00:09:36.479 --> 00:09:43.280
+So what's interesting here about Canvas is that, unlike Positive Assistant, it recognizes that
+
+00:09:43.280 --> 00:09:50.080
+what you just asked it to do was not create a new visualization, but to iterate on the one
+
+00:09:50.080 --> 00:09:55.599
+that it just created. So rather than putting a second plot, you just asked it to create a new
+
+00:09:55.840 --> 00:09:59.840
+visualization. So rather than putting a second plot in that artifacts pane, it actually replaces
+
+00:09:59.840 --> 00:10:04.880
+the first one and puts a little V2 underneath, and you can click that to go back to the other version.
+
+00:10:06.000 --> 00:10:10.880
+But if you do ask it to make some other kind of plot, then it will add it to the list,
+
+00:10:10.880 --> 00:10:16.159
+and you can kind of, as you go, build up more and more of these artifacts, and then you can
+
+00:10:16.159 --> 00:10:20.479
+hover over them and click to say, this is interesting enough for me to keep for later.
+
+00:10:20.799 --> 00:10:24.400
+Now, after doing this for a while, you may find that there's enough interesting things here that
+
+00:10:24.400 --> 00:10:30.000
+you want to create a report. So there is a button here, and interestingly, it does not say
+
+00:10:30.000 --> 00:10:37.280
+create a report. It says turn on live Cordo report mode. So when you do that, it reveals this report
+
+00:10:37.280 --> 00:10:42.080
+pane, this reports pane, and then it immediately starts creating a first draft of that report.
+
+00:10:43.039 --> 00:10:47.280
+Now, this is way sped up. It takes a while. It'll think about this. It kind of tests it,
+
+00:10:47.280 --> 00:10:51.840
+different code chunks and things like that, but ultimately, it ends up creating a QMD file
+
+00:10:51.840 --> 00:10:58.159
+and then showing the preview directly inside of Canvas. And this is just a normal Cordo report,
+
+00:10:58.159 --> 00:11:03.280
+so it has all the features and all the goodness of Cordo, the most important of which is that it has
+
+00:11:03.280 --> 00:11:08.320
+the code directly in the document, and this is a really good time for you to stop and review the
+
+00:11:08.320 --> 00:11:14.559
+code as it's written. Now, what's interesting about Canvas is that it's not just a simple
+
+00:11:14.640 --> 00:11:20.239
+What's interesting about Canvas is that if you now at this point continue the conversation,
+
+00:11:20.960 --> 00:11:28.080
+Canvas on its own initiative will edit that report if you wanted to and sort of keep a live,
+
+00:11:30.559 --> 00:11:35.760
+it becomes sort of like a living document that reflects your additional turns in this conversation.
+
+00:11:35.919 --> 00:11:43.119
+And no surprise, with one click, you can publish it to Connect or Connect Cloud.
+
+00:11:48.239 --> 00:11:53.520
+Okay. Now, all of that was shown kind of zoomed in. I didn't realize how big these screens were
+
+00:11:53.520 --> 00:11:59.599
+going to be. So if you were using this at home on a nice big monitor, this is more the kind of
+
+00:11:59.599 --> 00:12:03.359
+proportions that you would see. As you can see, there's a lot of room here, and we're really
+
+00:12:03.840 --> 00:12:08.880
+excited to fill this space. I mean, we'll leave a tasteful amount of white space, but it gives us a
+
+00:12:08.880 --> 00:12:14.080
+lot of room to do interesting things. And you can see here that there are two plots and then the
+
+00:12:14.080 --> 00:12:19.359
+one report that are right here on the home page. That's because they were marked as keepers in the
+
+00:12:19.359 --> 00:12:26.080
+conversation. Yeah, so we have lots and lots of ideas. This is a very, very new project, and
+
+00:12:26.080 --> 00:12:29.599
+they're moving at lightning speed, so I'm sure that, you know, within two or three weeks, this
+
+00:12:29.599 --> 00:12:34.080
+is going to look totally different. And then here is that same perspective for the conversation pane.
+
+00:12:34.080 --> 00:12:36.080
+As you can see, there's a lot of room to work.
+
+00:12:38.400 --> 00:12:42.559
+So Canvas shares a lot with Posit Assistant. They're built on the same bones,
+
+00:12:42.559 --> 00:12:46.159
+so they can both create quarter reports and shiny apps, and they can publish them.
+
+00:12:46.159 --> 00:12:53.280
+They support skills, plugins, and MCPs, and lots of LLM providers. And they all include,
+
+00:12:53.280 --> 00:12:56.239
+they both include those detailed token cost reporting capabilities.
+
+00:12:56.320 --> 00:13:00.239
+And they all include, they both include those detailed token cost reporting tools.
+
+00:13:00.239 --> 00:13:08.479
+Now, for right now, Canvas is a mode of Positron, so you will download Positron and then invoke
+
+00:13:08.479 --> 00:13:14.080
+Canvas, and it will sort of launch this completely separate experience, and then you can go back to
+
+00:13:14.080 --> 00:13:19.440
+the IDE experience when you want to get back into the code. This will work on both Positron
+
+00:13:19.440 --> 00:13:27.039
+on the desktop and on Workbench. And that's our current plan, and who knows where else Canvas
+
+00:13:27.039 --> 00:13:32.880
+might end up as we get to know it and find out how it works. And that will be available to try very soon.
+
+00:13:35.039 --> 00:13:40.000
+I don't know if this is going to end up being a good idea. It is definitely more aggressive than
+
+00:13:40.000 --> 00:13:46.000
+Commons and Posit Assistant, but Databot felt scary a year ago, and it led to a lot of really
+
+00:13:46.000 --> 00:13:50.320
+good things. So I think in that spirit, we're continuing to experiment, continuing to make
+
+00:13:50.320 --> 00:13:54.880
+ourselves a little bit uncomfortable, as long as we're clear with all of you, you know, that
+
+00:13:56.239 --> 00:13:59.520
+the balance that we're trying to strike with each particular agent.
+
+00:14:00.640 --> 00:14:06.799
+I will say I was surprised and pleased to hear that the team that's working on Canvas, they're
+
+00:14:06.799 --> 00:14:11.119
+very experienced data people, and they have said they already love working this way, and it's one
+
+00:14:11.119 --> 00:14:18.640
+of their favorite data agent experiences. But let's shift gears and talk about Commons.
+
+00:14:18.640 --> 00:14:23.840
+Simon and Sarah showed you what the design of Commons is like and the ideas behind it. So
+
+00:14:23.840 --> 00:14:28.479
+my job here is to really just show you backstage of a Commons agent, what does it look like.
+
+00:14:29.440 --> 00:14:35.200
+The things that you need to bring to the table are one or more tabular data sources.
+
+00:14:35.200 --> 00:14:38.640
+That can be a data frame, or it could be, we'll talk about what that can be.
+
+00:14:39.599 --> 00:14:45.200
+You may bring zero or more measures, which are really just trusted R and Python functions,
+
+00:14:45.840 --> 00:14:53.359
+and I'll show you how to do that. You can bring zero or more free form notes that are just pros
+
+00:14:53.359 --> 00:15:00.000
+saying what would a teammate need to know, like a newly joined teammate need to know if they,
+
+00:15:00.000 --> 00:15:03.359
+if you expected them to answer the kinds of questions you expect this agent to answer.
+
+00:15:04.320 --> 00:15:08.880
+So let's look at each of these, and I'll say once you, if you provide these things,
+
+00:15:10.719 --> 00:15:16.080
+you can just ask Posit Assistant, like, please create a Commons agent for me. We have a skill
+
+00:15:16.080 --> 00:15:21.760
+that really empowers it to do that for you. But I think it's still important for us as humans
+
+00:15:21.760 --> 00:15:28.080
+to have a mental model of what Commons is trying to do. So this is what an entire Commons Shiny
+
+00:15:28.080 --> 00:15:32.479
+app can look like. This wouldn't be the whole repo, but this would be the entire Shiny app.
+
+00:15:33.760 --> 00:15:37.599
+The first thing you want to do is provide some data. So in this case, I have two data frames
+
+00:15:37.599 --> 00:15:43.359
+called observations and site area. I'm a hipster, so I'm using this new data dict thing to provide
+
+00:15:43.359 --> 00:15:50.799
+some metadata about those data frames. And then we're going to pass that object that we just made,
+
+00:15:50.799 --> 00:15:57.119
+this biodiversity object, to this Commons constructor. Now, these are data frames,
+
+00:15:57.119 --> 00:16:00.880
+but you don't have to use data frames. You could use SQL databases, you could use pins,
+
+00:16:00.880 --> 00:16:05.840
+you can use Snowflake, Databricks, and you can use data dict for any of those different types of
+
+00:16:05.840 --> 00:16:13.599
+data. After you provide the data, then you need to provide the semantic layer or the measures.
+
+00:16:13.599 --> 00:16:19.599
+And this is really nothing more than just a directory full of R files. And those R files
+
+00:16:19.599 --> 00:16:27.440
+just contain normal-looking functions, like this is measures biodiversity.r. Here is the beginning
+
+00:16:27.440 --> 00:16:33.039
+of a function with a nice Roxygen comment for documentation. The only thing we need to do to
+
+00:16:33.039 --> 00:16:38.960
+this to make it ready to be used as a measure in Commons is we need to add this measure tag at the
+
+00:16:38.960 --> 00:16:42.880
+bottom, and then we need to tell it that these are both strings. These input arguments are strings.
+
+00:16:42.880 --> 00:16:49.119
+That's all you need to do. And just by passing this directory to Commons, it will make it available
+
+00:16:49.119 --> 00:16:56.159
+to the agent. And then the context layer is nothing but markdown documents that you point Commons to.
+
+00:16:56.880 --> 00:17:02.400
+You have a provenance field in the front matter just to tell the end user, you know, why should
+
+00:17:02.400 --> 00:17:07.359
+you believe this? Where is this from? But then other than that, literally just markdown that
+
+00:17:07.359 --> 00:17:13.599
+you think is potentially useful for this agent. A couple final things about Commons.
+
+00:17:14.880 --> 00:17:20.719
+We really want to emphasize the fact that this is not a business intelligence framework. This is not
+
+00:17:20.719 --> 00:17:26.959
+just about SQL. You can use it for that, but we really want it to be very general. So this
+
+00:17:26.959 --> 00:17:34.640
+particular demonstration is using microscopy data. I can never say that. Microscopy data. It's
+
+00:17:35.760 --> 00:17:44.560
+microscope data, and it's showing different assays, I guess, of cells, and in this case,
+
+00:17:44.560 --> 00:17:50.400
+it's running through an image processing pipeline that is quite domain-specific and quite specific
+
+00:17:50.400 --> 00:17:56.640
+to the way this project has it set up. So you can hand this off to, you know, a biologist and let
+
+00:17:56.640 --> 00:18:03.520
+them ask arbitrary questions, and they can, in this case, even upload their own new samples and
+
+00:18:03.520 --> 00:18:08.319
+get those same questions answered, and it's guaranteed to be handled the way that this team
+
+00:18:08.319 --> 00:18:15.119
+expects these kinds of images to be processed. The final feature that I want to talk about with
+
+00:18:15.119 --> 00:18:22.160
+Commons is this. We're calling it, what, the trajectory reviewer, I think. So basically,
+
+00:18:22.160 --> 00:18:27.119
+after you've deployed a Commons agent and end users have used it for a while, you're going to
+
+00:18:27.119 --> 00:18:31.760
+want to see how people are using it, because when you build your first draft of a Commons agent,
+
+00:18:31.760 --> 00:18:36.719
+you're really making a lot of guesses about what kinds of questions are your users going to want
+
+00:18:36.719 --> 00:18:41.760
+answered, and if you guess wrong, then you're not going to have the trustworthiness that was the
+
+00:18:41.760 --> 00:18:48.479
+whole point of this. So there's a feature that's built in where it will capture these conversations,
+
+00:18:48.479 --> 00:18:53.439
+please disclose this to your users, and then you can review them and take notes about what you
+
+00:18:53.439 --> 00:18:59.520
+think is interesting, and then work with your local coding agent to make improvements to your
+
+00:18:59.520 --> 00:19:03.599
+measures and context so that the next time, you know, a week later when you check on your
+
+00:19:03.599 --> 00:19:09.920
+trajectories, you'll find that many more of them have been answered by a trusted measure or context.
+
+00:19:12.719 --> 00:19:17.839
+Finally, I just want to say again that this is just a continuation of who we have always been.
+
+00:19:18.479 --> 00:19:26.000
+We've both built tools that are designed to accelerate your own data work, and also tools
+
+00:19:26.000 --> 00:19:31.839
+that are designed to let you take your expertise and use it to empower other people, and all these
+
+00:19:31.839 --> 00:19:38.719
+new packages that we're talking about, tools and packages, just continue that tradition. Thank you.
+
+00:19:41.760 --> 00:19:51.040
+All right, thank you so much. Maybe as the next speaker is coming up, you can address briefly
+
+00:19:51.040 --> 00:19:57.839
+how we should think about reproducibility with Canvas, and whether it stores the code or not.
+
+00:19:57.839 --> 00:20:02.719
+Yes, absolutely. So it is all stored. I think it just makes it a little bit less obvious as it's
+
+00:20:02.719 --> 00:20:07.920
+being executed what's happening. So number one, you have your opportunity when you create a report
+
+00:20:07.920 --> 00:20:12.400
+for that to really be the nexus of your reproducibility, but you do always have the
+
+00:20:12.400 --> 00:20:18.319
+ability to bring up old conversations and then dig into those tool calls and see exactly what
+
+00:20:18.319 --> 00:20:22.319
+the code was that was executed. All right, thank you very much.
+

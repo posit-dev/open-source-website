@@ -1,0 +1,2395 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:13.280
+Welcome back to the Data Science Lab, everybody. It's so good to see you. I am so happy you're
+
+00:00:13.280 --> 00:00:17.840
+here. The Data Science Lab is a place where we share screens and talk about technical topics
+
+00:00:17.840 --> 00:00:21.600
+that we don't talk about at, let's say, the Data Science Hangout, which we have on Thursdays.
+
+00:00:22.240 --> 00:00:27.600
+And we learn something new every single week from either a member of the Data Science community or
+
+00:00:27.600 --> 00:00:33.520
+somebody here at Posit, and it's always a good time. We chat on Discord, and the whole point of
+
+00:00:33.520 --> 00:00:40.720
+the lab is asking questions. So what we really want you to do is get to the Discord, get to the
+
+00:00:40.720 --> 00:00:47.040
+Data Science Lab channel, hang out with us, and ask questions and check, yes, these are different
+
+00:00:47.040 --> 00:00:53.439
+earrings. My bathroom got fixed, and I finally have access to some of my jewelry. If you guys
+
+00:00:53.439 --> 00:00:59.360
+don't remember, oh my gosh, I had a plumbing explosion in my bathroom months ago. It's been
+
+00:00:59.360 --> 00:01:07.279
+a saga. Isabella, my co-host here, is joining me on Discord. Isabella, would you like to say hello?
+
+00:01:08.160 --> 00:01:14.160
+Hi, everyone. So good to see you. I'll be posting links on Zoom and in Discord,
+
+00:01:14.160 --> 00:01:18.080
+and also polls. I'll just put one up, and I'll put one up on Zoom in a second.
+
+00:01:18.879 --> 00:01:23.120
+Yeah, go vote. The poll is, have you ever heard of tabular foundation models before? Because we're
+
+00:01:23.120 --> 00:01:26.800
+going to talk a little bit about them today. I forgot to say my name. My name is Libby Herr,
+
+00:01:26.800 --> 00:01:32.320
+and I do community stuff here at Posit. And this is actually the last day that you will see me
+
+00:01:33.120 --> 00:01:37.279
+formally hosting at the Data Science Lab and the Data Science Hangout for a while,
+
+00:01:37.279 --> 00:01:44.720
+and I will show you the reason why. Okay, imminent baby incoming. I cannot do this
+
+00:01:44.720 --> 00:01:52.080
+much longer physically. So Isabella is going to be your main host. She's going to be joined by
+
+00:01:52.080 --> 00:01:58.480
+familiar faces at Posit and from the community to continue showing up for the lab for everybody.
+
+00:01:58.480 --> 00:02:05.040
+We will have a winter break in December slash January, and of course Thanksgiving off for the
+
+00:02:05.040 --> 00:02:11.039
+week of Thanksgiving in the US. So look forward to some breaks in our schedule, and then also
+
+00:02:11.039 --> 00:02:14.800
+please hang out with Isabella and support her and give her all the love while I'm gone,
+
+00:02:14.800 --> 00:02:20.800
+and I will miss you so much. Today, we are joined by our featured lab manager, Frank Hull.
+
+00:02:21.360 --> 00:02:26.160
+I would love him to introduce himself and talk a little bit about what he is going to be chatting
+
+00:02:26.160 --> 00:02:31.759
+about today. Frank, would you like to say hello and start sharing your screen whenever you are ready?
+
+00:02:32.320 --> 00:02:36.960
+Yeah, yeah. Hello, everyone. My name is Frank Hull, and today I'm going to be showing how to
+
+00:02:36.960 --> 00:02:45.520
+build a local model assistant with Elmer. So thanks, Isabella, for already asking the question
+
+00:02:45.520 --> 00:02:51.839
+on tabular foundation models. I don't have the ability to make poles, it doesn't look like, so
+
+00:02:52.399 --> 00:02:58.320
+can we also ask if people have used Elmer or Olama before as well?
+
+00:02:58.880 --> 00:03:00.160
+Yes, let's do it.
+
+00:03:00.880 --> 00:03:06.000
+Okay, so it looks like a lot of people don't know or have heard of tabular foundation models
+
+00:03:06.000 --> 00:03:12.000
+before. So I'm glad that Max is here because if I get stumped, I'm just going to punt it over to
+
+00:03:12.000 --> 00:03:17.520
+him. So let me actually get sharing my screen here.
+
+00:03:17.520 --> 00:03:22.160
+Let's do it. I'm going to make Max a co-host so he can have ultimate unmuting powers. Everybody
+
+00:03:22.160 --> 00:03:26.240
+is muted by default just so that we don't all like accidentally unmute ourselves and
+
+00:03:26.240 --> 00:03:31.119
+do wild stuff live. But Max, you have ultimate powers now, you can mute and unmute at will.
+
+00:03:34.160 --> 00:03:36.720
+Okay, let me know if you all can see my screen now.
+
+00:03:37.520 --> 00:03:45.440
+Yes, maybe slightly a little like a command plus or control plus to make text a little bit bigger
+
+00:03:45.440 --> 00:03:49.039
+for everybody because this is going to be on YouTube and we want everybody to be able to see.
+
+00:03:50.080 --> 00:03:50.880
+Yeah, is that better?
+
+00:03:52.160 --> 00:03:59.039
+I think so. Everybody tell me in the Discord if you cannot see very well. I can see okay.
+
+00:03:59.039 --> 00:04:02.320
+I see a thumbs up from Camilo. Hey, Camilo. Okay.
+
+00:04:02.639 --> 00:04:10.320
+All right. So the title of this is just building a model assistant in Elmer powered by a local LLM.
+
+00:04:10.320 --> 00:04:16.880
+So what we're going to be kind of introducing today is like the easiest way to do that,
+
+00:04:16.880 --> 00:04:22.079
+I think, in my opinion. And the other cool thing about that is just the fact that we're going to
+
+00:04:22.079 --> 00:04:28.640
+use a local LLM. So you're not going to be sending your if you're like working for a regulated
+
+00:04:28.640 --> 00:04:35.440
+company and you aren't allowed to send your data to Chattopadhyay or Anthropic or something
+
+00:04:35.440 --> 00:04:41.200
+like that. We're going to be using Elmer, which allows you to talk to all kinds of various
+
+00:04:42.320 --> 00:04:50.720
+providers. And then one of the providers being a local provider, Ollama. And then the main
+
+00:04:50.720 --> 00:04:56.239
+takeaway here is since we're going to be building this assistant local and it has like a limited
+
+00:04:56.239 --> 00:05:05.119
+context, we're not going to be building like a typical machine learning workflow here where
+
+00:05:05.839 --> 00:05:11.679
+we're doing a lot of testing on different model engines, doing cross validation,
+
+00:05:11.679 --> 00:05:19.359
+doing hyper parameterization tuning. We're going to be focused on using a tab PFN. So
+
+00:05:20.000 --> 00:05:25.279
+kind of like the learning objectives for today is this is kind of an inside joke,
+
+00:05:25.279 --> 00:05:28.559
+but exploring a hot data set, you'll get it when you see the data set.
+
+00:05:30.399 --> 00:05:36.559
+Training. I shouldn't even say train here. I should probably say use tab PFN regressor
+
+00:05:36.559 --> 00:05:42.000
+because it's already pre-trained. And we'll get into that in a moment here.
+
+00:05:42.959 --> 00:05:51.279
+And then basically wrapping a simple workflow where you have like training data and test data
+
+00:05:51.279 --> 00:05:58.720
+into just one simple forward pass function and then registering that function to an LLM as a
+
+00:05:58.720 --> 00:06:08.720
+tool. So I think that's pretty slick. There's a handful of local models that have tool capability
+
+00:06:08.720 --> 00:06:14.000
+enabled. What is this? I don't know. Can you all see this?
+
+00:06:14.559 --> 00:06:17.519
+No, if you just saw the poll, I just launched it on Zoom.
+
+00:06:20.799 --> 00:06:28.480
+Okay. Yeah. And I should probably pay attention to this. So on Discord, let's see.
+
+00:06:30.000 --> 00:06:35.119
+Still quite a few people don't know what tabular foundation models are.
+
+00:06:37.600 --> 00:06:42.559
+Yep. About 80% of people are saying, nope, I don't know what tabular foundation models are.
+
+00:06:43.359 --> 00:06:50.079
+And we also asked if anybody has used Elmer before. We're at about 65% no.
+
+00:06:52.000 --> 00:06:58.160
+Isabella and I have a video with Edgar where we talk about using Elmer with the mall package.
+
+00:06:58.160 --> 00:07:01.839
+That could be a good one to watch if you want some really, really foundational
+
+00:07:02.480 --> 00:07:06.799
+stuff for Elmer as well. That could get you going. And then we also asked, have you ever
+
+00:07:06.799 --> 00:07:12.160
+used a local LLM like Olama before? And this one, we have more yeses than nos. We have about
+
+00:07:12.160 --> 00:07:21.119
+60% saying yes, but people are still voting. Okay. That's great. So then I know what to focus
+
+00:07:21.119 --> 00:07:32.799
+on for the latter half here. So yeah, so tab PFN is a new, I would say a new family of models for
+
+00:07:32.799 --> 00:07:37.920
+tabular foundation models. So I totally understand if you've never heard of that before.
+
+00:07:39.519 --> 00:07:47.200
+So we're going to have this basic, simple AI assistant that's going to have a few tools.
+
+00:07:47.839 --> 00:07:56.720
+The bonus here is just creating like a dynamic validation report. So something else that your
+
+00:07:56.720 --> 00:08:03.519
+chat bot can do for you, depending on like what you're doing and if you're running this daily
+
+00:08:04.480 --> 00:08:12.000
+for your business or company, like you might want a template, a quarto report, but here,
+
+00:08:12.000 --> 00:08:18.880
+you know, we're just playing around and I figured let's see how well Olama and a local model hosted
+
+00:08:18.880 --> 00:08:26.959
+by Olama can do here. And today I'm going to be using Gemma 4, which has been around for like a
+
+00:08:26.959 --> 00:08:36.239
+year or so, but there's quite a few different newer models that are smaller. If you check the,
+
+00:08:36.239 --> 00:08:47.280
+I think I shared with y'all, there's a Olama.com link and it can like show local models and which
+
+00:08:47.280 --> 00:08:52.000
+ones are actually allowed for tools. So tools is like the main thing that you need
+
+00:08:52.559 --> 00:08:57.359
+to be able to register TabPFN and use it with the model.
+
+00:09:01.119 --> 00:09:10.960
+Oh, and then one other thing. So I noticed Max like added TabPFN to Brulee
+
+00:09:11.760 --> 00:09:19.520
+and the development version on GitHub right now. So I'm actually not going to use the TabPFN
+
+00:09:20.880 --> 00:09:28.239
+library itself because the R library is like a reticulated Python code. So then on your computer,
+
+00:09:28.239 --> 00:09:35.280
+you would need R and Python installed. But I noticed recently, like in the last two weeks,
+
+00:09:35.359 --> 00:09:43.840
+that kind of rewrote the transformer and support for it in Brulee using Torch for R.
+
+00:09:44.960 --> 00:09:54.719
+So that's one other thing to note here. So using Elmer, Brulee, RSample, DeepLyer, and YardStick.
+
+00:09:56.559 --> 00:10:02.640
+Okay. So meet the dataset. There's like some memes going around on Blue Sky. So that's where
+
+00:10:02.640 --> 00:10:12.000
+this came from, that mtcars is a hot dataset right now. Well, I have, I was building this
+
+00:10:12.000 --> 00:10:20.000
+with the Contoso library originally, and I still have that shared on my GitHub on the TabLab repo.
+
+00:10:21.840 --> 00:10:27.599
+I kind of, it spent like 20 minutes trying to describe this dataset, and I felt like it was
+
+00:10:27.599 --> 00:10:34.880
+eating away most of my time. So I switched to a dataset that everyone knows and maybe loves. But
+
+00:10:35.760 --> 00:10:40.080
+just to get a sense of what the dataset looks like, I just kind of wanted to showcase this
+
+00:10:40.080 --> 00:10:46.559
+view function inside of Positron. So what we're actually going to be doing today is trying to
+
+00:10:46.559 --> 00:10:54.559
+predict a set of cars, miles per gallon, based off of these other predictor variables.
+
+00:10:55.520 --> 00:11:01.760
+This is pretty slick if you've never used Positron or the view function within Positron
+
+00:11:01.760 --> 00:11:08.640
+for each of the columns, you get like this little histogram of the values for each of the rows. So
+
+00:11:09.520 --> 00:11:15.039
+get a good sense of the distribution of the miles per gallon here, but I'm not going to go too deep
+
+00:11:15.039 --> 00:11:20.640
+into mtcars because I feel like everyone already knows a lot about this dataset.
+
+00:11:21.280 --> 00:11:32.719
+Okay, so what is MPFN? So this actually stands for Prior Data Fitted Network.
+
+00:11:35.359 --> 00:11:43.200
+So what does that mean? It means kind of like a large language model,
+
+00:11:43.280 --> 00:11:50.559
+or you could think of that as like a language foundation model. How do you
+
+00:11:53.119 --> 00:11:59.280
+take millions of questions and answers, and then when you're actually asking a question,
+
+00:11:59.280 --> 00:12:04.799
+can it generalize an answer well? So the tabular foundation model has been pre-trained on
+
+00:12:04.960 --> 00:12:14.960
+millions of tables, and given that it has been trained on all these tables, when you give it a
+
+00:12:14.960 --> 00:12:23.280
+training dataset and then a test dataset with one forward pass, it's trying to estimate or generalize
+
+00:12:24.080 --> 00:12:32.000
+and predict the rows that it has not seen. So it's kind of completely different than if you've
+
+00:12:32.000 --> 00:12:38.960
+done like if you built a logistic model or like a linear model or an XGBoost model.
+
+00:12:40.479 --> 00:12:44.239
+I would say this is like a completely different family of models.
+
+00:12:45.599 --> 00:12:54.559
+There's some other ones too. I mentioned TabICL or Tabicle. I've heard people call it that.
+
+00:12:54.880 --> 00:13:04.799
+TabICL is also in the Brulee package. So throughout this notebook, you could test out either one.
+
+00:13:07.919 --> 00:13:16.719
+So I haven't looked at the Zoom or Discord, so I wanted to stop to see if there's any questions.
+
+00:13:17.280 --> 00:13:22.320
+I do have some questions for you. So we did have a question about what is Brulee
+
+00:13:22.320 --> 00:13:30.320
+other than a very delicious dessert? And I added in the Discord that it is named that
+
+00:13:30.320 --> 00:13:36.880
+because it's got modeling functions that use the torch package infrastructure. So Brulee, torch,
+
+00:13:36.880 --> 00:13:43.840
+fire. And then also Noor had asked, why would I need to build a modeling assistant? Because
+
+00:13:43.840 --> 00:13:46.479
+in the very beginning, you're like, I'm going to build a modeling assistant with Elmer,
+
+00:13:46.479 --> 00:13:51.039
+the local model. So I didn't know if you wanted to touch on that real quick before you got started.
+
+00:13:51.280 --> 00:13:54.400
+Yeah, I think that was actually something I was supposed to do, right?
+
+00:13:57.119 --> 00:14:00.479
+Let's see here if I have the report already generated.
+
+00:14:04.880 --> 00:14:11.599
+So like, you could quickly, you could ask this. So the idea is I'm going to show you how to build it.
+
+00:14:12.239 --> 00:14:17.760
+But then you could put this within like a shiny chat, or you could even register these as like
+
+00:14:18.000 --> 00:14:27.840
+skills to some other chatbot or agent type interface. But the idea is that you'll see later
+
+00:14:28.400 --> 00:14:36.080
+is we can just ask it, say like, I have this training data inside of my session or inside of
+
+00:14:36.080 --> 00:14:42.640
+this file system. Can you give me like, and then I have this test data as well. Can you give me some
+
+00:14:42.799 --> 00:14:49.119
+predictions and like build a report around it or give me some sort of analysis about this, maybe
+
+00:14:49.119 --> 00:14:56.080
+some visualizations about this data set? You know, go and test this idea that I have. I just want to
+
+00:14:56.080 --> 00:15:00.640
+see if like tab PFN does a good job predicting this data set. So then you wouldn't have to go
+
+00:15:01.520 --> 00:15:08.320
+into our each day and run it yourself. You could just ask this chatbot and being like a local
+
+00:15:08.559 --> 00:15:12.960
+model. I think that's pretty slick too, because you can just run it locally. You don't have to
+
+00:15:12.960 --> 00:15:18.000
+be connected to the internet or anything like that. But this is kind of like what a validation
+
+00:15:18.000 --> 00:15:24.080
+report might look like at the end. So you can get a validation report pretty quickly without
+
+00:15:26.479 --> 00:15:31.119
+running any models yourself. And then from here, you can either decide, hey,
+
+00:15:31.119 --> 00:15:37.200
+is this data even predictable? Did tab PFN do a good job? Should I try XGBoost? Like what,
+
+00:15:37.200 --> 00:15:41.599
+where should I go from here? I think it's just like a first pass, something that you can use
+
+00:15:41.599 --> 00:15:45.760
+as just kind of more of like an assistant. I want to call this more, I want to call this an agent
+
+00:15:45.760 --> 00:15:52.080
+per se, but of like kind of like a inference assistant, a prediction assistant, and quickly
+
+00:15:52.080 --> 00:15:57.599
+test them ideas out. Okay, cool. Thank you. I also wanted to know, do you have like a
+
+00:15:58.559 --> 00:16:06.000
+Okay, cool. Thank you. I also wanted to ask a question about the pre-trained nature of
+
+00:16:06.000 --> 00:16:12.080
+tab PFN or tabular foundational models. And Max, feel free to chime in here as well.
+
+00:16:13.200 --> 00:16:20.479
+I have heard them described as like, okay, you have, we are all familiar with LLMs and how they
+
+00:16:20.479 --> 00:16:26.400
+work well with text, but they don't work very well with math. And this can be thought of sort
+
+00:16:26.400 --> 00:16:32.080
+of as like this pre-trained thing that's built for numbers, because a lot of the pre-training
+
+00:16:32.080 --> 00:16:37.520
+on it is like synthetic data, which blew my mind a little bit when I heard it the first time. So
+
+00:16:38.159 --> 00:16:42.640
+am I right in that description, even at all as like a dumbed down description?
+
+00:16:44.320 --> 00:16:52.640
+Yeah, I would say so. I would say that's correct. And so like you give it, well, it's synthetic
+
+00:16:52.640 --> 00:17:01.840
+data sets for tab PFN and tab ICL. Some use some real data sets, but not very many because there's
+
+00:17:01.840 --> 00:17:12.719
+not a lot of like open structured data like out there. Like, I don't know if we hold all of the
+
+00:17:12.719 --> 00:17:19.280
+open source structured data out there, maybe there's only like 10,000 tables, or maybe there's
+
+00:17:19.280 --> 00:17:25.760
+a hundred thousand, but say you want to train on a hundred million data sets that have a good
+
+00:17:25.760 --> 00:17:32.400
+large model that can generalize well. So they have like a structural causal model and they build
+
+00:17:32.400 --> 00:17:39.599
+out different sets of predictors. Some columns have just random noise in them. And then the
+
+00:17:39.599 --> 00:17:45.280
+outcome variable is a combination of the predictors. And you're basically trying to
+
+00:17:46.239 --> 00:17:53.599
+build this like attention mechanism with a transformer, similar to a language model or
+
+00:17:54.719 --> 00:18:00.880
+computer vision or anything like that. And I'll let Max jump in here too, because he
+
+00:18:02.160 --> 00:18:05.680
+has way more theory background on this than I do. So if you want to jump in.
+
+00:18:05.680 --> 00:18:10.880
+He just added some slides to the discord as well, which is really helpful on the synthetic training,
+
+00:18:10.880 --> 00:18:15.520
+because it is hard to wrap your brain around, right? Like you probably do need more than
+
+00:18:15.520 --> 00:18:22.239
+exist out there publicly. Yeah. Just in short, these models,
+
+00:18:22.239 --> 00:18:28.319
+when you train them, they create like a big causal graph, like a random graph, and they have like
+
+00:18:28.319 --> 00:18:34.640
+random nonlinear effects and all this crazy stuff that generates these data sets. So they know,
+
+00:18:35.199 --> 00:18:39.839
+they know like what the true value is, or like what the true class is and things like that,
+
+00:18:39.839 --> 00:18:44.880
+but they're generated just through, it's not completely random, but through like generating
+
+00:18:44.880 --> 00:18:50.000
+like a random graph and then making random functions like nonlinear functions that connect
+
+00:18:50.000 --> 00:18:58.479
+variables and like latent variables. And it's, it's pretty complicated. And I've decided to just
+
+00:18:58.479 --> 00:19:02.079
+say like, okay, that's magic. I mean, we know some of the details of it, but this is probably
+
+00:19:02.079 --> 00:19:07.839
+like 20 years of like a handful of random people just like obsessing over this. And there's not a
+
+00:19:07.839 --> 00:19:12.160
+lot written about it also, to be honest with you. It does kind of feel like we don't know why it
+
+00:19:12.160 --> 00:19:19.839
+works as well as it does, which lends it an air of magic. It's kind of amazing to be honest with you.
+
+00:19:19.839 --> 00:19:24.160
+It is. Hubert had asked if it's, if it's trained on time series data as well,
+
+00:19:24.959 --> 00:19:32.719
+is this, is there any designation in there between time series data and non like autocorrelated data?
+
+00:19:33.280 --> 00:19:39.839
+Yeah, I don't think that there's any time series data in here. There are time series
+
+00:19:39.839 --> 00:19:45.280
+foundation models and that's kind of a newer topic that's also being discussed quite a bit
+
+00:19:45.280 --> 00:19:53.680
+recently. I know Mistral just came out with one. There's, yeah, and so that, that would be focused
+
+00:19:53.680 --> 00:20:02.160
+on doing a similar concept just for time series data. There is a tab PFN extension
+
+00:20:02.880 --> 00:20:09.520
+package that's like time PFN TS, or maybe just time series, but it's not
+
+00:20:11.199 --> 00:20:18.959
+trained in that way. It just builds out like temporal columns and treats the time series as
+
+00:20:18.959 --> 00:20:26.079
+like a tabular regression problem. So there's weird ways to use tab PFN for time series,
+
+00:20:26.079 --> 00:20:29.040
+but it's, it's not, I don't think pre-trained on any time series.
+
+00:20:29.839 --> 00:20:33.760
+Sweet. Okay. Isabella put the, what we think is probably the Mistral
+
+00:20:34.719 --> 00:20:39.760
+models in the chat for us so we can go explore those. All right. I'm going to let you keep going.
+
+00:20:39.760 --> 00:20:45.199
+I think that we've covered all of the questions that we've had. If you have a question that we
+
+00:20:45.199 --> 00:20:49.839
+missed, go ahead and pop it back in the chat for us and let us know. And if you see somebody else
+
+00:20:49.839 --> 00:20:54.000
+ask a question, feel free to pop a little golf flag emoji on there for us. Everybody, we love it
+
+00:20:54.239 --> 00:21:00.719
+when you help with that. All right, Frank, what is next in our QMD file here?
+
+00:21:01.520 --> 00:21:05.920
+Yeah. So this is, if you're familiar with any kind of machine learning, I've been paused here
+
+00:21:05.920 --> 00:21:12.880
+for a minute, so you might've read this already, but, or statistical modeling of any sort, we're,
+
+00:21:12.880 --> 00:21:19.040
+we're doing an initial split on our model data, the data that was just in two cars,
+
+00:21:19.040 --> 00:21:25.280
+just the 80, 20 split between training and testing. And then I'm doing this X, Y method
+
+00:21:26.560 --> 00:21:32.719
+instead of a formula method, but you could do either one from here, but I'm just leaning
+
+00:21:32.719 --> 00:21:36.479
+towards, you know, some people might be more familiar with Python. Some people might be
+
+00:21:36.479 --> 00:21:42.719
+more familiar with R. I think there's kind of a good middle ground here. And I also, I think Brule
+
+00:21:42.800 --> 00:21:49.359
+has Kronos within the package, which is a time series foundation model as well.
+
+00:21:50.079 --> 00:21:52.560
+Yes. And Max put that in the chat, I think. So thank you, Max.
+
+00:21:56.239 --> 00:22:03.280
+Yeah, thank you. Cause I, there's so much chats going on that just feel free to stop me,
+
+00:22:03.280 --> 00:22:07.839
+Libby, if I missed something. I will, I'll stop you if we have a question.
+
+00:22:07.839 --> 00:22:16.719
+So far, we're just talking about models. Okay, perfect. So I just ran that split and I ran this
+
+00:22:16.719 --> 00:22:22.800
+fit. You should probably call it something other than fit because it's not really like fitting.
+
+00:22:23.680 --> 00:22:28.800
+The first time you run this, it might be slow because it's downloading from Hugging Face,
+
+00:22:28.800 --> 00:22:36.479
+a large pre-trained checkpoint. But since I already have it downloaded, I ran the fit
+
+00:22:36.479 --> 00:22:40.239
+and you're like, wow, it fits so fast. This is like the fastest model ever.
+
+00:22:41.359 --> 00:22:48.239
+But it's just like, it's holding your data there until you run predict and it runs the forward
+
+00:22:48.239 --> 00:22:55.920
+pass then, which takes a lot of time. So the larger the dataset fits, it's going to seem very
+
+00:22:55.920 --> 00:23:02.400
+quick and you're going to be like, wow, I should just switch over right now. But then what you
+
+00:23:02.400 --> 00:23:08.800
+don't realize is the inference time. So if you add fit plus predict time together, a lot of your
+
+00:23:10.319 --> 00:23:16.880
+typical like ML processes probably spend a lot of time bidding and are faster predicting.
+
+00:23:17.839 --> 00:23:24.560
+This model is kind of the inverse. So when we run predict, this should take a moment.
+
+00:23:32.479 --> 00:23:36.880
+And okay, so it's done. But we have our
+
+00:23:39.199 --> 00:23:45.359
+little table of predicted values there. And empty cards is a pretty small dataset. I also
+
+00:23:45.359 --> 00:23:53.040
+picked empty cards for this because as the dataset grows, the prediction time increases
+
+00:23:53.040 --> 00:23:58.400
+significantly. And if you don't have a GPU on your machine, you're going to be sitting here,
+
+00:23:59.359 --> 00:24:03.280
+you know, we could have ran this on a really large dataset and this take the entire
+
+00:24:03.280 --> 00:24:07.839
+data science lab time. So if you're running this on CPU, it's very slow.
+
+00:24:08.640 --> 00:24:15.439
+Do you have any intuition around whether or not the time is longer for fitting or predicting
+
+00:24:16.000 --> 00:24:21.280
+based on the length or the width of the dataset? Do you feel like a wider dataset would take a lot
+
+00:24:21.280 --> 00:24:25.359
+longer than a longer one? Yeah, that's a good question. And yeah,
+
+00:24:25.920 --> 00:24:35.760
+I don't know like what the math is on this, but as the datasets longer and wider and I've noticed,
+
+00:24:35.760 --> 00:24:43.119
+you know, like feature engineering, a really wide data frame and it takes longer than a narrow data
+
+00:24:43.119 --> 00:24:49.520
+frame. But in my experience, I mean, same in general, just figured I'd ask for the foundational
+
+00:24:49.520 --> 00:24:57.199
+models. Good question, right? Yeah, yeah. And it's so weird too, because we don't really know
+
+00:24:57.199 --> 00:25:04.719
+what the synthetic data looks like for these models. So I'm like, how many of the datasets
+
+00:25:04.719 --> 00:25:11.520
+that you're pre-training on are like only five columns wide versus like 500 columns? And I think
+
+00:25:11.520 --> 00:25:22.239
+that was another big push for TabPFN 3.5 is having datasets that had at least 10,000 columns.
+
+00:25:22.239 --> 00:25:31.920
+So I think they've been trying to make TabPFN work for wider and wider and wider datasets. I haven't
+
+00:25:31.920 --> 00:25:36.880
+tested it on anything that's 10,000 columns wide, but I know that was one of the big features that
+
+00:25:36.880 --> 00:25:45.359
+they introduced recently. Absolutely wild. Okay. So we're moving on to Elmer. Yeah. Yeah. So
+
+00:25:47.280 --> 00:25:54.479
+Elmer is pretty cool. I've used it a bunch. It just allows you to talk with various providers.
+
+00:25:54.479 --> 00:26:03.680
+So like, if you have an API key for Anthropic, you can use Anthropic somewhere within your
+
+00:26:03.680 --> 00:26:11.920
+environment, have the API key saved off and hidden, and then choose one of Anthropic's
+
+00:26:11.920 --> 00:26:19.040
+models here. But since we're using Olama and Gemma 4, it's just all on my laptop right now.
+
+00:26:20.560 --> 00:26:29.439
+I think this is the 12B model. So that was pretty quick. But I was just like asking a very simple
+
+00:26:29.439 --> 00:26:34.319
+question. If you are asking a pretty complicated question, it might take a little bit longer.
+
+00:26:35.439 --> 00:26:43.040
+But just chatting with Gemma 4 through Olama, like, hello, please introduce yourself in one
+
+00:26:43.040 --> 00:26:49.280
+sentence. This is a good test just to see if it responds with the model that you actually
+
+00:26:49.280 --> 00:26:57.040
+think it is. And it says it's a large language model trained by Google. So this is stochastic.
+
+00:26:57.040 --> 00:27:01.280
+So like, each time we run this, it's going to give a different answer.
+
+00:27:03.839 --> 00:27:08.640
+Just run it again. So now it's like, I am Gemma 4, an open weights large language model
+
+00:27:08.640 --> 00:27:16.079
+developed by Google, eat mine, et cetera. So each time you run it, it's going to be a little bit
+
+00:27:16.079 --> 00:27:27.199
+different. All right. So into building one forward pass function, and then registering
+
+00:27:27.199 --> 00:27:32.479
+that as a tool. And then giving it to Gemma 4. So I think this stuff is kind of neat.
+
+00:27:33.680 --> 00:27:43.760
+The only thing that's tricky, and I showcased this in the Contoso analyst lab. But I thought
+
+00:27:43.760 --> 00:27:48.079
+I would just show you the correct way here. If you want to see the incorrect way,
+
+00:27:48.079 --> 00:27:54.319
+followed by the correct way in Contoso. You might think that, like, you can just pass it a data
+
+00:27:54.319 --> 00:28:04.400
+frame. But, like, chat bot can't see your data frames. And it really ideally with some of the
+
+00:28:04.400 --> 00:28:12.959
+newer versions of Elmer, you really just need to pass some sort of JSON. So you have to rethink,
+
+00:28:12.959 --> 00:28:17.680
+like, how I want to write a function. A lot of my functions that I was going to use as a human
+
+00:28:17.680 --> 00:28:23.040
+would just take a data frame. But then now I'm like, all right, I need to write this function
+
+00:28:23.599 --> 00:28:32.000
+for the chat bot. And it wants to take a string. So that's how I designed it here. This could be
+
+00:28:32.000 --> 00:28:38.079
+getting it from your global environment or getting the data from, like, a file system. But here
+
+00:28:39.709 --> 00:28:40.829
+it here.
+
+00:28:40.829 --> 00:28:43.609
+This could be getting it from your global environment
+
+00:28:43.609 --> 00:28:47.389
+or getting the data from a file system.
+
+00:28:47.389 --> 00:28:54.229
+But here, basically going to be formatting the data frame
+
+00:28:54.229 --> 00:28:58.428
+names for train and test and then a target variable that
+
+00:28:58.428 --> 00:29:00.109
+would just all be strings.
+
+00:29:00.109 --> 00:29:03.989
+And then that way, it can get the proper data
+
+00:29:03.989 --> 00:29:12.229
+set from my global environment on the right side over here.
+
+00:29:12.229 --> 00:29:15.148
+The other thing you could do is just give it your whole data
+
+00:29:15.148 --> 00:29:20.389
+set and do the training and test split within this function too.
+
+00:29:20.389 --> 00:29:22.069
+So just FYI there.
+
+00:29:24.749 --> 00:29:27.668
+And then similar to above, just selecting
+
+00:29:27.668 --> 00:29:32.508
+my predictors versus my ground truth variable
+
+00:29:32.508 --> 00:29:35.269
+that I'm trying to predict.
+
+00:29:35.269 --> 00:29:39.549
+And then the other weird thing here
+
+00:29:39.549 --> 00:29:43.668
+is I'm just going to pull back a vector.
+
+00:29:43.668 --> 00:29:47.348
+I think I don't know what version of ellmer we're on,
+
+00:29:47.348 --> 00:29:51.268
+but it starts to yell at you when the returned object is
+
+00:29:51.268 --> 00:29:53.869
+a data frame as well.
+
+00:29:53.869 --> 00:30:00.348
+So instead of returning a table to the LLM,
+
+00:30:00.348 --> 00:30:04.749
+I'm just pulling the prediction column.
+
+00:30:04.749 --> 00:30:07.628
+And it'll just be able to see that prediction column here.
+
+00:30:11.109 --> 00:30:13.389
+So that's the function.
+
+00:30:13.389 --> 00:30:17.749
+Just one fit and predict wrapped into one.
+
+00:30:17.749 --> 00:30:20.308
+I think that makes sense for a tabular foundation model.
+
+00:30:20.308 --> 00:30:24.789
+As we've said, you're not really fitting anything.
+
+00:30:24.789 --> 00:30:27.228
+And you just want to get your predictions out.
+
+00:30:27.268 --> 00:30:33.228
+So just having just one shot all at once within one function.
+
+00:30:33.228 --> 00:30:34.869
+And then we register it as a tool.
+
+00:30:34.869 --> 00:30:39.469
+So ellmer has this tool function here.
+
+00:30:39.469 --> 00:30:42.348
+I try to namespace stuff often.
+
+00:30:42.348 --> 00:30:46.709
+So ellmer tool.
+
+00:30:46.709 --> 00:30:48.709
+You give it any function you want.
+
+00:30:48.709 --> 00:30:54.268
+And then you need to give the LLM some sort of context.
+
+00:30:54.309 --> 00:30:57.908
+So I'm trying to give it a descriptive name and then
+
+00:30:57.908 --> 00:31:03.548
+a description of what it does, if it uses a tab PFN model
+
+00:31:03.548 --> 00:31:06.669
+and then predicts the outcome.
+
+00:31:06.669 --> 00:31:11.548
+And then basically for each of the arguments of the function,
+
+00:31:11.548 --> 00:31:15.949
+we're just going to explain what's acceptable.
+
+00:31:15.949 --> 00:31:22.468
+So I'm basically saying the name of some sort of data frame,
+
+00:31:22.468 --> 00:31:30.108
+like train DF or test DF, and then a target variable like MPG.
+
+00:31:33.108 --> 00:31:43.429
+OK, so if you don't remember from above,
+
+00:31:43.429 --> 00:31:48.029
+we created chat, which is like a S7 object.
+
+00:31:48.029 --> 00:31:49.869
+And then you have all these different methods
+
+00:31:49.908 --> 00:31:50.988
+like chat.
+
+00:31:53.869 --> 00:31:58.869
+And then down below, since we have that chat object,
+
+00:31:58.869 --> 00:32:02.309
+we have this register tool.
+
+00:32:02.309 --> 00:32:07.108
+So we can register the tool that is right here.
+
+00:32:09.789 --> 00:32:12.789
+And let's just run this code chunk.
+
+00:32:16.949 --> 00:32:17.589
+There we go.
+
+00:32:18.188 --> 00:32:32.149
+And basically, I'm like, all right, so I have this training text.
+
+00:32:32.149 --> 00:32:34.908
+Gemma is like, OK, well, let me look at my tools.
+
+00:32:34.908 --> 00:32:37.509
+Let me call this tool, because that's almost exactly what
+
+00:32:37.509 --> 00:32:38.589
+the user asked for.
+
+00:32:42.029 --> 00:32:44.229
+And it's spitting out a lot of information.
+
+00:32:48.309 --> 00:32:52.509
+So whenever it calls a tool, it typically says tool call.
+
+00:32:52.509 --> 00:32:54.789
+And it's specifying what it did.
+
+00:32:54.789 --> 00:32:58.749
+It's saying what the results that it received back.
+
+00:32:58.749 --> 00:33:01.828
+And then from there, it's coming up with its answer.
+
+00:33:01.828 --> 00:33:04.149
+So it's reasoning through like, hey, he
+
+00:33:04.149 --> 00:33:09.029
+asked for me to fit this model and give some predictions
+
+00:33:09.029 --> 00:33:11.788
+and look at these tools that I have.
+
+00:33:11.788 --> 00:33:15.029
+Oh, I have this tool that works perfect for exactly what
+
+00:33:15.029 --> 00:33:16.228
+he described.
+
+00:33:16.268 --> 00:33:21.149
+So I personally love the idea of tools.
+
+00:33:21.149 --> 00:33:22.988
+So this is kind of like a superpower,
+
+00:33:22.988 --> 00:33:27.668
+especially for the small local models.
+
+00:33:27.668 --> 00:33:32.388
+You can have a model on your laptop
+
+00:33:32.388 --> 00:33:35.228
+that then I could put a Shiny app around this.
+
+00:33:35.228 --> 00:33:36.909
+I could hand it off to my boss.
+
+00:33:36.909 --> 00:33:41.068
+I could basically, he could fit TabPFN models
+
+00:33:41.068 --> 00:33:42.268
+throughout the day.
+
+00:33:42.309 --> 00:33:46.309
+I guess I could use Commons or something like that
+
+00:33:46.309 --> 00:33:54.469
+and make TabPFN a safeguarded and registered tool
+
+00:33:54.469 --> 00:33:57.029
+and function that we approve of.
+
+00:33:57.029 --> 00:33:59.909
+And then like this, it would work.
+
+00:34:03.349 --> 00:34:10.068
+Do we have any other questions on tools or?
+
+00:34:10.068 --> 00:34:12.228
+I don't see any.
+
+00:34:12.228 --> 00:34:12.749
+Gemma.
+
+00:34:16.309 --> 00:34:17.429
+I think I'm good.
+
+00:34:17.429 --> 00:34:19.589
+I'm worried about your hotel Wi-Fi.
+
+00:34:19.589 --> 00:34:21.749
+I hope it's OK.
+
+00:34:21.749 --> 00:34:23.189
+You slowed down for a second there,
+
+00:34:23.189 --> 00:34:24.788
+but I still understood everything that you said.
+
+00:34:24.788 --> 00:34:25.828
+And then you sped back up.
+
+00:34:25.828 --> 00:34:27.149
+So I think we're good.
+
+00:34:27.149 --> 00:34:29.388
+OK, yeah, I did have a pop-up that said,
+
+00:34:29.388 --> 00:34:31.629
+your Wi-Fi is a little shoddy.
+
+00:34:31.629 --> 00:34:35.548
+Why are you doing this from a holiday inn right now?
+
+00:34:40.469 --> 00:34:45.869
+But yeah, so when you, the next thing you could do
+
+00:34:45.869 --> 00:34:50.709
+is you could register some metrics
+
+00:34:50.709 --> 00:34:52.909
+to calculate the error.
+
+00:34:55.948 --> 00:34:57.869
+I thought it was a little bit redundant.
+
+00:34:57.869 --> 00:35:01.828
+So I wanted to kind of, I wanted to think through,
+
+00:35:01.828 --> 00:35:04.548
+you're like, OK, well, my predicted values
+
+00:35:04.548 --> 00:35:07.228
+are stuck in this chatbot.
+
+00:35:07.268 --> 00:35:09.709
+How the heck do I get them out now?
+
+00:35:12.349 --> 00:35:14.349
+Within my function and in my tool,
+
+00:35:14.349 --> 00:35:18.909
+I could have wrote them out to a CSV or something.
+
+00:35:18.909 --> 00:35:24.709
+But the other thing is kind of remembering the JSON formats
+
+00:35:24.709 --> 00:35:26.629
+and how to talk to this chatbot.
+
+00:35:29.749 --> 00:35:32.349
+So it gave me this, it ran the tool.
+
+00:35:32.349 --> 00:35:35.309
+It gave me this long spiel of what
+
+00:35:35.309 --> 00:35:38.589
+it thought about the values.
+
+00:35:38.589 --> 00:35:41.228
+But maybe I just want that estimated prediction.
+
+00:35:41.228 --> 00:35:44.108
+So I'm going to call that the estimated vector
+
+00:35:44.108 --> 00:35:49.388
+and be like, all right, this is still the same instance.
+
+00:35:49.388 --> 00:35:52.589
+It should remember what the predictions are.
+
+00:35:52.589 --> 00:35:53.948
+I haven't had this fail yet.
+
+00:35:53.948 --> 00:35:56.349
+But I'm sharing my screen now, so it might.
+
+00:35:56.349 --> 00:36:00.508
+But just asking it another question,
+
+00:36:00.508 --> 00:36:05.749
+just give me those results back in JSON form.
+
+00:36:05.749 --> 00:36:11.349
+And then on my side, I'm going to calculate the RMSE,
+
+00:36:11.349 --> 00:36:12.668
+the root mean squared error.
+
+00:36:15.629 --> 00:36:16.828
+So that ran.
+
+00:36:16.828 --> 00:36:19.429
+So that's cool.
+
+00:36:19.429 --> 00:36:21.548
+But the other thing here, you could have just
+
+00:36:21.548 --> 00:36:27.749
+wrapped this yardstick RMSE function into a tool
+
+00:36:27.749 --> 00:36:31.788
+and then given that to Jemma for as well.
+
+00:36:31.788 --> 00:36:34.189
+So if you start piecing all of this together,
+
+00:36:34.189 --> 00:36:37.388
+you could give more and more of the instruments
+
+00:36:37.388 --> 00:36:42.749
+to do your daily job to Jemma, or you
+
+00:36:42.749 --> 00:36:45.909
+can do it on your end as a sanity check like I just did.
+
+00:36:46.189 --> 00:36:57.828
+So really, the last piece is kind of taking all of that
+
+00:36:57.828 --> 00:37:00.869
+and generating the validation report.
+
+00:37:00.869 --> 00:37:06.189
+So I have this validation report function
+
+00:37:06.189 --> 00:37:15.188
+that creates this QMD file, gives a HTML file,
+
+00:37:15.188 --> 00:37:18.669
+writes all the content of what Jemma for is
+
+00:37:18.669 --> 00:37:23.469
+about to say to the QMD, and then render out
+
+00:37:23.469 --> 00:37:27.948
+that Quarto document and then open it up
+
+00:37:27.948 --> 00:37:29.589
+inside of my Firefox.
+
+00:37:33.589 --> 00:37:39.508
+So one side note too, it's like Jemma for is from last year.
+
+00:37:39.508 --> 00:37:45.508
+So how much training data does it have of Quarto?
+
+00:37:45.508 --> 00:37:48.349
+Does it understand much about YAML headers?
+
+00:37:48.349 --> 00:37:52.029
+So I would say this is the riskiest part of everything.
+
+00:37:52.029 --> 00:37:55.149
+Like if something fails, it would be here.
+
+00:37:55.149 --> 00:37:57.029
+Extra candles needed, OK.
+
+00:37:57.029 --> 00:37:57.909
+Yeah, yeah.
+
+00:37:57.909 --> 00:38:01.268
+So the other thing is when you're
+
+00:38:01.268 --> 00:38:06.669
+registering that function as a tool,
+
+00:38:06.709 --> 00:38:10.388
+you can try to give it as much context about what
+
+00:38:10.388 --> 00:38:13.428
+to write in the content.
+
+00:38:13.428 --> 00:38:18.188
+So I'm like, OK, well, here's a validation report tool.
+
+00:38:18.188 --> 00:38:19.868
+It creates this validation report
+
+00:38:19.868 --> 00:38:21.589
+whenever the user asks for one.
+
+00:38:24.388 --> 00:38:28.469
+But then I've written this a few different ways to basically,
+
+00:38:28.469 --> 00:38:33.388
+I'm like, please just create a YAML header with only a title.
+
+00:38:33.388 --> 00:38:35.868
+Don't worry about tons of formatting here.
+
+00:38:35.868 --> 00:38:38.188
+Summarize the results.
+
+00:38:38.188 --> 00:38:44.029
+Include some executable code chunks for tables and plots.
+
+00:38:44.029 --> 00:38:46.349
+If you use a non-base R function,
+
+00:38:46.349 --> 00:38:49.349
+make sure to load the library.
+
+00:38:49.349 --> 00:38:51.508
+That's the reason why I added that,
+
+00:38:51.508 --> 00:38:56.029
+is because it tried to build like a ggplot
+
+00:38:56.029 --> 00:38:57.469
+without loading ggplot.
+
+00:38:57.469 --> 00:39:04.469
+And I was like, OK, well, you need to at the top.
+
+00:39:04.469 --> 00:39:09.308
+So I kind of went back and forth a few times here.
+
+00:39:09.308 --> 00:39:13.068
+But at the top of your Porto document,
+
+00:39:13.068 --> 00:39:14.989
+you should probably load the library.
+
+00:39:19.188 --> 00:39:20.068
+So yeah.
+
+00:39:20.068 --> 00:39:25.948
+And then just like the tabular foundation model tool,
+
+00:39:25.948 --> 00:39:28.828
+we're going to register this validation reporting tool.
+
+00:39:29.469 --> 00:39:34.948
+And basically, within the chat, so this
+
+00:39:34.948 --> 00:39:38.909
+is the only thing that's a little bit different is,
+
+00:39:38.909 --> 00:39:44.188
+technically, this model doesn't have the ground truth yet.
+
+00:39:44.188 --> 00:39:47.149
+So I was feeding everything as like xy.
+
+00:39:47.149 --> 00:39:52.068
+So it had all of the x test and produced a prediction.
+
+00:39:52.068 --> 00:39:54.789
+But it actually never saw the result. Up above,
+
+00:39:54.828 --> 00:40:00.748
+I did the root mean squared error calculation on my end.
+
+00:40:00.748 --> 00:40:03.428
+But the cool thing is, within the chat,
+
+00:40:03.428 --> 00:40:07.428
+I can just hand it off the y test here.
+
+00:40:07.428 --> 00:40:13.789
+So we'll run this code chunk and see what happens.
+
+00:40:13.789 --> 00:40:15.469
+It might give us an error.
+
+00:40:15.469 --> 00:40:17.029
+It might give us a pretty report.
+
+00:40:19.989 --> 00:40:21.109
+We'll find out.
+
+00:40:21.109 --> 00:40:24.428
+It's kind of refreshing to be working with,
+
+00:40:24.549 --> 00:40:29.188
+like, a familiar modeling framework
+
+00:40:29.188 --> 00:40:30.628
+and also talking about AI.
+
+00:40:30.628 --> 00:40:32.669
+Because I feel like often we're talking about AI,
+
+00:40:32.669 --> 00:40:35.508
+and then we don't get to do any modeling.
+
+00:40:35.508 --> 00:40:38.828
+It's like, oh, this is all behind a screen.
+
+00:40:38.828 --> 00:40:42.029
+But we're still getting to talk in terms of x test and y test
+
+00:40:42.029 --> 00:40:44.748
+and training and stuff and splitting.
+
+00:40:44.748 --> 00:40:49.308
+And it makes me feel like I'm getting something
+
+00:40:49.308 --> 00:40:51.308
+that I've been missing.
+
+00:40:51.308 --> 00:40:52.109
+Yeah.
+
+00:40:52.109 --> 00:40:53.149
+Yeah.
+
+00:40:53.149 --> 00:40:55.709
+And it looks like it actually worked.
+
+00:40:55.709 --> 00:40:57.709
+And I'm just going to open it here.
+
+00:40:57.709 --> 00:41:01.628
+Because I think, like, when did this happen?
+
+00:41:01.628 --> 00:41:04.109
+When did we have, like, an integrated browser
+
+00:41:04.109 --> 00:41:06.669
+inside of Positron, by the way?
+
+00:41:06.669 --> 00:41:08.068
+Because this is the coolest thing.
+
+00:41:08.068 --> 00:41:09.748
+And I've almost mentioned it a few times.
+
+00:41:09.748 --> 00:41:12.508
+And I was like, maybe it was there the whole time.
+
+00:41:12.508 --> 00:41:14.628
+I'm just late.
+
+00:41:14.628 --> 00:41:15.508
+Good question.
+
+00:41:15.508 --> 00:41:17.909
+I wonder, Isabella, do you have an answer?
+
+00:41:17.909 --> 00:41:19.229
+I'm, like, thinking.
+
+00:41:19.229 --> 00:41:20.109
+I know.
+
+00:41:20.109 --> 00:41:22.068
+We're all, like, the wrong people to be.
+
+00:41:22.068 --> 00:41:24.989
+Yeah, to be asking to you on, like, specific versions.
+
+00:41:24.989 --> 00:41:27.349
+I bet you somebody on the Positron team
+
+00:41:27.349 --> 00:41:29.428
+would know so much better.
+
+00:41:29.428 --> 00:41:32.989
+We could probably find a little update note, though.
+
+00:41:32.989 --> 00:41:33.789
+Yeah.
+
+00:41:33.789 --> 00:41:34.589
+OK.
+
+00:41:34.589 --> 00:41:38.388
+But yeah, I think it's nice to try to replace little pieces.
+
+00:41:38.388 --> 00:41:40.669
+Like, Libby, you're saying, like, replace little pieces
+
+00:41:40.669 --> 00:41:43.068
+of things that you already understand.
+
+00:41:43.068 --> 00:41:45.149
+Right.
+
+00:41:45.149 --> 00:41:47.149
+And then it's kind of more fun, or you
+
+00:41:47.149 --> 00:41:49.229
+know, like, where it went wrong.
+
+00:41:49.229 --> 00:41:50.868
+And, like, this report looks way different
+
+00:41:50.868 --> 00:41:52.789
+than the previous report.
+
+00:41:52.789 --> 00:41:54.989
+Really?
+
+00:41:54.989 --> 00:41:59.268
+Yeah, like, I don't even.
+
+00:41:59.268 --> 00:42:00.589
+Did I have it up here?
+
+00:42:00.589 --> 00:42:04.748
+Or no, this also refreshed as well.
+
+00:42:04.748 --> 00:42:05.388
+Let's see.
+
+00:42:05.388 --> 00:42:06.789
+I love how at the top it's, like,
+
+00:42:06.789 --> 00:42:08.428
+I'm loading an appropriate library,
+
+00:42:08.428 --> 00:42:13.628
+and it's loading Knitter, like, super specifically.
+
+00:42:13.628 --> 00:42:15.349
+Yeah.
+
+00:42:15.349 --> 00:42:18.748
+But yeah, this looks different.
+
+00:42:18.748 --> 00:42:20.669
+I should have, like, saved off all
+
+00:42:20.669 --> 00:42:23.709
+of the different iterations of the HTML reports,
+
+00:42:23.709 --> 00:42:31.229
+because each time I change the description for the content
+
+00:42:31.229 --> 00:42:33.948
+to write out, it changes drastically.
+
+00:42:33.948 --> 00:42:36.029
+So I think it's kind of interesting.
+
+00:42:36.029 --> 00:42:39.109
+But yeah, you're like, OK, Knitter.
+
+00:42:39.109 --> 00:42:42.149
+I think at one point it was doing, like, a cable
+
+00:42:42.149 --> 00:42:46.188
+or something, and it was failing.
+
+00:42:46.188 --> 00:42:47.589
+But yeah, this one's super simple.
+
+00:42:50.349 --> 00:42:58.909
+It doesn't actually, as far as I see, calculate error, though.
+
+00:42:58.909 --> 00:43:00.789
+So that's kind of silly.
+
+00:43:00.789 --> 00:43:02.709
+And then one other thing I noticed
+
+00:43:02.709 --> 00:43:07.188
+was these trailing back ticks, which is annoying.
+
+00:43:07.188 --> 00:43:10.828
+One too many happening there somewhere.
+
+00:43:10.828 --> 00:43:12.109
+Yeah.
+
+00:43:12.109 --> 00:43:14.068
+But yeah, you can generate it a few times,
+
+00:43:14.068 --> 00:43:15.828
+and it looks different every single time.
+
+00:43:15.828 --> 00:43:17.068
+It's kind of interesting.
+
+00:43:17.068 --> 00:43:20.188
+But that's where I would probably,
+
+00:43:20.188 --> 00:43:22.349
+like, if I was going to hand this off to another team
+
+00:43:22.349 --> 00:43:26.068
+or something, I would build a quarto template and be like,
+
+00:43:26.068 --> 00:43:30.828
+all right, here's the arguments that you need to fill out.
+
+00:43:30.828 --> 00:43:35.909
+But I thought it was interesting just to kind of, like,
+
+00:43:35.909 --> 00:43:40.709
+see what the chatbot would do each time.
+
+00:43:40.709 --> 00:43:43.229
+I mean, especially with a local model.
+
+00:43:43.229 --> 00:43:43.709
+Yeah.
+
+00:43:43.709 --> 00:43:46.308
+Yeah, yeah, yeah.
+
+00:43:46.308 --> 00:43:51.268
+Yeah, the reports with, like, chatGBT 6.1
+
+00:43:51.268 --> 00:43:53.268
+are, like, great reports.
+
+00:43:53.268 --> 00:43:55.149
+You know, you see stuff with Cloud
+
+00:43:55.149 --> 00:43:57.948
+that look really great, too.
+
+00:43:57.948 --> 00:43:59.789
+But yeah, each time you run this,
+
+00:43:59.789 --> 00:44:02.349
+it looks a little different.
+
+00:44:02.349 --> 00:44:05.628
+This is identical to the previous one.
+
+00:44:05.628 --> 00:44:06.989
+Same ground truth data.
+
+00:44:06.989 --> 00:44:09.149
+So it was like, I'm not going to generate, like,
+
+00:44:09.149 --> 00:44:10.508
+a brand new thing this time.
+
+00:44:14.508 --> 00:44:16.709
+But yeah.
+
+00:44:16.709 --> 00:44:19.669
+I think when you start using-
+
+00:44:19.669 --> 00:44:20.868
+It did pretty well, I think.
+
+00:44:20.868 --> 00:44:22.909
+Like, I'm looking at the values.
+
+00:44:22.909 --> 00:44:26.268
+The model did pretty well.
+
+00:44:26.268 --> 00:44:28.469
+Yeah, that's one thing I didn't even talk much about.
+
+00:44:28.469 --> 00:44:32.828
+Like, I didn't want this to be, like, a benchmark in the lab.
+
+00:44:32.828 --> 00:44:36.388
+But, you know, we could have, like, fit, like, a linear model
+
+00:44:36.388 --> 00:44:39.909
+XGBoost or a random forest, et cetera,
+
+00:44:39.909 --> 00:44:42.469
+and, like, compared all of the results.
+
+00:44:42.469 --> 00:44:42.989
+Yeah.
+
+00:44:42.989 --> 00:44:48.709
+But yeah, like, overall, without ever seeing this data,
+
+00:44:48.709 --> 00:44:52.428
+like, there's a few decent misses.
+
+00:44:52.428 --> 00:44:57.828
+But yeah, I think-
+
+00:44:57.828 --> 00:44:59.549
+What did I calculate on my end?
+
+00:44:59.549 --> 00:45:08.349
+I think it was, like, root mean squared error of, like, 2.
+
+00:45:13.508 --> 00:45:14.589
+Where's that vector?
+
+00:45:14.589 --> 00:45:15.188
+Yeah, here.
+
+00:45:15.188 --> 00:45:18.149
+Yeah, we have to get back to our MSC vector.
+
+00:45:18.149 --> 00:45:21.589
+And it depends on the context of our target variable, right?
+
+00:45:21.589 --> 00:45:24.669
+Like, we're talking about MPG, I think,
+
+00:45:24.669 --> 00:45:26.268
+is what we're predicting.
+
+00:45:26.268 --> 00:45:30.349
+So in terms of MPG, how far off is, like, 0.2, right?
+
+00:45:30.349 --> 00:45:35.029
+Or how far off is a gallon or one mile per gallon?
+
+00:45:35.029 --> 00:45:36.469
+Not bad.
+
+00:45:36.469 --> 00:45:37.709
+Yeah.
+
+00:45:37.709 --> 00:45:40.589
+Yeah, 2.3 for me.
+
+00:45:40.589 --> 00:45:44.749
+I had a question earlier, and I feel like I can't remember it.
+
+00:45:44.749 --> 00:45:46.509
+Oh, it was about cost.
+
+00:45:46.509 --> 00:45:50.908
+So I know that tabular models are not all completely
+
+00:45:50.908 --> 00:45:52.188
+open-weight, open-source.
+
+00:45:52.188 --> 00:45:54.548
+I was wondering if you could share a little bit
+
+00:45:54.548 --> 00:45:56.788
+about the main ones and, like, what people could use.
+
+00:45:56.788 --> 00:45:58.948
+Because you mentioned you were going to HuggingFace,
+
+00:45:58.948 --> 00:46:02.229
+calling out to the HuggingFace pre-trained model.
+
+00:46:02.229 --> 00:46:04.709
+We're going to talk a little bit more about that next week,
+
+00:46:04.709 --> 00:46:06.188
+by the way, with Derek Sulberger.
+
+00:46:06.188 --> 00:46:07.828
+So join us for that.
+
+00:46:07.828 --> 00:46:11.788
+We're going to do some, like, GIS and mapping stuff next week.
+
+00:46:11.788 --> 00:46:14.589
+And Python is going to be super fun.
+
+00:46:14.589 --> 00:46:16.308
+But I thought I would ask, because you
+
+00:46:16.308 --> 00:46:19.629
+know a little bit more about the main players in the tabular
+
+00:46:19.629 --> 00:46:21.389
+space right now.
+
+00:46:21.389 --> 00:46:24.349
+Yeah, so I didn't even, like, say too much about that.
+
+00:46:24.349 --> 00:46:26.668
+I guess a disclaimer, I'm an ambassador
+
+00:46:26.668 --> 00:46:30.028
+for Prior Labs, which does build TabPFN.
+
+00:46:30.028 --> 00:46:33.589
+So that's kind of why I'm here today, talking about TabPFN.
+
+00:46:33.589 --> 00:46:37.629
+But it is open-weights, but it's not completely open-source.
+
+00:46:37.749 --> 00:46:41.869
+The Python library is open-source, I would say.
+
+00:46:41.869 --> 00:46:44.869
+The models themselves are open-weights.
+
+00:46:44.869 --> 00:46:47.188
+And then they have a special license
+
+00:46:47.188 --> 00:46:51.188
+that's like, if you're going to use this for commercial use,
+
+00:46:51.188 --> 00:46:53.548
+reach out to our sales team.
+
+00:46:53.548 --> 00:46:57.788
+So if you're going to use this commercially,
+
+00:46:57.788 --> 00:46:59.308
+you'd have to reach out to Prior Labs.
+
+00:47:02.668 --> 00:47:07.389
+So Tabicle is licensed differently.
+
+00:47:08.148 --> 00:47:11.269
+I'm pretty sure it's all maybe MIT.
+
+00:47:11.269 --> 00:47:13.229
+I'm not 100% certain.
+
+00:47:13.229 --> 00:47:16.948
+But I'm pretty sure it's open-weights and open-source.
+
+00:47:16.948 --> 00:47:21.269
+So you don't have to sign any contract or anything like that.
+
+00:47:21.269 --> 00:47:24.948
+NVIDIA just released a model that's
+
+00:47:24.948 --> 00:47:27.469
+like one of the top models that I've seen.
+
+00:47:27.469 --> 00:47:31.989
+I believe it's open for commercial use.
+
+00:47:31.989 --> 00:47:32.989
+Don't quote me on that.
+
+00:47:32.989 --> 00:47:36.989
+Please read the license before you use it.
+
+00:47:36.989 --> 00:47:39.308
+There's TabFM from Google.
+
+00:47:42.509 --> 00:47:45.028
+I think it's non-commercial as well.
+
+00:47:45.028 --> 00:47:46.908
+So it's very interesting right now
+
+00:47:46.908 --> 00:47:48.589
+with the Tabular Foundation models.
+
+00:47:51.109 --> 00:47:55.269
+A lot of them release their weights on hugging face.
+
+00:47:55.269 --> 00:47:57.229
+And then they're licensed in a weird way
+
+00:47:57.229 --> 00:48:00.389
+that you can use the Python or R library,
+
+00:48:00.389 --> 00:48:06.629
+but for non-commercial uses other than a few caveats.
+
+00:48:06.629 --> 00:48:09.828
+And then we don't know.
+
+00:48:09.828 --> 00:48:12.509
+I don't think anyone's published their synthetic data.
+
+00:48:12.509 --> 00:48:17.229
+So no one knows what the synthetic data looks
+
+00:48:17.229 --> 00:48:18.828
+like for any of these models.
+
+00:48:21.668 --> 00:48:25.709
+I'd say Prior Labs was the first team to build one of these.
+
+00:48:25.709 --> 00:48:27.989
+And I think they built it.
+
+00:48:27.989 --> 00:48:34.589
+Their first one came out maybe in 2023, maybe 2022.
+
+00:48:34.629 --> 00:48:36.629
+And they had an article in Nature.
+
+00:48:40.269 --> 00:48:43.028
+But since then, it's kind of taken off this year,
+
+00:48:43.028 --> 00:48:44.469
+I would say.
+
+00:48:44.469 --> 00:48:47.229
+There's a big race this year.
+
+00:48:47.229 --> 00:48:49.788
+But I'd say we're still at like, if you
+
+00:48:49.788 --> 00:48:51.629
+had to compare this to language models,
+
+00:48:51.629 --> 00:48:58.028
+maybe like a GPT-2, GPT-3 phase.
+
+00:48:58.028 --> 00:49:02.428
+So we're in like 2023, kind of like we're still
+
+00:49:02.428 --> 00:49:03.469
+figuring things out.
+
+00:49:03.469 --> 00:49:04.869
+I think this is very cool.
+
+00:49:04.869 --> 00:49:06.828
+Max had put on there that he thinks
+
+00:49:06.828 --> 00:49:10.509
+the only non-commercial one is the TabICL or Tabicle.
+
+00:49:10.509 --> 00:49:12.948
+We're going to have to figure out how I want to say that.
+
+00:49:12.948 --> 00:49:14.428
+Yeah.
+
+00:49:14.428 --> 00:49:14.989
+Yeah.
+
+00:49:14.989 --> 00:49:17.148
+I just say TabICL.
+
+00:49:17.148 --> 00:49:18.109
+I feel like I do.
+
+00:49:18.109 --> 00:49:20.229
+In context learning, so that's what I'll go with.
+
+00:49:20.229 --> 00:49:20.948
+Yeah.
+
+00:49:20.948 --> 00:49:23.749
+Well, Tabicle is so fun to say, though.
+
+00:49:23.749 --> 00:49:27.028
+OK, so if people want to go play around with these,
+
+00:49:27.028 --> 00:49:28.908
+though, the important thing to know is you
+
+00:49:28.908 --> 00:49:32.589
+can go to Hugging Face and find at least some that you,
+
+00:49:32.589 --> 00:49:34.028
+if you just want to go play around,
+
+00:49:34.028 --> 00:49:37.109
+you don't have to sign up for anything
+
+00:49:37.109 --> 00:49:40.389
+or you don't have to pay any types of fees.
+
+00:49:40.389 --> 00:49:44.188
+And then Isabella had a question as well about some
+
+00:49:44.188 --> 00:49:48.028
+of the R wrappers, I think.
+
+00:49:48.028 --> 00:49:49.269
+Yeah, thank you.
+
+00:49:49.269 --> 00:49:53.068
+Yeah, so there's TabPFN, the pre-trained transformer,
+
+00:49:53.068 --> 00:49:53.548
+correct?
+
+00:49:53.548 --> 00:49:56.668
+But there's also a TabPFN R package.
+
+00:49:56.668 --> 00:49:57.389
+Is that correct?
+
+00:49:59.948 --> 00:50:01.509
+Yeah, I guess I can take that one.
+
+00:50:02.229 --> 00:50:03.629
+I'm responsible for this mess.
+
+00:50:03.629 --> 00:50:04.148
+Thank you.
+
+00:50:04.148 --> 00:50:07.749
+Yeah, so my initial thought was just to wrap the Python package.
+
+00:50:07.749 --> 00:50:13.389
+TabPFN, prior labs who make it do a ton of revisions,
+
+00:50:13.389 --> 00:50:16.428
+like they're generating a new version of the model faster
+
+00:50:16.428 --> 00:50:18.308
+sometimes than I can keep up with.
+
+00:50:18.308 --> 00:50:20.869
+And so my first thought was I'll just use the Python library
+
+00:50:20.869 --> 00:50:22.308
+and wrap it through Articulate.
+
+00:50:22.308 --> 00:50:26.308
+And so that's what the TabPFN package does.
+
+00:50:26.308 --> 00:50:29.948
+And so when you use that, you have to go out to their,
+
+00:50:30.308 --> 00:50:32.548
+if you're using it for just like you want to test it out
+
+00:50:32.548 --> 00:50:34.709
+like research purposes, you can, there's
+
+00:50:34.709 --> 00:50:36.908
+a link in the main file there that will send you out
+
+00:50:36.908 --> 00:50:41.028
+to the prior lab site where you can get like a API token.
+
+00:50:41.028 --> 00:50:43.068
+And that works fine.
+
+00:50:43.068 --> 00:50:46.068
+Articulate was kind of difficult to manage.
+
+00:50:46.068 --> 00:50:49.148
+And I think Tomas doesn't want to hear this
+
+00:50:49.148 --> 00:50:50.648
+because he's put a lot of work in it.
+
+00:50:50.648 --> 00:50:52.188
+It's a lot better than it used to be.
+
+00:50:52.188 --> 00:50:55.188
+But I found it updating the models quite a bit
+
+00:50:55.188 --> 00:50:59.148
+and or the underlying Python libraries quite a bit.
+
+00:50:59.269 --> 00:51:01.068
+And like when you were like do any sort
+
+00:51:01.068 --> 00:51:02.428
+of like iteration of these models
+
+00:51:02.428 --> 00:51:04.269
+that can be kind of not great.
+
+00:51:05.349 --> 00:51:09.109
+And also I think there was, yeah,
+
+00:51:09.109 --> 00:51:11.028
+I think there was a bunch of like little things.
+
+00:51:11.028 --> 00:51:14.109
+And so I had done this with TabICL previously.
+
+00:51:14.109 --> 00:51:15.828
+I just like got mad and told Claude
+
+00:51:15.828 --> 00:51:20.509
+to basically produce the same torch code in R
+
+00:51:22.269 --> 00:51:25.389
+and added it then to the Brule package.
+
+00:51:25.389 --> 00:51:30.389
+So Brule has an all R implementation through torch.
+
+00:51:30.749 --> 00:51:32.548
+Like you can use the torch package for R
+
+00:51:32.548 --> 00:51:34.989
+which is not Python related.
+
+00:51:34.989 --> 00:51:37.028
+Or you could use, go to the source
+
+00:51:37.028 --> 00:51:41.469
+and use the TabPFN package for the direct access
+
+00:51:41.469 --> 00:51:45.869
+to the Python libraries through reticulate like using R.
+
+00:51:45.869 --> 00:51:48.548
+Okay, so Brule is the way to sidestep
+
+00:51:48.548 --> 00:51:50.908
+the reticulate backend, I guess for the.
+
+00:51:50.908 --> 00:51:53.148
+Yeah, and I just haven't gotten around
+
+00:51:53.148 --> 00:51:56.509
+to releasing the new Brule version to Cran yet.
+
+00:51:56.509 --> 00:51:59.509
+But I feel like that is also helpful
+
+00:51:59.509 --> 00:52:02.709
+because if you, these things need a GPU
+
+00:52:02.709 --> 00:52:06.028
+and I've been able to hit the wall on this
+
+00:52:06.028 --> 00:52:07.989
+but it's harder than I thought it would be
+
+00:52:07.989 --> 00:52:10.469
+is you're sending a lot of data to the GPU.
+
+00:52:10.469 --> 00:52:12.469
+And if you don't, if you're using an all CPU
+
+00:52:12.469 --> 00:52:16.028
+you're really constrained by how much data you can use.
+
+00:52:16.028 --> 00:52:19.349
+And so one of the nice things about the complete
+
+00:52:19.349 --> 00:52:22.788
+like R version of TabBrule is if you really want to
+
+00:52:23.428 --> 00:52:25.068
+like parallel process a little bit
+
+00:52:25.068 --> 00:52:27.749
+like if you're resampling it or whatever
+
+00:52:27.749 --> 00:52:32.749
+you can send it multiple times to both the CPU and GPU.
+
+00:52:32.908 --> 00:52:35.469
+And as long as you have enough memory for that
+
+00:52:35.469 --> 00:52:38.148
+you can actually speed some things up by doing that too.
+
+00:52:38.148 --> 00:52:41.788
+So there's some advantages I don't think on the R side
+
+00:52:41.788 --> 00:52:46.068
+we get through the reticulate process.
+
+00:52:46.068 --> 00:52:48.229
+Yeah, hopefully that's not terribly confusing.
+
+00:52:48.229 --> 00:52:51.109
+I know it probably is just because it's not
+
+00:52:51.109 --> 00:52:53.028
+I didn't think about it as much
+
+00:52:53.028 --> 00:52:55.428
+as I should have ahead of time, yeah.
+
+00:52:55.428 --> 00:52:56.269
+Thank you.
+
+00:52:57.389 --> 00:53:00.229
+That's the nature of active development, right?
+
+00:53:00.229 --> 00:53:02.349
+In hindsight, I would have done all of this stuff
+
+00:53:02.349 --> 00:53:03.828
+but like, you know, we're actively developing
+
+00:53:03.828 --> 00:53:04.668
+and figuring it out.
+
+00:53:04.668 --> 00:53:07.908
+And it sounds like Prairie Labs is doing the most
+
+00:53:07.908 --> 00:53:09.989
+making updates all the time.
+
+00:53:09.989 --> 00:53:12.509
+I'm curious to see where this goes in the next few years
+
+00:53:12.509 --> 00:53:15.908
+because as we all know, the landscape for LLMs
+
+00:53:15.908 --> 00:53:20.908
+changed drastically between like fall of 2022, early 2023.
+
+00:53:21.109 --> 00:53:23.269
+And now we're at the end of 2026
+
+00:53:23.269 --> 00:53:26.068
+and like the world looks completely different.
+
+00:53:27.028 --> 00:53:29.469
+So I'm really curious where this will go.
+
+00:53:29.469 --> 00:53:33.068
+I loved the ability to do this on a really small dataset
+
+00:53:33.068 --> 00:53:34.589
+like empty cars.
+
+00:53:34.589 --> 00:53:39.068
+Obviously the power of it is mysterious and wild
+
+00:53:39.068 --> 00:53:40.668
+and like using it on bigger datasets
+
+00:53:40.668 --> 00:53:43.548
+could be really, really useful.
+
+00:53:43.548 --> 00:53:47.269
+Very interesting, the complex nature of like licensing
+
+00:53:47.269 --> 00:53:50.308
+and commercial use and stuff like that.
+
+00:53:50.349 --> 00:53:52.428
+We hit that with all kinds of stuff in other ways too.
+
+00:53:52.428 --> 00:53:54.509
+So let's see where this goes.
+
+00:53:54.509 --> 00:53:57.469
+There was a question from No Tobacco
+
+00:53:57.469 --> 00:53:59.389
+that I think is very important to ask
+
+00:53:59.389 --> 00:54:01.948
+which is what are the minimum hardware specs
+
+00:54:01.948 --> 00:54:05.589
+to make this feasible locally if we did want to use it
+
+00:54:05.589 --> 00:54:06.989
+the way that you did, Frank?
+
+00:54:08.349 --> 00:54:09.668
+Yeah, that's a good question.
+
+00:54:09.668 --> 00:54:11.148
+I don't know if I have an answer
+
+00:54:11.148 --> 00:54:14.749
+because I have pushed the limit on CPUs.
+
+00:54:14.749 --> 00:54:18.109
+And if you have time, you know, you can just wait.
+
+00:54:19.109 --> 00:54:23.709
+So on this computer, I do have a GPU.
+
+00:54:23.709 --> 00:54:27.229
+I think it's a RTX 4070.
+
+00:54:29.788 --> 00:54:33.428
+But as the dataset grows, you know, I don't know.
+
+00:54:33.428 --> 00:54:34.469
+It just depends.
+
+00:54:34.469 --> 00:54:36.749
+I haven't tested on like a bunch of large datasets
+
+00:54:36.749 --> 00:54:38.828
+on this particular device,
+
+00:54:38.828 --> 00:54:42.389
+but I have pushed the limit to above
+
+00:54:42.389 --> 00:54:46.908
+or close to 10,000 rows on CPU and that's been fine.
+
+00:54:48.548 --> 00:54:49.828
+Everybody, go test.
+
+00:54:49.828 --> 00:54:51.908
+Go come back to the Discord server
+
+00:54:51.908 --> 00:54:55.109
+and tell us if you tested it so we can know too.
+
+00:54:55.109 --> 00:54:56.469
+Tag us and let us know.
+
+00:54:56.469 --> 00:54:59.629
+But also if you go build yourself some interesting tools
+
+00:54:59.629 --> 00:55:04.269
+with Elmer and, you know, have taken this skillset
+
+00:55:04.269 --> 00:55:07.229
+and made some interesting things for yourself,
+
+00:55:07.229 --> 00:55:09.109
+let us know too because I feel like that's how
+
+00:55:09.109 --> 00:55:11.308
+a lot of the cool tools get started.
+
+00:55:12.349 --> 00:55:15.389
+And now there's so much stuff in like Positron Assistant
+
+00:55:15.389 --> 00:55:16.589
+that's completely built in
+
+00:55:16.589 --> 00:55:19.668
+and like a lot of these ideas started with just like,
+
+00:55:19.668 --> 00:55:21.349
+I'm gonna make myself a little tool in Elmer
+
+00:55:21.349 --> 00:55:23.908
+that does this little chore for me.
+
+00:55:23.908 --> 00:55:25.828
+So come back and share with us.
+
+00:55:27.428 --> 00:55:28.269
+Okay.
+
+00:55:29.629 --> 00:55:30.548
+Yeah.
+
+00:55:30.548 --> 00:55:33.188
+I'm curious what everybody's specs are on their computers.
+
+00:55:33.188 --> 00:55:35.629
+I don't always know mine from the top of my head.
+
+00:55:37.308 --> 00:55:38.148
+Yeah.
+
+00:55:38.148 --> 00:55:40.229
+And I'd say too, like,
+
+00:55:40.229 --> 00:55:43.709
+TabTFN doesn't have an API interface.
+
+00:55:43.709 --> 00:55:46.749
+So if you do just want to test it out on, you know,
+
+00:55:46.749 --> 00:55:50.428
+a dataset that you're okay with sharing with them
+
+00:55:50.428 --> 00:55:53.948
+through an API, the API is very fast.
+
+00:55:53.948 --> 00:55:56.148
+So just another thought there.
+
+00:55:57.188 --> 00:55:58.028
+Awesome.
+
+00:55:58.028 --> 00:56:01.788
+Well, we have so many resource links in the chat in Discord.
+
+00:56:01.788 --> 00:56:04.349
+They will also be if you're watching this later on YouTube
+
+00:56:04.349 --> 00:56:05.469
+in the description.
+
+00:56:05.469 --> 00:56:07.749
+So please open up the description on YouTube,
+
+00:56:07.749 --> 00:56:10.229
+take a look because Isabella or I will have lovingly
+
+00:56:10.229 --> 00:56:11.308
+put them there for you
+
+00:56:12.308 --> 00:56:15.028
+so that you can explore all of this stuff.
+
+00:56:15.028 --> 00:56:17.389
+And I'm so glad that you hung out with us today.
+
+00:56:17.389 --> 00:56:18.948
+Frank, this was so much fun.
+
+00:56:18.948 --> 00:56:20.908
+Max, thank you for being here.
+
+00:56:20.908 --> 00:56:22.668
+I am so glad that we were able to chat
+
+00:56:22.668 --> 00:56:24.589
+all about Tabular Foundation Models
+
+00:56:24.589 --> 00:56:25.668
+and a little bit of Elmer.
+
+00:56:25.668 --> 00:56:27.269
+We love Elmer.
+
+00:56:27.269 --> 00:56:30.908
+Isabella also put in the chat our little episode
+
+00:56:30.908 --> 00:56:33.828
+with Edgar, which will give you some more
+
+00:56:33.828 --> 00:56:37.308
+foundational knowledge on Elmer if you would like it.
+
+00:56:37.308 --> 00:56:39.668
+And the mall package, which we love too.
+
+00:56:39.709 --> 00:56:41.869
+All right, Frank, I hope you had fun.
+
+00:56:41.869 --> 00:56:43.908
+Yeah, it was so much fun.
+
+00:56:43.908 --> 00:56:45.869
+Your hotel Wi-Fi didn't die on us.
+
+00:56:45.869 --> 00:56:48.148
+I'm amazed, it did great.
+
+00:56:48.148 --> 00:56:52.428
+Max, thank you for being our SME today, our SME.
+
+00:56:53.548 --> 00:56:55.068
+You came just in time.
+
+00:56:55.068 --> 00:56:56.269
+We didn't know you were gonna come.
+
+00:56:56.269 --> 00:56:58.229
+It was such a wonderful surprise.
+
+00:56:58.229 --> 00:57:01.188
+Okay, hang out with us on Thursday
+
+00:57:01.188 --> 00:57:02.668
+at the Data Science Hangout.
+
+00:57:02.668 --> 00:57:05.308
+Say goodbye to me for the final time hosting
+
+00:57:05.308 --> 00:57:08.229
+for like three months before I go have a baby.
+
+00:57:08.668 --> 00:57:10.709
+And we're gonna be hanging out with Trang.
+
+00:57:10.709 --> 00:57:12.749
+She works at Bristol-Myers Squibb.
+
+00:57:12.749 --> 00:57:17.109
+So come learn all about pharma and bio
+
+00:57:17.109 --> 00:57:18.229
+and all kinds of things.
+
+00:57:18.229 --> 00:57:21.109
+She's also the winner of like a close read prize
+
+00:57:21.109 --> 00:57:22.068
+for squirrelly tellings.
+
+00:57:22.068 --> 00:57:23.709
+We're gonna be talking about squirrelly telling,
+
+00:57:23.709 --> 00:57:25.948
+which we love in Quarto.
+
+00:57:25.948 --> 00:57:28.948
+We're gonna be talking about skiing and all kinds of stuff.
+
+00:57:19.096 --> 00:57:42.336
+And then next week on the Data Science Lab, come hang out with Isabella and I and Derek
+
+00:57:42.336 --> 00:57:47.856
+Solberger. We're going to be talking about GIS stuff. We're going to be talking about
+
+00:57:47.856 --> 00:57:52.735
+Hugging Face again, a little bit more in depth with some behind the scenes, walking through
+
+00:57:53.296 --> 00:57:58.096
+also a full notebook in Positron. So if you're curious about the notebook experience in Positron,
+
+00:57:58.096 --> 00:58:03.855
+you'll get to see that too. All right. I'll see you on the Discord server, everybody.
+
+00:58:03.855 --> 00:58:20.336
+Goodbye. I hope you voted. Have a good week.

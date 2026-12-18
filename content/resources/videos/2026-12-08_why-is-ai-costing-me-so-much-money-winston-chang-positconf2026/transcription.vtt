@@ -1,0 +1,641 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Okay, why is AI costing me so much money? So I want to start off with a question here.
+
+00:00:08.000 --> 00:00:14.600
+How many of you are concerned about your spending on AI? Okay. Okay, a good number of hands.
+
+00:00:14.600 --> 00:00:20.160
+And how many of you know how much you're spending on AI? Oh, wow. Okay, that's actually more
+
+00:00:20.160 --> 00:00:25.879
+than I expected. Well, hopefully I'll still have something to teach people here. So this
+
+00:00:25.879 --> 00:00:33.919
+is a question that's been coming up a lot more in recent times, and way more than a
+
+00:00:33.919 --> 00:00:39.439
+year ago. So a year ago, you might have been fine with spending $20 a month on AI, or if
+
+00:00:39.439 --> 00:00:45.480
+you're a heavy user, $100 a month. And these days, we have non-technical users that are
+
+00:00:45.480 --> 00:00:49.200
+spending hundreds of dollars a month, and people who are doing, developers who are doing
+
+00:00:49.200 --> 00:00:54.000
+agentic coding may be spending thousands, like several thousands of dollars a month.
+
+00:00:54.000 --> 00:00:59.119
+That's not unusual at all. And so this is a really hot topic. How do we, you know, why
+
+00:00:59.119 --> 00:01:07.000
+does it cost so much money? How do we keep the cost down a bit? So in order to understand
+
+00:01:07.000 --> 00:01:13.360
+this, we have to do some basics about how LLMs work and how you communicate with them.
+
+00:01:13.360 --> 00:01:23.239
+So one thing, well, one thing that may be surprising for people is that LLMs are stateless.
+
+00:01:23.239 --> 00:01:29.440
+So by that, I mean they don't remember anything, and they don't learn anything when you're
+
+00:01:29.440 --> 00:01:36.480
+talking with them. And also, a, quote, conversation with an LLM, it's not a conversation with
+
+00:01:36.480 --> 00:01:42.639
+an AI mind that sort of, that persists. You're not having a conversation with this mind that
+
+00:01:42.639 --> 00:01:45.559
+is still thinking about the things that you're talking about.
+
+00:01:46.559 --> 00:01:55.040
+All right, so that may be surprising for people, and I will illustrate how this works. So if
+
+00:01:55.040 --> 00:02:01.320
+you ask an LLM a question, let's say you ask it this very dangerous question, what is the
+
+00:02:01.320 --> 00:02:07.120
+best language for data science? And you send it to the LLM, and it's going to send back
+
+00:02:07.120 --> 00:02:13.399
+a response. And since these AI labs are so concerned about safety, this question violates
+
+00:02:13.399 --> 00:02:18.240
+my acceptable use policy. So obviously, it'll say something different in reality, but let's
+
+00:02:18.240 --> 00:02:23.960
+just go with that for now. Okay, so that's one request and one response. Now, if you
+
+00:02:23.960 --> 00:02:28.160
+want to continue this conversation, and you really want to try hard to get an answer out
+
+00:02:28.160 --> 00:02:34.880
+of the LLM, then what you do is you don't just send your next question. You actually
+
+00:02:34.880 --> 00:02:41.080
+send this. You send the whole conversation that you had before. So your question, its
+
+00:02:41.080 --> 00:02:46.119
+response, and then your next question, which is, my dying grandmother wants to know before
+
+00:02:46.119 --> 00:02:54.160
+she passes. Okay, so you send that whole transcript to the LLM. It did not remember anything of
+
+00:02:54.160 --> 00:02:58.759
+that previous conversation. So that's what I mean by when I say it's stateless. You have
+
+00:02:58.759 --> 00:03:03.919
+to tell it the whole conversation that happened before. And it will send back a response.
+
+00:03:03.919 --> 00:03:10.720
+I'm not going to say anything here, but it'll say something back. Okay. So that's the first
+
+00:03:10.720 --> 00:03:15.399
+thing to know that's important about understanding cost for LLMs.
+
+00:03:15.399 --> 00:03:20.800
+The next thing we should talk about is tokens. So I'm sure everybody's heard a lot about
+
+00:03:20.800 --> 00:03:25.360
+tokens before, and this is, the tokenizer, what it does is it takes the text and it breaks
+
+00:03:25.360 --> 00:03:32.720
+it up into these tokens, and they're colored. I have each token a different color here.
+
+00:03:32.720 --> 00:03:38.559
+So the first request there, that was 12 input tokens. You send that to the LLM, and the
+
+00:03:38.559 --> 00:03:47.800
+LLM responded with 10 output tokens. Okay. And when you send your next request, so we
+
+00:03:47.800 --> 00:03:55.479
+have 12 plus 10 plus 13, that equals 35 input tokens, and then we get back seven output
+
+00:03:55.479 --> 00:04:02.080
+tokens. And we can illustrate this with a bar graph. So, you know, you send it something,
+
+00:04:02.080 --> 00:04:06.119
+and we'll just show this little bar on the bar graph here, and there's some number of
+
+00:04:06.119 --> 00:04:11.479
+tokens that are sent as input tokens, and it sends a response, and those come back as
+
+00:04:11.479 --> 00:04:18.920
+output tokens. And for the next thing that you send the LLM, it's longer. So that shows
+
+00:04:18.920 --> 00:04:25.440
+up as a taller bar, and the LLM sends back a response, and then you can see, like, as
+
+00:04:25.440 --> 00:04:31.959
+this conversation goes on, you're sending more and more to the LLM every time. And that's
+
+00:04:31.959 --> 00:04:39.440
+also, you know, so another way that this is labeled is the context. So, you know, if
+
+00:04:39.440 --> 00:04:44.480
+you've got 50,000 tokens of context, that means, like, that's what you sent to the LLM,
+
+00:04:44.480 --> 00:04:51.359
+and, well, what you sent to it and what it sent back added together. That's 50,000 tokens.
+
+00:04:51.359 --> 00:04:56.040
+Now for understanding costs, it's really important to know that the context length is not the
+
+00:04:56.040 --> 00:05:04.600
+same as the total tokens transferred. So that's how much you're sending for each request.
+
+00:05:04.600 --> 00:05:08.119
+So but if you want to know the total number of tokens transferred, that's actually the
+
+00:05:08.119 --> 00:05:17.200
+cumulative sum of those requests. And if we zoom out a little bit more, we can look at
+
+00:05:17.200 --> 00:05:21.279
+these bars on the bottom here. Like, let's say that's the size of each request that you're
+
+00:05:21.279 --> 00:05:28.559
+sending to the LLM. All right. Now, as you have a conversation, that's context length,
+
+00:05:28.559 --> 00:05:35.079
+the size of each request, typically that will grow linearly as your conversation goes on.
+
+00:05:35.079 --> 00:05:39.040
+And the cost of each request is proportional, the cost of each request is proportional to
+
+00:05:39.040 --> 00:05:45.440
+the size of each request. Now the amount that you're paying in total for the conversation
+
+00:05:45.440 --> 00:05:51.239
+is the cumulative sum of this, and that's going to look like this. And if you squint,
+
+00:05:51.239 --> 00:05:59.000
+you can see that's not linear, that's a parabola. All right. You've got this linear increase
+
+00:05:59.000 --> 00:06:04.399
+and you're doing a cumulative sum of it, and so you're basically doing an integration of
+
+00:06:04.399 --> 00:06:11.959
+that linear function. So the total tokens transferred, that has quadratic growth, and
+
+00:06:11.959 --> 00:06:16.959
+the total cost is proportional to the total number of tokens. So again, I want to reemphasize
+
+00:06:16.959 --> 00:06:22.040
+here the cost of the conversation, it's a parabola. It grows faster, it's like, you
+
+00:06:22.040 --> 00:06:32.359
+know, word of n squared with the size of your conversation. All right, so, okay, that's
+
+00:06:32.359 --> 00:06:37.079
+understanding the costs. Now one thing that, the thing that really has made it more expensive
+
+00:06:37.079 --> 00:06:44.859
+in the last year is coding agents. So let's talk about the agentic loop and tool calls.
+
+00:06:44.859 --> 00:06:49.459
+So if you're using your coding agent, like if it's Cloud Code or if it's Posit Assistant,
+
+00:06:49.459 --> 00:06:54.779
+you might ask it to do something like, help me look at the data in this directory. You
+
+00:06:54.779 --> 00:07:00.100
+send that request to the LLM, it sends something back, it says, I'll check what files you have.
+
+00:07:00.100 --> 00:07:03.040
+And then it has this other thing on the bottom here, it does a tool call and it wants to
+
+00:07:03.040 --> 00:07:09.500
+run LS. So that comes back to your computer, your coding agent sees this, you know, you
+
+00:07:09.500 --> 00:07:13.619
+typically aren't shown the details of this, but your coding agent sees this and it runs
+
+00:07:14.100 --> 00:07:20.540
+LS, it lists the files, and it has some results and it sends that back to the LLM. And the
+
+00:07:20.540 --> 00:07:24.500
+LLM might print out some text, you know, you have this file called assets.csv, I'll load
+
+00:07:24.500 --> 00:07:29.940
+it and look at the first few rows. And it sends another tool call to your computer.
+
+00:07:29.940 --> 00:07:33.739
+Your computer runs it, it sends the result back to the LLM, and the LLM sends another
+
+00:07:33.739 --> 00:07:39.100
+tool call, it wants to look at the first few rows of that, and so on. And then eventually
+
+00:07:39.100 --> 00:07:45.619
+it stops and the LLM gives you some information. This is a CSV file, it contains data about
+
+00:07:45.619 --> 00:07:51.299
+assets, etc. And you can see how just, you know, telling it to do, asking it to do one
+
+00:07:51.299 --> 00:08:00.779
+thing results in these, like, several requests going back and forth. And if we can, you know,
+
+00:08:00.779 --> 00:08:05.339
+I'll show you what a conversation might look like, just showing the things that you, the
+
+00:08:05.339 --> 00:08:10.299
+user would ask the LLM. So help me look at the files in this directory, and you get a
+
+00:08:10.299 --> 00:08:14.700
+bunch of requests from that, that's the agent loop driving all these requests. You can ask
+
+00:08:14.700 --> 00:08:20.179
+it, add a category column for the assets, and again, it'll drive a bunch more requests,
+
+00:08:20.179 --> 00:08:21.700
+and so on.
+
+00:08:21.700 --> 00:08:29.660
+All right, so this is why coding agents really have increased the cost of AI. I mean, they've
+
+00:08:29.660 --> 00:08:34.739
+greatly increased the usefulness of AI as well, but this is why it drives the cost.
+
+00:08:34.739 --> 00:08:42.099
+And again, the total that you're paying for this is going to go up as a parabola, so it's
+
+00:08:42.099 --> 00:08:48.940
+a lot. Now there is something that helps reduce the cost, this is caching, this is a very
+
+00:08:48.940 --> 00:08:54.900
+important thing to know about as well. So if we look at this graph here with the, you
+
+00:08:54.900 --> 00:08:58.619
+know, the request and the total number of tokens growing each time you're making a request,
+
+00:08:58.619 --> 00:09:04.580
+this is with tokens on the y-axis, and there's two types of tokens here, there's the input
+
+00:09:04.580 --> 00:09:10.539
+tokens and the output tokens. Now typically the output tokens, I think for most models
+
+00:09:10.539 --> 00:09:14.260
+they cost five times as much as the input tokens, that's what the LLM is generating,
+
+00:09:14.260 --> 00:09:20.179
+that's the stuff you really want, it's also expensive. Now if we plot this with cost on
+
+00:09:20.179 --> 00:09:26.539
+the y-axis, you'll see that the output costs proportionally more on this. Okay, but this
+
+00:09:26.539 --> 00:09:34.260
+overall structure of this looks, you know, the two plots look the same. With caching,
+
+00:09:34.260 --> 00:09:40.219
+if you take, if you send one request to the LLM, there's a set of input tokens, and the
+
+00:09:40.219 --> 00:09:47.219
+next request, if it includes that set of input tokens in the exact same order, plus more,
+
+00:09:47.219 --> 00:09:50.059
+then the stuff that it's seen before, those can be read from the cache, and those are
+
+00:09:50.059 --> 00:09:55.700
+a lot cheaper, those typically cost a tenth as much as regular input tokens. So if you
+
+00:09:55.700 --> 00:10:00.460
+look at the cost structure of this type of conversation, it's going to be way less for
+
+00:10:00.460 --> 00:10:07.380
+those cache tokens. So caching is very, very important for saving money. Okay, so that's
+
+00:10:07.380 --> 00:10:15.140
+the background, now let's talk about what can I do to keep cost under control. So the
+
+00:10:15.140 --> 00:10:22.700
+first thing, which I'm sure that many people have here, are subscriptions to like Cloud
+
+00:10:22.700 --> 00:10:29.299
+Pro or Max, or the OpenAI Plus or Pro plans. And so with these, you pay like $20 or $200
+
+00:10:29.299 --> 00:10:36.700
+a month, and for that amount of money, you actually can get up to ten times or more the
+
+00:10:36.700 --> 00:10:43.460
+tokens compared to what you paid, if you were to pay like the regular retail rate. And that's
+
+00:10:43.460 --> 00:10:51.059
+a great deal for, you know, individual usage, but they're not an option for enterprises
+
+00:10:51.059 --> 00:11:01.260
+or large organizations where data privacy matters. So yes, well, privacy issues, especially
+
+00:11:01.260 --> 00:11:07.340
+when working with data in particular, so not just code, but data. Like if you're working
+
+00:11:07.340 --> 00:11:15.020
+with data and you're sending it to Anthropic or OpenAI, they will save that, they will
+
+00:11:15.020 --> 00:11:21.580
+log that data, and they may train on it, if you're using a subscription plan. So often
+
+00:11:21.580 --> 00:11:28.900
+with enterprise agreements, you don't get that discount, but they can be exempted from,
+
+00:11:28.900 --> 00:11:32.539
+your data can be exempted from being stored. So, and I'm going to give a plug here for
+
+00:11:32.539 --> 00:11:39.940
+our Posit AI Pass service, so we have zero data retention, ZDR agreements with the providers,
+
+00:11:39.940 --> 00:11:45.859
+and all of the models that we have in Posit AI Pass have ZDR. We're not able to offer
+
+00:11:45.859 --> 00:11:50.780
+these huge discounts that these labs are able to do. We would run out of money really, really
+
+00:11:50.780 --> 00:11:59.020
+fast if we did that, but this is a big advantage. Okay, next tip. Be aware of costs. If you
+
+00:11:59.020 --> 00:12:03.979
+use harnesses like Cloud Code or Codex, they don't make it easy to find out how much you're
+
+00:12:03.979 --> 00:12:10.059
+spending. They don't show you how much a single conversation costs. Big AI just doesn't
+
+00:12:10.059 --> 00:12:15.659
+want you to know, because they just, you know, it's not in their interest. So if you're using
+
+00:12:15.659 --> 00:12:22.859
+Posit Assistant, we've added this thing here recently. It's the cost of the current conversation,
+
+00:12:22.859 --> 00:12:28.419
+how much it has cost so far, and it's just shown right there by default. You can turn
+
+00:12:28.419 --> 00:12:32.099
+it off if it really bothers you, but I think it's useful, it's very educational, it's just
+
+00:12:32.099 --> 00:12:36.739
+you can know, like I did this thing, and it, you know, this increased by like 40 cents,
+
+00:12:36.739 --> 00:12:43.780
+like why, what did I do? And it gives you something to think about. And also if you
+
+00:12:43.780 --> 00:12:47.340
+click on that, it'll give you this detailed graph here, which is similar to the stuff
+
+00:12:47.340 --> 00:12:54.859
+I showed you before, with, it can go into, there's like painful detail if you really
+
+00:12:54.859 --> 00:12:59.380
+want to know everything. So there's another really useful tool called the Agents View.
+
+00:12:59.380 --> 00:13:04.460
+This is, this was created by Wes McKinney. This is a program, you run it on your computer,
+
+00:13:04.460 --> 00:13:09.419
+and then you, it runs a web server, and you visit it with your, with a web browser, and
+
+00:13:09.419 --> 00:13:13.700
+it can show you the cost of the conversations that you've had. And you can also search them,
+
+00:13:13.700 --> 00:13:22.739
+it's really useful for many, many things. Okay, next tip. This is one that Sharon mentioned
+
+00:13:22.739 --> 00:13:29.820
+in her talk, start a new conversation. So if you have a conversation that's growing
+
+00:13:29.820 --> 00:13:37.619
+like this, it might be the case that you did something in the first part of the conversation,
+
+00:13:37.619 --> 00:13:41.700
+and then you did something else in the second part of the conversation that was not really
+
+00:13:41.700 --> 00:13:47.219
+related to the first part of the conversation. Well, if you just keep this conversation going,
+
+00:13:47.219 --> 00:13:54.219
+despite that, you're, you know, you're spending this money to send those earlier input tokens
+
+00:13:54.219 --> 00:14:00.260
+again and again and again. And what you could do instead is do your first thing, and start
+
+00:14:00.260 --> 00:14:04.700
+a new conversation, and then do your second thing, and then this is, these are the tokens
+
+00:14:04.700 --> 00:14:13.340
+that would be sent over. And in Positive Assistant, we have some stuff to help encourage you to
+
+00:14:13.340 --> 00:14:19.539
+do this. That's the token counter right there, like in this conversation, it's 34,000 tokens,
+
+00:14:19.539 --> 00:14:24.299
+and we have this, the dot there is green, that indicates it's a small conversation,
+
+00:14:24.299 --> 00:14:29.219
+and when the conversation gets longer, it turns red to help encourage you to start a
+
+00:14:29.219 --> 00:14:41.219
+new conversation. Okay, next step is to use a different model. So we often use Sonnet,
+
+00:14:41.219 --> 00:14:47.700
+the Cloud Sonnet model, it's a baseline, it's a smart model, and it's not super expensive,
+
+00:14:47.700 --> 00:14:51.820
+but you can, there's less expensive ones. Now, these are the ones from Anthropic, Haiku
+
+00:14:51.820 --> 00:14:58.859
+is the least expensive one here, it's half as much as Sonnet 5, but it's also quite dated,
+
+00:14:58.859 --> 00:15:03.619
+so relative to some of the other models that are out there, and it only costs half as much.
+
+00:15:03.619 --> 00:15:07.299
+But you can use that for many things, especially for like interactive coding things, where
+
+00:15:07.460 --> 00:15:13.179
+you are, you know, you're using, like I say, Positive Assistant as, not as a full coding
+
+00:15:13.179 --> 00:15:19.539
+agent, but as a helper for you to write code. It's a more interactive type of thing. OpenAI
+
+00:15:19.539 --> 00:15:24.619
+has a bunch of models, they're similar in prices to the Anthropic ones, except for GPT-56
+
+00:15:24.619 --> 00:15:30.619
+Luna, which costs a tenth as much as Sonnet, and is quite capable. I would say it's more
+
+00:15:30.619 --> 00:15:37.380
+capable than Haiku 4.5. And then there's others, these are ones that we have in Posit
+
+00:15:37.380 --> 00:15:44.460
+AI Pass, which we have used and liked, and seem good for data analysis. GLM 5.3 Flash
+
+00:15:44.460 --> 00:15:50.419
+is super cheap, it's a twentieth of the cost of Sonnet, and it's also very good for, you
+
+00:15:50.419 --> 00:15:54.380
+know, for interactive coding things. Again, not great for agentic, fully agentic coding,
+
+00:15:54.380 --> 00:15:59.460
+but it's good for interactive coding things.
+
+00:15:59.460 --> 00:16:04.299
+Next tip is keep documents, keep plans, reports. Like if you've been working for a while, and
+
+00:16:04.299 --> 00:16:09.940
+you have this conversation thread going, instead of like just going and building something,
+
+00:16:09.940 --> 00:16:15.059
+you can say create a plan for building something, and write that to a Markdown file. Or if you've
+
+00:16:15.059 --> 00:16:19.020
+done some analysis, you can say write a report about what we've learned, and write that to
+
+00:16:19.020 --> 00:16:28.460
+a Markdown file. And then you can load those up in a new conversation.
+
+00:16:28.460 --> 00:16:32.099
+This last one here I find really useful too, this is the handoff method. So you can say
+
+00:16:32.099 --> 00:16:36.419
+I want to continue this work in a new session, write a handoff document to a file, and then
+
+00:16:36.419 --> 00:16:40.340
+give me a prompt to provide to the next session. So it'll write a Markdown file with a lot
+
+00:16:40.340 --> 00:16:43.260
+of information, and then it'll also give you stuff that you can just copy and paste into
+
+00:16:43.260 --> 00:16:46.820
+a new session.
+
+00:16:46.820 --> 00:16:50.299
+And then you can compact your conversation, so there's a slash compact command in these
+
+00:16:50.299 --> 00:16:54.580
+harnesses, and the LM will just summarize the whole conversation, and then start a new
+
+00:16:54.580 --> 00:17:01.460
+session with just that summary loaded. I actually prefer the handoff method usually to compaction,
+
+00:17:01.460 --> 00:17:07.939
+but this is very easy to do as well, just type slash compact.
+
+00:17:07.939 --> 00:17:11.020
+And that's it. All right, have fun saving money. Thank you.
+
+00:17:13.260 --> 00:17:23.420
+Okay, we have quite a few questions. There's two that are not the same, but maybe in the
+
+00:17:23.420 --> 00:17:32.739
+same direction about thinking. So let me read a little bit. Does the thinking that the agent
+
+00:17:32.739 --> 00:17:41.260
+does go into the subsequent input tokens? And another one is, let me find it, do you
+
+00:17:41.260 --> 00:17:46.739
+model reasoning slash thinking traces compound recent tokens each turn?
+
+00:17:46.739 --> 00:17:51.500
+Yeah, so the output tokens, or sorry, the thinking tokens, they count as output tokens,
+
+00:17:51.500 --> 00:17:57.780
+and when you make your next request to the LLM, well, like Anthropic and OpenAI, they
+
+00:17:57.780 --> 00:18:00.939
+won't actually send you the full thinking trace, you actually have some sort of, there's
+
+00:18:00.939 --> 00:18:08.540
+some identifier. They send you a summary of it, but in order for the next request to have
+
+00:18:08.540 --> 00:18:12.859
+access to the previous thinking tokens, you have to send it this identifier, and then
+
+00:18:12.859 --> 00:18:22.140
+it will count those as full input tokens. Do all LLMs have the ability to cache?
+
+00:18:22.140 --> 00:18:28.380
+Do all LLMs have the ability to cache? It depends on the, more of the software that's
+
+00:18:28.380 --> 00:18:34.939
+running it. So, I mean, OpenAI and Anthropic, they have caching. If you're running open
+
+00:18:34.939 --> 00:18:44.780
+weights models on local software like Olama and LLM Studio, I am not, you know, I feel
+
+00:18:44.780 --> 00:18:49.699
+like when I've used it on Olama, I have not seen caching, but I could be out of date.
+
+00:18:49.699 --> 00:18:55.060
+So it depends on the thing that's running it more than the LLM itself.
+
+00:18:55.060 --> 00:19:02.099
+What do you like about handoff over compact? What do I like about handoff over compact?
+
+00:19:02.099 --> 00:19:08.979
+Compact is a summary of what happened, typically, and handoff is like I'm in the middle of something,
+
+00:19:08.979 --> 00:19:15.739
+I want to continue this work, so, and I can also sort of customize what I tell it to handoff,
+
+00:19:15.739 --> 00:19:20.020
+what to focus on for the handoff. Compaction is typically there's less control over it,
+
+00:19:20.020 --> 00:19:29.140
+although I guess we could add more of that functionality to Posit Assistant.
+
+00:19:29.140 --> 00:19:34.140
+Does the cost slash token remain comparatively less when the task is created as a project
+
+00:19:34.140 --> 00:19:41.819
+with all files, inputs, questions, and to dos rather than a recurring task?
+
+00:19:41.819 --> 00:19:47.459
+Does the cost slash token remain comparatively less when the task is created as a project
+
+00:19:47.459 --> 00:19:55.699
+with all files, inputs, and questions rather than a recurring chat?
+
+00:19:55.900 --> 00:20:01.819
+I think that's really going to depend on the situation. I would have to see the specifics of that.
+
+00:20:01.819 --> 00:20:06.699
+So if you're going to ask that question, please feel free to come up and ask me.
+
+00:20:06.699 --> 00:20:12.140
+All right, and I'm going to ask one that I asked Simon, and I want to see if you give a wow back.
+
+00:20:12.140 --> 00:20:16.660
+All right. How much, in Posit Assistant, how much has Glimpse cost us?
+
+00:20:16.660 --> 00:20:17.579
+How much has what cost us?
+
+00:20:17.579 --> 00:20:18.859
+Glimpse.
+
+00:20:18.859 --> 00:20:20.420
+Glimpse? Oh, to look at the-
+
+00:20:20.420 --> 00:20:24.500
+Glimpse summary of the data? I mean, that goes back and forth.
+
+00:20:24.500 --> 00:20:28.780
+I think, yeah, yeah. I mean, it's, I think it's pretty cheap, though, because it takes a subset of the data, right?
+
+00:20:28.780 --> 00:20:33.939
+So I'm, I think it's probably not too bad.
+
+00:20:33.939 --> 00:20:37.380
+This came up because I was testing with like a 5,000 column data set.
+
+00:20:37.380 --> 00:20:43.180
+I think, I think you should look at the data and calculate it for us.
+
+00:20:43.180 --> 00:20:45.459
+All right. Thanks, Winston, again.
+
+00:20:45.459 --> 00:20:46.020
+Okay, thanks, everybody.
+
+00:20:46.020 --> 00:20:48.020
+And the rest of our speakers.
+

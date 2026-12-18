@@ -1,0 +1,581 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+Good morning everyone. My name is Jonathan and today I'm going to be talking to you about quarto
+
+00:00:06.000 --> 00:00:12.480
+notebooks. So this is a play in four acts just to give you an overview of our time together.
+
+00:00:13.440 --> 00:00:19.520
+I'm going to start out by talking a bit about notebooks and storytelling with code in general
+
+00:00:19.520 --> 00:00:25.200
+and kind of how that connects to quarto notebooks. I'm going to be speaking then specifically to
+
+00:00:25.200 --> 00:00:31.200
+those of you who are familiar with quarto but have never used a notebook-like interface or
+
+00:00:31.200 --> 00:00:36.799
+haven't used quarto notebooks. Then we're going to do the commerce. I'm going to talk to those of
+
+00:00:36.799 --> 00:00:42.080
+you who are maybe very familiar with Jupyter notebooks and notebook interfaces but not so
+
+00:00:42.080 --> 00:00:48.880
+much with quarto. And then we'll end our time together by doing an overview of some practical
+
+00:00:48.880 --> 00:00:56.720
+tips and instructions for actually using quarto notebooks. So without further ado we've arrived
+
+00:00:56.720 --> 00:01:02.080
+at act one of our play which is just very generically how we tell stories with code.
+
+00:01:03.599 --> 00:01:10.160
+When we tell stories with code it always has the same three components. There's some prose
+
+00:01:10.160 --> 00:01:16.720
+which describes what we're about to do. There's some code which actually performs the computation
+
+00:01:16.720 --> 00:01:22.559
+in question. And then there are some results which show the result of evaluating the code.
+
+00:01:23.599 --> 00:01:29.519
+So to make this really concrete and to settle a debate that is currently raging through my
+
+00:01:29.519 --> 00:01:35.760
+daughter's elementary school, once upon a time six and seven argued over who was the greater.
+
+00:01:37.599 --> 00:01:42.320
+So to settle this debate we can actually write some R code, get the max of six and seven,
+
+00:01:42.720 --> 00:01:51.279
+and that settles the debate. The answer is seven. Again prose and then some code and then results.
+
+00:01:52.160 --> 00:01:58.000
+Now these three ingredients were not invented by computer scientists. You know we have
+
+00:01:58.000 --> 00:02:03.120
+been doing this kind of thing basically I think as long as we've had the printed page.
+
+00:02:03.120 --> 00:02:10.240
+Here is a recipe from the 1950s era for, I'm not making this up, a macaroni fish loaf.
+
+00:02:10.639 --> 00:02:16.800
+And if you look at this recipe in detail you will see that even though it's quite old it still has
+
+00:02:17.520 --> 00:02:24.320
+those same three components. There's some prose which describes the meal we're about to prepare.
+
+00:02:25.679 --> 00:02:31.279
+There's a bit of code. In the case of the recipe this is the ingredients and the instructions for
+
+00:02:31.279 --> 00:02:36.720
+combining them to prepare the meal. And finally you have the delicious result
+
+00:02:36.800 --> 00:02:43.679
+which is a macaroni fish loaf. So fast forward quite a number of years into the future and we
+
+00:02:43.679 --> 00:02:51.199
+have Jupyter notebooks, right? Much more advanced than macaroni fish loaf but still the same three
+
+00:02:51.199 --> 00:02:59.279
+ingredients, right? Your notebooks contain prose. Those are your markdown cells. They contain code.
+
+00:02:59.279 --> 00:03:04.000
+Those are your code cells, your R of Python cells that actually perform the computation.
+
+00:03:04.000 --> 00:03:09.199
+And then finally they contain some results, right? What happens when you run the code
+
+00:03:09.759 --> 00:03:14.639
+and what visualizations or text or other summaries that you get out of the code.
+
+00:03:15.839 --> 00:03:21.919
+So even if you don't use notebooks I would argue that you have the same three ingredients.
+
+00:03:21.919 --> 00:03:30.240
+So for example perhaps you use a very fine IDE called R studio. You still got those same three
+
+00:03:30.800 --> 00:03:35.759
+things. Where do you suppose the prose is when you're working with R studio?
+
+00:03:38.240 --> 00:03:44.720
+It is the comments. Wow. You are all so smart. So in the case of R studio the prose is usually
+
+00:03:44.720 --> 00:03:51.279
+the comments. The code is the well it's the code usually in your Python or R script. The results
+
+00:03:51.279 --> 00:03:55.679
+are usually in a different spot. So when you're working with an IDE those are often separate
+
+00:03:55.919 --> 00:04:00.240
+So when you're working with an IDE those are often separate from the prose and the code.
+
+00:04:00.240 --> 00:04:06.160
+It's a different way of working. Now I imagine that some of you have maybe not used notebooks
+
+00:04:06.160 --> 00:04:12.240
+or R studio but I'll bet you have used AI in the last six months or so at least.
+
+00:04:13.199 --> 00:04:17.279
+And I would argue that in AI you still have those same three ingredients.
+
+00:04:18.079 --> 00:04:22.079
+In an AI session there's some prose which usually is you interacting with the agent
+
+00:04:22.079 --> 00:04:29.359
+to ask questions. The AI will often write some sort of code to answer your question
+
+00:04:30.000 --> 00:04:36.640
+and then it will execute that code and show you the result so that you know the answer to your
+
+00:04:36.640 --> 00:04:43.839
+question. So maybe taking a step back we can look at these as almost like different shapes
+
+00:04:44.559 --> 00:04:50.239
+and different ways of telling a story right. This is the recipe the recipe shape. It looks like this
+
+00:04:51.200 --> 00:04:55.200
+unless of course the recipe is in a food blog in which case it looks like this.
+
+00:04:57.839 --> 00:05:04.720
+This is the recipe for an IDE storytelling shape that we just looked at. This is a very abstract
+
+00:05:04.720 --> 00:05:10.880
+version of R studio and this one is a notebook shape. Now I want to be clear these are all
+
+00:05:10.880 --> 00:05:16.320
+different methods of storytelling. They all have their own benefits and drawbacks. I'm not saying
+
+00:05:16.320 --> 00:05:20.959
+one of these is better than the other one except for the food blog one which objectively sucks.
+
+00:05:22.480 --> 00:05:26.320
+So the main thing I want you to remember here is that quarto notebooks they bring this notebook
+
+00:05:26.320 --> 00:05:35.440
+style shape storytelling shape or interaction shape to quarto. So here is a picture of a quarto
+
+00:05:35.440 --> 00:05:42.559
+notebook. If you if you look at it it looks very much like a quarto text editor. The only difference
+
+00:05:42.559 --> 00:05:46.320
+is that the output is inline. So you'll notice I have a text editor
+
+00:05:47.440 --> 00:05:52.559
+but when I run the code in the editor I get inline outputs directly inside.
+
+00:05:54.399 --> 00:05:59.519
+So that brings us to act two of our play. So in this part we're going to talk specifically to
+
+00:05:59.519 --> 00:06:04.480
+people who have maybe used quarto a bit but are not familiar with this notebook modality.
+
+00:06:05.440 --> 00:06:12.399
+So if this is you, you are I am sorry to say in the minority. This is actually the number one
+
+00:06:12.399 --> 00:06:21.600
+upvoted positron issue of all time. No one has asked for more than this. It is more popular
+
+00:06:21.600 --> 00:06:27.040
+than Julia support. It's even more popular than data import. It turns out people would
+
+00:06:27.040 --> 00:06:30.399
+rather view their data inline than bring it into positron which is amazing.
+
+00:06:31.200 --> 00:06:37.359
+This is one of my favorite comments on this issue. People really wanted this because in part we did
+
+00:06:37.359 --> 00:06:43.440
+it in our studio and people really loved having a universal notebook format. Quarto supports
+
+00:06:43.440 --> 00:06:49.760
+multiple languages, many paradigms, many publishing output formats and it makes interactive
+
+00:06:49.760 --> 00:06:57.920
+analysis really, really great. But most importantly without this support people will never switch to
+
+00:06:58.000 --> 00:07:03.920
+Without this support people will never switch to positron. So it was necessary.
+
+00:07:06.079 --> 00:07:11.600
+So again quarto notebooks, the way to think about them is that they're just a plain text editor
+
+00:07:12.640 --> 00:07:19.600
+which is already in positron but they also have outputs. Or to use the shapes analogy
+
+00:07:19.600 --> 00:07:24.559
+that we talked about earlier, it is a single narrative stream.
+
+00:07:27.040 --> 00:07:34.399
+So we go from the picture on the left which is like in the IDE storytelling shape to the
+
+00:07:34.399 --> 00:07:40.559
+picture on the right which is more of a stream of consciousness style storytelling shape.
+
+00:07:41.519 --> 00:07:47.040
+Here's that same shape but with actual screenshots. You can see if you are using quarto
+
+00:07:48.000 --> 00:07:54.559
+on using an IDE you're probably used to the shape on the left where as you run code your outputs
+
+00:07:54.559 --> 00:08:00.799
+and your results are placed into various panes in the IDE. A quarto notebook or quarto with inline
+
+00:08:00.799 --> 00:08:09.119
+output gives you the shape on the right wherein your outputs are interleaved with your document.
+
+00:08:11.440 --> 00:08:15.760
+And one of the reasons this is really useful is this allows you to iterate
+
+00:08:15.760 --> 00:08:21.440
+very quickly on your code chunks. So if you are used to using something like quarto render
+
+00:08:21.440 --> 00:08:27.279
+to create a preview of what your document will look like, as you're probably aware when you do
+
+00:08:27.279 --> 00:08:33.440
+a quarto render it runs everything in your doc. So if you want to iterate very quickly on individual
+
+00:08:33.440 --> 00:08:39.520
+cells while still having a narrative style interface, a quarto notebook is a great choice.
+
+00:08:40.000 --> 00:08:45.679
+So I've spoken mostly to people who are familiar with quarto but maybe not notebooks and I want to
+
+00:08:45.679 --> 00:08:51.599
+flip it a bit and talk to those of you who are familiar with notebooks, the Jupyter notebook
+
+00:08:51.599 --> 00:09:00.159
+style but maybe not so much with quarto. So this is another comment on the request for inline
+
+00:09:00.159 --> 00:09:08.719
+output support for quarto. And this is one reason that we really like quarto notebooks because
+
+00:09:09.599 --> 00:09:20.479
+version control for Jupyter notebooks is, and I quote this person, suck. It is not great.
+
+00:09:21.599 --> 00:09:27.119
+And one of the reasons that it is not great is that a Jupyter notebook, at least in its
+
+00:09:27.119 --> 00:09:35.200
+simplest form, conflates the two things. It brings together both the code for your notebook and the
+
+00:09:35.200 --> 00:09:44.479
+results. And consequently, when you try to use a version control tool like Git to collaborate on
+
+00:09:44.479 --> 00:09:50.400
+a Jupyter notebook, you are collaborating not only on the code but also on this absolutely
+
+00:09:50.400 --> 00:09:57.840
+revolting base 64 representation of the output, which is quite difficult. And again, this is
+
+00:09:57.840 --> 00:10:03.520
+because Jupyter notebooks have the attribute that they store these things directly inside the IPymb
+
+00:10:03.520 --> 00:10:10.000
+file. This is the version control experience you get with a quarto notebook. Because the outputs
+
+00:10:10.000 --> 00:10:16.799
+are not part of the notebook, you can collaborate specifically on the code itself, which is really
+
+00:10:16.799 --> 00:10:22.479
+great for collaborating just on the bits that are interesting for version control.
+
+00:10:25.359 --> 00:10:29.919
+Another thing that is really useful with a quarto notebook is you have a scratchpad console. This
+
+00:10:29.919 --> 00:10:36.640
+is a feature that is fairly specific to Positron. In Positron's quarto notebook support, you can
+
+00:10:36.640 --> 00:10:45.119
+optionally have a scratchpad console where you can perform computations that are one-off, which
+
+00:10:45.119 --> 00:10:49.599
+is really great if you want to write some code without doing the really awkward Jupyter thing
+
+00:10:49.599 --> 00:10:55.840
+where you make a temporary cell, dump some code in the cell, run the cell, delete the cell. A lot
+
+00:10:55.840 --> 00:11:02.640
+of times you want to do interactive inspection or package installation sort of off on the side
+
+00:11:02.640 --> 00:11:06.159
+but in the same context as your notebook. The scratchpad lets you do that.
+
+00:11:08.159 --> 00:11:12.559
+Quarto notebooks compared to Jupyter notebooks are also designed for reproducibility.
+
+00:11:13.440 --> 00:11:17.840
+So again, no outputs are committed, so you're not going to get those things
+
+00:11:17.840 --> 00:11:22.400
+cluttering up your version control. And there's this clean separation between the interactive
+
+00:11:23.359 --> 00:11:30.000
+execution and the published result. And the key difference here between the quarto notebook and
+
+00:11:30.000 --> 00:11:34.559
+Jupyter notebook is that in Jupyter, those interactive executions, they are the published
+
+00:11:34.559 --> 00:11:40.000
+results, right? It's almost like the difference between Git and other version control systems
+
+00:11:40.000 --> 00:11:49.280
+where Git separates the actions in Joel Spolsky's words of commit and inflict. In Jupyter, when you
+
+00:11:49.280 --> 00:11:54.799
+run code, you are saving the result for other people to see. And the result is that that
+
+00:11:54.799 --> 00:12:00.080
+interactive execution is the published result, which is why Jupyter notebooks can have
+
+00:12:00.080 --> 00:12:03.760
+reproducibility challenges. When you're looking at those outputs, you don't know in what order
+
+00:12:03.760 --> 00:12:10.400
+people ran the cells or what state existed before they were run. In a quarto document, those outputs
+
+00:12:10.400 --> 00:12:15.760
+come from code execution during rendering, not from the interactive exploration you were doing.
+
+00:12:15.840 --> 00:12:22.880
+So they're much more reproducible. Another really great thing about quarto, if you're used to the
+
+00:12:22.880 --> 00:12:29.679
+Jupyter ecosystem, is that these things are not just limited to HTML results. Quarto documents
+
+00:12:29.679 --> 00:12:36.559
+can become PDFs, they can become blogs, you can make dashboards, and don't hesitate to say it in
+
+00:12:36.559 --> 00:12:44.880
+mixed company, Word documents. So that is a bit of background about both of those things. I want
+
+00:12:44.880 --> 00:12:49.679
+to spend the rest of our time together talking about how to actually use these things. So quarto
+
+00:12:49.679 --> 00:12:54.000
+notebooks, or you might hear them referred to as quarto with inline output, are a feature
+
+00:12:54.000 --> 00:13:01.440
+impositron. And here is how we turn it on. You need only one setting. It's called quarto inline
+
+00:13:01.440 --> 00:13:06.640
+output. So if you look at impositron settings and turn it on, as soon as you enable this setting,
+
+00:13:06.640 --> 00:13:13.840
+you will enter quarto notebook editing mode in all of your quarto files. If you are an R studio
+
+00:13:13.840 --> 00:13:18.719
+person who is used to having a console next to your quarto document, there is a second setting,
+
+00:13:18.719 --> 00:13:23.919
+and I would recommend if you're familiar with R studio, enable this setting so that you get a much
+
+00:13:23.919 --> 00:13:29.599
+more R studio-like experience. When you turn on these settings, you're going to see a shift in
+
+00:13:29.599 --> 00:13:36.080
+impositron's UI. It's a little bit subtle, but you will see the UI on the left, which is before the
+
+00:13:36.080 --> 00:13:40.080
+setting, replaced with the UI on the right. So that code lens that you usually see with quarto
+
+00:13:40.080 --> 00:13:47.359
+documents that lets you run cells is going to be replaced by a much more richly featured toolbar
+
+00:13:48.000 --> 00:13:53.840
+with more controls for running stuff. So let me talk for a minute about how to think about these
+
+00:13:53.840 --> 00:13:58.719
+outputs, because it's maybe a little bit of a different paradigm than you're used to.
+
+00:13:59.679 --> 00:14:04.799
+So again, inline output is going to give you that fast notebook-like iteration on the code
+
+00:14:05.280 --> 00:14:12.719
+and the output, but those outputs are just for you. So when you run a Jupyter notebook,
+
+00:14:12.719 --> 00:14:17.200
+like those outputs are becoming part of the notebook and they get published, right? In a
+
+00:14:17.200 --> 00:14:22.159
+quarto notebook, you are iterating on a preview, and you're the only one who can see those things.
+
+00:14:22.159 --> 00:14:26.559
+They are saved. They do come back when you reopen the document, but other people that you're
+
+00:14:26.559 --> 00:14:32.000
+collaborating with are not going to see them. The second thing to keep in mind when you're
+
+00:14:32.000 --> 00:14:37.919
+looking at these things is that they are for iterative preview. They're not for pre-rendering.
+
+00:14:38.479 --> 00:14:45.200
+So when you create an output by running the code inside Positron in this storytelling modality,
+
+00:14:45.760 --> 00:14:51.200
+you're seeing what it's going to look like when it renders. But when you actually do a quarto
+
+00:14:51.200 --> 00:14:57.119
+render, it is going to run the code a second time specifically for the render. So you're not
+
+00:14:57.119 --> 00:15:02.400
+pre-rendering, you're not pre-computing, you are actually previewing your code.
+
+00:15:03.840 --> 00:15:09.280
+And again, the outputs may not match the rendering in all cases. Again, because it's a preview,
+
+00:15:09.280 --> 00:15:13.440
+and the code execution path is slightly different than you get when rendering,
+
+00:15:14.080 --> 00:15:18.400
+it is not going to necessarily be a pixel-perfect representation of what you see.
+
+00:15:21.359 --> 00:15:26.719
+We have some tools built into Positron for managing the outputs of your quarto documents.
+
+00:15:26.719 --> 00:15:33.280
+They are a little bit hard to find. But if you look at your quarto editor in Positron,
+
+00:15:33.280 --> 00:15:37.760
+you'll see there's a tiny little triangle right next to the run all cells button, which looks
+
+00:15:37.760 --> 00:15:44.559
+kind of like a set of stacked triangles. The item I'd like you to call your attention to specifically
+
+00:15:44.559 --> 00:15:48.559
+is this one that allows you to restart the interpreter and clear all the outputs.
+
+00:15:49.119 --> 00:15:53.119
+So this helps you to simulate what's going to happen during a render so you can make your
+
+00:15:53.119 --> 00:15:58.960
+analysis really reproducible. Another really important difference
+
+00:15:58.960 --> 00:16:02.320
+between Positron and RStudio has to do with the session model.
+
+00:16:03.359 --> 00:16:09.760
+So in RStudio, and I think many of you are familiar with the code execution model in RStudio,
+
+00:16:09.760 --> 00:16:15.039
+all of your quarto documents, and in fact your R console, are all running against the same
+
+00:16:15.039 --> 00:16:20.080
+R session. They all share data, they share state, they're all going to the same place.
+
+00:16:20.080 --> 00:16:26.080
+If you use Jupyter, you know that it has a very different session model. In Jupyter,
+
+00:16:26.799 --> 00:16:32.559
+when you are working interactively, every one of your notebooks has its own copy of Python or R.
+
+00:16:33.679 --> 00:16:39.280
+They've all got their own kernel. And the thing to remember about the quarto notebooks is that
+
+00:16:39.280 --> 00:16:48.320
+they are actually much more similar to Jupyter than they are to RStudio. So in quarto notebooks,
+
+00:16:49.039 --> 00:16:55.599
+every quarto document is going to get its own R or Python session. They don't share state,
+
+00:16:55.599 --> 00:17:00.799
+which again really helps with reproducibility, but might be confusing to you if you are used
+
+00:17:00.799 --> 00:17:07.119
+to everybody sharing the same session. A few other differences from RStudio to note.
+
+00:17:07.839 --> 00:17:14.800
+Again, R session per document. Every document gets its own, nice and clean. We don't support
+
+00:17:14.800 --> 00:17:21.119
+knit R style chunk options if you're used to those. The outputs appear only in the source
+
+00:17:21.119 --> 00:17:25.520
+editor, not in the visual editor. So if you are someone who prefers the visual editing experience
+
+00:17:25.520 --> 00:17:31.040
+with quarto and you want to have this quarto notebooks experience, RStudio is still the
+
+00:17:31.040 --> 00:17:35.199
+place for you. Positron doesn't support the combination of those two things.
+
+00:17:38.000 --> 00:17:42.560
+So to wrap up, this is a new editing mode for quarto files and Positron.
+
+00:17:43.520 --> 00:17:50.079
+It brings that kind of notebook style execution and storytelling to Positron's quarto text editor.
+
+00:17:51.439 --> 00:17:55.920
+And again, it does not change anything about how quarto works when you're publishing or
+
+00:17:55.920 --> 00:18:00.000
+collaborating or rendering. It's just about the interactive experience that you have
+
+00:18:00.640 --> 00:18:06.959
+when you are developing your quarto documents. And finally, you can use it today. So there's
+
+00:18:06.959 --> 00:18:11.119
+an inline output setting in Positron. I recommend you turn it on and give it a try.
+
+00:18:12.079 --> 00:18:16.719
+If you have forgotten any of those settings or want to learn more, this QR code is going to take
+
+00:18:16.719 --> 00:18:23.280
+you to the documentation we have on Positron's site for working with inline outputs in Positron.
+
+00:18:25.040 --> 00:18:29.520
+And that is the end of my talk, but not the end of your journey with quarto notebooks.
+
+00:18:30.560 --> 00:18:33.520
+Hopefully just the start of your journey. I think I have a minute or two for questions.
+
+00:18:34.520 --> 00:18:35.920
+Thank you.
+
+00:18:35.920 --> 00:18:43.119
+And just a reminder, we're taking questions through the app,
+
+00:18:43.119 --> 00:18:47.439
+so please submit any questions you have through the app. First question.
+
+00:18:50.000 --> 00:18:52.239
+What is your favorite storytelling shape?
+
+00:18:53.119 --> 00:18:57.680
+My favorite storytelling shape? You know, honestly, I don't have a favorite. I think
+
+00:18:57.680 --> 00:19:03.199
+that they all have their pros and cons. I do love the notebook storytelling shape,
+
+00:19:03.199 --> 00:19:05.760
+because I like how space efficient it is.
+
+00:19:07.599 --> 00:19:12.560
+And maybe time for one more. Why were you so reluctant to add inline outputs?
+
+00:19:13.599 --> 00:19:22.560
+Wow. What a spicy question. So the answer to that question is that this feature actually is
+
+00:19:22.560 --> 00:19:29.040
+very contentious. There are many people, like I happen to have also been the engineer that
+
+00:19:29.040 --> 00:19:35.040
+implemented our notebooks in our studio, and when that first was introduced, there was mass revolt.
+
+00:19:35.599 --> 00:19:41.520
+Mass revolt. Some people really, really don't like having kind of a mix of things, and they
+
+00:19:41.520 --> 00:19:46.400
+found it very confusing that there were multiple places where their code could run and they could
+
+00:19:46.400 --> 00:19:50.800
+see output. So when we first started making Positron, we thought this is very complicated.
+
+00:19:51.760 --> 00:19:57.920
+People had a mixed reaction to it. Maybe we don't really need it. But we were wrong.
+
+00:19:58.880 --> 00:20:05.439
+Great. Well, thank you, Jonathan. Next up.
+

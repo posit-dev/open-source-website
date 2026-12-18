@@ -1,0 +1,1319 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.360
+Hi, everybody.
+
+00:00:02.360 --> 00:00:03.080
+Thanks for coming.
+
+00:00:03.080 --> 00:00:05.520
+My name is JP.
+
+00:00:05.520 --> 00:00:09.240
+I want to start by telling you a story about how I used Quarto
+
+00:00:09.240 --> 00:00:12.680
+to build handwriting practice sheets.
+
+00:00:12.680 --> 00:00:16.040
+If you were expecting dashboards, this is the dashboard session.
+
+00:00:16.040 --> 00:00:17.520
+I will get to them, I promise you.
+
+00:00:17.520 --> 00:00:20.280
+But hear me out for a minute.
+
+00:00:20.280 --> 00:00:22.000
+So I have a son.
+
+00:00:22.000 --> 00:00:24.920
+His name is Luke, and he really needed to work on his handwriting.
+
+00:00:24.920 --> 00:00:27.480
+And so I thought, you know, we could use something like this,
+
+00:00:27.480 --> 00:00:29.200
+but this is kind of boring.
+
+00:00:29.600 --> 00:00:32.880
+Why not ask for one that he's interested in?
+
+00:00:32.880 --> 00:00:35.400
+So we sat down together, and I said, OK, AI,
+
+00:00:35.400 --> 00:00:37.400
+build me a handwriting sheet about Pokemon.
+
+00:00:37.400 --> 00:00:39.119
+He loves Pokemon.
+
+00:00:39.119 --> 00:00:41.119
+And we got this.
+
+00:00:41.119 --> 00:00:44.639
+And Luke was pretty quick to tell me how ugly he thought this was.
+
+00:00:44.639 --> 00:00:46.759
+And I said, I concur.
+
+00:00:46.759 --> 00:00:48.919
+So let's start iterating.
+
+00:00:48.919 --> 00:00:53.200
+And then quite a while later, on this, which by this time
+
+00:00:53.200 --> 00:00:56.040
+we had changed to Minecraft because of the attention span and things.
+
+00:00:56.040 --> 00:00:57.759
+But we got somewhere.
+
+00:00:57.759 --> 00:00:58.680
+We got what we wanted.
+
+00:00:59.160 --> 00:01:03.439
+We did the handwriting, and everything was great.
+
+00:01:03.439 --> 00:01:06.080
+Then the next day, he wanted a Pokemon one.
+
+00:01:06.080 --> 00:01:10.239
+And I was stuck with this problem of, I wanted these sentences,
+
+00:01:10.239 --> 00:01:11.919
+but in this layout.
+
+00:01:11.919 --> 00:01:14.680
+And I had no way to do this because AI made it for me.
+
+00:01:14.680 --> 00:01:16.839
+And so all I could do was sort of ask and hope
+
+00:01:16.839 --> 00:01:20.400
+that it was going to keep the sentences but not mess up the format.
+
+00:01:20.400 --> 00:01:23.480
+And this is a very, very common problem, I feel like,
+
+00:01:23.480 --> 00:01:26.080
+when we're working with AI.
+
+00:01:26.440 --> 00:01:29.320
+It's the content and the format entangled together.
+
+00:01:29.320 --> 00:01:32.959
+When you ask for something, it just comes through some probabilistic paths,
+
+00:01:32.959 --> 00:01:34.559
+and that's what you get.
+
+00:01:34.559 --> 00:01:37.919
+And if you don't like it, you have to iterate and say, no, change this.
+
+00:01:37.919 --> 00:01:39.919
+And then, OK, no, put the sentences in this way.
+
+00:01:39.919 --> 00:01:42.239
+And you keep doing this until you get what you want.
+
+00:01:42.239 --> 00:01:46.400
+And this is annoying and frustrating and just kind of slow.
+
+00:01:46.400 --> 00:01:49.720
+And so as I thought about this problem, I realized this is exactly
+
+00:01:49.720 --> 00:01:51.800
+the problem that Cordo solves.
+
+00:01:51.800 --> 00:01:53.879
+Cordo separates content and format.
+
+00:01:53.879 --> 00:01:55.080
+You specify both.
+
+00:01:55.080 --> 00:01:58.080
+You have a YAML, where you put how you want this to look,
+
+00:01:58.080 --> 00:02:00.239
+and then you have content.
+
+00:02:00.239 --> 00:02:03.879
+And so I went back, and I said, all right, let's change this process.
+
+00:02:03.879 --> 00:02:08.039
+Instead of asking for the PDF directly, let's ask for the QMD file
+
+00:02:08.039 --> 00:02:09.800
+and then render the PDF.
+
+00:02:09.800 --> 00:02:13.160
+And all of a sudden, a bunch of things get fixed.
+
+00:02:13.160 --> 00:02:17.479
+So first of all, if I don't like the result, I have options now.
+
+00:02:17.479 --> 00:02:21.440
+I could ask the agent to tweak the QMD, or I could just change it myself
+
+00:02:21.440 --> 00:02:24.119
+because it's just plain text.
+
+00:02:24.160 --> 00:02:25.600
+So that's nice.
+
+00:02:25.600 --> 00:02:28.600
+But more importantly, I could lock in the format.
+
+00:02:28.600 --> 00:02:31.559
+And so now, if I want my content to change,
+
+00:02:31.559 --> 00:02:34.000
+I can achieve that without messing up the format.
+
+00:02:34.000 --> 00:02:36.440
+So this kind of solved my problem.
+
+00:02:36.440 --> 00:02:39.399
+And then I thought a little bit longer and realized my son's probably
+
+00:02:39.399 --> 00:02:40.979
+going to want more than two versions.
+
+00:02:40.979 --> 00:02:43.479
+And so we need to go a little further.
+
+00:02:43.479 --> 00:02:47.279
+So I sat with Claude, and we came up with this slightly more complex solution
+
+00:02:47.279 --> 00:02:50.919
+where I took the sentences and stuck them in CSV files.
+
+00:02:50.919 --> 00:02:54.320
+And then I had Claude build me this parameterized QMD file
+
+00:02:54.320 --> 00:02:57.160
+that would take that and drop the sentences in place.
+
+00:02:57.160 --> 00:03:02.559
+And so I ended up with this handwriting sheet publishing system of give it a CSV
+
+00:03:02.559 --> 00:03:04.720
+and get the version that you wanted.
+
+00:03:04.720 --> 00:03:06.839
+And so this worked.
+
+00:03:06.839 --> 00:03:11.119
+I got all the sheets, and his handwriting has gotten much, much better.
+
+00:03:11.119 --> 00:03:14.320
+So what I love about this little example is
+
+00:03:14.320 --> 00:03:16.440
+it showcases how both of these technologies
+
+00:03:16.440 --> 00:03:19.880
+work together in a really effective way.
+
+00:03:19.880 --> 00:03:22.080
+And so Cordo solved my initial problem.
+
+00:03:22.080 --> 00:03:26.119
+It allowed me to separate the format and the content and really control that.
+
+00:03:26.119 --> 00:03:28.360
+But the final solution was much more complex.
+
+00:03:28.360 --> 00:03:30.740
+I probably would have never come up with this on my own,
+
+00:03:30.740 --> 00:03:32.679
+or it would have taken me a lot longer.
+
+00:03:32.679 --> 00:03:38.800
+And so with Claude's help, I was able to create that very, very, very quickly.
+
+00:03:38.800 --> 00:03:42.600
+And so this turns out to be an exceptionally good pairing.
+
+00:03:42.600 --> 00:03:46.639
+These two technologies work very, very well for producing all kinds of outputs,
+
+00:03:46.639 --> 00:03:48.639
+including dashboards.
+
+00:03:48.639 --> 00:03:51.080
+Yes, we're going to talk about dashboards now.
+
+00:03:51.080 --> 00:03:54.199
+So I want to share one with you.
+
+00:03:54.199 --> 00:03:57.199
+It's a website we built, vehicletrends.us.
+
+00:03:57.199 --> 00:03:58.160
+This is a live site.
+
+00:03:58.160 --> 00:04:00.520
+You can go there and check it out if you'd like.
+
+00:04:00.520 --> 00:04:03.919
+It has all kinds of metrics about the US vehicle market, which
+
+00:04:03.919 --> 00:04:08.360
+is something I study in my research lab at George Washington University.
+
+00:04:08.360 --> 00:04:11.000
+And so you can see here a little video of some
+
+00:04:11.000 --> 00:04:14.399
+of the things that are on this site.
+
+00:04:14.399 --> 00:04:17.140
+So we built it using the same approach, the exact same thing
+
+00:04:17.140 --> 00:04:19.700
+I just shared with you about the handwriting sheets.
+
+00:04:19.700 --> 00:04:20.739
+So I did not do this.
+
+00:04:20.739 --> 00:04:22.980
+I did not just say, agent, build me a site.
+
+00:04:22.980 --> 00:04:29.339
+I said, agent, give me 18 Cordo files and render them into a site.
+
+00:04:29.339 --> 00:04:32.899
+And just like I did with my sentences, where I modularized them out
+
+00:04:32.899 --> 00:04:36.019
+into these little CSVs, I kind of did the same thing here.
+
+00:04:36.019 --> 00:04:38.339
+I took all the data I needed for this website,
+
+00:04:38.339 --> 00:04:41.579
+and I just stuck it in a little package called Vehicle Trends.
+
+00:04:41.579 --> 00:04:43.459
+And that was just a convenient step.
+
+00:04:43.459 --> 00:04:45.899
+Now, every page, whatever I'm working on,
+
+00:04:45.899 --> 00:04:48.820
+I can be confident it's using the latest data.
+
+00:04:48.820 --> 00:04:53.420
+And so update the package, and my website updates.
+
+00:04:53.420 --> 00:04:56.779
+So as I've said, Cordo lets you specify content and format
+
+00:04:56.779 --> 00:04:57.739
+in a codified way.
+
+00:04:57.739 --> 00:05:00.619
+So in this case, the website is just defined
+
+00:05:00.619 --> 00:05:02.380
+with this little YAML file.
+
+00:05:02.380 --> 00:05:06.220
+It's just a website project type, which is really just a way of telling
+
+00:05:06.220 --> 00:05:09.019
+Cordo, hey, all these little QMDs, just link them together
+
+00:05:09.019 --> 00:05:11.619
+into a cohesive website.
+
+00:05:11.619 --> 00:05:13.619
+And then the content in those pages was mostly
+
+00:05:13.619 --> 00:05:18.220
+just a bunch of charts built with this little package I made.
+
+00:05:18.220 --> 00:05:20.100
+So this is a nice little cohesive framework.
+
+00:05:20.100 --> 00:05:23.260
+It's a different way of building a dashboard.
+
+00:05:23.260 --> 00:05:25.059
+But you get a lot of nice things for free.
+
+00:05:25.059 --> 00:05:26.579
+You get URLs to every page.
+
+00:05:26.579 --> 00:05:28.940
+You get URLs to every page.
+
+00:05:28.940 --> 00:05:31.299
+Which something like that on other dashboard frameworks,
+
+00:05:31.299 --> 00:05:35.179
+you actually have to think about how to rig that together sometimes.
+
+00:05:35.179 --> 00:05:36.779
+You get a navigation menu.
+
+00:05:36.779 --> 00:05:38.859
+You get consistent layouts.
+
+00:05:38.859 --> 00:05:42.459
+So styling, branding, things like that, if you want to use that.
+
+00:05:42.459 --> 00:05:44.899
+And my favorite feature is just easy deployment.
+
+00:05:44.899 --> 00:05:46.459
+The whole thing is a static website.
+
+00:05:46.459 --> 00:05:50.059
+So I can stick it on GitHub Pages or Netlify, anything like that.
+
+00:05:50.059 --> 00:05:54.140
+And I get my site in seconds.
+
+00:05:54.140 --> 00:05:56.980
+So I want to go back to my little diagram of how I built this.
+
+00:05:56.980 --> 00:05:59.579
+I want to emphasize that I didn't write most of the code.
+
+00:05:59.579 --> 00:06:01.779
+The agent did.
+
+00:06:01.779 --> 00:06:05.459
+And so I made a few observations as we were building this project
+
+00:06:05.459 --> 00:06:08.820
+and learning both how to do this, but also how to work with agents.
+
+00:06:08.820 --> 00:06:12.299
+And so I want to share three ideas with you.
+
+00:06:12.299 --> 00:06:14.619
+The first is this concept of modularity.
+
+00:06:14.619 --> 00:06:17.700
+And this is really about building more complex artifacts
+
+00:06:17.700 --> 00:06:21.179
+from lots of little tiny pieces.
+
+00:06:21.179 --> 00:06:23.299
+So when I think about Cordo, I don't think
+
+00:06:23.299 --> 00:06:26.820
+of it as a publishing system, which is how it's branded.
+
+00:06:26.820 --> 00:06:30.820
+I think of it as just a blank canvas, just lots of blank canvases.
+
+00:06:30.820 --> 00:06:33.779
+And you can drop anything you want into them.
+
+00:06:33.779 --> 00:06:36.980
+And with Cordo, code chunks are all you need.
+
+00:06:36.980 --> 00:06:40.000
+You don't need to have servers or UIs or define any of that stuff.
+
+00:06:40.000 --> 00:06:43.839
+You just put things in code chunks, and you get nice outputs.
+
+00:06:43.839 --> 00:06:46.640
+And as a starting point, you could just put some plot code in there,
+
+00:06:46.640 --> 00:06:49.720
+some ggplot code maybe, just a static image.
+
+00:06:49.720 --> 00:06:51.640
+Nothing wrong with that.
+
+00:06:51.640 --> 00:06:53.359
+But I think if you're making a dashboard,
+
+00:06:53.359 --> 00:06:56.399
+you probably want some level of interactivity.
+
+00:06:56.399 --> 00:06:59.519
+You can get really, really far with JavaScript
+
+00:06:59.519 --> 00:07:02.640
+without having to actually write any JavaScript.
+
+00:07:02.640 --> 00:07:07.239
+And so here's some examples of things you can drop into the canvas.
+
+00:07:07.239 --> 00:07:11.480
+Packages like eCharts4R or Plotly are really, really nice.
+
+00:07:11.480 --> 00:07:14.600
+Just a little bit of code in a chunk, and you get interactivity.
+
+00:07:14.600 --> 00:07:16.519
+You get things like tooltips.
+
+00:07:16.519 --> 00:07:19.359
+Here, this is an eCharts4R plot where you can
+
+00:07:19.359 --> 00:07:22.760
+have filtering with the legend, some really simple things like that.
+
+00:07:22.760 --> 00:07:25.440
+But it's very nice, and it's quite effective.
+
+00:07:25.440 --> 00:07:26.559
+You can go further, though.
+
+00:07:26.559 --> 00:07:27.799
+You can link these together.
+
+00:07:27.799 --> 00:07:31.799
+So this is a couple Plotly plots connected through Crosstalk.
+
+00:07:31.799 --> 00:07:34.839
+So I have this little slider, and things are interacting.
+
+00:07:34.839 --> 00:07:36.279
+And there's no server running this.
+
+00:07:36.279 --> 00:07:38.820
+This is all just happening in the browser with JavaScript.
+
+00:07:38.820 --> 00:07:41.559
+But again, I didn't write any JavaScript to link these together,
+
+00:07:41.559 --> 00:07:42.959
+so that was convenient.
+
+00:07:42.959 --> 00:07:46.880
+And there's also just OJS, ObservableJS, which is supported in Cordo.
+
+00:07:46.880 --> 00:07:50.119
+So you can get very far with that.
+
+00:07:50.119 --> 00:07:54.239
+If you're comfortable with Shiny, and you prefer Shiny, use Shiny.
+
+00:07:54.239 --> 00:07:55.320
+That's fine.
+
+00:07:55.320 --> 00:07:57.600
+You can just drop it into a box.
+
+00:07:57.600 --> 00:08:01.399
+So drop your Shiny code into Shiny Live as a code chunk,
+
+00:08:01.399 --> 00:08:04.980
+or just put it on an actual server, like PositConnect Cloud or something
+
+00:08:05.380 --> 00:08:07.260
+like that, and then drop it in as an iframe.
+
+00:08:07.260 --> 00:08:09.500
+Cordo doesn't care where the thing is actually served.
+
+00:08:09.500 --> 00:08:12.940
+It's just a framework where you can put things in.
+
+00:08:12.940 --> 00:08:16.459
+And you can take that last idea of iframes really, really far.
+
+00:08:16.459 --> 00:08:19.980
+So this is one I made as a completely separate project.
+
+00:08:19.980 --> 00:08:22.940
+It's a map of market concentration, so how competitive
+
+00:08:22.940 --> 00:08:25.579
+is the local market for different types of vehicles.
+
+00:08:25.579 --> 00:08:30.100
+And this is its own larger project built with PMtiles,
+
+00:08:30.100 --> 00:08:32.979
+thanks to Kyle Walker and all of his amazing work.
+
+00:08:32.979 --> 00:08:35.619
+And you can see it actually lives somewhere else.
+
+00:08:35.619 --> 00:08:37.099
+This is the actual map.
+
+00:08:37.099 --> 00:08:39.020
+It's hosted on GitHub Pages.
+
+00:08:39.020 --> 00:08:41.059
+It's also just a static site.
+
+00:08:41.059 --> 00:08:44.419
+And I was able to just build that whole artifact completely separately,
+
+00:08:44.419 --> 00:08:46.340
+but then drop it into my site.
+
+00:08:46.340 --> 00:08:47.979
+And it looks like it's part of it.
+
+00:08:47.979 --> 00:08:51.460
+So that idea of having all these little modular pieces
+
+00:08:51.460 --> 00:08:55.979
+allows you to create something that looks very cohesive and seamless.
+
+00:08:55.979 --> 00:08:58.900
+Actually, everything on this site is just a bunch of different pieces.
+
+00:08:58.900 --> 00:09:00.820
+That map doesn't even live on the site.
+
+00:09:00.820 --> 00:09:03.940
+It's not even hosted on the site.
+
+00:09:03.940 --> 00:09:07.020
+All right, so if you want to see some of those pieces,
+
+00:09:07.020 --> 00:09:09.020
+I'm going to have these codes at the end as well.
+
+00:09:09.020 --> 00:09:11.780
+But the Vehicle Trends site, that's a link to that source code.
+
+00:09:11.780 --> 00:09:14.979
+I also made another demo one using the Penguins data.
+
+00:09:14.979 --> 00:09:16.700
+And that one's just kind of for fun.
+
+00:09:16.700 --> 00:09:18.940
+It's also got some D3 graphics and other things,
+
+00:09:18.940 --> 00:09:24.099
+just as a demo of how to use Corda to build some of these modular pieces.
+
+00:09:24.099 --> 00:09:27.219
+OK, so the idea of modularity is actually really
+
+00:09:27.219 --> 00:09:29.700
+related to another idea of efficiency.
+
+00:09:29.700 --> 00:09:32.020
+And here, I specifically mean token efficiency,
+
+00:09:32.020 --> 00:09:34.380
+because again, I wasn't writing the code.
+
+00:09:34.380 --> 00:09:35.380
+The agent was.
+
+00:09:35.380 --> 00:09:37.380
+And if you're building a big dashboard, you
+
+00:09:37.380 --> 00:09:41.099
+can burn through tons of tokens very, very quickly.
+
+00:09:41.099 --> 00:09:44.299
+And Corda turned out to be ridiculously efficient.
+
+00:09:44.299 --> 00:09:47.659
+So let me explain a little bit about how that can be.
+
+00:09:47.659 --> 00:09:52.020
+So let's say I want to make this simple little artifact, header
+
+00:09:52.020 --> 00:09:55.020
+with one sentence and some formatting.
+
+00:09:55.020 --> 00:09:59.739
+To make this happen in Cordo, I need 125 characters.
+
+00:09:59.739 --> 00:10:04.020
+That's the markdown you need to make that look like this.
+
+00:10:04.020 --> 00:10:07.820
+Wanted a PDF with LaTeX, it's 252 characters.
+
+00:10:07.820 --> 00:10:11.419
+If I wanted HTML, it's 377 characters.
+
+00:10:11.419 --> 00:10:15.960
+And God forbid you need a Word document, it's 663 characters.
+
+00:10:15.960 --> 00:10:17.700
+And that's just the XML file.
+
+00:10:17.700 --> 00:10:19.299
+There's a bunch of other files.
+
+00:10:19.299 --> 00:10:22.119
+Word docs are extremely expensive to produce.
+
+00:10:22.119 --> 00:10:23.739
+And you can see what you're paying for.
+
+00:10:23.780 --> 00:10:26.619
+It's mostly syntax and some boilerplate stuff.
+
+00:10:26.619 --> 00:10:30.020
+You're not really paying for the content.
+
+00:10:30.020 --> 00:10:31.940
+Now, characters aren't the same as tokens,
+
+00:10:31.940 --> 00:10:34.460
+but I think they kind of illustrate the idea.
+
+00:10:34.460 --> 00:10:35.960
+So I actually did a little experiment
+
+00:10:35.960 --> 00:10:38.020
+just to take this one step further.
+
+00:10:38.020 --> 00:10:40.140
+I went to an agent and said, OK, build me
+
+00:10:40.140 --> 00:10:41.500
+this particular artifact.
+
+00:10:41.500 --> 00:10:44.900
+It was a similar but slightly more complex one than that one.
+
+00:10:44.900 --> 00:10:46.859
+And I said, give me a PDF, HTML, and Docx.
+
+00:10:46.859 --> 00:10:48.780
+And each time, I measured the amount of tokens
+
+00:10:48.780 --> 00:10:50.299
+it took to make the thing.
+
+00:10:50.299 --> 00:10:52.140
+And then I said, OK, give me a QMD file
+
+00:10:52.140 --> 00:10:54.260
+that renders to that same output.
+
+00:10:54.260 --> 00:10:55.820
+And the artifacts were identical.
+
+00:10:55.820 --> 00:10:58.299
+I mean, there was almost no difference between them.
+
+00:10:58.299 --> 00:10:59.760
+But when you look at how much tokens
+
+00:10:59.760 --> 00:11:02.140
+it took to make those things, the PDF
+
+00:11:02.140 --> 00:11:04.099
+was just under twice as many tokens.
+
+00:11:04.099 --> 00:11:05.400
+HTML was four times.
+
+00:11:05.400 --> 00:11:08.739
+And Word was 7.2 times.
+
+00:11:08.739 --> 00:11:10.340
+And the impressive thing to me was
+
+00:11:10.340 --> 00:11:12.219
+Cordo was just like the same.
+
+00:11:12.219 --> 00:11:14.659
+It didn't matter whatever any of those different formats.
+
+00:11:14.659 --> 00:11:16.539
+It took the same amount of tokens.
+
+00:11:16.539 --> 00:11:19.099
+And that's because Cordo is just using Markdown.
+
+00:11:19.099 --> 00:11:20.940
+I mean, all the content inside the document
+
+00:11:20.940 --> 00:11:22.900
+is mostly Markdown.
+
+00:11:22.900 --> 00:11:25.739
+And if you think about how AI agents like to talk with us,
+
+00:11:25.739 --> 00:11:26.979
+they also use Markdown.
+
+00:11:26.979 --> 00:11:28.739
+They just spit out Markdown to us.
+
+00:11:28.739 --> 00:11:31.179
+So it's all just Markdown.
+
+00:11:31.179 --> 00:11:32.659
+And that's it, right?
+
+00:11:32.659 --> 00:11:33.599
+Just use Markdown.
+
+00:11:33.599 --> 00:11:36.619
+And it's very hard to be more efficient than that.
+
+00:11:36.619 --> 00:11:39.659
+So you use less tokens when you build with Cordo.
+
+00:11:39.659 --> 00:11:42.020
+And this really starts to scale when you
+
+00:11:42.020 --> 00:11:44.219
+think about the project itself.
+
+00:11:44.219 --> 00:11:47.219
+They need to just edit one little piece.
+
+00:11:47.219 --> 00:11:49.059
+Kind of ties into this idea of modularity.
+
+00:11:49.059 --> 00:11:54.299
+I can just one particular page on depreciation, for example,
+
+00:11:54.299 --> 00:11:55.859
+make a little edit there.
+
+00:11:55.859 --> 00:11:57.700
+And the agent doesn't have to know that this
+
+00:11:57.700 --> 00:11:59.940
+is part of a bigger app, that this is a whole website.
+
+00:11:59.940 --> 00:12:03.380
+Just one piece, small context windows, fewer tokens.
+
+00:12:03.380 --> 00:12:06.460
+And it also kind of ties into logic, right?
+
+00:12:06.460 --> 00:12:09.260
+If you're building an app with something like Shiny, which
+
+00:12:09.260 --> 00:12:10.460
+no shade, I love Shiny.
+
+00:12:10.460 --> 00:12:11.979
+It's amazing.
+
+00:12:11.979 --> 00:12:13.900
+You do have to make sure the agent knows
+
+00:12:13.900 --> 00:12:16.219
+about inputs and outputs, and that there's maybe
+
+00:12:16.219 --> 00:12:19.059
+some reactive things, and that those are all tied together.
+
+00:12:19.059 --> 00:12:22.500
+And if it doesn't have that context, it'll make mistakes.
+
+00:12:22.500 --> 00:12:24.659
+But I just get to focus on the code chunk with Cordo.
+
+00:12:24.659 --> 00:12:28.020
+So a lot of times I find I'm using way, way less tokens
+
+00:12:28.020 --> 00:12:32.299
+by just doing these little pieces at a time.
+
+00:12:32.299 --> 00:12:36.059
+And then this leads to my last idea, which is correctness.
+
+00:12:36.059 --> 00:12:37.820
+You've heard a little bit about correctness
+
+00:12:37.820 --> 00:12:41.140
+and how do we ensure that agents are doing the right things.
+
+00:12:41.140 --> 00:12:44.500
+So I want to start with a picture.
+
+00:12:44.500 --> 00:12:46.020
+Some of you might have seen this map.
+
+00:12:46.020 --> 00:12:48.099
+It was going around social media about a month ago.
+
+00:12:48.099 --> 00:12:52.140
+Did anybody notice anything wrong with this map?
+
+00:12:52.140 --> 00:12:54.739
+That is not Nigeria.
+
+00:12:54.739 --> 00:12:56.580
+That is not any of those countries, actually.
+
+00:12:56.580 --> 00:12:58.900
+In fact, this little red country is pointing to nothing.
+
+00:12:58.900 --> 00:13:00.140
+I don't.
+
+00:13:00.140 --> 00:13:06.619
+And this was sadly an actual slide from a State Department
+
+00:13:06.619 --> 00:13:08.500
+presentation in a conference.
+
+00:13:08.500 --> 00:13:10.260
+And so hopefully someone got fired.
+
+00:13:10.260 --> 00:13:10.760
+I don't know.
+
+00:13:10.760 --> 00:13:14.940
+But the problem when I saw this was immediately like, oh,
+
+00:13:14.940 --> 00:13:17.020
+there's no version that's going to throw an error.
+
+00:13:17.020 --> 00:13:18.820
+This is exactly what happens when you just
+
+00:13:18.820 --> 00:13:20.260
+ask for the PDF directly.
+
+00:13:20.260 --> 00:13:24.020
+There was no steps in between to verify this,
+
+00:13:24.020 --> 00:13:26.460
+except for just human verification at the end.
+
+00:13:26.460 --> 00:13:30.299
+And if you had asked for source code to build the map,
+
+00:13:30.299 --> 00:13:32.140
+this problem would have just gone away.
+
+00:13:32.140 --> 00:13:34.340
+This is a little bit of R code that produces that map.
+
+00:13:34.340 --> 00:13:37.780
+And you don't even have to know R code to produce this.
+
+00:13:37.780 --> 00:13:40.500
+If you just ask for R code that renders it,
+
+00:13:40.500 --> 00:13:43.500
+you're already going to be much more likely to get it right.
+
+00:13:43.500 --> 00:13:46.099
+And so this idea of rendering from source
+
+00:13:46.099 --> 00:13:48.539
+and building robustness into your workflow
+
+00:13:48.539 --> 00:13:52.940
+is something that I think Cordo enables in a really great way.
+
+00:13:52.940 --> 00:13:55.460
+So I'll illustrate just a few ideas
+
+00:13:55.460 --> 00:13:57.500
+of architecting robustness.
+
+00:13:57.500 --> 00:14:00.820
+So you could start with an agent writing something.
+
+00:14:00.820 --> 00:14:03.059
+But actually, this isn't even just an AI thing.
+
+00:14:03.059 --> 00:14:04.619
+This could just be your collaborator.
+
+00:14:04.619 --> 00:14:07.260
+This could be another human making an error, perhaps.
+
+00:14:07.260 --> 00:14:11.059
+So everything about this workflow is AI or not.
+
+00:14:11.419 --> 00:14:13.979
+But the robustness is still there.
+
+00:14:13.979 --> 00:14:16.659
+So let's say we start with this piece.
+
+00:14:16.659 --> 00:14:18.940
+I have to first render the whole thing.
+
+00:14:18.940 --> 00:14:21.700
+I have to call Cordo render to render my site.
+
+00:14:21.700 --> 00:14:24.260
+And so that's a nice little filter, almost,
+
+00:14:24.260 --> 00:14:26.140
+to say if there's anything wrong,
+
+00:14:26.140 --> 00:14:29.140
+like in any error that my collaborator introduced
+
+00:14:29.140 --> 00:14:32.059
+or an AI introduced, it's going to flag it.
+
+00:14:32.059 --> 00:14:34.539
+And then you can go further and introduce
+
+00:14:34.539 --> 00:14:35.700
+that in a continuous way.
+
+00:14:35.700 --> 00:14:37.239
+So you can put it in a get of action.
+
+00:14:37.239 --> 00:14:41.799
+So every change that's made, every commit to the repo
+
+00:14:41.799 --> 00:14:43.520
+is going to go through this filter
+
+00:14:43.520 --> 00:14:46.719
+and flag if there's anything that was broken.
+
+00:14:46.719 --> 00:14:48.919
+And that's going to happen before it gets deployed.
+
+00:14:48.919 --> 00:14:53.559
+So hopefully, you don't deploy a map that's wildly wrong.
+
+00:14:53.559 --> 00:14:55.099
+And the other nice thing is, well, we
+
+00:14:55.099 --> 00:14:58.320
+were talking earlier about just using plain text in Markdown.
+
+00:14:58.320 --> 00:15:00.080
+Well, those are really easy to read.
+
+00:15:00.080 --> 00:15:02.400
+I'm not having to look at diffs of HTML.
+
+00:15:02.400 --> 00:15:04.080
+I'm looking at diffs of Markdown.
+
+00:15:04.080 --> 00:15:08.559
+And so this is very easy for me to see what changed.
+
+00:15:08.559 --> 00:15:10.000
+In this particular change, we were
+
+00:15:10.000 --> 00:15:12.039
+getting rid of these hard-coded numbers
+
+00:15:12.039 --> 00:15:13.599
+and replacing them with variables
+
+00:15:13.599 --> 00:15:17.080
+so that I can have R compute those values.
+
+00:15:17.080 --> 00:15:20.479
+So if I go back and I update my vehicle trends R package,
+
+00:15:20.479 --> 00:15:21.960
+my dashboard is going to update.
+
+00:15:21.960 --> 00:15:24.719
+I don't have to worry about recalculating those numbers
+
+00:15:24.719 --> 00:15:28.159
+or changing any hard-coded numbers.
+
+00:15:28.159 --> 00:15:31.359
+So those are just three simple observations
+
+00:15:31.359 --> 00:15:33.119
+I've made in working on this project
+
+00:15:33.159 --> 00:15:35.479
+and putting this all together.
+
+00:15:35.479 --> 00:15:38.200
+So there's just some ideas to maybe take home.
+
+00:15:38.200 --> 00:15:41.140
+And I want to return to my title, which
+
+00:15:41.140 --> 00:15:43.599
+I called this talk, The Unreasonable Effectiveness
+
+00:15:43.599 --> 00:15:44.119
+of Cordo.
+
+00:15:44.119 --> 00:15:48.239
+And I didn't want to emphasize the effectiveness part.
+
+00:15:48.239 --> 00:15:49.859
+I think, hopefully, you agree with me
+
+00:15:49.859 --> 00:15:51.239
+that it's a very effective tool.
+
+00:15:51.239 --> 00:15:54.880
+I don't want to sell it too hard on you, but I do love it.
+
+00:15:54.880 --> 00:15:57.520
+To me, what I want to focus on is the unreasonable part,
+
+00:15:57.520 --> 00:16:01.359
+which is that Cordo wasn't built for AI at all.
+
+00:16:01.359 --> 00:16:02.900
+Cordo was for humans.
+
+00:16:02.900 --> 00:16:04.059
+It's for us.
+
+00:16:04.059 --> 00:16:08.099
+And the ideas behind it, there's a long history of those ideas.
+
+00:16:08.099 --> 00:16:10.140
+Its predecessor, like R Markdown,
+
+00:16:10.140 --> 00:16:12.940
+and the general idea of literate programming,
+
+00:16:12.940 --> 00:16:15.700
+going all the way back to people like Donald Knuth,
+
+00:16:15.700 --> 00:16:21.419
+those ideas were rooted in plain text, reproducibility,
+
+00:16:21.419 --> 00:16:23.900
+blending text with code so that humans
+
+00:16:23.900 --> 00:16:25.500
+can understand their analyses better
+
+00:16:25.500 --> 00:16:27.700
+and communicate to each other better.
+
+00:16:27.700 --> 00:16:30.059
+And all of those principles are there.
+
+00:16:30.059 --> 00:16:32.340
+And they just happen to be really, really effective
+
+00:16:32.340 --> 00:16:35.500
+if your collaborator is also an agent.
+
+00:16:35.500 --> 00:16:38.419
+So next time you're building a dashboard or some sort of data
+
+00:16:38.419 --> 00:16:42.140
+product, consider asking for a QMD file
+
+00:16:42.140 --> 00:16:44.020
+and see where it takes you.
+
+00:16:44.020 --> 00:16:44.940
+Thanks.
+
+00:16:44.940 --> 00:16:45.440
+Thank you.
+
+00:16:45.440 --> 00:16:45.940
+Thank you.
+
+00:16:45.940 --> 00:16:46.440
+Thank you.
+
+00:16:46.440 --> 00:16:46.940
+Thank you.
+
+00:16:46.940 --> 00:16:47.440
+Thank you.
+
+00:16:47.440 --> 00:16:47.940
+Thank you.
+
+00:16:47.940 --> 00:16:48.440
+Thank you.
+
+00:16:48.440 --> 00:16:48.940
+Thank you.
+
+00:16:48.940 --> 00:16:49.440
+Thank you.
+
+00:16:49.440 --> 00:16:49.940
+Thank you.
+
+00:16:49.940 --> 00:16:52.440
+Thank you.
+
+00:16:52.440 --> 00:16:53.539
+Thank you so much.
+
+00:16:53.539 --> 00:16:55.580
+I have some questions.
+
+00:16:55.580 --> 00:16:58.739
+The first one is, how does this approach
+
+00:16:58.739 --> 00:17:02.260
+scale for dashboards with large data sets
+
+00:17:02.260 --> 00:17:04.900
+and many concurrent users?
+
+00:17:04.900 --> 00:17:06.540
+And the second part is, how do you
+
+00:17:06.540 --> 00:17:11.140
+decide what gets computed at render time versus in the browser
+
+00:17:11.140 --> 00:17:13.140
+or on the server?
+
+00:17:13.140 --> 00:17:14.260
+Right, right.
+
+00:17:14.260 --> 00:17:17.380
+So I should emphasize that the vehicle package is based
+
+00:17:17.380 --> 00:17:22.459
+on something like 100 million rows of vehicle listings.
+
+00:17:22.459 --> 00:17:25.459
+It does scale very well, even with large data sets.
+
+00:17:25.459 --> 00:17:27.979
+The little data package thing worked particularly well
+
+00:17:27.979 --> 00:17:28.660
+in this case.
+
+00:17:28.660 --> 00:17:35.099
+But the idea, I think, is that everything executes at render.
+
+00:17:35.099 --> 00:17:38.900
+So if you have a problem where the execution of something
+
+00:17:38.900 --> 00:17:40.979
+is going to take an hour or something like that,
+
+00:17:40.979 --> 00:17:42.579
+then this will slow down.
+
+00:17:42.579 --> 00:17:44.459
+But I think that would also kind of slow down
+
+00:17:44.459 --> 00:17:45.380
+with other frameworks.
+
+00:17:45.380 --> 00:17:48.859
+So there's a lot of prepping all the data
+
+00:17:48.859 --> 00:17:51.979
+and getting everything cleaned up so that when it renders,
+
+00:17:51.979 --> 00:17:52.739
+it renders fast.
+
+00:17:52.739 --> 00:17:54.439
+So there's all kinds of data engineering
+
+00:17:54.439 --> 00:17:56.479
+work that needs to be done to make this, I think,
+
+00:17:56.479 --> 00:17:57.660
+an effective solution.
+
+00:17:57.660 --> 00:17:59.859
+What was the second question?
+
+00:17:59.859 --> 00:18:03.140
+How do you decide what gets computed at render time?
+
+00:18:03.140 --> 00:18:04.420
+Oh, yeah.
+
+00:18:04.420 --> 00:18:07.180
+Yeah, everything is static with this approach.
+
+00:18:07.180 --> 00:18:10.260
+If you're building a dashboard in Cordo, everything is static.
+
+00:18:10.260 --> 00:18:12.339
+So if you need something interactive or something
+
+00:18:12.339 --> 00:18:14.619
+to recompute, you have to find a way to do that.
+
+00:18:14.619 --> 00:18:18.780
+And it might be using some wasm somewhere in there,
+
+00:18:18.780 --> 00:18:21.459
+WebAssembly, either in Python or R,
+
+00:18:21.459 --> 00:18:23.180
+to have some compute happening.
+
+00:18:23.180 --> 00:18:27.739
+Or you can go very, very far, like that map,
+
+00:18:27.739 --> 00:18:31.260
+by pre-computing things and generating
+
+00:18:31.260 --> 00:18:32.780
+individual artifacts that you can just
+
+00:18:32.780 --> 00:18:35.660
+drop into your dashboard.
+
+00:18:35.660 --> 00:18:38.260
+So a full, shiny app that's computing in real time,
+
+00:18:38.260 --> 00:18:40.939
+hosted somewhere else, you can just iframe it in,
+
+00:18:40.939 --> 00:18:43.300
+and the user doesn't know.
+
+00:18:43.300 --> 00:18:45.380
+OK, and I have another question.
+
+00:18:45.380 --> 00:18:50.819
+Is crosstalk with HTML widgets, DD and Plotly,
+
+00:18:50.819 --> 00:18:53.579
+the only way you know how to achieve
+
+00:18:53.579 --> 00:18:56.660
+linked, interactive graphics?
+
+00:18:56.660 --> 00:18:58.780
+Can crosstalk be used in a pod?
+
+00:19:05.260 --> 00:19:07.739
+And yes, everything, this is a Cordo slide deck.
+
+00:19:07.739 --> 00:19:09.900
+So everything that you saw moving and moving around
+
+00:19:09.900 --> 00:19:13.099
+in there is exactly the same as a Cordo website.
+
+00:19:13.099 --> 00:19:13.599
+Cool.
+
+00:19:13.599 --> 00:19:15.020
+I think that's all the questions.
+
+00:19:15.020 --> 00:19:15.780
+Thank you so much.
+
+00:19:15.780 --> 00:19:16.300
+Thanks.
+
+00:19:16.300 --> 00:19:18.020
+Thank you.
+

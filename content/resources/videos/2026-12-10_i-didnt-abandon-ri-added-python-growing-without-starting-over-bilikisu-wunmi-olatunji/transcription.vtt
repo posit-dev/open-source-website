@@ -1,0 +1,371 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Hello, everybody. I believe a lot of you can relate to the struggles of learning a new
+
+00:00:09.000 --> 00:00:14.640
+language when you've developed high proficiency and experience in one language. And today
+
+00:00:14.640 --> 00:00:19.520
+I'm going to share my story with you in hopes that you can find some sort of motivation
+
+00:00:19.520 --> 00:00:25.160
+or push to take that first step to learning a new language. And you don't have to abandon
+
+00:00:25.160 --> 00:00:31.160
+the one you're already proficient in. The two can coexist, even three or more.
+
+00:00:31.160 --> 00:00:41.000
+Who am I? I'm Bilikisu Olatunji. I'm a data scientist, a certified R instructor, the founder
+
+00:00:41.000 --> 00:00:46.759
+and co-organizer of Abuja R User Group and R-Ladies Abuja. I'm thrilled to have this
+
+00:00:46.840 --> 00:00:54.520
+opportunity with you guys to share my story that I Didn't Abandon R—I Added Python.
+
+00:00:55.799 --> 00:01:01.959
+Back then, I've always felt comfortable living this personality as the R-Lady.
+
+00:01:03.000 --> 00:01:10.199
+But then the narrative started changing. Opportunities came knocking. Data scientists
+
+00:01:10.199 --> 00:01:18.599
+rose. Data analysts rose. Gigs in Python, data science, consultancy opportunities,
+
+00:01:18.599 --> 00:01:29.639
+freelancing opportunities, all need that same thing. Python is required. Python, Python, Python.
+
+00:01:29.639 --> 00:01:36.120
+This was not okay with me. The same feeling was going on within my network and community back
+
+00:01:36.199 --> 00:01:44.519
+then. And every time such an opportunity appeared, I had the same response. I'm not ready yet. I had
+
+00:01:44.519 --> 00:01:53.320
+the fear of failing, doubt, overthinking. Perfectionism sank in gradually. And it became
+
+00:01:53.320 --> 00:02:01.080
+a normal thing for me. I always felt there is a level that I needed to be before I can take up
+
+00:02:01.080 --> 00:02:07.720
+such roles. All these thoughts hid in my head. And I kept waiting, procrastinating, making up
+
+00:02:07.720 --> 00:02:15.000
+excuses. So many. So while going through this stage in my career, I slowly realized something
+
+00:02:15.000 --> 00:02:23.399
+uncomfortable. Waiting until I felt ready was costing me opportunities. I lost so many opportunities
+
+00:02:24.199 --> 00:02:31.320
+under the fact that I wasn't ready. Or I didn't know enough. So I took so many courses, added
+
+00:02:31.320 --> 00:02:39.080
+skills, tools, techniques, workflows, and the list goes on. So I eventually asked myself,
+
+00:02:39.080 --> 00:02:47.399
+what if being ready doesn't come before action? I reached out for help. This one decision saved
+
+00:02:47.399 --> 00:02:55.000
+my career. Having a support system when you're sinking, when you're sinking in and you can't
+
+00:02:55.000 --> 00:03:01.639
+really cry out is very, very important. Very important. So my mentor told me back then,
+
+00:03:02.199 --> 00:03:10.360
+just try one project. What would be the worst-case scenario? You failed. I would be there to support
+
+00:03:10.360 --> 00:03:18.360
+you and so are your colleagues, your friends, your network. That was it. I took that decision
+
+00:03:18.360 --> 00:03:24.919
+to start small. I wasn't going to wait until I became a Python expert. I took on a project that
+
+00:03:24.919 --> 00:03:33.960
+felt relatable then. I told myself I didn't need to know everything. Taking this first step is all
+
+00:03:34.039 --> 00:03:41.880
+I needed. And honestly, that first project changed everything for me. I got my hands dirty.
+
+00:03:43.639 --> 00:03:50.360
+I started the project knowing very little about Python. I made mistakes. I asked questions. I got
+
+00:03:50.360 --> 00:03:58.360
+help from mentors and colleagues. I used Stack Overflow. I used AI. It was scary, difficult,
+
+00:03:58.360 --> 00:04:05.800
+and stressful. But I successfully completed the first project. Python stopped feeling like this
+
+00:04:05.800 --> 00:04:13.080
+huge, scary thing that I had to conquer before I could begin. I was learning while doing,
+
+00:04:13.800 --> 00:04:20.760
+working on a Python project. This first experience became a routine, a pattern that I followed
+
+00:04:20.760 --> 00:04:27.399
+working on similar projects. It made me confident. It made me realize I wasn't starting from zero.
+
+00:04:28.679 --> 00:04:34.839
+I already had years of experience knowing how to solve problems, a good mastery of data analysis,
+
+00:04:35.399 --> 00:04:41.480
+modeling, and reproducible workflows. So instead of throwing all of that away and starting again
+
+00:04:41.480 --> 00:04:48.679
+because they are in R, thinking I was learning something new, I built from where I was strongest,
+
+00:04:48.679 --> 00:04:56.679
+my experience in R. And over time, that became my reference, my simple playbook,
+
+00:04:57.559 --> 00:05:06.200
+wrap, validate, and swap. And this is what I do. I have since used this playbook in all my projects,
+
+00:05:06.200 --> 00:05:14.279
+which are summarized into three very different real-world situations. I will explain one by one.
+
+00:05:14.359 --> 00:05:24.200
+The first experience taught me something really important. Sometimes the client doesn't care about
+
+00:05:24.200 --> 00:05:30.359
+what language you're going to use. They care more about whether you can solve the problem or not.
+
+00:05:31.399 --> 00:05:37.720
+I worked on a project where the goal was to produce a system that would give their team
+
+00:05:38.679 --> 00:05:45.799
+a means of reproducing their annual reports. This was an ELT institution. The people I was
+
+00:05:45.799 --> 00:05:54.200
+working with didn't need me to prove that I could write beautiful R code, or maybe I should show my
+
+00:05:54.200 --> 00:06:00.839
+expertise in Python. They needed a system that could take their data and reliably produce their
+
+00:06:00.839 --> 00:06:08.679
+reports. Now, when I first heard that there would be some Python involved, the old version
+
+00:06:08.679 --> 00:06:16.440
+of me panicked. My old naive self would have declined. The main reason, I didn't know enough
+
+00:06:16.440 --> 00:06:22.600
+Python to deliver on the project. I didn't want to commit to learning a new programming language
+
+00:06:22.600 --> 00:06:31.320
+then. But this time, I approached it differently. I took the risk. I wrapped the program around what
+
+00:06:31.320 --> 00:06:38.760
+I already understood from the business goals. I started by asking, what problem am I actually
+
+00:06:38.760 --> 00:06:46.679
+trying to solve? I used R for the parts of the workflow where I was kind of confident in,
+
+00:06:47.559 --> 00:06:53.079
+working with the data, exploring it, analyzing needs, creating visuals, and building the
+
+00:06:53.079 --> 00:07:00.040
+reproducible reporting workflow. Here, we're talking about packages in R, like Tinyverse,
+
+00:07:00.040 --> 00:07:07.959
+Quarto, Target, Point Black, and so on, and using tools like GitHub Actions. Then I validated the
+
+00:07:07.959 --> 00:07:14.600
+work against the team that actually mattered. Did I deliver a solution that produced what the
+
+00:07:14.600 --> 00:07:21.239
+client needed? The client is able to run the workflow, reproduce the needed reports, and
+
+00:07:21.239 --> 00:07:28.519
+deliver the same value next year. That was it. Because at the end of the day, that's what success
+
+00:07:28.519 --> 00:07:37.399
+looks like. And where Python was needed, I used it. Knowing which programming language or tools to use
+
+00:07:37.399 --> 00:07:44.519
+matters. You need to understand this. So, the key takeaway for me was that
+
+00:07:45.959 --> 00:07:54.920
+it's all about the clients, the products, and the value you deliver. The client really cares
+
+00:07:54.920 --> 00:08:00.760
+about your programming identity. Rather, they care about whether you can solve the problem.
+
+00:08:01.320 --> 00:08:10.920
+The second scenario created a much more harder one for me. So, this time, I couldn't stay mostly
+
+00:08:10.920 --> 00:08:16.600
+inside my comfort zone. I found myself working in an environment where the people around me were
+
+00:08:16.600 --> 00:08:23.799
+actually working using Python. I had gained some competencies working on some projects,
+
+00:08:24.600 --> 00:08:29.160
+and subsequent practices and learning had strengthened my knowledge in Python.
+
+00:08:30.760 --> 00:08:36.200
+But the imposter syndrome wasn't helping at this point, and this is where the old voice came back.
+
+00:08:36.760 --> 00:08:44.440
+But like I said, you're not ready. You don't know enough yet. So, I paused, stepped back,
+
+00:08:45.000 --> 00:08:51.479
+and picked up my playbook, wrapping my head around what I knew from my knowledge of the data science
+
+00:08:51.479 --> 00:08:58.679
+problem workflow. I understood data analysis, the modeling concepts, and so on. Basically,
+
+00:08:58.679 --> 00:09:06.039
+I understood what I was trying to achieve. The problem was that I wasn't confident to express
+
+00:09:06.039 --> 00:09:11.960
+everything I knew in Python, and that was a very big and different problem this time around.
+
+00:09:12.599 --> 00:09:19.960
+This is where AI became incredibly useful for my problem. I could work through a problem using
+
+00:09:19.960 --> 00:09:27.479
+concepts I already understood in R, and then use AI to help me understand how to translate that
+
+00:09:27.479 --> 00:09:36.200
+into Python. I got to understand how the workflow looks like in Python, and how I can implement that
+
+00:09:36.200 --> 00:09:44.919
+as well. And slowly, Python became something I could learn while doing the work. Of course,
+
+00:09:44.919 --> 00:09:51.960
+I couldn't just copy something from AI and assume it was correct. As our trusty Chachipiti would
+
+00:09:51.960 --> 00:10:01.000
+always say, Chachipiti can make mistakes. Check important info. Yeah, I had to validate if it
+
+00:10:01.000 --> 00:10:07.719
+makes sense, and it produces the expected results, referencing what I already understand about the
+
+00:10:07.719 --> 00:10:15.239
+problem. The validation is actually not complete until it aligns with my understanding from R,
+
+00:10:15.239 --> 00:10:22.280
+which actually is my valuable reference point. So gradually, I started moving more of my work
+
+00:10:22.280 --> 00:10:30.039
+between R and Python, one problem at a time. I was moving between familiarity and experience,
+
+00:10:30.039 --> 00:10:37.320
+which slowly translates into confidence for me. That experience taught me something I wish I had
+
+00:10:37.320 --> 00:10:42.760
+understood much earlier. You don't need to know everything before you start.
+
+00:10:43.719 --> 00:10:51.479
+You just need to know enough to take the next step. For me, learning has become part of the
+
+00:10:51.479 --> 00:11:00.119
+work I do every day in all my projects. I don't shy away from that. The third experience was
+
+00:11:00.119 --> 00:11:07.000
+probably the point where I realized just how far I had come. I believed more that I wasn't just
+
+00:11:07.000 --> 00:11:13.960
+working on a small task that required me to understand a little Python. I was working with
+
+00:11:13.960 --> 00:11:19.799
+a team involved in a project where we were using Python to deliver on a machine learning and
+
+00:11:19.799 --> 00:11:27.559
+generative AI model that understand and predict customer behavior. And honestly, this was when I
+
+00:11:27.559 --> 00:11:35.320
+realized how confident I have grown to hop onto the project without hesitation. Definitely,
+
+00:11:35.320 --> 00:11:40.679
+working on a project involving machine learning and generative AI is not going to be that simple.
+
+00:11:40.679 --> 00:11:48.919
+Yeah, I needed to spend time preparing before I could even begin. So once again, understanding
+
+00:11:48.919 --> 00:11:57.159
+where to start is very, very important. The confidence and energy I got from the past
+
+00:11:57.159 --> 00:12:02.919
+projects, either from failures or successes, should not blind me from taking time to wrap
+
+00:12:02.919 --> 00:12:11.960
+the problem around the things I already understand. How have I been able to achieve or execute this
+
+00:12:11.960 --> 00:12:19.479
+project in R in the past? Using my tools like tidyverse, point plan, target, tidy models, etc.
+
+00:12:20.919 --> 00:12:29.239
+is a question I have to answer. That is my starting point because the project is not different,
+
+00:12:29.239 --> 00:12:36.280
+although it involves Python, machine learning or generative AI, it doesn't take away the fact that
+
+00:12:36.280 --> 00:12:45.559
+we are still talking about the final product, AI or ML model. The technology or the tools or the
+
+00:12:46.599 --> 00:12:52.679
+name might be different, but the problem-solving process is similar. And because the project
+
+00:12:52.679 --> 00:12:59.880
+involves such new things, it does not take away the fact that the process is similar and validation
+
+00:12:59.880 --> 00:13:07.640
+just became even more important. We need to do more than just building models. We need to follow
+
+00:13:07.640 --> 00:13:15.640
+some standards, laws and procedures. So that was another important realization for me. New technology
+
+00:13:16.599 --> 00:13:24.039
+does actually not remove the need for the good old process. It just makes the need to validate
+
+00:13:24.039 --> 00:13:32.280
+the new technology even more important. And this time, swapping felt completely different, yes.
+
+00:13:32.919 --> 00:13:37.960
+At this point, Python, machine learning and generative AI became the main part of the ML
+
+00:13:37.960 --> 00:13:45.159
+workflow. Working on this project, I have come to really understand something important again.
+
+00:13:45.719 --> 00:13:52.119
+My first language was never supposed to be my final destination. It actually gave me my foundation
+
+00:13:52.119 --> 00:13:59.479
+to excel in different environments. I learned the way I think about data using R. R gave me
+
+00:13:59.479 --> 00:14:06.039
+the analytical foundation I needed. And instead of throwing that away, when something new came along,
+
+00:14:06.039 --> 00:14:13.799
+I learned the fact that I needed to build on it. I needed to build on what I know.
+
+00:14:14.760 --> 00:14:20.520
+That was a powerful lesson I'm experiencing right now. I'm learning and relearning.
+
+00:14:21.960 --> 00:14:28.760
+When I started this journey, I made a choice that being an R person was just good enough.
+
+00:14:30.039 --> 00:14:36.760
+Becoming a Pythonista wasn't part of the plan at all. But right now, I'm enjoying the fact that I
+
+00:14:36.760 --> 00:14:45.159
+can say I am a polyglot. And if there's one thing I hope you can take away from my story,
+
+00:14:45.159 --> 00:14:53.960
+it is this. You don't have to feel ready before you begin. This could cost you a lot of opportunities
+
+00:14:53.960 --> 00:15:01.960
+and bad recommendations. Be open to learning new tools, languages, technologies, because your first
+
+00:15:01.960 --> 00:15:08.599
+language shouldn't be your last. You're going to build confidence by working your way into it.
+
+00:15:09.640 --> 00:15:15.719
+You also need to maintain consistent principles while working, okay? Do not focus too much
+
+00:15:15.719 --> 00:15:22.840
+attention on your tools. Understand the problem and the value as it relates to the projects.
+
+00:15:22.840 --> 00:15:31.000
+Remember, you don't need to be ready to begin. Thank you.
+

@@ -1,0 +1,512 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:11.840
+Hello, everyone. Like Sarah said, I am Isabel Zimmerman. I am a software engineer on the
+
+00:00:11.840 --> 00:00:19.840
+Positron team, which means I spend my 9 to 5 building and using tools to make data science
+
+00:00:19.840 --> 00:00:27.879
+better. But in my 5 to 9 after work, I use and build tools to make books. I love this
+
+00:00:27.879 --> 00:00:33.560
+craft. I think it's so fun. I get to combine so many different mediums. I get to sew. I
+
+00:00:33.560 --> 00:00:40.520
+get to paint. I get to do paper crafts. And it takes a lot of tools. But each story is
+
+00:00:40.520 --> 00:00:44.639
+a little different, and I want to make sure I'm using the right things to get the point
+
+00:00:44.639 --> 00:00:51.119
+across about how much I love each of these stories. And I have a thesis that a good tool
+
+00:00:51.119 --> 00:00:58.000
+or a good product must first and foremost, like, work for the task at hand. But secondly,
+
+00:00:58.000 --> 00:01:03.119
+we need to make sure we're using the right tool at the right place at the right time.
+
+00:01:03.119 --> 00:01:09.000
+So when I started rebinding books, I had one pair of craft scissors, you know, like $3.99
+
+00:01:09.000 --> 00:01:13.680
+from Walmart or whatever, and it didn't matter if I was cutting fabric, if I was cutting
+
+00:01:13.680 --> 00:01:19.900
+cardboard. I was using these scissors for literally everything. Literally everything.
+
+00:01:19.900 --> 00:01:24.739
+And that was perfect. You know, I was a beginner. I didn't have the bandwidth to learn all of
+
+00:01:24.739 --> 00:01:30.260
+these new skills and also be swapping out for all of these different specialized tools.
+
+00:01:30.260 --> 00:01:34.300
+But nowadays, as I've grown in my craft, I will pick up fabric scissors if I'm cutting
+
+00:01:34.300 --> 00:01:39.220
+book cloth. I will maybe use a box cutter for the chipboard. And this has changed, you
+
+00:01:39.220 --> 00:01:44.699
+know, as I evolve. And if I move this thesis to some non-bookish
+
+00:01:44.699 --> 00:01:51.660
+products, we can talk about the Positron IDE. So perhaps this conference or online,
+
+00:01:51.660 --> 00:01:56.019
+you've seen Positron. And it's a great tool. And maybe you've heard, like, Positron on
+
+00:01:56.019 --> 00:02:00.339
+Workbench. And maybe you've heard Positron and Posit Cloud. And maybe you've heard Positron
+
+00:02:00.339 --> 00:02:07.620
+on SageMaker. And all of these other flavors of, like, where and what this is. And I want
+
+00:02:07.620 --> 00:02:12.300
+everybody to think that, you know, these are all configurations of the same tool. This
+
+00:02:12.300 --> 00:02:17.020
+is not different things in different places. It's, like, one tool with, like, four different
+
+00:02:17.020 --> 00:02:21.339
+front doors. And this works because we can actually cut
+
+00:02:21.339 --> 00:02:26.259
+Positron in half. I'm not sure if it's technically hot dog or hamburger style. But there's a
+
+00:02:26.259 --> 00:02:31.179
+front end and there's a back end. The front end is what you can see and what you can touch.
+
+00:02:31.179 --> 00:02:35.779
+It's what's showing you your plots. It's what's showing you your variables. And the back end
+
+00:02:35.779 --> 00:02:42.820
+is what's actually executing your R or Python or whatever other code.
+
+00:02:42.820 --> 00:02:47.220
+And if we think about the first flavor of Positron, and this is probably the most popular
+
+00:02:47.220 --> 00:02:53.179
+one, we think of desktop Positron. So this is sort of like our craft scissors. This is
+
+00:02:53.179 --> 00:02:57.740
+great. Craft scissors, oftentimes, for many people, if you're not doing weird bookbinding,
+
+00:02:57.740 --> 00:03:04.820
+all you will ever need. And that is perfectly fine. It is general purposed. They're very
+
+00:03:04.820 --> 00:03:12.619
+well used. Very established tool. And what Positron on the desktop really means
+
+00:03:12.619 --> 00:03:18.059
+is that the front end and the back end are both on your local machine. So I have been
+
+00:03:18.059 --> 00:03:23.820
+on the Positron team since it was launched. When we first were showing people Positron
+
+00:03:23.820 --> 00:03:29.740
+and having people try it out, this was the flavor that we were distributing to people.
+
+00:03:29.740 --> 00:03:37.259
+So maybe that becomes not such a surprise that this is the most widely used way of Positron.
+
+00:03:37.259 --> 00:03:41.020
+If you're wondering, like, oh, I don't know if I'm using desktop or something else, if
+
+00:03:41.020 --> 00:03:45.500
+you went to the Positron website and clicked the download button, this is in fact the flavor
+
+00:03:45.500 --> 00:03:52.100
+that you're using. It's quite easy to use, easy to download. You get to be both the user
+
+00:03:52.100 --> 00:03:59.179
+and the administrator of your own IDE. This comes with a lot of benefits. You have full
+
+00:03:59.179 --> 00:04:05.820
+control of your IDE. You get to customize whatever you want. This kind of has an asterisk
+
+00:04:05.820 --> 00:04:10.500
+if you're someone on a locked down laptop. But more or less, you get to do whatever you
+
+00:04:10.500 --> 00:04:16.019
+want with this IDE. You can manage your own installation and upgrades. So if you want
+
+00:04:16.019 --> 00:04:20.660
+to be on the dailies of Positron, you can set that setting. If you only want the stable
+
+00:04:20.660 --> 00:04:28.179
+releases, everything is up to you. Which means some cons of Positron IDE is that you
+
+00:04:28.179 --> 00:04:36.459
+have full control. You are the one who has to figure out where Python and R get installed.
+
+00:04:36.459 --> 00:04:41.380
+You have to figure out how to install Python to begin with. And it also means, because
+
+00:04:41.380 --> 00:04:46.739
+all of this is on your machine, that you are limited by however beefy your own personal
+
+00:04:46.739 --> 00:04:53.299
+laptop is. So if we're thinking about the time and place for desktop Positron, it could
+
+00:04:53.299 --> 00:04:59.100
+be almost any time and place. This is where people generally start. But it's possible
+
+00:04:59.100 --> 00:05:04.500
+that you end up with some frustrations with this tool. Maybe you are somebody who gives
+
+00:05:04.500 --> 00:05:10.779
+workshops or teaches a class or works with a lot of other people, and you end up being
+
+00:05:10.779 --> 00:05:18.899
+the one-to-one administrator of everybody's personal laptop and everybody's Python installations.
+
+00:05:18.899 --> 00:05:24.339
+And that can be really frustrating and make it feel like it's not quite the right fit.
+
+00:05:24.339 --> 00:05:30.380
+Maybe you're someone who works with very big data or, you know, very large models, and
+
+00:05:30.380 --> 00:05:34.820
+when you press that little run button, it feels like your laptop is about to take off
+
+00:05:34.820 --> 00:05:41.299
+into the stratosphere, the fans are running, and your laptop gets a little loud, it slows
+
+00:05:41.299 --> 00:05:48.500
+down, maybe it doesn't quite work. So I want to show a couple different flavors of what
+
+00:05:48.500 --> 00:05:54.899
+maybe you can change to or what may be a good option for you if you're running into frustrations
+
+00:05:54.899 --> 00:06:02.260
+about the time and place of Positron itself. And the first one is a browser-based flavor.
+
+00:06:02.260 --> 00:06:07.179
+I'm going to call this the crazy scissors, one, because I think it's a fun photo, and
+
+00:06:07.179 --> 00:06:13.260
+two, because there's a lot of guardrails with the scissors, much like there are guardrails
+
+00:06:13.260 --> 00:06:20.140
+in a browser-based IDE. So users will only be cutting in waves or scallops, and you can
+
+00:06:20.140 --> 00:06:28.140
+have kind of this right shape for folks. And if we think about desktop is all on your machine,
+
+00:06:28.140 --> 00:06:33.899
+browser is all off your machine. So for users, it's quite easy. You type on your laptop,
+
+00:06:33.899 --> 00:06:41.299
+you know, mysite.com slash Positron, wherever you enter your Positron, and this front end
+
+00:06:41.299 --> 00:06:46.739
+and this back end are running somewhere else. And that somewhere else can be a lot of different
+
+00:06:46.739 --> 00:06:52.380
+places. But if we think about users for a second here, this is really great for a lot
+
+00:06:52.380 --> 00:06:58.820
+of different use cases. There is no setup. You no longer have to be everyone's IT person.
+
+00:06:58.820 --> 00:07:03.619
+You will now have, like, one admin, one level, and that will be distributed to everyone.
+
+00:07:03.619 --> 00:07:08.619
+So these guardrails are set up for folks. You can maybe turn AI off for everyone or
+
+00:07:08.619 --> 00:07:13.059
+make sure everyone's Python is in the same place with the same packages. And it also
+
+00:07:13.059 --> 00:07:18.500
+means that the compute is no longer limited to just your machine. It is however big that
+
+00:07:18.500 --> 00:07:25.859
+somewhere else is. So there is an elephant in the room. Where is somewhere else? And so
+
+00:07:25.859 --> 00:07:30.980
+Positron can be run on a bunch of different platforms. The most popular one that you will
+
+00:07:30.980 --> 00:07:35.380
+probably see just on the other side of these doors, or you've maybe seen it online if you're
+
+00:07:35.380 --> 00:07:43.779
+watching virtually, is on Workbench. So Workbench is a Posit product that you install, you use,
+
+00:07:43.779 --> 00:07:48.820
+it runs a bunch of different IDEs, and you're running it on your own company's infrastructure.
+
+00:07:49.619 --> 00:07:55.700
+So that can be as large as folks want it to be. And Workbench has been around almost as
+
+00:07:55.700 --> 00:08:00.500
+long as Positron has. So this has been available for quite some time for folks to use.
+
+00:08:02.739 --> 00:08:08.660
+It's really especially fit for high compliance needs. There's a lot of cool features.
+
+00:08:08.660 --> 00:08:13.059
+This is not a talk about Workbench in particular. There are folks in other places that are going
+
+00:08:13.059 --> 00:08:19.299
+to be telling you all about that. But it does require somebody to set up your Workbench product
+
+00:08:19.299 --> 00:08:27.380
+itself. But it's great because again, you can run beefier workloads. You can have more high
+
+00:08:27.380 --> 00:08:31.700
+compliance for like auditing and such. And again, this is something that will be set up
+
+00:08:32.659 --> 00:08:38.020
+equivalently for everyone. There's no more of like, oh, it just works on my machine or something like
+
+00:08:38.020 --> 00:08:46.419
+that. Positron has been available on Workbench for a while. And earlier this year, my team and
+
+00:08:46.419 --> 00:08:53.539
+I talked to a lot of educators. And, you know, education is often restricted by resources.
+
+00:08:53.539 --> 00:08:59.460
+Whether that resource is time or IT departments. And as we were talking to these folks, something
+
+00:08:59.460 --> 00:09:05.219
+we heard over and over again is Workbench feels like a heavy lift to get started with.
+
+00:09:05.219 --> 00:09:12.419
+We have already bought into a different ecosystem. Like Jupyter. So, during these conversations,
+
+00:09:13.059 --> 00:09:18.659
+it really spoke to me. I owe a lot of what I know to these beautiful, wonderful educators who have
+
+00:09:18.659 --> 00:09:25.460
+been part of my life. And so, I've spent the last couple months making a flavor of Positron
+
+00:09:25.460 --> 00:09:28.659
+that works inside of JupyterHub that is free for educational use.
+
+00:09:28.820 --> 00:09:34.820
+So, if you were interested in using Jupyter or Positron on top of JupyterHub, you can install
+
+00:09:34.820 --> 00:09:43.219
+a Python package called JupyterPositronProxy. I think now that I'm blanking on it. But anyway,
+
+00:09:43.219 --> 00:09:48.179
+you can install this Python package. It's available on the Positron docs. And you're able to open up
+
+00:09:48.179 --> 00:09:55.140
+Positron just like you would a Jupyter notebook. So, it's free for educational use. It requires a
+
+00:09:55.539 --> 00:10:04.739
+license. That license is $0 and will be $0 forever. And this is a great fit for classrooms or higher
+
+00:10:04.739 --> 00:10:12.340
+education or places that are already bought into a JupyterHub ecosystem. And students shouldn't have
+
+00:10:12.340 --> 00:10:17.619
+to install anything. Perhaps they're not at that point in their journey where they can manage and
+
+00:10:17.619 --> 00:10:25.619
+be that admin for their entire machine. There is a lower admin burden because it loads into the
+
+00:10:25.619 --> 00:10:34.739
+Jupyter ecosystem rather than being a completely new product like Workbench. So, back to those
+
+00:10:34.739 --> 00:10:41.940
+interviews earlier this year. We heard Jupyter a lot. But something else we heard a lot was
+
+00:10:41.940 --> 00:10:48.979
+Positron on Posit Cloud. And if you haven't used Posit Cloud before, if you go to literally
+
+00:10:48.979 --> 00:10:54.659
+Posit.cloud on your laptop, probably by the end of this talk, you could be running Positron in the
+
+00:10:54.659 --> 00:11:02.820
+browser. So, as of just a few weeks ago, the Posit Cloud team has been working really hard to get
+
+00:11:02.820 --> 00:11:09.460
+this available for folks. And now we can use Positron at this format in preview. And we'd be
+
+00:11:09.460 --> 00:11:16.020
+really interested in any feedback folks have as they're using this new product. This is truly as
+
+00:11:16.020 --> 00:11:22.739
+easy as clicking on a link. So, this requires no infrastructure from your end. It requires no IT
+
+00:11:22.739 --> 00:11:29.380
+team. It's just folks going to this link and starting at Positron. So, this is amazing for
+
+00:11:29.380 --> 00:11:35.859
+users. Click and go. There's no infrastructure. It's ideal for trying Positron out. Perhaps you're
+
+00:11:35.859 --> 00:11:42.179
+not somebody who is teaching a class. Maybe you just want to try Positron out and you're not quite
+
+00:11:42.179 --> 00:11:47.539
+convinced that you want to install it on your laptop yet. This is an amazing place to be. It's
+
+00:11:47.539 --> 00:11:53.539
+also a good fit for onboarding a group of students without managing everybody's individual installation.
+
+00:11:55.940 --> 00:12:02.580
+And there is one more place that I'll speak about very briefly. And that is Positron on AWS
+
+00:12:02.580 --> 00:12:07.299
+SageMaker. It was mentioned a couple different times. There's a lunch about this as well.
+
+00:12:08.260 --> 00:12:16.739
+But Positron on AWS is another way to run Positron. It's great for folks who are already bought into
+
+00:12:16.739 --> 00:12:22.179
+the AWS ecosystem and your data is staying close to your compute. So, you don't need to move out
+
+00:12:22.179 --> 00:12:32.260
+of this AWS ecosystem. All right. So, we've seen desktop Positron where it's all on your laptop.
+
+00:12:32.739 --> 00:12:38.900
+We've seen browser-based where it's nothing on your laptop. And I'm here to also show you a
+
+00:12:38.900 --> 00:12:44.979
+secret third option where we can split this down the middle. And we can think about this sort of
+
+00:12:44.979 --> 00:12:50.020
+like our fabric scissors. If you have the right materials, it will slide right through. It will
+
+00:12:50.020 --> 00:13:00.659
+feel very, very great. And this happens because you have the front end on your laptop and the
+
+00:13:00.659 --> 00:13:06.979
+back end somewhere else. This actually does not have a fancy product name. It is just connecting
+
+00:13:06.979 --> 00:13:13.380
+via remote SSH. It means there is no browser involved. There's no admin managed platform.
+
+00:13:13.380 --> 00:13:18.820
+It is the same connection you'd use if you're SSHing via a terminal. But instead, you can use
+
+00:13:18.820 --> 00:13:26.260
+it inside of Positron. So, for folks who already have a remote machine, if that's a lab server,
+
+00:13:26.340 --> 00:13:32.500
+if that's a cloud VM, or like an HPC node, and you just want to point an IDE at it,
+
+00:13:33.539 --> 00:13:40.179
+you know, no browser, no admins or anything like that, just SSH access. It will feel exactly
+
+00:13:40.179 --> 00:13:46.340
+like using Positron on your local machine. The only difference is that your larger workloads
+
+00:13:46.340 --> 00:13:52.820
+will be executed in a different location. So, we'll go back to this tool metaphor
+
+00:13:53.460 --> 00:13:58.179
+from the start. You know, thinking about the times and places that Positron might be used.
+
+00:13:59.460 --> 00:14:06.820
+But let's scale this up from crafting scissors to an entire IDE. We can think about browser-based
+
+00:14:06.820 --> 00:14:13.859
+as for places where you want easier use for users, but perhaps, depending on what it is,
+
+00:14:13.859 --> 00:14:19.299
+maybe more of an admin load. Desktop Positron is if you want to do everything yourself with
+
+00:14:19.299 --> 00:14:25.299
+the most amount of customization possible. And remote SSH sits halfway between these two,
+
+00:14:25.299 --> 00:14:30.179
+where you get the benefits of a large compute node in the back end, but still feel like you're
+
+00:14:30.179 --> 00:14:36.900
+working on top of your laptop. So, I also don't want folks to walk away from this saying, oh,
+
+00:14:36.900 --> 00:14:42.979
+I have Positron downloaded on my machine. I have to graduate to some bigger, different setup.
+
+00:14:43.619 --> 00:14:48.099
+I want to think about this as some sort of a relationship. So, sometimes things are, you know,
+
+00:14:48.099 --> 00:14:53.780
+you're closer or you're further away with different people in your life, a dog or something
+
+00:14:53.780 --> 00:15:00.659
+like that. These are not a ladder to graduate from one step to the next. This is something to
+
+00:15:00.659 --> 00:15:09.299
+use the right tool for you at the point in time that you're at. So, perhaps you see Positron on
+
+00:15:09.299 --> 00:15:16.260
+JupyterHub as a student and you graduate and you go off into the world and then you maybe return
+
+00:15:16.260 --> 00:15:24.099
+to using Positron on JupyterHub as maybe as an educator later on in your life. Perhaps you tried
+
+00:15:24.099 --> 00:15:30.659
+Positron earlier, like a year ago, and you thought this is great, but it doesn't quite have all the
+
+00:15:30.659 --> 00:15:37.700
+features I need from RStudio yet. And then maybe you heard Jonathan's talk yesterday about how
+
+00:15:37.700 --> 00:15:42.580
+Positron now has inline output and you're going to redownload it after the conference because you're
+
+00:15:42.580 --> 00:15:49.380
+so excited for this feature and you and Positron are going to be best friends forever. Perhaps
+
+00:15:49.380 --> 00:15:55.859
+remote SSH works really well for one job or one script and nothing else ever again. And that's
+
+00:15:55.859 --> 00:16:01.859
+okay. These are things that you can move back and forth between, making sure that you can continue
+
+00:16:01.859 --> 00:16:08.580
+to use a tool that feels familiar in every location while it's still being flexible enough
+
+00:16:08.580 --> 00:16:14.900
+that it fits a variety of needs. So, it's not just about getting people the right product,
+
+00:16:14.900 --> 00:16:21.140
+it's about getting people the right product at the right place at the right time. Thank you so much.
+
+00:16:21.140 --> 00:16:30.820
+Thank you.
+
+00:16:35.460 --> 00:16:42.179
+If you're using Positron in the browser, where does the data that you use live and how do you
+
+00:16:42.179 --> 00:16:48.739
+pull data into the browser? Yeah, so the data is not like in the browser, it's wherever it's running
+
+00:16:48.739 --> 00:16:55.780
+from. And so, you won't feel like I have to connect to a new location. You can still use
+
+00:16:55.780 --> 00:17:01.780
+like your file explorer and everything, so it will feel very, very similar. You don't have to relearn
+
+00:17:01.780 --> 00:17:08.500
+the tool and how to like use pandas or pollers or tidyverse or something like that. Things will
+
+00:17:08.500 --> 00:17:13.859
+pretty much feel the same. It's really just how it looks and where we are like
+
+00:17:14.819 --> 00:17:20.420
+cosplaying as where this is actually living. Great, yeah. One more question while it gets set up.
+
+00:17:22.020 --> 00:17:29.219
+When would you recommend Positron on PositCloud versus JupyterHub? I think if you have a JupyterHub
+
+00:17:29.219 --> 00:17:35.699
+already, there's no reason not to use JupyterHub. You will have to manage that yourself, like you'll
+
+00:17:35.699 --> 00:17:42.579
+have to download the Python package and the like the tard Positron, and it is available for
+
+00:17:42.660 --> 00:17:48.579
+educational use cases and perhaps more coming along down the road. So, I would say if you're
+
+00:17:48.579 --> 00:17:54.180
+into the Jupyter ecosystem, JupyterHub is a great place to be. Everyone else, PositCloud truly
+
+00:17:54.180 --> 00:17:59.699
+cannot get easier than using that tool. Great, thank you. Yeah, thank you all.
+
