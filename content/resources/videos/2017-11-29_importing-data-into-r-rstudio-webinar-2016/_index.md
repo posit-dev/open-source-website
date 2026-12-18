@@ -12,8 +12,6 @@ tags:
 - RStudio
 - RStudio Webinar
 - R Programming
-- Importing Data R
-- Importing Data RStudio
 title: Importing Data Into R | RStudio Webinar - 2016
 
 external:  # updated automatically, do not edit

@@ -49,7 +49,6 @@ tags:
 - debugging
 - programming education
 - rstats
-- kelly o'briant
 title: Kelly O'Briant | Configuration management tools for the R admin | RStudio (2019)
 
 external:  # updated automatically, do not edit

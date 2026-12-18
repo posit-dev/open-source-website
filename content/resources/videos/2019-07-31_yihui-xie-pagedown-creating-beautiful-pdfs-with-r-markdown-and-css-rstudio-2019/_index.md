@@ -10,7 +10,6 @@ software:
 - rstudio
 tags:
 - Yihui Xie
-- pagedown
 - rstudio
 - data science
 - machine learning

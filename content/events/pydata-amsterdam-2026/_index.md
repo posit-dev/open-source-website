@@ -6,7 +6,7 @@ start_date: 2026-09-10
 end_date: 2026-09-11
 image: pydata-amsterdam-2026.jpg
 website: https://amsterdam.pydata.org/
-description: "PyData Amsterdam is a 2-day conference for the international community of users and developers of data analysis tools to share ideas and learn from each other."
+description: "A 2-day conference for the international community of data analysis tool users and developers."
 people:
   - François Michonneau
   - Isabel Zimmerman

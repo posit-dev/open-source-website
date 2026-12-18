@@ -9,8 +9,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Jon Harmon
-- R4DS
 - rstudio
 - data science
 - machine learning

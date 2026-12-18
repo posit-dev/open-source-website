@@ -49,18 +49,7 @@ resources: []
 software:
 - positron
 tags:
-- install python packages
-- how to install a python package
-- pip install
-- python package manager
-- python library
-- pip freeze
-- requirements txt
-- python dependencies
-- pypi
-- positron python
 - python for beginners
-- first python project
 - posit
 title: How to Install a Python Package with pip in Positron (Your First Library in 2 Minutes)
 

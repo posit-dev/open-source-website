@@ -61,17 +61,7 @@ software:
 - rstudio
 - shiny-r
 tags:
-- posit cloud
 - rstudio cloud
-- cloud r
-- r in the browser
-- posit cloud tutorial
-- rstudio in browser
-- free rstudio
-- r without installing
-- posit cloud shiny
-- cloud data science
-- posit cloud essentials
 - r for beginners
 - posit
 title: 'Posit Cloud Tutorial: How to Get Started with R and RStudio in Your Browser'

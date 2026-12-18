@@ -56,8 +56,6 @@ tags:
 - rstats
 - open source
 - OSS
-- PING
-- PING golf
 title: 'Posit Presents: A Game of Numbers with PING'
 
 external:  # updated automatically, do not edit

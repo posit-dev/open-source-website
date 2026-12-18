@@ -47,8 +47,6 @@ tags:
 - OSS
 - reticulate
 - jupyter
-- JupyterLab
-- Jupyter Notebooks
 - RStudio Workbench
 - RStudio Connect
 title: 'Daniel Petzold || RStudio Team: Building and Sharing Jupyter Notebooks || RStudio'

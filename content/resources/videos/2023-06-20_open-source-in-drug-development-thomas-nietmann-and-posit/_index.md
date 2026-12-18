@@ -54,8 +54,6 @@ tags:
 - open source
 - OSS
 - roche
-- roche clinical trials
-- thomas neitmann
 title: Open Source in Drug Development | Thomas Nietmann and Posit
 
 external:  # updated automatically, do not edit

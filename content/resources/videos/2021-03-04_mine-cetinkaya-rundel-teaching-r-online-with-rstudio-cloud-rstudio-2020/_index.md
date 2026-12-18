@@ -59,9 +59,6 @@ tags:
 - reticulate
 - Mine Çetinkaya-Rundel
 - RStudio Cloud
-- teaching online
-- remote education
-- distance learning
 title: Mine Çetinkaya-Rundel | Teaching R online with RStudio Cloud | RStudio (2020)
 
 external:  # updated automatically, do not edit

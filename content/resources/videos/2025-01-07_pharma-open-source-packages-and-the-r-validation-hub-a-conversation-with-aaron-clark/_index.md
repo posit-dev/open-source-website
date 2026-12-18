@@ -47,12 +47,8 @@ tags:
 - rstats
 - open source
 - OSS
-- r validation hub
 - clinical reporting
-- drug development
-- open source pharma
 - pharma
-- SAS
 - pharma data science
 title: Pharma Open-Source Packages and the R Validation Hub | A conversation with Aaron Clark
 

@@ -70,18 +70,9 @@ resources: []
 software:
 - rstudio
 tags:
-- what is rstudio
 - rstudio
-- r studio
 - rstudio ide
-- how to use rstudio
-- rstudio features
-- rstudio visual editor
-- r markdown visual editor
-- rstudio python
-- command palette rstudio
 - rstudio server pro
-- r ide
 - posit
 title: 'RStudio IDE Features Tour: Visual Editor, Python Support and Command Palette (RStudio 1.4)'
 

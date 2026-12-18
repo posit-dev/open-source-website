@@ -13,7 +13,6 @@ tags:
 - Rstudio
 - Rstudio Webinar
 - R Programming
-- Profvis
 title: Profvis - Profiling tools for Faster R code | RStudio Webinar - 2016
 
 external:  # updated automatically, do not edit

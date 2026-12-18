@@ -58,9 +58,7 @@ tags:
 - open source
 - OSS
 - reticulate
-- package validation
 - ellis hughes
-- vaccine development
 title: Ellis Hughes | R Package Validation Framework | Posit
 
 external:  # updated automatically, do not edit

@@ -15,8 +15,6 @@ software:
 tags:
 - rstudio::conf
 - rstudio::conf(2020)
-- Braulio Cuandon
-- Ana Alyeska Santos
 - rstudio
 - data science
 - machine learning

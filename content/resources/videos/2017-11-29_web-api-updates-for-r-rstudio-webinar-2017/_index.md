@@ -12,7 +12,6 @@ tags:
 - RStudio
 - Rstudio Webinar
 - R Programming
-- R Web API
 title: Web API Updates for R | RStudio Webinar - 2017
 
 external:  # updated automatically, do not edit

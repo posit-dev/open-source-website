@@ -61,8 +61,6 @@ tags:
 - OSS
 - reticulate
 - pharma
-- janssen
-- drug discovery
 title: Volha Tryputsen | R in Janssen Drug Discovery Statistics | Posit
 
 external:  # updated automatically, do not edit

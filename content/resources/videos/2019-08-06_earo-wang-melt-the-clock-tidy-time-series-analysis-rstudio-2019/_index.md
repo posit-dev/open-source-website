@@ -8,7 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Earo Wang
 - time series
 - rstudio
 - data science

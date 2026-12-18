@@ -40,13 +40,7 @@ tags:
 - open source
 - OSS
 - reticulate
-- pharma clinical trials
-- clinical trials
-- statistical programming
-- pharmaverse
-- johnson & johnson
 - posit
-- posit data science
 - pharma data science
 title: Johnson & Johnson's Open Source Journey with R in Clinical Trials
 

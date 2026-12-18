@@ -13,7 +13,6 @@ tags:
 - RStudio Webinar
 - R Programming
 - RStudio Data
-- R Data
 title: 'Extracting Data From the Web: Part 2 | RStudio Webinar - 2016'
 
 external:  # updated automatically, do not edit

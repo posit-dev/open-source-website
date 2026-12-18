@@ -8,7 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Caitlin Hudon
 - rstudio
 - data science
 - machine learning

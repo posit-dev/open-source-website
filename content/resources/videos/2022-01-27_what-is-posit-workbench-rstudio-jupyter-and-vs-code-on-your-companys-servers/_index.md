@@ -58,17 +58,10 @@ resources: []
 software:
 - rstudio
 tags:
-- what is posit workbench
 - posit workbench
 - rstudio workbench
-- rstudio server
 - rstudio server pro
-- r server
-- jupyterlab server
-- vs code server
-- data science platform
 - enterprise data science
-- r for teams
 - posit team
 - posit
 title: What Is Posit Workbench? RStudio, Jupyter and VS Code on Your Company's Servers

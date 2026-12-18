@@ -1,0 +1,513 @@
+---
+title: "Great Tables `v1.2.0` and `v1.3.0`: interactive tables with GTI, themes and dark mode, and six new file formats"
+description: >
+  Great Tables v1.2.0 introduces GTI, a table class for interactive tables
+  with column filters, a query language, exports, column profiles, row
+  details, grouping, and linked tables, and it adds six new file formats to
+  gtsave(). The v1.3.0 release that followed brings themes, automatic dark
+  mode, and support for brand.yml.
+people:
+  - Rich Iannone
+date: '2026-12-14'
+image: assets/great-tables-v-1-3-0-release.png
+image-alt: The Great Tables wordmark above the text "The v1.2.0 and v1.3.0 releases" and a smiling table illustration with hearts for eyes
+software:
+  - great-tables
+languages:
+  - Python
+topics:
+  - Publishing
+tags:
+  - Great Tables
+  - Tables
+  - Python Packages
+jupyter: posts-blog
+---
+
+```{python}
+#| include: false
+import great_tables.quarto
+from great_tables import GT
+from great_tables.web import write_runtime
+
+# Write the tables' HTML with CSS variables (as for an HTML page), and include the GTI
+# runtime once for the whole page (from the files written here) instead of once per table;
+# Quarto's table processing is turned off so that the tables stay HTML in the .md output
+great_tables.quarto._kernel_format = "html"
+write_runtime("assets/gti")
+
+
+def _repr_html_(self):
+    return self.tab_options(quarto_disable_processing=True).as_raw_html(runtime="none")
+
+
+GT._repr_html_ = _repr_html_
+```
+
+```{=html}
+<link rel="stylesheet" href="assets/gti/gti.css">
+<script src="assets/gti/gti.js" defer></script>
+<style>.prose gt-table table { margin-bottom: 0; }</style>
+```
+
+[Great Tables](https://posit-dev.github.io/great-tables/) `v1.2.0` was released in November, and `v1.3.0` followed in December. The first of these is the largest release of the package so far, and its main addition is interactive tables. We rethought their design from the beginning, with a few aims in mind. The tables should load and respond quickly, even with tens of thousands of rows. They should offer as much or as little as a given table needs, from a plain table that can be sorted to one with filters, column profiles, and linked views. And they should be made with the formatting and styling methods that people already know from Great Tables' static tables, so that a table keeps all of its parts when it becomes interactive.
+
+The `v1.3.0` release gives every table a theme and a dark mode, and it refines much of what `v1.2.0` introduced. Taken together, the two releases bring four main additions:
+
+1. `GTI`, a new table class for interactive tables, whose `i_*()` methods add column filters, a query language, exports, column profiles, row details, grouping, and linked tables (the same engine now renders `opt_interactive()` tables as well)
+2. themes, defined once with the new `Theme` class and applied with `opt_theme()`, along with an automatic dark mode for every table
+3. six new file formats for `gtsave()`: Word, Excel, PowerPoint, RTF, Typst, and SVG
+4. a set of smaller formatting additions, among them box plots in `fmt_nanoplot()` and locale-aware date and time formats
+
+The interactive tables in this post are not screenshots. Each one is the HTML that Great Tables produced when the post was rendered, so every table below can be sorted, filtered, and paged right here. `GTI` is marked as experimental in these releases, which means that parts of its API may still change as it gets more use. The examples draw on the datasets bundled with the package (through `data.pl`, which provides each one as a Polars DataFrame), and all of them run as written with `v1.3.0` installed.
+
+## Interactive tables with `GTI`
+
+Until `v1.2.0`, `opt_interactive()` rendered tables with an external JavaScript library, and several parts of a Great Tables table were not carried over in full: the stub, row groups, spanners, footnotes, and summary rows among them. The method now uses a rendering engine that belongs to Great Tables itself. It starts from the same table that Great Tables writes for static output and adds the interactive controls to it, so every part of the table is kept, and the table works without an internet connection. Here is a table of German and Italian cars from the `gtcars` dataset, with row groups, a stub, and a spanner over the two performance columns:
+
+```{python}
+import polars as pl
+from great_tables import GT, GTI, data
+
+euro_cars = (
+    data.pl.gtcars
+    .filter(pl.col("ctry_origin").is_in(["Germany", "Italy"]))
+    .select("ctry_origin", "model", "year", "hp", "trq", "msrp")
+)
+
+(
+    GT(euro_cars, rowname_col="model", groupname_col="ctry_origin")
+    .tab_header(title="German and Italian cars")
+    .tab_spanner(label="Performance", columns=["hp", "trq"])
+    .cols_label(year="Year", hp="HP", trq="Torque", msrp="MSRP")
+    .fmt_integer(columns=["year", "hp", "trq"], use_seps=False)
+    .fmt_currency(columns="msrp", decimals=0)
+    .opt_interactive(use_search=True, page_size_default=8)
+)
+```
+
+The row groups, the spanner, and the currency formatting all come through, and sorting a column sorts the rows within their groups. Every option of `opt_interactive()` now has an effect, so a table that already used the method needs no changes to benefit from the new engine.
+
+For tables that readers will spend time with, there is now a second table class, `GTI`. A `GTI` table is built in exactly the same way as a `GT` table, with the same formatting and styling methods (and an existing `GT` table can be turned into one with `GTI.from_gt()`). It adds a family of methods prefixed with `i_` that determine what readers can do with it. Many of these work column by column: which columns get filters and of what kind, which can be hidden, moved, pinned, or grouped by, how the rows can be exported, and what view the table opens with. A control bar beneath the table collects the search, the page controls, and buttons for the table's panels. The `films` dataset lists every film in competition at the Cannes Film Festival since 1946. Its running times are stored as text like `"1h 44m"`, so we'll first convert those to minutes, and we'll put a space after each comma in the lists of country and language codes so that a long list can wrap.
+
+```{python}
+films = data.pl.films.select(
+    "year",
+    "title",
+    "director",
+    pl.col("countries_of_origin", "languages").str.replace_all(",", ", "),
+    minutes=(
+        pl.col("run_time").str.extract(r"(\d+)h").cast(pl.Int32).fill_null(0) * 60
+        + pl.col("run_time").str.extract(r"(\d+)m").cast(pl.Int32).fill_null(0)
+    ),
+)
+
+(
+    GTI(films)
+    .tab_header(
+        title="Films in competition at Cannes",
+        subtitle="All 1,895 films, from 1946 to 2026",
+    )
+    .cols_label(
+        year="Year", title="Film", director="Director",
+        countries_of_origin="Countries", languages="Languages", minutes="Minutes",
+    )
+    .fmt_integer(columns="year", use_seps=False)
+    .i_cols_filter(columns=["year", "minutes"], type="range")
+    .i_cols_filter(columns=["director", "countries_of_origin"], type="text")
+    .i_view(sort="-year")
+    .i_export(["csv", "clipboard"], filename="cannes-films")
+)
+```
+
+The table opens with the most recent festival at the top. The filter buttons under the `Year` and `Minutes` labels narrow those columns to a range, and the director and country columns accept text to match. The export button in the control bar downloads the rows that remain after filtering, in the order shown, or copies them to the clipboard as a table that can be pasted into a document or a spreadsheet. The other export formats are TSV, JSON, and code, and the last of these copies the Polars, Pandas, or Narwhals code that filters and sorts the original data in the way the reader's view does.
+
+Paging through the table, you may notice that its height stays the same from page to page, even though some titles and lists of languages are much longer than others. This is how `GTI` tables behave by default: every row is given the same number of lines, as many as the data needs (up to four), and any text that is still too long ends in an ellipsis and appears in full in a tooltip. A page with fewer rows, such as the last one or one that remains after a filter, is kept as tall as a full page.
+
+This spares readers a common frustration with interactive tables. In many of them, each row is as tall as its longest cell, so the table grows and shrinks as readers page, sort, and filter, and the page controls below it move each time, so that a reader clicking through the pages has to keep finding the buttons again. The tables that avoid this mostly do so by keeping every row to a single line, which would cut short much of the text in a table like this one. Here the control bar stays in one place, and its page counter can also be dragged sideways (with a mouse or a finger) to move through many pages at once.
+
+## Filtering, querying, and keeping the view
+
+The `i_cols_filter()` method gives each column passed to it a filter button below its label. The kind of filter depends on the column's data unless `type=` names one: text matching for strings, a checklist of values (a facet) for categorical columns or for text columns with only a few distinct values, a numeric range, a pair of date fields, or a choice of true or false for booleans. Facets, ranges, dates, and booleans operate on the column's underlying values rather than on its formatted text, so a range filter on a currency column compares numbers and not strings with currency symbols in them.
+
+![Five kinds of column filter in GTI tables. A code panel shows calls of i_cols_filter() with type set to text, facet, range, date, and bool. Around it, each filter is shown open beneath its column label: a checklist of car makes with a row count beside each and three makes checked, a text field containing the word rain, a pair of date and time fields, at-least and at-most fields for the temperature, and a choice of any, yes, or no for gusts, each with its number of rows.](assets/gti-filters.webp)
+
+The `gibraltar` dataset holds half-hourly weather readings from Gibraltar's airport in May 2023. Below, its date and time columns are combined into a single datetime column, and a new boolean column records whether there were gusts. The conditions get a text filter (there are 22 distinct conditions, too many for a checklist), and the remaining columns get the filter their types imply. The `filter=` argument of `i_view()` sets the table to open with only the rainy readings from the 20th of the month onward.
+
+```{python}
+weather = (
+    data.pl.gibraltar
+    .with_columns(
+        when=pl.concat_str(["date", "time"], separator=" ").str.to_datetime("%Y-%m-%d %H:%M"),
+        gusts=pl.col("wind_gust") > 0,
+    )
+    .select("when", "condition", "temp", "humidity", "wind_speed", "pressure", "gusts")
+)
+
+(
+    GTI(weather, id="gibraltar")
+    .tab_header(title="Gibraltar weather, May 2023", subtitle="Half-hourly readings at the airport")
+    .cols_label(
+        when="Time", condition="Condition", temp="Temp. (°C)", humidity="Humidity",
+        wind_speed="Wind (m/s)", pressure="Pressure (hPa)", gusts="Gusts",
+    )
+    .fmt_datetime(columns="when", date_style="day_m", time_style="Hm")
+    .fmt_percent(columns="humidity", decimals=0)
+    .fmt_number(columns="pressure", decimals=1, use_seps=False)
+    .fmt_tf(columns="gusts", tf_style="yes-no")
+    .i_cols_filter(columns="condition", type="text")
+    .i_cols_filter(columns=["when", "temp", "humidity", "wind_speed", "pressure", "gusts"])
+    .i_view(filter='condition contains "rain" and when >= "2023-05-20"')
+    .i_view_state()
+)
+```
+
+Each active filter appears as a small tag beneath the table, with an ✕ that removes it. The `{ }` button in the control bar opens all of the filters as a single line of text, in the same form that `i_view()` accepts, and editing that text changes the filters. The query language is small, but it covers most of what one would want to ask of a table. A query is made of conditions on columns, such as `condition contains "rain"`, `temp >= 25`, `humidity top 10`, or `wind_speed is null`, and these can be combined with `and`, `or`, and `not` and grouped with parentheses. Suggestions appear while typing, and a column's label can be typed in place of its name.
+
+The `i_view_state()` method keeps the reader's view of the table (its filters, sort, search, page, hidden columns, and grouping) in the page's URL. If you change the filters above and then look at the address bar, you will find the query there, and reloading the page or sharing the link opens the table in the same state. With `storage=True`, the view is also remembered for the reader's next visit, and in either case the control bar gains undo and redo buttons. Sorting by several columns is done with a Shift-click, which adds a column to the sort rather than replacing it. There are keyboard shortcuts as well, which work once the table has focus: `/` opens the search, the left and right arrow keys move between pages, and `?` outlines each part of the table with its name, which is a quick way to learn what the various controls do.
+
+## Profiles, row details, and an explorer for data
+
+Two methods make a table more informative without making it any wider. The first, `i_cols_profile()`, draws a small plot under a column's label that shows how its values are distributed: a histogram for numbers and dates, and for other columns a strip whose segments are as wide as each common value's share of the rows. The profiles are recomputed from the rows that the current search and filters keep, so they always summarize what is on screen. The second, `i_row_details()`, takes a function that receives a row's values (including those of hidden columns) and returns content to show beneath the row when it is expanded. That content can be plain text, Markdown or HTML, or a `GT` table of its own.
+
+In the table below, each car in `gtcars` has a sentence about its engine, assembled from columns that the table hides. Choosing a few makes in the `Make` filter shows the horsepower and price profiles narrowing to match, and the arrow beside each car's name opens its details.
+
+```{python}
+from great_tables import md
+
+
+def engine(row):
+    economy = (
+        "" if row["mpg_c"] is None else f" It gets {row['mpg_c']:.0f} mpg in the city, "
+        f"and {row['mpg_h']:.0f} on the highway."
+    )
+    return md(
+        f"The **{row['trim']}** ({row['bdy_style']}, {row['drivetrain'].upper()}) makes "
+        f"{row['hp']:.0f} hp at {row['hp_rpm']:,.0f} rpm, and {row['trq']:.0f} lb-ft of torque."
+        f"{economy}"
+    )
+
+
+(
+    GTI(data.pl.gtcars, rowname_col="model")
+    .tab_header(title="GT cars, with row details")
+    .cols_hide(
+        columns=["trim", "bdy_style", "hp_rpm", "trq_rpm", "mpg_c", "mpg_h", "drivetrain", "trsmn"]
+    )
+    .cols_label(mfr="Make", year="Year", hp="HP", trq="Torque", ctry_origin="Country", msrp="MSRP")
+    .fmt_integer(columns=["year", "hp", "trq"], use_seps=False)
+    .fmt_currency(columns="msrp", decimals=0)
+    .i_cols_filter(columns="mfr", type="facet")
+    .i_cols_profile(columns=["hp", "msrp"])
+    .i_row_details(engine)
+)
+```
+
+A double click (or a double tap) on a profile opens a larger view of it beneath the column's label. The larger view gives the profile's caption in full, which a narrow column may have to shorten, and draws its plot with axes and with the number of rows in each bar. Pointing at a bar, in either the small profile or the larger view, shows the range of values that it covers and how many rows fall within it.
+
+![Two enlarged column profiles from the table of GT cars, each opened beneath the column labels. The horsepower view is a histogram of 47 rows, from 259 to 949, with a count axis, and the price view is a histogram from $53,900 to $1,416,362, in which most of the cars sit at the low end of the range.](assets/gti-profiles.webp)
+
+For looking through a dataset rather than presenting it, `GTI(df, preset="explorer")` sets up a table in which every column can be filtered, profiled, hidden, and moved, the rows are compact and one line high in a monospaced font, and the rows can be downloaded as CSV. The preset also turns on `i_inspect()`, which numbers the rows by their position in the data, shows each column's data type under its label, tints missing values, and adds a status line above the table that names the kind of data and how many of its rows and columns remain. Here is the `metro` dataset of Paris Métro stations, with nothing added but the preset:
+
+```{python}
+metro = data.pl.metro.select(
+    "name", "lines", "connect_rer", "passengers", "latitude", "longitude"
+)
+
+GTI(metro, preset="explorer")
+```
+
+A preset only sets the starting point, and any of the `i_*()` methods can be applied afterward to change it. The data types are always given with the names that Polars uses, so a table made from a Pandas DataFrame or a PyArrow table describes its columns in the same way.
+
+## Grouped rows and linked tables
+
+With `groupable=True` in `i_cols_controls()`, readers can group the rows by any of the chosen columns, from a Group rows button in the control bar. Each group gets a heading with its value and its number of rows, and the rows are sorted within each group. The `group_by=` argument of `i_view()` sets the grouping that the table starts with, which here is the country of origin. In a paged table, a group that runs over several pages repeats its heading on each page. This one shows all of its rows in a scrolling area instead (with `i_pagination(False)` and `i_scroll(500)`), and each group's heading stays in view while its rows scroll past. The same `i_cols_controls()` method also decides which columns can be sorted, searched, resized, hidden, or reordered.
+
+```{python}
+by_country = data.pl.gtcars.select("mfr", "model", "ctry_origin", "year", "hp", "msrp")
+
+(
+    GTI(by_country)
+    .tab_header(title="GT cars, grouped by country")
+    .cols_label(
+        mfr="Make", model="Model", ctry_origin="Country", year="Year", hp="HP", msrp="MSRP"
+    )
+    .fmt_integer(columns=["year", "hp"], use_seps=False)
+    .fmt_currency(columns="msrp", decimals=0)
+    .i_cols_controls(columns=["mfr", "ctry_origin"], groupable=True)
+    .i_view(sort="-hp", group_by="ctry_origin")
+    .i_pagination(False)
+    .i_scroll(500)
+)
+```
+
+The `i_link()` method connects tables on the same page. Tables that share a link name filter one another by a column they have in common, so that the rows selected in one table restrict the others to the rows with matching values. Selecting one or two makes in the first table below limits the second table to their cars, and a tag in the second table's control bar names the selection. All of this happens in the browser with no server involved, so it works in a Quarto document or in a static page such as this one.
+
+```{python}
+makes = (
+    data.pl.gtcars
+    .group_by("mfr")
+    .agg(pl.len().alias("models"), pl.col("hp").max().alias("top_hp"))
+    .sort(pl.col("mfr").str.to_lowercase())
+)
+
+(
+    GTI(makes, rowname_col="mfr")
+    .tab_header(title="Makes")
+    .cols_label(models="Models", top_hp="Top HP")
+    .fmt_integer(columns="top_hp", use_seps=False)
+    .i_selection("multiple")
+    .i_pagination(page_size=5)
+    .i_link("gtcars", on="mfr")
+)
+```
+
+```{python}
+(
+    GTI(data.pl.gtcars.select("mfr", "model", "year", "hp", "msrp"), rowname_col="model")
+    .tab_header(title="Cars")
+    .cols_label(mfr="Make", year="Year", hp="HP", msrp="MSRP")
+    .fmt_integer(columns=["year", "hp"], use_seps=False)
+    .fmt_currency(columns="msrp", decimals=0)
+    .i_link("gtcars", on="mfr")
+)
+```
+
+## `GTI` in notebooks and apps
+
+Everything shown so far takes place in the browser, without Python. A `GTI` table can also report what readers do with it back to Python, and be changed from Python in return. In a Jupyter notebook, `i_as_widget()` turns the table into a widget whose view and selection can be read and set from other cells (this needs the `great_tables[widget]` extra).
+
+```python
+widget = (
+    GTI(data.pl.gtcars.select("mfr", "model", "year", "hp", "msrp"))
+    .i_cols_filter(columns="mfr", type="facet")
+    .i_selection("multiple")
+    .i_as_widget()
+)
+
+widget
+```
+
+In a later cell, `widget.view(selected=True)` returns the selected rows as a DataFrame of the same library as the input data, and `widget.query`, `widget.search`, and `widget.sort` hold the current filters, search, and sort. Assigning to any of these (with `widget.sort = "-hp"`, for instance) changes the table as it is displayed, and `widget.on_change()` takes a function to run whenever a reader changes the table.
+
+The same two-way connection is available in the main Python app frameworks. In Shiny, a table rendered with `render_gt()` exposes its view, its rows, and its selection as inputs named after the output, and `update_gti()` changes them from the server:
+
+```python
+from shiny import App, reactive, render, ui
+from great_tables import GTI, data
+from great_tables.shiny import output_gt, render_gt, update_gti
+
+app_ui = ui.page_fluid(
+    ui.input_action_button("fastest", "Fastest first"),
+    output_gt("cars"),
+    ui.output_text("chosen"),
+)
+
+
+def server(input, output, session):
+    @render_gt
+    def cars():
+        return (
+            GTI(data.pl.gtcars.select("mfr", "model", "year", "hp", "msrp"))
+            .i_cols_filter(columns="mfr", type="facet")
+            .i_selection("multiple")
+        )
+
+    @render.text
+    def chosen():
+        return f"{len(input.cars_selection())} of {len(input.cars_rows())} cars selected"
+
+    @reactive.effect
+    @reactive.event(input.fastest)
+    def _():
+        update_gti("cars", sort="-hp", selection=[])
+
+
+app = App(app_ui, server)
+```
+
+Streamlit has `st_gti()`, Panel has `GTIPane`, Solara has the `GTITable` component, and marimo has `mo_gti()`, and each of these follows the usual habits of its framework, so that a reader's filters and selection reach the app in the same way as any other input. For web apps built with Flask, Django, or FastHTML, the `great_tables.web` module has helpers for placing interactive tables in a page, and this post was put together with the same helpers.
+
+## Large tables and performance
+
+A `GTI` table written to a page carries all of its rows with it, so that it can be sorted, searched, and filtered in the browser without a server. For a large paged table, only the first page is written out in full, and the rest of the rows are stored in a compact form that the browser turns into rows as they are needed. The first page therefore appears right away, and the browser never has to lay out more than a page of rows at a time, which keeps a large table quick to load (the Cannes and Gibraltar tables above are both stored this way). To put some numbers to this, we wrote the two largest datasets bundled with the package, `sp500` and `pizzaplace`, to pages as `GTI` tables and as static `GT` tables, and loaded each page in Chrome on a laptop and on a simulated mid-range phone.
+
+```{python}
+#| echo: false
+bench = pl.DataFrame(
+    {
+        "dataset": ["sp500, 19,121 rows"] * 2 + ["pizzaplace, 49,574 rows"] * 2,
+        "table": ["GTI", "Static GT"] * 2,
+        "laptop": [142, 1196, 111, 5152],
+        "phone": [565, 4072, 431, 22198],
+        "memory": [29.4, 35.9, 13.9, 92.4],
+    }
+)
+
+(
+    GT(bench, rowname_col="table", groupname_col="dataset")
+    .tab_header(title="Two large tables in the browser", subtitle="GTI and static GT tables of the same rows")
+    .tab_spanner(label="Time until ready", columns=["laptop", "phone"])
+    .cols_label(laptop="Laptop (ms)", phone="Phone (ms)", memory="Memory (MB)")
+    .fmt_integer(columns=["laptop", "phone"])
+    .fmt_number(columns="memory", decimals=1)
+    .tab_source_note(
+        "Medians of five loads in Chrome on an Apple M3 Pro laptop. The phone figures come from the "
+        "same laptop, with a phone-sized window and the processor slowed four times."
+    )
+)
+```
+
+Both `GTI` tables were ready to sort and search in under 150 milliseconds on the laptop and in under 600 milliseconds on the phone. The static `pizzaplace` table, which has no interactive features at all, took over five seconds to finish loading on the laptop and over twenty on the phone, and it held nearly seven times as much memory. Once loaded, sorting all 49,574 rows of `pizzaplace` by price took 23 milliseconds on the laptop and 40 on the phone, and searches and changes of page also finished in a fraction of a second. The documentation's page for [`pizzaplace`](https://posit-dev.github.io/great-tables/reference/data.pizzaplace.html) shows all of its rows in a single `GTI` table, for anyone who would like to try one firsthand.
+
+For data that is too large to send to the browser, the rows can stay on the server. A table shown as a widget in a Jupyter notebook, or in a marimo, Shiny, Streamlit, Panel, or Solara app, can keep its rows in Python, where they are searched, filtered, and sorted, and the browser receives only the page being shown.
+
+A `GTI` table can also be made from a Polars LazyFrame, a DuckDB relation, or an Ibis table, so the data need not be in memory at all: in a notebook or an app, each sort, filter, or change of page becomes a query, and only the rows being shown are fetched. And a large table saved as a web page of its own can keep most of its rows in a separate file beside the page (with `i_scale(rows="asset")`), which keeps the page small and lets the browser reuse the file on a later visit.
+
+## Themes and automatic dark mode
+
+Version `1.3.0` adds a way to define a table's look once and reuse it. The new `Theme` class holds a handful of basic settings (colors for the background, the text, the borders, the row stripes, and accents, along with a font and a font size), and it accepts any option of `tab_options()` alongside them. A theme needs only the values that differ from the defaults, and `opt_theme()` applies it to a table. To see one at work, we'll use a summary of the `pizzaplace` dataset: the revenue from each type of pizza in each quarter of 2015, with a spanner over the quarters, a colored total column, and a grand summary row.
+
+```{python}
+from functools import partial
+
+from great_tables import loc, style, vals
+
+sales = (
+    data.pl.pizzaplace
+    .with_columns(quarter=pl.format("Q{}", pl.col("date").str.to_date().dt.quarter()))
+    .pivot(on="quarter", index="type", values="price", aggregate_function="sum", sort_columns=True)
+    .with_columns(type=pl.col("type").str.to_titlecase(), total=pl.sum_horizontal("^Q.$"))
+    .sort("total", descending=True)
+)
+
+pizza_tbl = (
+    GT(sales, rowname_col="type")
+    .tab_header(title="Pizza sales in 2015", subtitle="Revenue by type of pizza and quarter")
+    .tab_stubhead(label="Type")
+    .tab_spanner(label="Quarter", columns=["Q1", "Q2", "Q3", "Q4"])
+    .cols_label(Q1="Jan–Mar", Q2="Apr–Jun", Q3="Jul–Sep", Q4="Oct–Dec", total="Total")
+    .fmt_currency(decimals=0)
+    .data_color(columns="total", palette=["#FFF5EB", "#FD8D3C"])
+    .grand_summary_rows(
+        fns={"All types": pl.col("Q1", "Q2", "Q3", "Q4", "total").sum()},
+        fmt=partial(vals.fmt_currency, decimals=0),
+    )
+    .tab_style(style=style.text(weight="bold"), locations=loc.column_labels(columns="total"))
+    .tab_source_note("Source: the pizzaplace dataset of Great Tables.")
+)
+
+pizza_tbl
+```
+
+The theme below sets a different border color, a serif font, bold column labels, and tighter rows. Its `dark=` argument takes a second `Theme` that holds the colors to use in dark mode.
+
+```{python}
+from great_tables import Theme
+
+slate = Theme(
+    border="#9AA5B1",
+    font="Georgia",
+    column_labels_font_weight="bold",
+    data_row_padding="5px",
+    dark=Theme(background="#16202A", border="#3A4A5A"),
+)
+
+pizza_tbl.opt_theme(slate)
+```
+
+Every table, themed or not, is in `"auto"` mode by default. Such a table is light, and it turns dark when the page around it is dark. Great Tables recognizes the dark modes of JupyterLab, Jupyter Notebook, VS Code, Quarto, and marimo, along with the usual ways in which a web page declares that it is dark. This blog has no dark mode, so the tables here stay light even if your system is set to dark mode. The `mode=` argument of `opt_theme()` pins a table to `"light"` or `"dark"`, and in dark mode the same table takes the colors from the theme's `dark=` argument:
+
+```{python}
+pizza_tbl.opt_theme(slate, mode="dark")
+```
+
+Colors given in `dark=` replace the light ones in dark mode only, while the rest of the theme (its font, padding, and font weights) carries over unchanged. Colors that were set directly on cells are kept as given in both modes, which is why the orange fills of the total column look the same in both of the tables above. Border colors that carry over from the light theme are adjusted as well, so that they stay visible against the dark background.
+
+People that describe their colors and fonts in a [brand.yml](https://posit-dev.github.io/brand-yml/) file can build a theme from it with `Theme.from_brand("_brand.yml")` (this needs the `great_tables[brand]` extra). A second file, given with `dark=`, can supply the colors for dark mode. For those who publish tables on a website of their own, each table option is also available as a CSS variable, so that the site's stylesheet can restyle all of its tables at once. And on a page with many tables, `opt_shared_css()` lets the tables share a single copy of the styles they have in common, rather than each carrying its own.
+
+## Six new file formats for `gtsave()`
+
+The `gtsave()` method has long produced images and PDFs by rendering a table's HTML in a web browser. As of `v1.2.0`, it can also write Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), RTF, Typst (`.typ`), and SVG files. These are produced by [gridwell](https://rich-iannone.github.io/gridwell/), a separate package that draws the same table in the terms of each format, as far as each format allows. The result in each case is a native table of that format, such as an editable table in Word or PowerPoint, or cells that hold numbers (and not text) in Excel. Gridwell is installed with an extra:
+
+```bash
+pip install "great_tables[gridwell]"
+```
+
+The file extension selects the format, so the pizza sales table from the previous section can be written to all six like this:
+
+```python
+pizza_tbl.gtsave("pizza_sales.docx")  # Word
+pizza_tbl.gtsave("pizza_sales.xlsx")  # Excel
+pizza_tbl.gtsave("pizza_sales.pptx")  # PowerPoint
+pizza_tbl.gtsave("pizza_sales.typ")   # Typst
+pizza_tbl.gtsave("pizza_sales.svg")   # SVG
+pizza_tbl.gtsave("pizza_sales.rtf")   # RTF
+```
+
+![The pizza sales table saved in six file formats. A panel of code with the six gtsave() calls is followed by the table as it appears in Word, Excel, PowerPoint, Typst, and SVG, each version showing the same title, the spanner over the quarters, the orange-shaded total column, and the grand summary row.](assets/gtsave-formats.webp)
+
+The title, the spanner, the colored totals, and the grand summary row all carry over, though each format renders them with its own typography and conventions (in Excel, for instance, the title and subtitle occupy rows of their own above the table). None of these formats has a notion of light or dark mode, so the files are always written with the light colors, while theme values that a format can express, such as border colors, still apply. The [Exporting and Saving](https://posit-dev.github.io/great-tables/user-guide/exporting-and-saving.html) page of the User Guide has each of the six pizza sales files available for download.
+
+## Box plots, locale-aware dates, and other additions
+
+The `fmt_nanoplot()` method gained a third plot type in `v1.2.0`. With `plot_type="boxplot"`, each row's values are drawn as a box with whiskers, and all of the rows share one scale so that the boxes can be compared with each other directly. Hovering over a box shows its statistics. The table below uses the `sp500` dataset to summarize each year's daily returns from 2016 through 2025, next to the index's closing value on the last trading day of the year.
+
+```{python}
+sp500_years = (
+    data.pl.sp500
+    .with_columns(pl.col("date").str.to_date())
+    .sort("date")
+    .with_columns(ret=pl.col("close").pct_change() * 100, year=pl.col("date").dt.year())
+    .filter(pl.col("year") >= 2016)
+    .group_by("year")
+    .agg(pl.col("ret").drop_nulls(), pl.col("close").last())
+    .sort("year")
+)
+
+(
+    GT(sp500_years, rowname_col="year")
+    .tab_header(title="S&P 500 daily returns", subtitle="2016 to 2025")
+    .cols_label(ret="Daily returns (%)", close="Year-end close")
+    .fmt_nanoplot(columns="ret", plot_type="boxplot")
+    .fmt_number(columns="close", decimals=0)
+)
+```
+
+Box plots suit a table well, since they compress a whole distribution into the height of a row, where it can be read alongside the row's other values. Each box marks the quartiles and the median of a row's values, and its whiskers extend across the rest of the range, with any outliers drawn beyond them as separate points. A row with fewer than 20 values also shows each of its values as a faint point. A reference line can be drawn through each plot as well (`reference_line="mean"` marks each row's mean), and `nanoplot_options()` sets the color and thickness of the boxes and whiskers.
+
+Dates and times have new options as well. The `format_str=` argument of `fmt_datetime()` now accepts patterns in the notation of the Unicode Common Locale Data Repository (CLDR), so `"EEEE d MMMM y"` writes out the weekday, the day, the name of the month, and the year, with the names given in the table's locale. There are also new flexible date and time styles, such as `"yMMMEd"` and `"hm"`, which name the parts of a date or time to include and leave their order and punctuation to the locale. The `vals` functions accept the same arguments, which makes it easy to compare a few locales side by side.
+
+```{python}
+when = ["2026-12-16 09:30"]
+locales = ["en", "de", "fr", "ja", "ko", "hi"]
+
+dates = pl.DataFrame(
+    {
+        "locale": locales,
+        "pattern": [
+            vals.fmt_datetime(when, format_str="EEEE d MMMM y", locale=lc)[0] for lc in locales
+        ],
+        "flexible": [
+            vals.fmt_datetime(when, date_style="yMMMEd", time_style="hm", locale=lc)[0]
+            for lc in locales
+        ],
+    }
+)
+
+(
+    GT(dates, rowname_col="locale")
+    .tab_stubhead(label="Locale")
+    .cols_label(pattern='Pattern: "EEEE d MMMM y"', flexible='Flexible: "yMMMEd" and "hm"')
+)
+```
+
+The difference between the two approaches is clearest in the Japanese and Korean rows. The fixed pattern keeps its weekday, day, month, and year order in every locale, while the flexible style puts the year first and the weekday last, as those locales do by convention (the `"hm"` style asks for a 12-hour clock, which is why the German and French rows have an AM). The flexible styles also bring each locale's own punctuation and markers, such as the period after the day in German and the characters for year, month, and day in Japanese.
+
+A few smaller additions round out these releases. The new `tab_spanner_label_with()` method is to spanners what `cols_label_with()` is to column labels. It relabels spanners with a function, and a common use is tidying the lowercase labels that `tab_spanner_delim()` derives from column names (with `.tab_spanner_label_with(fn=str.title)`). Icons from `fmt_icon()` now come from Font Awesome 7.1 and carry labels that screen readers announce, unless `a11y="decorative"` marks them as decoration only. The `fmt_number()` and `fmt_integer()` methods accept `system="ind"` for the Indian numbering system, which groups the digits beyond the first three in pairs.
+
+## Getting started
+
+Great Tables `v1.3.0` is available now on PyPI, and `pip install --upgrade great_tables` brings in everything described here apart from the new file formats, which need the gridwell extra (`pip install --upgrade "great_tables[gridwell]"`). The [documentation site](https://posit-dev.github.io/great-tables/) was revised substantially alongside the code. Every reference docstring was rewritten or expanded, the User Guide's pages on interactive tables were split into three and rewritten for `GTI`, and the Examples section is now a gallery of tables arranged by discipline, with ten new examples. The repository also includes an Agent Skill for Great Tables, which helps coding assistants design tables and use the package correctly. The full changelogs for [`v1.2.0`](https://github.com/posit-dev/great-tables/releases/tag/v1.2.0) and [`v1.3.0`](https://github.com/posit-dev/great-tables/releases/tag/v1.3.0) list every new feature, fix, and change in detail.
+
+Looking across both releases, most of the work has gone into what happens after a table is made: how readers can work with it in a browser, how it fits the page or the app in which it appears, and the kinds of documents it can be saved to. The formatting and structure that Great Tables has always been concerned with remain the foundation of all of this, since a `GTI` table, a themed table, and a Word document are each the same table underneath. Many people contributed to these releases. [\@FBruzzesi](https://github.com/FBruzzesi) moved the library's data access onto Narwhals and did the testing work across backends that made PyArrow a fully supported one (and also contributed the Zen of Great Tables, which `import great_tables.this` prints), [\@timkpaine](https://github.com/timkpaine) contributed themes, automatic dark mode, and shared CSS, and [\@NaumanRafay](https://github.com/NaumanRafay) added `tab_spanner_label_with()`. We are also grateful to [\@LuisFigueroaG](https://github.com/LuisFigueroaG), [\@pcbeingused33](https://github.com/pcbeingused33), [\@budescode](https://github.com/budescode), [\@ability-spec](https://github.com/ability-spec), [\@aarab-malik](https://github.com/aarab-malik), [\@Amadeus415](https://github.com/Amadeus415), [\@B-Bhava-Ram-18](https://github.com/B-Bhava-Ram-18), [\@CyberNativeAI](https://github.com/CyberNativeAI), [\@draarivpatel-ui](https://github.com/draarivpatel-ui), [\@Enesuygurs](https://github.com/Enesuygurs), [\@harison-ford](https://github.com/harison-ford), [\@HarshDhru23](https://github.com/HarshDhru23), [\@Hesham245](https://github.com/Hesham245), [\@itzzdev09](https://github.com/itzzdev09), [\@manan28025](https://github.com/manan28025), [\@pietroppeter](https://github.com/pietroppeter), [\@raams95](https://github.com/raams95), [\@umarasghar4](https://github.com/umarasghar4), [\@umeriqbal633](https://github.com/umeriqbal633), [\@wasil-7](https://github.com/wasil-7), and [\@ybai08](https://github.com/ybai08). If you have a feature to request or a bug to report, the [GitHub repository](https://github.com/posit-dev/great-tables) is the right place to get in touch!

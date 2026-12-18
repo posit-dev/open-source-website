@@ -13,7 +13,6 @@ tags:
 - R Programming
 - R Markdown
 - Reporting with R
-- Reporting with R Markdown
 title: Beyond Static Reports With R Markdown | RStudio Webinar - 2017
 
 external:  # updated automatically, do not edit

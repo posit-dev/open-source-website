@@ -59,9 +59,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Garrick Aden-Buie
-- xaringan
-- HTML
 title: 'Garrick Aden-Buie | xaringan Playground: Using xaringan to learn web development | RStudio'
 
 external:  # updated automatically, do not edit

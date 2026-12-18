@@ -6,7 +6,7 @@ start_date: 2025-08-26
 end_date: 2025-08-27
 image: dataconf-2025.jpeg
 website: https://www.dataconf.ai/nyc
-description: "Presented by Lander Analytics, the Data Science & AI Conference brings together top data scientists, AI researchers, and industry leaders from the private and public sectors."
+description: "A data science and AI conference presented by Lander Analytics."
 people:
   - Daniel Chen
   - Max Kuhn

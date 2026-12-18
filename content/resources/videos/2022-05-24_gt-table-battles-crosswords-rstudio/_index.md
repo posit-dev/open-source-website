@@ -53,8 +53,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- sentiment analysis
-- audio
 - rich iannone
 - jesse mostipak
 title: '{gt} Table Battles || Crosswords || RStudio'

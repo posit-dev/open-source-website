@@ -12,8 +12,6 @@ tags:
 - Rstudio
 - Rstudio Webinar
 - R Programming
-- R Notebooks
-- RStudio Notebooks
 title: Introducing Notebooks | RStudio Webinar - 2016
 
 external:  # updated automatically, do not edit

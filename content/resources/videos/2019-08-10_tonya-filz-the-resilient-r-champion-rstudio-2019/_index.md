@@ -8,8 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Tonya Filz
-- customer success
 - rstudio
 - data science
 - machine learning

@@ -53,7 +53,6 @@ tags:
 - OSS
 - reticulate
 - package development
-- alex cookson
 title: Alex Cookson | The Power of Great Datasets | RStudio
 
 external:  # updated automatically, do not edit

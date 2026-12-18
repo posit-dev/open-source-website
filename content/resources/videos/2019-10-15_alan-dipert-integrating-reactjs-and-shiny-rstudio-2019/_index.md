@@ -10,7 +10,6 @@ software:
 - rstudio
 - shiny-r
 tags:
-- Alan Dipert
 - reactjs
 - react.js
 - javascript

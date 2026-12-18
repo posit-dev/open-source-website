@@ -8,7 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Felienne
 - rstudio
 - data science
 - machine learning

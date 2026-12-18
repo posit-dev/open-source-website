@@ -79,18 +79,9 @@ software:
 - rstudio
 - sparklyr
 tags:
-- databricks connect
-- spark r
 - sparklyr
-- spark with r
 - databricks r
-- spark connect
-- pysparklyr
-- r databricks
-- dplyr spark
 - reticulate
-- remote spark cluster
-- big data with r
 - posit
 title: How to Use R with Databricks Connect and sparklyr
 

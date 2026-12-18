@@ -54,7 +54,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Olga Mierzwa-Sulima
 title: Olga Mierzwa-Sulima | Best Practices for Developing Shiny Apps | RStudio
 
 external:  # updated automatically, do not edit

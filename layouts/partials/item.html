@@ -162,6 +162,9 @@
 {{ $bg_color := $img_result.color | default $page.Params.color }}
 {{ $software_images := $img_result.software_images }}
 {{ $has_multiple_software := gt (len $software_images) 1 }}
+{{/* Remote URL case (video pages): url = card thumbnail, url_full = hero/og thumbnail */}}
+{{ $image_url := $img_result.url }}
+{{ $image_url_full := $img_result.url_full }}
 
 {{/* ============================================================
      STARS (software only)
@@ -363,6 +366,8 @@
           "tall"   160
           "grande" 160
         ) }}
+      {{ else if $image_url }}
+        <img src="{{ $image_url }}" alt="{{ $image_alt }}" class="mx-auto h-full {{ $card_settings.image_class }}" loading="lazy" width="320" height="180" />
       {{ else if $is_person }}
         {{ $placeholder := resources.Get "images/person-placeholder.svg" }}
         {{ with $placeholder }}
@@ -452,6 +457,8 @@
         "tall"   40
         "grande" 40
       ) }}
+    {{ else if $image_url }}
+      <img src="{{ $image_url }}" alt="{{ $image_alt }}" class="mx-auto h-full {{ $card_settings.image_class }}" loading="lazy" width="320" height="180" />
     {{ end }}
   </div>
 
@@ -960,6 +967,15 @@
           "tall"   320
           "grande" 640
         ) }}
+      {{ else if $image_url }}
+        {{/* Video: 1x = mqdefault (320×180), 2x = full-size thumbnail */}}
+        <picture class="w-full h-full">
+          <img src="{{ $image_url }}"
+               srcset="{{ $image_url }} 1x{{ with $image_url_full }}, {{ . }} 2x{{ end }}"
+               alt="{{ $image_alt }}"
+               class="mx-auto h-full {{ $card_settings.image_class }}"
+               loading="lazy" width="320" height="180" />
+        </picture>
       {{ else if $is_person }}
         {{ $placeholder := resources.Get "images/person-placeholder.svg" }}
         {{ with $placeholder }}

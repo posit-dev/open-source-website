@@ -12,8 +12,6 @@ software:
 tags:
 - RStudio
 - Rstudio Webinar
-- RStudio Bookdown
-- Bookdown
 title: Introduction to Bookdown (R Package) | RStudio Webinar - 2016
 
 external:  # updated automatically, do not edit

@@ -66,8 +66,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Ahmadou Dicko
-- data for good
 title: Ahmadou Dicko | Humanitarian Data Science with R | RStudio
 
 external:  # updated automatically, do not edit

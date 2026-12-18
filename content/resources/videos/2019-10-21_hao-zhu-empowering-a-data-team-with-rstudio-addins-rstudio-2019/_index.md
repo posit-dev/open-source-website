@@ -10,8 +10,6 @@ software:
 - rstudio
 - shiny-r
 tags:
-- Hao Zhu
-- addins
 - rstudio
 - data science
 - machine learning

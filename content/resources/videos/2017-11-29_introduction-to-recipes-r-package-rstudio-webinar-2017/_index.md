@@ -12,8 +12,6 @@ tags:
 - RStudio
 - RStudio Webinar
 - R Programming
-- Recipes
-- R Recipes
 title: Introduction to Recipes (R Package) | RStudio Webinar - 2017
 
 external:  # updated automatically, do not edit

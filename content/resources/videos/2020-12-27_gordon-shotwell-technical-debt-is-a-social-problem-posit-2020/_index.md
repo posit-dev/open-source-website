@@ -8,7 +8,6 @@ resources: []
 software: []
 tags:
 - rstudio::conf(2020)
-- Mr. Gordon Shotwell
 - rstudio
 - data science
 - machine learning

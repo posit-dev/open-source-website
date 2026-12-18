@@ -59,8 +59,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Shelmith Kariuki
-- rKenyaCensus
 title: Shelmith Kariuki | rKenyaCensus Package | RStudio
 
 external:  # updated automatically, do not edit

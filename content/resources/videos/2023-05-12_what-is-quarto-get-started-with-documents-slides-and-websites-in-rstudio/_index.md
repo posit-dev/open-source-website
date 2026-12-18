@@ -65,17 +65,11 @@ software:
 - rmarkdown
 - rstudio
 tags:
-- what is quarto
 - quarto
-- quarto tutorial
-- quarto r
 - qmd file
 - quarto rstudio
 - quarto vs r markdown
-- quarto website
 - quarto presentation
-- revealjs
-- quarto pub
 - r markdown
 - posit
 title: What Is Quarto? Get Started with Documents, Slides and Websites in RStudio

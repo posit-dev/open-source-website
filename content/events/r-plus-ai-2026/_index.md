@@ -6,7 +6,7 @@ start_date: 2026-11-10
 end_date: 2026-11-11
 image: r-plus-ai-2026.png
 website: https://rconsortium.github.io/RplusAI_website/
-description: "The R Consortium conference dedicated to the open-source R community and every facet of artificial intelligence."
+description: "The R Consortium conference on the R community and artificial intelligence."
 people:
 - Mine Çetinkaya-Rundel
 languages:

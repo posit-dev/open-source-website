@@ -85,7 +85,6 @@ tags:
 - OSS
 - reticulate
 - pins
-- codenames
 - katie masiello
 title: Katie Masiello || Build a Codenames app using {pins} and Shiny! || RStudio
 

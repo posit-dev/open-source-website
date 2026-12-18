@@ -54,7 +54,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- data science hangout
 title: Observing the creation of your data 🍕
 
 external:  # updated automatically, do not edit

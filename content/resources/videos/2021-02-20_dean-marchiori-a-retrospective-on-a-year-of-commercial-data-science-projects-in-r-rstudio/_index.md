@@ -60,7 +60,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Dean Marchiori
 title: Dean Marchiori | A retrospective on a year of commercial data science projects in R | RStudio
 
 external:  # updated automatically, do not edit

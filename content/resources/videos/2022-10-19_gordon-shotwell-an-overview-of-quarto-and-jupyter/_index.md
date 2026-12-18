@@ -13,9 +13,6 @@ resources: []
 software:
 - quarto
 tags:
-- Halihax
-- Halifax
-- Startups
 - Technology
 - Data science
 - Quarto

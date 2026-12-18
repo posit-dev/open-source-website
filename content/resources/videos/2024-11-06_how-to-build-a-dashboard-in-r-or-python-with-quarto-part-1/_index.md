@@ -77,17 +77,10 @@ software:
 - shiny-r
 tags:
 - dashboard in r
-- r dashboard
 - dashboards in python
 - quarto dashboard
-- how to build a dashboard
 - quarto
 - qmd file
-- data dashboard tutorial
-- quarto layout
-- python dashboard
-- quarto dashboards tutorial
-- olympics data
 - posit
 title: How to Build a Dashboard in R or Python with Quarto, Part 1
 

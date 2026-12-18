@@ -6,7 +6,7 @@ start_date: 2026-04-28
 end_date: 2026-05-01
 image: sdss-2026.jpeg
 website: https://ww2.amstat.org/meetings/sdss/2026/index.cfm
-description: "The Symposium on Data Science and Statistics provides a unique opportunity for data scientists, computer scientists, and statisticians to come together and exchange ideas."
+description: "A symposium where data scientists, computer scientists, and statisticians exchange ideas."
 people:
   - Mine Çetinkaya-Rundel
 software:

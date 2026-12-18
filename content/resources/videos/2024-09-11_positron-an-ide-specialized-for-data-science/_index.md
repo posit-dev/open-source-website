@@ -12,7 +12,6 @@ resources: []
 software:
 - positron
 tags:
-- positron an ide specialized for data science
 - The Positron IDE Tidy NLP and MLOps
 - Julia Silge
 - Julia Silge r

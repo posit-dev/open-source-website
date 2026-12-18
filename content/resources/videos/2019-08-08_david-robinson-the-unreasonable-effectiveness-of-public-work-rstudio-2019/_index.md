@@ -9,10 +9,8 @@ resources: []
 software:
 - rstudio
 tags:
-- David Robinson
 - open source
 - OSS
-- blogging
 - rstudio
 - data science
 - machine learning

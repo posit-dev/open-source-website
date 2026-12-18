@@ -2,18 +2,27 @@
   Renders responsive images optimized for container query breakpoints.
 
   One <picture> element is rendered per breakpoint range (short, tall, grande),
-  each shown/hidden via Tailwind container-query classes. Each <picture> carries 1x/2x
-  DPI srcset variants plus a webp <source>. Combined with loading="lazy", browsers
-  only download the image matching the current container size.
+  each shown/hidden via Tailwind container-query classes. WebP only; no JPG/PNG
+  fallback copies are generated (pre-2020 Safari is not supported).
+
+  Uses a two-step Resize→Process pipeline to match Hugo's existing cache entries
+  (avoids regenerating all images on the first build). WebP-only output: no JPG
+  or PNG copies are produced or linked.
+
+  The "short" breakpoint serves 2×$wShort for both 1x and 2x displays: tiny
+  screens don't need separate DPI variants, and 2×short always equals a width
+  already produced by the tall or grande breakpoint, so no extra files are
+  generated. The "tall" and "grande" breakpoints serve $w for 1x and 2×$w for 2x.
 
   Parameters:
   - image:   Hugo resource object (required)
   - alt:     Alt text (required)
   - class:   CSS classes for each <img> element (optional)
   - caption: Optional caption text; when set, output is wrapped in <figure>/<figcaption>
-  - short:   1x pixel width for containers < @tall  (160px)  (optional, default 160)
-  - tall:    1x pixel width for @tall–@grande  (160–320px)   (optional, default 320)
-  - grande:  1x pixel width for @grande (320–640px)   (optional, default 640)
+  - short:   nominal 1x pixel width for containers < @tall (actual file = 2×short)
+             (optional, default 160; callers typically pass 40–160)
+  - tall:    1x pixel width for @tall–@grande        (optional, default 320)
+  - grande:  1x pixel width for @grande+             (optional, default 640)
 */}}
 {{ $image := .image }}
 {{ $alt := .alt }}
@@ -28,18 +37,20 @@
   {{ if or (eq $image.MediaType.SubType "svg") (eq $image.MediaType.SubType "gif") }}
     <img src="{{ $image.RelPermalink }}" alt="{{ $alt }}" class="{{ $class }}" loading="lazy">
   {{ else if eq (getenv "HUGO_PROCESS_IMAGES") "true" }}
-    {{/* Build a slice of (breakpoint-name, visibility-classes, 1x-width) tuples */}}
-    {{ $breakpoints := slice
-      (dict "name" "short"  "vis" "hidden @max-tall:block"              "w" $wShort)
-      (dict "name" "tall"   "vis" "hidden @tall:@max-grande:block"      "w" $wTall)
-      (dict "name" "grande" "vis" "hidden @grande:block"     "w" $wGrande)
-    }}
-
+    {{/* Build a slice of (breakpoint-name, visibility-classes, 1x-width, 2x-width) tuples.
+         short serves 2×$wShort for both 1x and 2x (a single file; already generated
+         by tall/grande breakpoints so no extra files). tall/grande use $w / 2×$w. */}}
     {{ $sourceWidth := $image.Width }}
 
+    {{ $breakpoints := slice
+      (dict "name" "short"  "vis" "hidden @max-tall:block"         "w1" (mul $wShort 2) "w2" (mul $wShort 2))
+      (dict "name" "tall"   "vis" "hidden @tall:@max-grande:block" "w1" $wTall          "w2" (mul $wTall 2))
+      (dict "name" "grande" "vis" "hidden @grande:block"           "w1" $wGrande        "w2" (mul $wGrande 2))
+    }}
+
     {{ range $breakpoints }}
-      {{ $w1x := .w }}
-      {{ $w2x := mul .w 2 }}
+      {{ $w1x := .w1 }}
+      {{ $w2x := .w2 }}
 
       {{/* Clamp to source width — never upscale */}}
       {{ if gt $w1x $sourceWidth }}
@@ -49,16 +60,17 @@
         {{ $w2x = $sourceWidth }}
       {{ end }}
 
-      {{ $img1x := $image.Resize (printf "%dx" $w1x) }}
-      {{ $img2x := $image.Resize (printf "%dx" $w2x) }}
-      {{ $img1xWebp := $img1x.Process "webp" }}
-      {{ $img2xWebp := $img2x.Process "webp" }}
+      {{/* Two-step resize — matches cache entries from prior builds (Resize "Nx" then Process "webp"). */}}
+      {{ $resized1x := $image.Resize (printf "%dx" $w1x) }}
+      {{ $resized2x := $image.Resize (printf "%dx" $w2x) }}
+      {{ $img1x := $resized1x.Process "webp" }}
+      {{ $img2x := $resized2x.Process "webp" }}
 
       <picture class="{{ .vis }} w-full h-full">
         <source
           type="image/webp"
-          srcset="{{ $img1xWebp.RelPermalink }} 1x,
-                  {{ $img2xWebp.RelPermalink }} 2x" />
+          srcset="{{ $img1x.RelPermalink }} 1x,
+                  {{ $img2x.RelPermalink }} 2x" />
         <img
           src="{{ $img1x.RelPermalink }}"
           srcset="{{ $img1x.RelPermalink }} 1x,

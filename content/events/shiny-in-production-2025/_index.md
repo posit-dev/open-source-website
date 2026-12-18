@@ -6,7 +6,7 @@ start_date: 2025-10-08
 end_date: 2025-10-09
 image: shiny-in-production.jpg
 website: https://shiny-in-production.jumpingrivers.com/
-description: "Hosted in the centre of Newcastle Upon Tyne, UK, this conference delves into the world of {shiny} and other web-focused R packages."
+description: "A Newcastle upon Tyne conference on {shiny} and other web-focused R packages."
 people:
 - Charlie Gao
 software:

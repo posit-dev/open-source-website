@@ -1,0 +1,7 @@
+# Redirect /page/1/ pagination aliases to their canonical first page.
+# Hugo generates these automatically; we suppress them with disableAliases = true
+# and handle them here instead, so both Netlify and Cloudflare honour them.
+# :placeholder matches a single path segment; deepest paginated path is 3 segments.
+/:a/page/1/          /:a/          301
+/:a/:b/page/1/       /:a/:b/       301
+/:a/:b/:c/page/1/    /:a/:b/:c/    301

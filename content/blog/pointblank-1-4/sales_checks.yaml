@@ -1,0 +1,19 @@
+tbl: exports/global_sales.parquet
+tbl_name: global_sales
+label: Nightly checks on the sales data
+owner: sales-analytics
+thresholds:
+  warning: 0.01
+  error: 0.05
+  critical: 0.10
+steps:
+  - col_vals_not_null:
+      columns: [product_id, customer_id]
+  - col_vals_between:
+      columns: quantity
+      left: 1
+      right: 100
+  - col_vals_gt:
+      columns: price
+      value: 0
+  - rows_distinct

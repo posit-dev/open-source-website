@@ -10,7 +10,6 @@ software:
 - tidyverse
 tags:
 - rstudio::conf(2020)
-- Ben Joaquin
 - rstudio
 - data science
 - machine learning

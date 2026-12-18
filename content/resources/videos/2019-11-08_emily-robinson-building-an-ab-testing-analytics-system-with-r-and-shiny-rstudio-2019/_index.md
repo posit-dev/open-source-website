@@ -9,8 +9,6 @@ software:
 - rstudio
 - shiny-r
 tags:
-- Emily Robinson
-- AB testing
 - rstudio
 - data science
 - machine learning

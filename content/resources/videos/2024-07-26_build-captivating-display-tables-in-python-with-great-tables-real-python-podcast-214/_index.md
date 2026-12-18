@@ -85,17 +85,9 @@ tags:
 - python
 - realpython
 - posit
-- richard iannone
 - michael chow
 - great tables
-- great_tables
-- display
-- presentation
-- nanoplots
-- heatmaps
-- quartodoc
 - plotnine
-- grammar of tables
 title: 'Build Captivating Display Tables in Python With Great Tables | Real Python Podcast #214'
 
 external:  # updated automatically, do not edit

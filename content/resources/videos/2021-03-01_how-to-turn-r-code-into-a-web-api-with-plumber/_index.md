@@ -81,18 +81,8 @@ software:
 - plumber
 - rstudio
 tags:
-- plumber r
-- r api
-- r rest api
-- how to turn r code into an api
-- plumber tutorial
-- r model deployment
-- openapi r
-- rest api tutorial
 - posit connect
 - rstudio connect
-- serve r model
-- data science engineering
 - posit
 title: How to Turn R Code into a Web API with Plumber
 

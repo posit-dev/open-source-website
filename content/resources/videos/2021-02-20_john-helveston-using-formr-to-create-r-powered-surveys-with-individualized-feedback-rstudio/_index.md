@@ -58,8 +58,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- John Helveston
-- formr
 title: John Helveston | Using formr to create R-powered surveys with individualized feedback | RStudio
 
 external:  # updated automatically, do not edit

@@ -10,11 +10,8 @@ software:
 - shiny-r
 tags:
 - rstudio
-- rstudio conference
 - shiny
 - data science
-- r at scale
-- r in production
 title: 'Shiny in Production: Data Products at Scale Workshop - rstudio::conf(2019L)'
 
 external:  # updated automatically, do not edit

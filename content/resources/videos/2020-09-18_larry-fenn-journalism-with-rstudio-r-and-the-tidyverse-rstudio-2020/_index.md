@@ -10,7 +10,6 @@ software:
 - rstudio
 - tidyverse
 tags:
-- Larry Fenn
 - rstudio::conf(2020)
 - rstudio
 - data science

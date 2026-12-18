@@ -43,11 +43,7 @@ tags:
 - rstats
 - open source
 - OSS
-- deploy data applications
-- CICD without secrets
 - Github actions
-- draft deployments
-- API keys
 title: Posit Platform Updates 2026 | Posit Connect
 
 external:  # updated automatically, do not edit

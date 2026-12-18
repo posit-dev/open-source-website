@@ -11,7 +11,6 @@ software:
 - rstudio-conf
 tags:
 - rstudio::conf(2020)
-- Rebecca Barter
 - rstudio
 - data science
 - machine learning

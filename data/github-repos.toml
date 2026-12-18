@@ -27636,3 +27636,27 @@ contributors = [
 ]
 last_updated = "2026-10-06T15:02:53.467073+00:00"
 language = "R"
+
+[[repos]]
+repo = "tidymodels/mlfeatures"
+name = "mlfeatures"
+description = "A framework for declaring, estimating, and applying feature-engineering pipelines"
+website = "https://tidymodels.github.io/mlfeatures/"
+stars = 12
+forks = 0
+license = "MIT"
+language = "Python"
+latest_release = "2026-12-03T18:19:05+00:00"
+releases = 3
+first_commit = "2026-05-28T04:43:04+00:00"
+contributors = [
+    "EmilHvitfeldt",
+    "machow",
+    "edgararuiz",
+    "topepo",
+    "CharlotteZZh",
+    "hfrick",
+    "dependabot[bot]",
+]
+readme_image = "https://img.shields.io/badge/docs-site-blue"
+last_updated = "2026-12-11T18:03:03.184431+00:00"

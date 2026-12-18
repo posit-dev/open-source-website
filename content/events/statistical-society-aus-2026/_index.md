@@ -6,7 +6,7 @@ start_date: 2026-10-22
 end_date: 2026-10-22
 image: statistical-society-aus-2026.jpg
 website: https://statsoc.org.au/event-6817896?CalendarViewType=1&SelectedDate=10/18/2026
-description: "The Statistical Society of Australia (SSA) is the home for professionals working in statistics."
+description: "The Statistical Society of Australia, home for statistics professionals."
 people:
   - Charlie Gao
 software:

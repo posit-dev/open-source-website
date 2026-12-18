@@ -55,13 +55,9 @@ tags:
 - open source
 - OSS
 - reticulate
-- John Burn-Murdoch
-- FT
-- financial times
 - covid
 - covid-19
 - pandemic
-- journalism
 title: John Burn-Murdoch | Reporting on and visualising the pandemic | RStudio
 
 external:  # updated automatically, do not edit

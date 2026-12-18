@@ -20,13 +20,17 @@
 {{- end }}
 {{- if $.Site.Params.pwa.enabled }}<link rel="manifest" href="/manifest.json" />{{ end -}}
 
-{{- /* Custom Open Graph and Twitter images for blog posts */ -}}
-{{- if eq .Section "blog" -}}
+{{- /* Custom Open Graph and Twitter images for blog posts and video pages */ -}}
+{{- if or (eq .Section "blog") (and (eq .Section "resources") (eq .Params.resource_type "video")) -}}
   {{- $img_result := partial "get-image.html" . -}}
   {{- $imgURL := "" -}}
   {{- $imgAlt := .Title -}}
   {{- if $img_result.image -}}
     {{- $imgURL = $img_result.image.Permalink -}}
+    {{- $imgAlt = $img_result.alt -}}
+  {{- else if $img_result.url_full -}}
+    {{- /* Video pages: use the full-size YouTube thumbnail for og:image */}}
+    {{- $imgURL = $img_result.url_full -}}
     {{- $imgAlt = $img_result.alt -}}
   {{- else -}}
     {{- $imgURL = "/images/pos-og.png" | absURL -}}

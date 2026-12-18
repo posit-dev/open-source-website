@@ -1,19 +1,21 @@
 {{ define "main" }}
 <article class="flex flex-col w-full relative">
   <!-- Hidden Pagefind Image -->
-  {{ if .Params.image }}
+  {{ if eq .Params.resource_type "video" }}
+  {{- /* Video pages: use the YouTube thumbnail URL directly (no local image processing) */}}
+  {{ with .Params.external.thumbnail }}
+  <img src="{{ . }}" alt="{{ $.Title }}" class="hidden" data-pagefind-meta="image[src]">
+  {{ end }}
+  {{ else if .Params.image }}
   {{ $image := .Resources.Get .Params.image }}
   {{ if $image }}
-  {{ if ne $image.MediaType.SubType "svg" }}
-  {{ if eq (getenv "HUGO_PROCESS_IMAGES") "true" }}{{ $pagefindImg := $image.Fit "128x128" }}
+  {{ if and (ne $image.MediaType.SubType "svg") (ne $image.MediaType.SubType "gif") }}
+  {{ if eq (getenv "HUGO_PROCESS_IMAGES") "true" }}
+  {{- $r := $image.Resize "320x" -}}{{- $pagefindImg := $r.Process "webp" -}}
   <img src="{{ $pagefindImg.RelPermalink }}" alt="{{ .Title }}" class="hidden" data-pagefind-meta="image[src]">{{ else }}<img src="{{ $image.RelPermalink }}" alt="{{ .Title }}" class="hidden" data-pagefind-meta="image[src]">{{ end }}
   {{ else }}
   <img src="{{ $image.RelPermalink }}" alt="{{ .Title }}" class="hidden" data-pagefind-meta="image[src]">
   {{ end }}
-  {{ end }}
-  {{ else }}
-  {{ with .Params.external.thumbnail }}
-  <img src="{{ . }}" alt="{{ $.Title }}" class="hidden" data-pagefind-meta="image[src]">
   {{ end }}
   {{ end }}
 
@@ -373,19 +375,22 @@
       <div class="flex-1">
         {{- /* Video transcript or regular content */ -}}
         {{ if eq .Params.resource_type "video" }}
-        {{ $transcriptResource := .Resources.Get "transcription.txt" }}
-        {{ if and $transcriptResource .Content }}
+        {{- /* Read transcript via readFile so the .txt is not published as a page resource.
+             (.Resources.Get + .Content would force Hugo to copy the file to the output even
+             with build.publishResources = false, because .Content triggers publication.) */ -}}
+        {{ $transcriptContent := readFile (printf "content/%stranscription.txt" .File.Dir) }}
+        {{ if and $transcriptContent .Content }}
         <div class="w-full prose text-[1.075rem] prose-quoteless post-content max-w-none lg:max-w-[65ch] mb-8">
           {{ .Content | safeHTML }}
         </div>
         {{ end }}
-        {{ if $transcriptResource }}
+        {{ if $transcriptContent }}
         <div data-pagefind-body class="w-full prose text-[1.075rem] prose-quoteless post-content max-w-none lg:max-w-[65ch]">
           {{ partial "heading.html" (dict "level" 2 "text" "Transcript") }}
           <p class="mb-6 italic">This transcript was generated automatically and may contain errors.</p>
           <div id="video-transcript"
             class="[&_a[data-t]]:hover:bg-gray-100 [&_a[data-t]]:hover:no-underline! [&_a[data-t]]:rounded [&_a[data-t]]:text-inherit! [&_a[data-t]]:transition-colors [&_a[data-t]]:duration-200">
-            {{ $content := $transcriptResource.Content }}
+            {{ $content := $transcriptContent }}
             {{ $headings := findRE `<h3>(.*?)</h3>` $content }}
             {{ range $headings }}
             {{ $inner := . | replaceRE `^<h3>` "" | replaceRE `</h3>$` "" }}
@@ -523,8 +528,8 @@
 
       {{- /* Table of contents sidebar (like blog) */ -}}
       {{ if eq .Params.resource_type "video" }}
-      {{ $transcriptResource := .Resources.Get "transcription.txt" }}
-      {{ if $transcriptResource }}
+      {{ $transcriptContent := readFile (printf "content/%stranscription.txt" .File.Dir) }}
+      {{ if $transcriptContent }}
       <aside class="hidden md:block md:w-48 lg:w-64 shrink-0">
         <div class="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto">
           <nav class="blog-toc">
@@ -532,7 +537,7 @@
             <div class="blog-toc-content">
               <ul>
                 <li><a href="#transcript">Transcript</a></li>
-                {{ $content := $transcriptResource.Content }}
+                {{ $content := $transcriptContent }}
                 {{ $headings := findRE `<h3>(.*?)</h3>` $content }}
                 {{ range $headings }}
                 {{ $inner := . | replaceRE `^<h3>` "" | replaceRE `</h3>$` "" }}

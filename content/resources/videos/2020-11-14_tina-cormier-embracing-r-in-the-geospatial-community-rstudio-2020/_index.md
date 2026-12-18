@@ -9,7 +9,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Tina Cormier
 title: Tina Cormier | Embracing R in the Geospatial Community | RStudio (2020)
 
 external:  # updated automatically, do not edit

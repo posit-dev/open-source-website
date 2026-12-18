@@ -6,7 +6,7 @@ start_date: 2025-07-04
 end_date: 2025-07-06
 image: pycon-colombia-2025.jpg
 website: https://2025.pycon.co/
-description: "PyCon Colombia is the national conference for users and developers of the Python programming language."
+description: "Colombia's national conference for Python users and developers."
 people:
   - Julia Silge
 software:

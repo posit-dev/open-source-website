@@ -82,7 +82,6 @@ tags:
 - OSS
 - reticulate
 - roche
-- novartis
 - pharma
 title: 'Roche & Novartis: Effective Visualizations for Data Driven Decisions || Posit (2020)'
 

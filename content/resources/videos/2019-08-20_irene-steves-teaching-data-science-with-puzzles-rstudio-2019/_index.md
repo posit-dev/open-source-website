@@ -10,8 +10,6 @@ software:
 - rstudio
 - tidyverse
 tags:
-- Irene Steves
-- puzzles
 - rstudio
 - data science
 - machine learning

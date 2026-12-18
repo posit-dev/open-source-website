@@ -74,7 +74,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- JooYoung Seo
 - accessibility
 title: JooYoung Seo | Accessible Data Science Beyond Visual Models | RStudio
 

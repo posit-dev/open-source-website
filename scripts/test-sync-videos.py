@@ -321,5 +321,219 @@ class TestMain:
         assert "Summary: created=1, unpublished=0" in err
 
 
+# --- tag counting and filtering ---
+
+
+class TestHugoUrlize:
+    def test_lowercase(self):
+        assert s.hugo_urlize("Shiny") == "shiny"
+        assert s.hugo_urlize("DATA SCIENCE") == "data-science"
+
+    def test_spaces_to_hyphens(self):
+        assert s.hugo_urlize("data science") == "data-science"
+
+    def test_special_chars_removed_not_replaced(self):
+        # Colons and parens are removed, not turned into hyphens.
+        assert s.hugo_urlize("posit::conf(2025)") == "positconf2025"
+        assert s.hugo_urlize("bindCache()") == "bindcache"
+        assert s.hugo_urlize("R/Python") == "rpython"
+
+    def test_underscore_preserved(self):
+        # Hugo keeps underscores; bs_theme() → bs_theme, not bs-theme.
+        assert s.hugo_urlize("bs_theme()") == "bs_theme"
+        assert s.hugo_urlize("bs_theme") == "bs_theme"
+
+    def test_unicode_preserved(self):
+        assert s.hugo_urlize("Mine Çetinkaya-Rundel") == "mine-çetinkaya-rundel"
+
+    def test_case_variants_equal(self):
+        assert s.hugo_urlize("Shiny") == s.hugo_urlize("shiny")
+        assert s.hugo_urlize("Data Science") == s.hugo_urlize("data science")
+
+
+class TestCollectTagCounts:
+    def test_counts_video_tags(self, repo):
+        # Counts are keyed by Hugo's urlized form (lowercase, spaces→hyphens).
+        v1 = video("aaa", tags=["quarto", "data science"])
+        v2 = video("bbb", "Second", tags=["quarto", "shiny"])
+        write_videos(repo, [v1, v2])
+        counts = s.collect_tag_counts([v1, v2], repo / "content")
+        assert counts["quarto"] == 2
+        assert counts["data-science"] == 1
+        assert counts["shiny"] == 1
+
+    def test_cleans_video_tags(self, repo):
+        # Cleaning removes #/?/; Hugo urlize lowercases and collapses punctuation.
+        # "#quarto" → "quarto" → Hugo key "quarto"
+        # "R/Python" → "RPython" (after # stripping) → Hugo key "rpython"
+        # "?" → "" after cleaning → skipped entirely
+        v = video("aaa", tags=["#quarto", "R/Python", "?"])
+        write_videos(repo, [v])
+        counts = s.collect_tag_counts([v], repo / "content")
+        assert counts.get("quarto") == 1   # Hugo key for "quarto"
+        assert counts.get("rpython") == 1  # Hugo key for "RPython"
+        assert "?" not in counts  # "?" → "" after cleaning → skipped
+
+    def test_skips_unpublished_videos(self, repo):
+        v = video("aaa", tags=["quarto"], publish=False)
+        write_videos(repo, [v])
+        counts = s.collect_tag_counts([v], repo / "content")
+        assert "quarto" not in counts
+
+    def test_counts_non_video_content_tags(self, repo):
+        write(
+            repo / "content/blog/my-post/index.md",
+            "---\ntitle: Post\ntags:\n- quarto\n- python\n---\n",
+        )
+        counts = s.collect_tag_counts([], repo / "content")
+        assert counts["quarto"] == 1  # Hugo key for "quarto"
+        assert counts["python"] == 1  # Hugo key for "python"
+
+    def test_skips_video_index_files(self, repo):
+        # A video _index.md must not be counted (it would double-count).
+        write(
+            repo / "content/resources/videos/my-video/_index.md",
+            "---\ntitle: V\ntags:\n- quarto\n---\n",
+        )
+        counts = s.collect_tag_counts([], repo / "content")
+        assert "quarto" not in counts
+
+    def test_combines_videos_and_content(self, repo):
+        v = video("aaa", tags=["quarto"])
+        write(repo / "content/blog/post/index.md", "---\ntitle: P\ntags:\n- quarto\n---\n")
+        counts = s.collect_tag_counts([v], repo / "content")
+        assert counts["quarto"] == 2  # 1 from video + 1 from blog
+
+    def test_case_variants_group_as_one(self, repo):
+        # "Shiny" and "shiny" both map to Hugo key "shiny" → count is 2.
+        v1 = video("aaa", tags=["Shiny"])
+        v2 = video("bbb", "Second", tags=["shiny"])
+        counts = s.collect_tag_counts([v1, v2], repo / "content")
+        assert counts["shiny"] == 2  # grouped under the same Hugo key
+
+    def test_counts_html_content_files(self, repo):
+        # Blog posts can be .html files with YAML front matter.
+        write(
+            repo / "content/blog/old-post/index.html",
+            "---\ntitle: Old Post\ntags:\n- quarto\n---\n<p>Content</p>\n",
+        )
+        counts = s.collect_tag_counts([], repo / "content")
+        assert counts.get("quarto") == 1
+
+    def test_counts_markdown_extension_files(self, repo):
+        write(
+            repo / "content/blog/another/index.markdown",
+            "---\ntitle: Another\ntags:\n- quarto\n---\n",
+        )
+        counts = s.collect_tag_counts([], repo / "content")
+        assert counts.get("quarto") == 1
+
+    def test_uses_effective_tags_respects_exclude(self, repo):
+        # exclude.tags removes "quarto" from video A's effective tags, so it
+        # should not count toward quarto's total even though it's in external.tags.
+        v = video("aaa", tags=["quarto", "shiny"])
+        # Write an _index.md that excludes quarto.
+        write(
+            repo / f"content/resources/videos/{v['slug']}/_index.md",
+            "---\ntitle: T\nexclude:\n  tags:\n  - quarto\nexternal:\n  url: https://www.youtube.com/watch?v=aaa\n---\n",
+        )
+        counts = s.collect_tag_counts([v], repo / "content")
+        # quarto is excluded → should not be counted from this video
+        assert counts.get("quarto", 0) == 0
+        assert counts.get("shiny", 0) == 1
+
+    def test_uses_effective_tags_respects_include(self, repo):
+        # include.tags adds "extra-tag" that is not in external.tags → still counted.
+        v = video("aaa", tags=["quarto"])
+        write(
+            repo / f"content/resources/videos/{v['slug']}/_index.md",
+            "---\ntitle: T\ninclude:\n  tags:\n  - extra-tag\nexternal:\n  url: https://www.youtube.com/watch?v=aaa\n---\n",
+        )
+        counts = s.collect_tag_counts([v], repo / "content")
+        assert counts.get("quarto") == 1
+        assert counts.get("extra-tag") == 1
+
+
+class TestTagFiltering:
+    def test_single_use_tag_is_dropped(self, repo):
+        # "data science" is used only by this one video → should be removed.
+        v = video("aaa", tags=["quarto", "data science"])
+        write_videos(repo, [v])
+        counts = s.collect_tag_counts([v], repo / "content")
+        # quarto: 1, data science: 1
+        code, data = run(repo, None, "--dry-run")
+        assert code == 0
+        d = repo / "content/resources/videos/2026-10-01_intro-to-quarto-with-hadley-wickham"
+        # Dry run doesn't write, so check via build_frontmatter directly.
+        fm, _, _ = s.parse_frontmatter(
+            s.render_index(
+                s.build_frontmatter(v, {}, [], {}, counts),
+                "\n",
+            )
+        )
+        assert "data science" not in fm["tags"]
+        assert "quarto" not in fm["tags"]  # also only 1 use
+
+    def test_multi_use_tag_is_kept(self, repo):
+        v1 = video("aaa", tags=["quarto"])
+        v2 = video("bbb", "Second", tags=["quarto"])
+        counts = s.collect_tag_counts([v1, v2], repo / "content")
+        fm = s.build_frontmatter(v1, {}, [], {}, counts)
+        assert "quarto" in fm["tags"]
+
+    def test_tag_shared_with_blog_post_is_kept(self, repo):
+        write(repo / "content/blog/post/index.md", "---\ntitle: P\ntags:\n- quarto\n---\n")
+        v = video("aaa", tags=["quarto"])
+        counts = s.collect_tag_counts([v], repo / "content")
+        # quarto: 1 from video + 1 from blog = 2
+        fm = s.build_frontmatter(v, {}, [], {}, counts)
+        assert "quarto" in fm["tags"]
+
+    def test_include_tag_always_kept(self, repo):
+        v = video("aaa", tags=["rare-tag"])
+        counts = s.collect_tag_counts([v], repo / "content")
+        # rare-tag: 1 → would normally be dropped
+        old_fm = {"include": {"tags": ["rare-tag"]}}
+        fm = s.build_frontmatter(v, old_fm, [], {}, counts)
+        assert "rare-tag" in fm["tags"]
+
+    def test_override_tags_all_kept(self, repo):
+        v = video("aaa", tags=["rare-tag"])
+        counts = s.collect_tag_counts([v], repo / "content")
+        old_fm = {"override": {"tags": ["custom"]}}
+        fm = s.build_frontmatter(v, old_fm, [], {}, counts)
+        assert fm["tags"] == ["custom"]
+
+    def test_no_tag_counts_keeps_all_tags(self, repo):
+        v = video("aaa", tags=["rare-tag"])
+        fm = s.build_frontmatter(v, {}, [], {}, tag_counts=None)
+        assert "rare-tag" in fm["tags"]
+
+    def test_case_variants_kept_via_urlize_grouping(self, repo):
+        # "Shiny" (video A) and "shiny" (video B) map to the same Hugo key "shiny".
+        # Combined count is 2, so both should be kept.
+        v1 = video("aaa", tags=["Shiny"])
+        v2 = video("bbb", "Second", tags=["shiny"])
+        counts = s.collect_tag_counts([v1, v2], repo / "content")
+        assert counts["shiny"] == 2  # grouped
+        fm1 = s.build_frontmatter(v1, {}, [], {}, counts)
+        fm2 = s.build_frontmatter(v2, {}, [], {}, counts)
+        assert "Shiny" in fm1["tags"], "Shiny should be kept (count >= 2 via urlize)"
+        assert "shiny" in fm2["tags"], "shiny should be kept (count >= 2 via urlize)"
+
+    def test_main_applies_filter(self, repo):
+        # Two videos: v1 has "quarto" (shared); v2 has "unique-tag" (only v2).
+        v1 = video("aaa", tags=["quarto"])
+        v2 = video("bbb", "Other talk", tags=["quarto", "unique-tag"])
+        write_videos(repo, [v1, v2])
+        code, data = run(repo)
+        assert code == 0
+        dirs = list((repo / "content/resources/videos").glob("*"))
+        for d in dirs:
+            fm, _, _ = s.parse_frontmatter((d / "_index.md").read_text())
+            assert "quarto" in fm["tags"], f"quarto should be kept in {d.name}"
+            assert "unique-tag" not in fm["tags"], f"unique-tag should be dropped in {d.name}"
+
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-p", "no:cacheprovider", *sys.argv[1:]]))

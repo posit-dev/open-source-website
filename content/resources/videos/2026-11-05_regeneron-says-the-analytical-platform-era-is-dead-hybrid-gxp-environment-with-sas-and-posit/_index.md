@@ -23,25 +23,10 @@ tags:
 - rstats
 - open source
 - Regeneron
-- decision platform
-- analytical platform
 - pharma data science
-- life sciences data science
-- statistical computing environment
-- clinical trial analysis
-- GxP compliance
-- R in pharma
-- python in pharma
-- SAS to R
 - posit workbench
 - posit connect
 - positron
-- Shiny apps
-- AI in pharma
-- AI telemetry
-- clinical data platform
-- biostatistics
-- regulatory submissions
 - Posit
 title: Regeneron says the analytical platform era is dead | Hybrid GxP Environment with SAS and Posit
 

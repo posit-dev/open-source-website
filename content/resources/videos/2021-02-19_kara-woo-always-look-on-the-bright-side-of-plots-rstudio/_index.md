@@ -59,7 +59,6 @@ tags:
 - OSS
 - reticulate
 - kara woo
-- accidental art
 title: Kara Woo | Always look on the bright side of plots | RStudio
 
 external:  # updated automatically, do not edit

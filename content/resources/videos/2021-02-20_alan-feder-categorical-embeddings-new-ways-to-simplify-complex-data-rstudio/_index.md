@@ -63,7 +63,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- alan feder
 title: 'Alan Feder | Categorical Embeddings: New Ways to Simplify Complex Data | RStudio'
 
 external:  # updated automatically, do not edit

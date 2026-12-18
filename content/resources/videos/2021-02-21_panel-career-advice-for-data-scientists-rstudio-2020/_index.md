@@ -77,7 +77,6 @@ tags:
 - OSS
 - reticulate
 - data science career
-- career
 title: 'Panel: Career Advice for Data Scientists | RStudio (2020)'
 
 external:  # updated automatically, do not edit

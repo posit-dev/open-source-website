@@ -48,7 +48,6 @@ software:
 - tidyverse
 tags:
 - machine learning
-- computer vision
 - AI
 title: The Future Roadmap for the Composable Data Stack
 

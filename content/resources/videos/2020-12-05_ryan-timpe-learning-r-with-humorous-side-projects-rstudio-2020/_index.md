@@ -9,7 +9,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Ryan Timpe
 - rstudio
 - data science
 - machine learning

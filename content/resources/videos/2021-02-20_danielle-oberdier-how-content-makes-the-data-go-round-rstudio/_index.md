@@ -52,7 +52,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Danielle Oberdier
 title: Danielle Oberdier | How Content Makes the Data Go 'Round | RStudio
 
 external:  # updated automatically, do not edit

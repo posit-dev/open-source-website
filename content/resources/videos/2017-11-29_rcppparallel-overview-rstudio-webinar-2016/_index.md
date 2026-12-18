@@ -9,9 +9,6 @@ software:
 - rstudio
 - webinars
 tags:
-- Rcpp
-- RcppParallel
-- Rcpp R
 - RStudio Webinar
 - RStudio
 title: RcppParallel Overview | RStudio Webinar - 2016

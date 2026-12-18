@@ -13,7 +13,6 @@ tags:
 - RStudio Webinar
 - R Progamming
 - Spark
-- Apache Spark
 title: Introducing an R interface for Apache Spark | RStudio Webinar - 2017
 
 external:  # updated automatically, do not edit

@@ -14,7 +14,6 @@ tags:
 - R Progamming
 - RStudio Webinar
 - Blogdown
-- RStudio Blogdown
 title: Introduction to Blogdown (R Package) | RStudio Webinar - 2017
 
 external:  # updated automatically, do not edit

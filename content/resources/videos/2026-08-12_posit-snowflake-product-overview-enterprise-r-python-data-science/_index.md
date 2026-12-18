@@ -52,19 +52,11 @@ software:
 tags:
 - Posit
 - Snowflake
-- Posit Snowflake
 - Posit Team
-- Posit Team Snowflake
 - Posit Team Native App
-- Snowflake Native App
 - RStudio
-- RStudio Snowflake
 - R Snowflake
-- R in Snowflake
-- Python Snowflake
-- Python in Snowflake
 - data science
-- Snowflake data science
 - enterprise data science
 - Snowpark Container Services
 - Snowflake Cortex
@@ -72,12 +64,9 @@ tags:
 - Posit Connect
 - Posit Package Manager
 - Shiny
-- Streamlit
 - dplyr
 - pandas
 - machine learning
-- Snowflake machine learning
-- open source data science
 title: Posit + Snowflake Product Overview | Enterprise R & Python Data Science
 
 external:  # updated automatically, do not edit

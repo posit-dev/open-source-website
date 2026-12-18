@@ -8,8 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Darby Hadley
-- job launcher
 - rstudio
 - data science
 - machine learning

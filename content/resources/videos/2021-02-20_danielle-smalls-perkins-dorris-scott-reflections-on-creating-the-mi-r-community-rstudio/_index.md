@@ -65,8 +65,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- dorris scott
-- danielle smalls-perkins
 title: Danielle Smalls-Perkins & Dorris Scott | Reflections on creating the Mi-R community | RStudio
 
 external:  # updated automatically, do not edit

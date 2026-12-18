@@ -13,8 +13,6 @@ tags:
 - RStudio
 - Rstudio Webinar
 - R Programming
-- R Graphics
-- Graphing with R
 title: Interactive Graphics with Shiny | RStudio Webinar - 2016
 
 external:  # updated automatically, do not edit

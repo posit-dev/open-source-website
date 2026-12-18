@@ -55,7 +55,6 @@ tags:
 - OSS
 - reticulate
 - tensorflow
-- tmobile
 title: 'Heather & Jacqueline Nolis | Push straight to prod: API development with R and Tensorflow | RStudio'
 
 external:  # updated automatically, do not edit

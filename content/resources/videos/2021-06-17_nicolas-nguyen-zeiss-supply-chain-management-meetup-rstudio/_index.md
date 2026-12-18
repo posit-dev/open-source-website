@@ -81,9 +81,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- supply chain
-- demand planning
-- meetup
 title: Nicolas Nguyen - ZEISS | Supply Chain Management Meetup | RStudio
 
 external:  # updated automatically, do not edit

@@ -7,10 +7,8 @@ resource_type: video
 resources: []
 software: []
 tags:
-- Joseph Rickert
 - David Smith
 - RStudio
-- R Consortium
 title: How the R Consortium is Supporting the R Community
 
 external:  # updated automatically, do not edit

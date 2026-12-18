@@ -94,16 +94,8 @@ software:
 - tidyverse
 - tidyverse.org
 tags:
-- how to do anova in r
-- anova in r
-- r for statistical analysis
-- statistical programming with r
-- t test in r
-- statistics in r
-- tidy statistics
 - import data in r
 - ggplot2 tutorial
-- post hoc test r
 - r for beginners
 - tidyverse
 - posit

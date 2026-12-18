@@ -8,8 +8,6 @@ resources: []
 software:
 - rstudio
 tags:
-- Alex Hayes
-- broom
 - rstudio
 - data science
 - machine learning

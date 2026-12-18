@@ -60,7 +60,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- Chelsea Parlett-Pelleriti
 title: Chelsea Parlett-Pelleriti | Hands-on ways to remotely teach data science are invaluable | RStudio
 
 external:  # updated automatically, do not edit

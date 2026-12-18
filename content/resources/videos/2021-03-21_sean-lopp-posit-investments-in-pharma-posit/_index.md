@@ -62,7 +62,6 @@ tags:
 - reticulate
 - pharma
 - rpharma
-- biotech
 title: Sean Lopp | Posit Investments in Pharma | Posit
 
 external:  # updated automatically, do not edit

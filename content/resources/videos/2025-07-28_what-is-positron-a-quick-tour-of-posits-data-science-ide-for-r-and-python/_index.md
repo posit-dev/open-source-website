@@ -55,18 +55,8 @@ software:
 - positron
 - rstudio
 tags:
-- what is positron
 - positron
 - positron ide
-- positron posit
-- data science ide
-- ide for r
-- r programming ide
-- python ide for data science
-- positron download
-- positron assistant
-- data explorer positron
-- rstudio alternative
 - posit
 title: What Is Positron? A Quick Tour of Posit's Data Science IDE for R and Python
 

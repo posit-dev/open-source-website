@@ -104,17 +104,7 @@ software:
 - shiny-server
 - shinyapps
 tags:
-- how to deploy a shiny app
-- deploy shiny app
-- shinyapps
 - shiny server
-- r shiny server
-- posit connect cloud
-- shiny hosting
-- shiny docker
-- digitalocean shiny
-- shiny deployment
-- manifest json
 - r shiny app
 - posit
 title: 'How to Deploy a Shiny App in 2026: Hosting Options Compared'

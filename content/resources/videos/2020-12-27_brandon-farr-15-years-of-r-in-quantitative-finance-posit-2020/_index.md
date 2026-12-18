@@ -8,7 +8,6 @@ resources: []
 software: []
 tags:
 - rstudio::conf(2020)
-- Brandon Farr
 - rstudio
 - data science
 - machine learning
@@ -53,7 +52,6 @@ tags:
 - open source
 - OSS
 - reticulate
-- quant
 title: Brandon Farr | 15 Years of R in Quantitative Finance | Posit (2020)
 
 external:  # updated automatically, do not edit

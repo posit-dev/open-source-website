@@ -29,7 +29,6 @@ tags:
 - interoperability
 - serious data science
 - dplyr
-- forecast
 - ggplot2
 - readr
 - stringr

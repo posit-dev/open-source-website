@@ -10,7 +10,6 @@ software:
 - rstudio
 - tidyverse
 tags:
-- Edzer Pebesma
 - spatial
 - rstudio
 - data science

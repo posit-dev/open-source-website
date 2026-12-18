@@ -16,8 +16,9 @@ image-alt: >-
 topics:
   - Machine Learning
   - Data Wrangling
-other_software:
+software:
   - mlfeatures
+other_software:
   - Polars
   - scikit-learn
 languages:

@@ -101,9 +101,7 @@ tags:
 - open source
 - OSS
 - reticulate
-- promises
 - Barret Schloerke
-- future_promise()
 title: Barret Schloerke || Maximize computing resources using future_promise() || RStudio
 
 external:  # updated automatically, do not edit

@@ -9,7 +9,6 @@ software:
 - rstudio
 tags:
 - rstudio::conf(2020)
-- Jared Lander
 - rstudio
 - data science
 - machine learning
