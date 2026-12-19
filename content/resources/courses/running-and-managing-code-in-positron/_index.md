@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   id: 329xcaknl8f3s
   image_url: https://everpath-course-content.s3.amazonaws.com/instructor/dfepv3avie8n-posit-academy/courses/2dtmlzaovavq0/promo-image.1791514958.svg
   kind: course
-  modified_at: '2026-11-20T12:34:33.120043Z'
+  modified_at: '2026-12-18T14:43:14.414186Z'
   order: 20
   slug: running-and-managing-code-in-positron
   software:

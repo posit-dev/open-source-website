@@ -17,7 +17,7 @@ external:  # updated automatically, do not edit
   id: 1yhxdk9z5uz2g
   image_url: https://everpath-course-content.s3.amazonaws.com/instructor/dfepv3avie8n-posit-academy/courses/2svubg3gvjqp7/promo-image.1791469241.svg
   kind: course
-  modified_at: '2026-11-20T12:33:38.586961Z'
+  modified_at: '2026-12-17T17:10:14.298179Z'
   order: 2
   slug: what-is-posit-connect
   title: What is Posit Connect?

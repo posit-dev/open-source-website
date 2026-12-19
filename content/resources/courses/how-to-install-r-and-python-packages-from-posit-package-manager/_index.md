@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   kind: course
   labels:
   - package-manager
-  modified_at: '2026-11-20T12:24:13.183174Z'
+  modified_at: '2026-12-17T17:13:23.957733Z'
   order: 19
   slug: how-to-install-r-and-python-packages-from-posit-package-manager
   software:
