@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   description: An Overview of the RStudio IDE
   duration: 91
   has_captions: false
-  language: ''
-  last_updated: '2026-09-18T13:58:19.006024+00:00'
+  language: en
+  last_updated: '2026-12-19T05:07:23.850472+00:00'
   like_count: 0
   playlist: ''
   software:

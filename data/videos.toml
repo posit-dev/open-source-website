@@ -51178,11 +51178,11 @@ view_count = 319
 like_count = 11
 comment_count = 1
 thumbnail = "https://i.ytimg.com/vi/82Byshg0Z-k/hqdefault.jpg"
-language = ""
+language = "en"
 has_captions = false
 definition = "hd"
 publish = true
-last_updated = "2026-11-12T12:18:01.684986+00:00"
+last_updated = "2026-12-19T05:07:23.850472+00:00"
 
 [[videos]]
 url = "https://www.youtube.com/watch?v=xwItECnphRU"
@@ -57677,11 +57677,11 @@ view_count = 3819
 like_count = 0
 comment_count = 6
 thumbnail = "https://i.ytimg.com/vi/n3uue28FD0w/maxresdefault.jpg"
-language = ""
+language = "en"
 has_captions = false
 definition = "hd"
 publish = true
-last_updated = "2026-09-18T13:58:19.006024+00:00"
+last_updated = "2026-12-19T05:07:23.850472+00:00"
 
 [[videos]]
 url = "https://www.youtube.com/watch?v=M3RfTD_p3LA"
@@ -68826,3 +68826,138 @@ has_captions = false
 definition = "hd"
 publish = true
 last_updated = "2026-12-18T05:08:17.036864+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=FN3lv5OW6yk"
+title = "Filtering 256,000 Nearby Stars Across 3 Linked Views in Python"
+slug = "2026-12-18_filtering-256000-nearby-stars-across-3-linked-views-in-python"
+date = "2026-12-18T22:00:00Z"
+description = "Filter 256,000 nearby stars across a chart, 3D map, and sky view at once. It links jupyter-scatter, K3D, and ipyaladin in the shinywidgets gallery.\n\n#python #astronomy #space #dataviz #shinywidgets"
+duration = 53
+channel = "Posit PBC"
+playlist = ""
+tags = [
+    "rstudio",
+    "data science",
+    "machine learning",
+    "python",
+    "stats",
+    "tidyverse",
+    "data visualization",
+    "data viz",
+    "ggplot",
+    "technology",
+    "coding",
+    "connect",
+    "server pro",
+    "shiny",
+    "rmarkdown",
+    "package manager",
+    "CRAN",
+    "interoperability",
+    "serious data science",
+    "dplyr",
+    "forcats",
+    "ggplot2",
+    "tibble",
+    "readr",
+    "stringr",
+    "tidyr",
+    "purrr",
+    "github",
+    "data wrangling",
+    "tidy data",
+    "odbc",
+    "rayshader",
+    "plumber",
+    "blogdown",
+    "gt",
+    "lazy evaluation",
+    "tidymodels",
+    "statistics",
+    "debugging",
+    "programming education",
+    "rstats",
+    "open source",
+    "OSS",
+    "reticulate",
+]
+view_count = 53
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/FN3lv5OW6yk/maxresdefault.jpg"
+language = "en"
+has_captions = false
+definition = "hd"
+publish = true
+last_updated = "2026-12-19T05:07:23.850472+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=d5jWHmkaw20"
+title = "Emil Hvitfeldt - Preprocessing as a Contract - PyData Global 2026"
+slug = "2026-12-18_emil-hvitfeldt-preprocessing-as-a-contract-pydata-global-2026"
+date = "2026-12-18T14:30:17Z"
+description = "www.pydata.org\n\nPyData is an educational program of NumFOCUS, a 501(c)3 non-profit organization in the United States. PyData provides a forum for the international community of users and developers of data analysis tools to share ideas and learn from each other. The global PyData network promotes discussion of best practices, new approaches, and emerging technologies for data management, processing, analytics, and visualization. PyData communities approach data science using many languages, including (but not limited to) Python, Julia, and R. \n\nPyData conferences aim to be accessible and community-driven, with novice to advanced level presentations. PyData tutorials and talks bring attendees the latest project features along with cutting-edge use cases.\n\n00:00 Welcome!\n00:10 Help us add time stamps or captions to this video! See the description for details.\n\nWant to help add timestamps to our YouTube videos to help with discoverability? Find out more here: https://github.com/numfocus/YouTubeVideoTimestamps"
+duration = 1948
+channel = "PyData"
+playlist = "PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati"
+tags = [
+    "Python",
+    "Tutorial",
+    "Education",
+    "NumFOCUS",
+    "PyData",
+    "Opensource",
+    "learn",
+    "software",
+    "python 3",
+    "Julia",
+    "coding",
+    "learn to code",
+    "how to program",
+    "scientific programming",
+]
+view_count = 136
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/d5jWHmkaw20/maxresdefault.jpg"
+language = "en"
+has_captions = false
+definition = "hd"
+publish = true
+last_updated = "2026-12-19T05:07:23.850472+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=_X5dQfEuhPI"
+title = "Rich Iannone - How Your Docs Are Already Your API - PyData Global 2026"
+slug = "2026-12-18_rich-iannone-how-your-docs-are-already-your-api-pydata-global-2026"
+date = "2026-12-18T14:30:17Z"
+description = "www.pydata.org\n\nPyData is an educational program of NumFOCUS, a 501(c)3 non-profit organization in the United States. PyData provides a forum for the international community of users and developers of data analysis tools to share ideas and learn from each other. The global PyData network promotes discussion of best practices, new approaches, and emerging technologies for data management, processing, analytics, and visualization. PyData communities approach data science using many languages, including (but not limited to) Python, Julia, and R. \n\nPyData conferences aim to be accessible and community-driven, with novice to advanced level presentations. PyData tutorials and talks bring attendees the latest project features along with cutting-edge use cases.\n\n00:00 Welcome!\n00:10 Help us add time stamps or captions to this video! See the description for details.\n\nWant to help add timestamps to our YouTube videos to help with discoverability? Find out more here: https://github.com/numfocus/YouTubeVideoTimestamps"
+duration = 1047
+channel = "PyData"
+playlist = "PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati"
+tags = [
+    "Python",
+    "Tutorial",
+    "Education",
+    "NumFOCUS",
+    "PyData",
+    "Opensource",
+    "learn",
+    "software",
+    "python 3",
+    "Julia",
+    "coding",
+    "learn to code",
+    "how to program",
+    "scientific programming",
+]
+view_count = 115
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/_X5dQfEuhPI/maxresdefault.jpg"
+language = "en"
+has_captions = false
+definition = "hd"
+publish = true
+last_updated = "2026-12-19T05:07:23.850472+00:00"
