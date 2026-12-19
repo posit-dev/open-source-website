@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   id: ybyd37stvujj
   image_url: https://everpath-course-content.s3.amazonaws.com/instructor/dfepv3avie8n-posit-academy/courses/1018b0rdygbxd/promo-image.1792178305.svg
   kind: course
-  modified_at: '2026-11-20T12:25:35.310336Z'
+  modified_at: '2026-12-18T17:28:07.756615Z'
   order: 36
   slug: introduction-to-quarto
   software:

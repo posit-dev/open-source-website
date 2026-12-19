@@ -17,7 +17,7 @@ external:  # updated automatically, do not edit
   id: 19qxualiy57b1
   image_url: https://everpath-course-content.s3.amazonaws.com/instructor/dfepv3avie8n-posit-academy/courses/ffzuc1tgrepf/promo-image.1791470847.svg
   kind: course
-  modified_at: '2026-11-20T12:34:47.679232Z'
+  modified_at: '2026-12-15T21:30:41.827160Z'
   order: 13
   slug: schedule-updates-and-notifications-with-posit-connect
   title: Schedule Updates and Notifications with Posit Connect

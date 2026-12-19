@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   id: 3typdde3h5viz
   image_url: https://everpath-course-content.s3.amazonaws.com/instructor/dfepv3avie8n-posit-academy/courses/2xbp2gy5taw50/promo-image.1791469137.svg
   kind: course
-  modified_at: '2026-11-20T12:36:02.679799Z'
+  modified_at: '2026-12-15T21:32:18.301822Z'
   order: 1
   slug: what-is-posit-workbench
   software:

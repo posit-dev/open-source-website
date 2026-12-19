@@ -17,7 +17,7 @@ external:  # updated automatically, do not edit
   id: vw5c0vs1xrji
   image_url: https://everpath-course-content.s3.amazonaws.com/instructor/dfepv3avie8n-posit-academy/courses/15giabtxikdbs/promo-image.1791515232.svg
   kind: course
-  modified_at: '2026-11-20T12:30:10.511300Z'
+  modified_at: '2026-12-15T21:25:57.688107Z'
   order: 14
   slug: monitor-and-maintain-your-content-on-connect
   title: Monitor and maintain your content on Connect
