@@ -28,8 +28,8 @@ external:  # updated automatically, do not edit
   duration: 2061
   has_captions: false
   language: en-US
-  last_updated: '2026-09-18T13:58:20.753654+00:00'
-  like_count: 1546
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 1544
   people:
   - Joe Cheng
   - Julia Silge
@@ -57,7 +57,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/lqOrULJvYXg/maxresdefault.jpg
   title: So You Think You Can ANALYZE? (Data Content Creator Hackathon)
   url: https://www.youtube.com/watch?v=lqOrULJvYXg
-  view_count: 44391
+  view_count: 44591
 ---
 image: thumbnail.jpg
 

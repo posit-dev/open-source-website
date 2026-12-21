@@ -24,14 +24,14 @@ external:  # updated automatically, do not edit
   duration: 945
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.630768+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 4
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/NwZ4sVjNKlI/maxresdefault.jpg
   title: Joe Roberts - Saving time (and pain) with Posit Public Package Manager
   url: https://www.youtube.com/watch?v=NwZ4sVjNKlI
-  view_count: 438
+  view_count: 461
 ---
 image: thumbnail.jpg
 

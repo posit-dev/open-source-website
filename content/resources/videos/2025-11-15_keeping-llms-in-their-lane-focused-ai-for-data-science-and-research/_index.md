@@ -24,8 +24,8 @@ external:  # updated automatically, do not edit
   duration: 2802
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.321055+00:00'
-  like_count: 37
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 38
   people:
   - Joe Cheng
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -39,7 +39,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ZlTKyBsLtag/maxresdefault.jpg
   title: 'Keeping LLMs in Their Lane: Focused AI for Data Science and Research'
   url: https://www.youtube.com/watch?v=ZlTKyBsLtag
-  view_count: 1165
+  view_count: 1235
 ---
 image: thumbnail.jpg
 

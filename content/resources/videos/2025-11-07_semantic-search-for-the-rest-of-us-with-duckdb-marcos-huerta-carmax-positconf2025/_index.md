@@ -59,7 +59,7 @@ external:  # updated automatically, do not edit
   duration: 1115
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.448255+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 9
   playlist: ''
   software:
@@ -75,7 +75,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/casO6fLXxLw/maxresdefault.jpg
   title: Semantic Search for the Rest of Us with DuckDB (Marcos Huerta, Carmax) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=casO6fLXxLw
-  view_count: 295
+  view_count: 354
 ---
 image: thumbnail.jpg
 

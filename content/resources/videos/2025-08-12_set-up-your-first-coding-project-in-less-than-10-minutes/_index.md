@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 64
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:08.948828+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 43
   playlist: ''
   software:
@@ -118,7 +118,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/kVpBJ_MQM1M/maxresdefault.jpg
   title: Set up your first coding project in less than 10 minutes
   url: https://www.youtube.com/watch?v=kVpBJ_MQM1M
-  view_count: 2166
+  view_count: 2180
 ---
 image: thumbnail.jpg
 

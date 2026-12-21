@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3301
   has_captions: false
   language: en-GB
-  last_updated: '2026-09-18T13:58:20.753141+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/W8dMHYKrAII/hqdefault.jpg
   title: NHS R Community and Posit Quarto Q&A
   url: https://www.youtube.com/watch?v=W8dMHYKrAII
-  view_count: 169
+  view_count: 170
 ---
 image: thumbnail.jpg
 

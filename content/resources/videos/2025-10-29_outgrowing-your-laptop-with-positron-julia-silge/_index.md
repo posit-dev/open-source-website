@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   duration: 1174
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.321110+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 9
   people:
   - Julia Silge
@@ -43,7 +43,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/f2fn0bH-RYg/maxresdefault.jpg
   title: Outgrowing your laptop with Positron - Julia Silge
   url: https://www.youtube.com/watch?v=f2fn0bH-RYg
-  view_count: 259
+  view_count: 283
 ---
 image: thumbnail.jpg
 

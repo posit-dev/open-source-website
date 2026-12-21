@@ -66,14 +66,14 @@ external:  # updated automatically, do not edit
   duration: 3519
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:12.485503+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 6
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/SEKI8N48ZbM/maxresdefault.jpg
   title: David Sluder @ Institute of Nuclear Power Operations | Data Science Hangout
   url: https://www.youtube.com/watch?v=SEKI8N48ZbM
-  view_count: 288
+  view_count: 289
 ---
 image: thumbnail.jpg
 

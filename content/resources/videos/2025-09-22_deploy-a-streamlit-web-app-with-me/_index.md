@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 43
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:08.448470+00:00'
-  like_count: 134
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 138
   playlist: ''
   software:
   - positron
@@ -118,7 +118,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/HHTzTlB7QHU/maxresdefault.jpg
   title: Deploy a Streamlit web app with me
   url: https://www.youtube.com/watch?v=HHTzTlB7QHU
-  view_count: 9381
+  view_count: 10388
 ---
 image: thumbnail.jpg
 

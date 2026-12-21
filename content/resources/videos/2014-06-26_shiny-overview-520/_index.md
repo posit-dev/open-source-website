@@ -23,7 +23,7 @@ external:  # updated automatically, do not edit
   duration: 320
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.006009+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -36,7 +36,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/c1sEvi_qrY4/maxresdefault.jpg
   title: Shiny Overview - 5:20
   url: https://www.youtube.com/watch?v=c1sEvi_qrY4
-  view_count: 9418
+  view_count: 9421
 ---
 image: thumbnail.jpg
 

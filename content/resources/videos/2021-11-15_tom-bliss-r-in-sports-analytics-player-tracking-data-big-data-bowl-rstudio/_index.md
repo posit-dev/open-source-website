@@ -61,8 +61,8 @@ external:  # updated automatically, do not edit
   duration: 3978
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.154058+00:00'
-  like_count: 71
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 73
   playlist: ''
   software:
   - rstudio
@@ -70,7 +70,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/FggD93l7NmA/maxresdefault.jpg
   title: Tom Bliss | R in Sports Analytics - Player Tracking Data & Big Data Bowl | RStudio
   url: https://www.youtube.com/watch?v=FggD93l7NmA
-  view_count: 3139
+  view_count: 3256
 ---
 image: thumbnail.jpg
 

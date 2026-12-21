@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 4107
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:16.153587+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 11
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/jyzmOBe4qKY/maxresdefault.jpg
   title: Data Science Hangout | Jarus Singh, Pandora | Human in the Loop
   url: https://www.youtube.com/watch?v=jyzmOBe4qKY
-  view_count: 381
+  view_count: 383
 ---
 image: thumbnail.jpg
 

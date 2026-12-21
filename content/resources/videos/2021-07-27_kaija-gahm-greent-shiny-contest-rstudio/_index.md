@@ -42,7 +42,7 @@ external:  # updated automatically, do not edit
   duration: 1177
   has_captions: false
   language: ''
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 38
   playlist: ''
   software:
@@ -52,7 +52,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/gCbB3LleF_g/hqdefault.jpg
   title: Kaija Gahm | greenT (Shiny Contest) | RStudio
   url: https://www.youtube.com/watch?v=gCbB3LleF_g
-  view_count: 904
+  view_count: 905
 ---
 image: thumbnail.jpg
 

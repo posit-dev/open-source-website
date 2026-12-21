@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 33
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:12.485890+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 128
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/1et4tkISml0/maxresdefault.jpg
   title: 7 steps to easily build a Python blog🤠
   url: https://www.youtube.com/watch?v=1et4tkISml0
-  view_count: 4798
+  view_count: 4839
 ---
 image: thumbnail.jpg
 

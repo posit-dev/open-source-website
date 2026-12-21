@@ -192,7 +192,7 @@ external:  # updated automatically, do not edit
   duration: 3290
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -218,7 +218,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/wfMAaXWHGog/maxresdefault.jpg
   title: 'Statistics in R for Beginners: Import Data, Explore with the Tidyverse and Run an ANOVA'
   url: https://www.youtube.com/watch?v=wfMAaXWHGog
-  view_count: 24528
+  view_count: 24914
 ---
 image: thumbnail.jpg
 

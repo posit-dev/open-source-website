@@ -20,7 +20,7 @@ external:  # updated automatically, do not edit
   duration: 3826
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:15.367073+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 22
   playlist: ''
   software:
@@ -30,7 +30,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/qdAroyFRFCg/maxresdefault.jpg
   title: Data Science Hangout | Tanya Cashorali, TCB Analytics | Saving millions with a Shiny app
   url: https://www.youtube.com/watch?v=qdAroyFRFCg
-  view_count: 980
+  view_count: 983
 ---
 image: thumbnail.jpg
 

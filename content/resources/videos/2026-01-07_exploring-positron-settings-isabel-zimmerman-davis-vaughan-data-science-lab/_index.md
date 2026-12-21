@@ -25,8 +25,8 @@ external:  # updated automatically, do not edit
   duration: 3213
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.250474+00:00'
-  like_count: 79
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 83
   people:
   - Davis Vaughan
   - Garrick Aden-Buie
@@ -41,7 +41,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/QIYyeuZ_ISY/maxresdefault.jpg
   title: Exploring Positron settings | Isabel Zimmerman & Davis Vaughan | Data Science Lab
   url: https://www.youtube.com/watch?v=QIYyeuZ_ISY
-  view_count: 3408
+  view_count: 4357
 ---
 image: thumbnail.jpg
 

@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 1168
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 18
   playlist: ''
   software:
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/PCwmLLdjkD8/hqdefault.jpg
   title: Colin Gillespie | How to win an AI Hackathon, without using AI | RStudio (2020)
   url: https://www.youtube.com/watch?v=PCwmLLdjkD8
-  view_count: 757
+  view_count: 766
 ---
 image: thumbnail.jpg
 

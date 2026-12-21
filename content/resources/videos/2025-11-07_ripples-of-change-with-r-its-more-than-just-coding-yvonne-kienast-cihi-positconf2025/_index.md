@@ -45,7 +45,7 @@ external:  # updated automatically, do not edit
   duration: 1229
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.098929+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   playlist: ''
   tags:
@@ -58,7 +58,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/azQvYftzszk/maxresdefault.jpg
   title: Ripples of Change with R- It's more than just coding (Yvonne Kienast, CIHI) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=azQvYftzszk
-  view_count: 155
+  view_count: 168
 ---
 image: thumbnail.jpg
 

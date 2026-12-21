@@ -77,8 +77,8 @@ external:  # updated automatically, do not edit
   duration: 3184
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 86
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 87
   playlist: ''
   software:
   - rmarkdown
@@ -88,7 +88,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/pHZ8dsc0PhY/maxresdefault.jpg
   title: Chris Bumgardner, Children’s Wisconsin || Healthcare Meetup || Posit
   url: https://www.youtube.com/watch?v=pHZ8dsc0PhY
-  view_count: 3619
+  view_count: 3635
 ---
 image: thumbnail.jpg
 

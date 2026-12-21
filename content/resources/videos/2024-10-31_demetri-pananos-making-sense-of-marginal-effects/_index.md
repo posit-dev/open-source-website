@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 994
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.192326+00:00'
-  like_count: 83
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 85
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/sjYNUIkOlC0/maxresdefault.jpg
   title: Demetri Pananos - Making sense of marginal effects
   url: https://www.youtube.com/watch?v=sjYNUIkOlC0
-  view_count: 2381
+  view_count: 2648
 ---
 image: thumbnail.jpg
 

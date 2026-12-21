@@ -110,8 +110,8 @@ external:  # updated automatically, do not edit
   duration: 3519
   has_captions: false
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 5
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 6
   playlist: ''
   tags:
   - rstudio
@@ -161,6 +161,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/zmPbHcxuTSI/maxresdefault.jpg
   title: AI Governance in Posit Team
   url: https://www.youtube.com/watch?v=zmPbHcxuTSI
-  view_count: 997
+  view_count: 1214
 ---
 

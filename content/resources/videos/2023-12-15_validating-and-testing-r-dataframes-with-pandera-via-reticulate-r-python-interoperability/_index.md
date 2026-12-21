@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1303
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.093409+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 5
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/VHfE3LJYpjQ/maxresdefault.jpg
   title: Validating and Testing R Dataframes with Pandera via reticulate - R-Python Interoperability
   url: https://www.youtube.com/watch?v=VHfE3LJYpjQ
-  view_count: 297
+  view_count: 304
 ---
 image: thumbnail.jpg
 

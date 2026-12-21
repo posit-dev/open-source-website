@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   duration: 1096
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.093503+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 6
   playlist: ''
   software:
@@ -124,7 +124,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/IJ7EkwQ6XUY/maxresdefault.jpg
   title: Making a (Python) Web App is easy! - posit::conf(2023)
   url: https://www.youtube.com/watch?v=IJ7EkwQ6XUY
-  view_count: 587
+  view_count: 591
 ---
 image: thumbnail.jpg
 

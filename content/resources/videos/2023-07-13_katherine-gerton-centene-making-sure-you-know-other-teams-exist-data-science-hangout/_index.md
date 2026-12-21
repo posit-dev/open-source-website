@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3592
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:12.906005+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/2qwTrTimHKE/maxresdefault.jpg
   title: Katherine Gerton @ Centene | Making sure you know other teams exist! | Data Science Hangout
   url: https://www.youtube.com/watch?v=2qwTrTimHKE
-  view_count: 319
+  view_count: 322
 ---
 image: thumbnail.jpg
 

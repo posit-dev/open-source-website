@@ -60,7 +60,7 @@ external:  # updated automatically, do not edit
   duration: 1429
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:18.645889+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 11
   playlist: ''
   tags:
@@ -111,7 +111,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/8sHEB9HYKMU/maxresdefault.jpg
   title: Joe Rickert | R Consortium initiatives in medicine | Posit (2019)
   url: https://www.youtube.com/watch?v=8sHEB9HYKMU
-  view_count: 478
+  view_count: 479
 ---
 image: thumbnail.jpg
 

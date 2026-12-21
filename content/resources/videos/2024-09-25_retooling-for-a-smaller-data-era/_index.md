@@ -20,7 +20,7 @@ external:  # updated automatically, do not edit
   duration: 836
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:20.753114+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 45
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   tags:
@@ -29,7 +29,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/8FeZwXLsBl4/maxresdefault.jpg
   title: Retooling for a smaller data era
   url: https://www.youtube.com/watch?v=8FeZwXLsBl4
-  view_count: 11382
+  view_count: 11383
 ---
 image: thumbnail.jpg
 

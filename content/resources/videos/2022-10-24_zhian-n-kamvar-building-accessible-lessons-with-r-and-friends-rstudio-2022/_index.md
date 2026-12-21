@@ -33,7 +33,7 @@ external:  # updated automatically, do not edit
   duration: 1079
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.441135+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 4
   playlist: ''
   software:
@@ -44,7 +44,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/jTVM5dZq6sM/maxresdefault.jpg
   title: Zhian N. Kamvar | Building Accessible Lessons with R and Friends | RStudio (2022)
   url: https://www.youtube.com/watch?v=jTVM5dZq6sM
-  view_count: 122
+  view_count: 124
 ---
 image: thumbnail.jpg
 

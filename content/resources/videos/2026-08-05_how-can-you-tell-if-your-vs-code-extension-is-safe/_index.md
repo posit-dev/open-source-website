@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 64
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.406454+00:00'
-  like_count: 31
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 32
   playlist: ''
   software:
   - positron
@@ -118,6 +118,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/W9RHGDaR7fM/maxresdefault.jpg
   title: How can you tell if your VS Code extension is safe?
   url: https://www.youtube.com/watch?v=W9RHGDaR7fM
-  view_count: 1779
+  view_count: 1931
 ---
 

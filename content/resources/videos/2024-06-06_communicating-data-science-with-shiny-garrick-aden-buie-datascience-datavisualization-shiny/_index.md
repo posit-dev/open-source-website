@@ -106,7 +106,7 @@ external:  # updated automatically, do not edit
   duration: 60
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.945090+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 247
   people:
   - Garrick Aden-Buie
@@ -161,7 +161,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/XishM8kaUj8/maxresdefault.jpg
   title: 'Communicating Data Science with Shiny! 🚀 Garrick Aden-Buie #datascience  #datavisualization  #shiny'
   url: https://www.youtube.com/watch?v=XishM8kaUj8
-  view_count: 4951
+  view_count: 4989
 ---
 image: thumbnail.jpg
 

@@ -59,8 +59,8 @@ external:  # updated automatically, do not edit
   duration: 2898
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 8
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 11
   playlist: ''
   software:
   - tensorflow
@@ -68,6 +68,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/KUICfmH7Vr8/maxresdefault.jpg
   title: The Wonder-Driven Builder — with Paige Bailey
   url: https://www.youtube.com/watch?v=KUICfmH7Vr8
-  view_count: 374
+  view_count: 524
 ---
 

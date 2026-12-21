@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   duration: 3592
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670247+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   people:
   - Kevin Ushey
@@ -33,7 +33,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/FPbRUGsimTo/maxresdefault.jpg
   title: Running unified attribution at scale | Martin Stein @ Conversion Logix | Data Science Hangout
   url: https://www.youtube.com/watch?v=FPbRUGsimTo
-  view_count: 252
+  view_count: 256
 ---
 image: thumbnail.jpg
 

@@ -206,8 +206,8 @@ external:  # updated automatically, do not edit
   duration: 3279
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.406497+00:00'
-  like_count: 12
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 13
   people:
   - Julia Silge
   - Neal Richardson
@@ -216,6 +216,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/8M25lB7rSIU/maxresdefault.jpg
   title: Data Science in Pediatric Cancer Research | Hubert Hickman | Data Science Hangout
   url: https://www.youtube.com/watch?v=8M25lB7rSIU
-  view_count: 378
+  view_count: 428
 ---
 

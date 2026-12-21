@@ -55,8 +55,8 @@ external:  # updated automatically, do not edit
   duration: 3079
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.659113+00:00'
-  like_count: 32
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 31
   people:
   - Jonathan McPherson
   playlist: ''
@@ -74,7 +74,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/tGrePGYj7Uw/maxresdefault.jpg
   title: 10 Years of Data Science Tools...and What Happens Next (Jonathan McPherson) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=tGrePGYj7Uw
-  view_count: 1462
+  view_count: 1543
 ---
 image: thumbnail.jpg
 

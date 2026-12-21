@@ -26,7 +26,7 @@ external:  # updated automatically, do not edit
   duration: 1103
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.440750+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 5
   people:
   - RStudio Team
@@ -37,7 +37,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Egrsl-vhack/maxresdefault.jpg
   title: Gagandeep Singh & Xu Fei | Yes, you can use Python with RStudio Team! | RStudio (2022)
   url: https://www.youtube.com/watch?v=Egrsl-vhack
-  view_count: 396
+  view_count: 401
 ---
 image: thumbnail.jpg
 

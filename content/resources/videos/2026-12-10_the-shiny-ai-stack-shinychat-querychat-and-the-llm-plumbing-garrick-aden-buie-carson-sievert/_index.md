@@ -25,8 +25,8 @@ external:  # updated automatically, do not edit
   duration: 1171
   has_captions: true
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 10
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 13
   people:
   - Carson Sievert
   - Garrick Aden-Buie
@@ -41,6 +41,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/pKkFdzqRakE/maxresdefault.jpg
   title: 'The Shiny AI Stack: shinychat, querychat, and the LLM Plumbing | Garrick Aden-Buie & Carson Sievert'
   url: https://www.youtube.com/watch?v=pKkFdzqRakE
-  view_count: 955
+  view_count: 1100
 ---
 

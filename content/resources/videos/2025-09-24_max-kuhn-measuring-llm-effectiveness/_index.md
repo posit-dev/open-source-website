@@ -20,7 +20,7 @@ external:  # updated automatically, do not edit
   duration: 1325
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.320967+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 9
   people:
   - Max Kuhn
@@ -31,7 +31,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/TQKbaIR-8J4/maxresdefault.jpg
   title: Max Kuhn - Measuring LLM Effectiveness
   url: https://www.youtube.com/watch?v=TQKbaIR-8J4
-  view_count: 336
+  view_count: 346
 ---
 image: thumbnail.jpg
 

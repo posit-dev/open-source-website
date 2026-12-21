@@ -57,15 +57,15 @@ title: Difference between Numpy and Polars
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 16
+  comment_count: 15
   date: '2026-07-29T15:20:40Z'
   definition: hd
   description: 'How do you use Numpy or Polars? #datascience #datasciencetok #python #swe #datavisualization #dataanalytics #codinglife #vscode #ide #rstudio #positron #pycharm #jupyter #cursor #windsurf #positshorts #polars #datavalidation #validation #pydantic'
   duration: 65
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.406536+00:00'
-  like_count: 101
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 103
   playlist: ''
   software:
   - positron
@@ -118,6 +118,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/mYnq30SxLeE/maxresdefault.jpg
   title: Difference between Numpy and Polars
   url: https://www.youtube.com/watch?v=mYnq30SxLeE
-  view_count: 2425
+  view_count: 2580
 ---
 

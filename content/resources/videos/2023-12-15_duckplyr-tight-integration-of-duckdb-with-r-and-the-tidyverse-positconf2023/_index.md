@@ -68,8 +68,8 @@ external:  # updated automatically, do not edit
   duration: 1052
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.093377+00:00'
-  like_count: 176
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 178
   playlist: ''
   software:
   - dbplyr
@@ -126,7 +126,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/V9GwSPjKMKw/maxresdefault.jpg
   title: 'duckplyr: Tight Integration of duckdb with R and the tidyverse - posit::conf(2023)'
   url: https://www.youtube.com/watch?v=V9GwSPjKMKw
-  view_count: 7190
+  view_count: 7416
 ---
 image: thumbnail.jpg
 

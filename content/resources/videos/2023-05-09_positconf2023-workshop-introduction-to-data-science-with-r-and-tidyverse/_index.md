@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   duration: 175
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.379042+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 11
   playlist: ''
   software:
@@ -124,7 +124,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Dastzmp-r1E/maxresdefault.jpg
   title: 'posit::conf(2023) Workshop: Introduction to Data Science with R and Tidyverse'
   url: https://www.youtube.com/watch?v=Dastzmp-r1E
-  view_count: 679
+  view_count: 684
 ---
 image: thumbnail.jpg
 

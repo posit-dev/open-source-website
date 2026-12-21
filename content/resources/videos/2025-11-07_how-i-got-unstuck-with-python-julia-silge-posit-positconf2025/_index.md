@@ -34,7 +34,7 @@ override:
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 11
+  comment_count: 12
   date: '2025-11-07T16:14:15Z'
   definition: hd
   description: 'How I got unstuck with Python
@@ -53,8 +53,8 @@ external:  # updated automatically, do not edit
   duration: 1203
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.659489+00:00'
-  like_count: 174
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 183
   people:
   - Julia Silge
   playlist: ''
@@ -70,7 +70,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/pMVYl9fx1EE/maxresdefault.jpg
   title: How I got unstuck with Python (Julia Silge, Posit) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=pMVYl9fx1EE
-  view_count: 8120
+  view_count: 9228
 ---
 image: thumbnail.jpg
 

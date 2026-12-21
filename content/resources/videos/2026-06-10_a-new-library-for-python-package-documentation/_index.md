@@ -73,8 +73,8 @@ external:  # updated automatically, do not edit
   duration: 106
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.407379+00:00'
-  like_count: 33
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 32
   playlist: ''
   software:
   - ggplot2
@@ -130,6 +130,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/XNJJlfV07WU/maxresdefault.jpg
   title: A new library for Python package documentation
   url: https://www.youtube.com/watch?v=XNJJlfV07WU
-  view_count: 897
+  view_count: 924
 ---
 

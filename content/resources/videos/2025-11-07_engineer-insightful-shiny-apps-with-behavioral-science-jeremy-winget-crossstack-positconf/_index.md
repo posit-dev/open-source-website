@@ -55,7 +55,7 @@ external:  # updated automatically, do not edit
   duration: 1190
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.099094+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 5
   playlist: ''
   software:
@@ -69,7 +69,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/QvMnUZLQ-oo/maxresdefault.jpg
   title: Engineer Insightful Shiny Apps with Behavioral Science (Jeremy Winget, CrossStack) | posit::conf
   url: https://www.youtube.com/watch?v=QvMnUZLQ-oo
-  view_count: 137
+  view_count: 142
 ---
 image: thumbnail.jpg
 

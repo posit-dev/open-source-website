@@ -31,7 +31,7 @@ title: Smuggled Gold and Untrustworthy Intuition — with Leland McInnes
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 0
+  comment_count: 1
   date: '2026-09-11T01:30:27Z'
   definition: hd
   description: 'Leland McInnes has spent his career building tools a lot of data scientists take for granted (UMAP, HDBSCAN), and amusingly the applications of those tools keep getting stranger. On this episode of The Test Set, he tells Michael, Hadley, and Wes about teams tracking laundered gold through mineral impurities, and the time he helped casinos optimize slot machine layouts. Also, why nobody''s intuition survives contact with high-dimensional space. On this episode of The Test Set, we hit all that, plus imposter syndrome, AI as a sounding board, and the case for asking better questions instead of chasing answers.
@@ -58,13 +58,13 @@ external:  # updated automatically, do not edit
   duration: 3852
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 4
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 10
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/HZ3AxC2ptX0/maxresdefault.jpg
   title: Smuggled Gold and Untrustworthy Intuition — with Leland McInnes
   url: https://www.youtube.com/watch?v=HZ3AxC2ptX0
-  view_count: 1113
+  view_count: 1414
 ---
 

@@ -81,8 +81,8 @@ external:  # updated automatically, do not edit
   duration: 86
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:15.367370+00:00'
-  like_count: 16
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 15
   playlist: ''
   software:
   - rstudio
@@ -134,7 +134,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/RcAjfaGxIWk/maxresdefault.jpg
   title: Posit Package Manager || Link Your Package Manager Repo to Your RStudio IDE || Posit
   url: https://www.youtube.com/watch?v=RcAjfaGxIWk
-  view_count: 2010
+  view_count: 2044
 ---
 image: thumbnail.jpg
 

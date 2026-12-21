@@ -84,7 +84,7 @@ external:  # updated automatically, do not edit
   duration: 4054
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:12.485233+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 92
   people:
   - James Blair
@@ -95,7 +95,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/iShpyDxzMeE/maxresdefault.jpg
   title: Databricks x Posit | Improved Productivity for your Data Teams
   url: https://www.youtube.com/watch?v=iShpyDxzMeE
-  view_count: 5741
+  view_count: 5777
 ---
 image: thumbnail.jpg
 

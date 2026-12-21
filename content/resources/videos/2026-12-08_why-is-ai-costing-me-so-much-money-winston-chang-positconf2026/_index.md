@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 1250
   has_captions: true
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 13
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 15
   people:
   - Winston Chang
   playlist: ''
@@ -28,6 +28,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/F2lp7maYelA/maxresdefault.jpg
   title: Why is AI costing me so much money? | Winston Chang | posit::conf(2026)
   url: https://www.youtube.com/watch?v=F2lp7maYelA
-  view_count: 1108
+  view_count: 1224
 ---
 

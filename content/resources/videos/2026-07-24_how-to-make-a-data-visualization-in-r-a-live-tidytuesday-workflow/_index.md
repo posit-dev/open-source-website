@@ -159,8 +159,8 @@ external:  # updated automatically, do not edit
   duration: 3117
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 43
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 50
   playlist: ''
   software:
   - ggplot2
@@ -185,6 +185,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/hrRU2C5r5kA/maxresdefault.jpg
   title: 'How to Make a Data Visualization in R: A Live TidyTuesday Workflow'
   url: https://www.youtube.com/watch?v=hrRU2C5r5kA
-  view_count: 1123
+  view_count: 1399
 ---
 

@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3997
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:16.153817+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 11
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/edF_lhoKszU/maxresdefault.jpg
   title: Data Science Hangout | Merav Yuravlivker, Data Society | Getting People Invested in Data Science
   url: https://www.youtube.com/watch?v=edF_lhoKszU
-  view_count: 383
+  view_count: 384
 ---
 image: thumbnail.jpg
 

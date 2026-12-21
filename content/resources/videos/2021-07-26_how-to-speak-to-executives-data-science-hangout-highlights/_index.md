@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   duration: 87
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:16.539395+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 32
   playlist: ''
   software:
@@ -116,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/a3ViJuhEthc/maxresdefault.jpg
   title: How to Speak to Executives | Data Science Hangout Highlights
   url: https://www.youtube.com/watch?v=a3ViJuhEthc
-  view_count: 1444
+  view_count: 1449
 ---
 image: thumbnail.jpg
 

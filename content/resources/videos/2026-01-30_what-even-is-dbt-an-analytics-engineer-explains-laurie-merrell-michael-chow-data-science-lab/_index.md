@@ -21,8 +21,8 @@ external:  # updated automatically, do not edit
   duration: 3547
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.250158+00:00'
-  like_count: 41
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 44
   people:
   - Michael Chow
   playlist: ''
@@ -33,7 +33,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/f7_WwFmlslo/maxresdefault.jpg
   title: What even is dbt? An Analytics engineer explains | Laurie Merrell & Michael Chow | Data Science Lab
   url: https://www.youtube.com/watch?v=f7_WwFmlslo
-  view_count: 1786
+  view_count: 1963
 ---
 image: thumbnail.jpg
 

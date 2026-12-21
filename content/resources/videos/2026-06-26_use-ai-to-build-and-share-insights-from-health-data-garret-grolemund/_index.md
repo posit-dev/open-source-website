@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 6849
   has_captions: false
   language: ''
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 13
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
@@ -82,6 +82,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/cPjlQAmw6xU/maxresdefault.jpg
   title: Use AI to build and share insights from health data - Garret Grolemund
   url: https://www.youtube.com/watch?v=cPjlQAmw6xU
-  view_count: 382
+  view_count: 490
 ---
 

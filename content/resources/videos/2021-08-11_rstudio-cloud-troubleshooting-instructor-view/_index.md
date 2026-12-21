@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   duration: 78
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.538958+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 6
   people:
   - RStudio Team
@@ -125,7 +125,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/yAy2VOU2w18/maxresdefault.jpg
   title: RStudio Cloud | Troubleshooting | Instructor View
   url: https://www.youtube.com/watch?v=yAy2VOU2w18
-  view_count: 868
+  view_count: 882
 ---
 image: thumbnail.jpg
 

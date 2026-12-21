@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   duration: 3367
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.948757+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 31
   playlist: ''
   software:
@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Bw7DjFBaT8M/maxresdefault.jpg
   title: Data viz, Shiny app design, & technical career paths  | Kiegan Rice | Data Science Hangout
   url: https://www.youtube.com/watch?v=Bw7DjFBaT8M
-  view_count: 804
+  view_count: 807
 ---
 image: thumbnail.jpg
 

@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3267
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.949661+00:00'
-  like_count: 6
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 7
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/fb7uwDIi2gU/maxresdefault.jpg
   title: The actuary to data scientist pipeline | Bill Wilkins | Data Science Hangout
   url: https://www.youtube.com/watch?v=fb7uwDIi2gU
-  view_count: 515
+  view_count: 517
 ---
 image: thumbnail.jpg
 

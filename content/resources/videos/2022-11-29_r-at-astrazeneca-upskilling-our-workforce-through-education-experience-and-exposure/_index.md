@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 4476
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.768309+00:00'
-  like_count: 78
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 77
   playlist: ''
   software:
   - rstudio
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/YfTIwi-KOts/maxresdefault.jpg
   title: 'R at AstraZeneca: ​​upskilling our workforce through education, experience, and exposure'
   url: https://www.youtube.com/watch?v=YfTIwi-KOts
-  view_count: 3625
+  view_count: 3632
 ---
 image: thumbnail.jpg
 

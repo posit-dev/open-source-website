@@ -147,8 +147,8 @@ external:  # updated automatically, do not edit
   duration: 326
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 736
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 734
   playlist: ''
   software:
   - rstudio
@@ -169,7 +169,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/SdMPh5uphO0/maxresdefault.jpg
   title: 'RStudio IDE Features Tour: Visual Editor, Python Support and Command Palette (RStudio 1.4)'
   url: https://www.youtube.com/watch?v=SdMPh5uphO0
-  view_count: 37674
+  view_count: 37724
 ---
 image: thumbnail.jpg
 

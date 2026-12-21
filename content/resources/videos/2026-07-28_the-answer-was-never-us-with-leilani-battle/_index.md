@@ -58,13 +58,13 @@ external:  # updated automatically, do not edit
   duration: 4696
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 8
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 7
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/vCPK9-Of4ng/maxresdefault.jpg
   title: The Answer Was Never Us — with Leilani Battle
   url: https://www.youtube.com/watch?v=vCPK9-Of4ng
-  view_count: 384
+  view_count: 420
 ---
 

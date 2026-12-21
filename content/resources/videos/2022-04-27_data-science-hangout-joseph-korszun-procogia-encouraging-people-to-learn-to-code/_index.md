@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3650
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 16
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/8m5J5UXhyhI/maxresdefault.jpg
   title: Data Science Hangout | Joseph Korszun, ProCogia | Encouraging People to Learn to Code
   url: https://www.youtube.com/watch?v=8m5J5UXhyhI
-  view_count: 754
+  view_count: 757
 ---
 image: thumbnail.jpg
 

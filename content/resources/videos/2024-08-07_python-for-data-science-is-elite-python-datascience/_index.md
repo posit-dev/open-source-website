@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 7
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:10.631718+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 24
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/xUXJ2wRw60k/maxresdefault.jpg
   title: '✨Python for data science is elite #python #datascience'
   url: https://www.youtube.com/watch?v=xUXJ2wRw60k
-  view_count: 1429
+  view_count: 1433
 ---
 image: thumbnail.jpg
 

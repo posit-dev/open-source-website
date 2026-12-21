@@ -70,7 +70,7 @@ external:  # updated automatically, do not edit
   duration: 1408
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.321228+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 44
   people:
   - Hadley Wickham
@@ -102,7 +102,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/MaMQNbwd1MQ/hqdefault.jpg
   title: LLMs for Data Science
   url: https://www.youtube.com/watch?v=MaMQNbwd1MQ
-  view_count: 1657
+  view_count: 1725
 ---
 image: thumbnail.jpg
 

@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1236
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.092776+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 46
   playlist: ''
   software:
@@ -121,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/60i9f861HLg/maxresdefault.jpg
   title: 'Dynamic Interactions: webR to Empower Educators & Researchers with Interactive Quarto Docs'
   url: https://www.youtube.com/watch?v=60i9f861HLg
-  view_count: 1427
+  view_count: 1453
 ---
 image: thumbnail.jpg
 

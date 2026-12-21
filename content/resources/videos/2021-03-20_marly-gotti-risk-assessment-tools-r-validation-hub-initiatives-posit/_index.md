@@ -81,7 +81,7 @@ external:  # updated automatically, do not edit
   duration: 1372
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.539933+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 58
   playlist: ''
   software:
@@ -138,7 +138,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/4uVQXHpNmUQ/maxresdefault.jpg
   title: 'Marly Gotti | Risk Assessment Tools: R Validation Hub Initiatives | Posit'
   url: https://www.youtube.com/watch?v=4uVQXHpNmUQ
-  view_count: 2801
+  view_count: 2812
 ---
 image: thumbnail.jpg
 

@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   duration: 3855
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 59
   playlist: ''
   software:
@@ -116,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/IkqItgPSPro/maxresdefault.jpg
   title: Data Science Hangout | Elaine McVey at the Looma Project | Communicating the Value of Data Science
   url: https://www.youtube.com/watch?v=IkqItgPSPro
-  view_count: 3254
+  view_count: 3261
 ---
 image: thumbnail.jpg
 

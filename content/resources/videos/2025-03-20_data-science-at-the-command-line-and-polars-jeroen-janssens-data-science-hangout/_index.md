@@ -22,8 +22,8 @@ external:  # updated automatically, do not edit
   duration: 3452
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.332288+00:00'
-  like_count: 27
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 28
   people:
   - Jeroen Janssens
   playlist: ''
@@ -35,7 +35,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/VvumEy3dbX0/maxresdefault.jpg
   title: Data Science at the Command Line and Polars | Jeroen Janssens | Data Science Hangout
   url: https://www.youtube.com/watch?v=VvumEy3dbX0
-  view_count: 1016
+  view_count: 1024
 ---
 image: thumbnail.jpg
 

@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1398
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 555
   playlist: ''
   software:
@@ -121,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/_D-ux3MqGug/hqdefault.jpg
   title: Rob Hyndman | How Rmarkdown changed my life | RStudio (2020)
   url: https://www.youtube.com/watch?v=_D-ux3MqGug
-  view_count: 21146
+  view_count: 21173
 ---
 image: thumbnail.jpg
 

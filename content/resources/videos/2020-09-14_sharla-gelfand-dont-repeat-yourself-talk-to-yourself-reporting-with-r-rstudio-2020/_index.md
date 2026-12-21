@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1262
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 84
   playlist: ''
   software:
@@ -121,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/JThd3YYQXGg/hqdefault.jpg
   title: Sharla Gelfand | Don’t repeat yourself, talk to yourself! Reporting with R | RStudio (2020)
   url: https://www.youtube.com/watch?v=JThd3YYQXGg
-  view_count: 2132
+  view_count: 2144
 ---
 image: thumbnail.jpg
 

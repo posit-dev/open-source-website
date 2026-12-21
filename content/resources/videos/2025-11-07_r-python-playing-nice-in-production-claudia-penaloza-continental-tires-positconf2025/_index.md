@@ -62,7 +62,7 @@ external:  # updated automatically, do not edit
   duration: 1035
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.659686+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 3
   playlist: ''
   software:
@@ -77,7 +77,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/hYKqgYNb3bc/maxresdefault.jpg
   title: R & Python playing nice, in Production (Claudia Penaloza, Continental Tires) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=hYKqgYNb3bc
-  view_count: 195
+  view_count: 212
 ---
 image: thumbnail.jpg
 

@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 1117
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.093300+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 15
   playlist: ''
   tags:
@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/PLKRd2pVFYA/maxresdefault.jpg
   title: Hitting the Target(s) of Data Orchestration - posit::conf(2023)
   url: https://www.youtube.com/watch?v=PLKRd2pVFYA
-  view_count: 592
+  view_count: 601
 ---
 image: thumbnail.jpg
 

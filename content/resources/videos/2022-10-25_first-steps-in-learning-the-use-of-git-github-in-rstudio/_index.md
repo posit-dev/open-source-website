@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 4064
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.768578+00:00'
-  like_count: 183
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 182
   playlist: ''
   software:
   - rstudio
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/jN6tvgt3GK8/maxresdefault.jpg
   title: First Steps in Learning the Use of Git & GitHub in RStudio
   url: https://www.youtube.com/watch?v=jN6tvgt3GK8
-  view_count: 8267
+  view_count: 8412
 ---
 image: thumbnail.jpg
 

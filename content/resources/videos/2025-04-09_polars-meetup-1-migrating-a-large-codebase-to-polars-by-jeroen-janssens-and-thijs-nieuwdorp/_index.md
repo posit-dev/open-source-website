@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   duration: 1835
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:20.752632+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 35
   people:
   - Jeroen Janssens
@@ -42,7 +42,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/7DV6gCBk-fg/maxresdefault.jpg
   title: 'Polars Meetup #1 - Migrating a large codebase to Polars by Jeroen Janssens and Thijs Nieuwdorp'
   url: https://www.youtube.com/watch?v=7DV6gCBk-fg
-  view_count: 1144
+  view_count: 1156
 ---
 image: thumbnail.jpg
 

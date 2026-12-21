@@ -41,8 +41,8 @@ external:  # updated automatically, do not edit
   duration: 285
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.630867+00:00'
-  like_count: 21
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 23
   playlist: ''
   software:
   - quarto
@@ -50,7 +50,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/1gUl-vWqScc/maxresdefault.jpg
   title: Mika Braginsky - DataPages for interactive data sharing using Quarto
   url: https://www.youtube.com/watch?v=1gUl-vWqScc
-  view_count: 682
+  view_count: 701
 ---
 image: thumbnail.jpg
 

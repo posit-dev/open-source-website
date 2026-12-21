@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 4138
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:16.154318+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 43
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/3BrmOHgP_XI/maxresdefault.jpg
   title: Data Science Hangout | Sep Dadsetan at ConcertAI | Infrastructure that Encourages Reproducibility
   url: https://www.youtube.com/watch?v=3BrmOHgP_XI
-  view_count: 1757
+  view_count: 1758
 ---
 image: thumbnail.jpg
 

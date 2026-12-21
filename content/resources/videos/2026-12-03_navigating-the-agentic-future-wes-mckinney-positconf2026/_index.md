@@ -18,13 +18,13 @@ external:  # updated automatically, do not edit
   duration: 3505
   has_captions: true
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 85
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 87
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/IeGGdMRDv9A/maxresdefault.jpg
   title: Navigating the Agentic Future | Wes McKinney | posit::conf(2026)
   url: https://www.youtube.com/watch?v=IeGGdMRDv9A
-  view_count: 4676
+  view_count: 5090
 ---
 

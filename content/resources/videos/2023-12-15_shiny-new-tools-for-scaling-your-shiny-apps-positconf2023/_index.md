@@ -65,8 +65,8 @@ external:  # updated automatically, do not edit
   duration: 1099
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.093049+00:00'
-  like_count: 33
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 32
   playlist: ''
   software:
   - shiny-r
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/vhhBG8GzMmE/maxresdefault.jpg
   title: Shiny New Tools for Scaling your Shiny Apps - posit::conf(2023)
   url: https://www.youtube.com/watch?v=vhhBG8GzMmE
-  view_count: 1230
+  view_count: 1248
 ---
 image: thumbnail.jpg
 

@@ -20,7 +20,7 @@ external:  # updated automatically, do not edit
   duration: 3750
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 11
   playlist: ''
   software:
@@ -30,7 +30,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/1A84E_GftnM/maxresdefault.jpg
   title: Data Science Hangout | Tiger Tang, CARFAX | Quantifying the Hours Saved
   url: https://www.youtube.com/watch?v=1A84E_GftnM
-  view_count: 525
+  view_count: 529
 ---
 image: thumbnail.jpg
 

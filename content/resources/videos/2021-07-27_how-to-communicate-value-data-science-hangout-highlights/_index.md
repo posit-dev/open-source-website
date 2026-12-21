@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   duration: 162
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:16.539362+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 24
   playlist: ''
   software:
@@ -116,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/daGR7Qz8C2Q/maxresdefault.jpg
   title: How to Communicate Value | Data Science Hangout Highlights
   url: https://www.youtube.com/watch?v=daGR7Qz8C2Q
-  view_count: 796
+  view_count: 797
 ---
 image: thumbnail.jpg
 

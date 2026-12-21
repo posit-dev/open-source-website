@@ -274,8 +274,8 @@ external:  # updated automatically, do not edit
   duration: 3449
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.406212+00:00'
-  like_count: 15
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 14
   people:
   - Barret Schloerke
   - Michael Chow
@@ -289,6 +289,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/6WaRXXxl6g4/maxresdefault.jpg
   title: Git Worktree-First Workflow + Conductor | Barret Schloerke | Data Science Lab
   url: https://www.youtube.com/watch?v=6WaRXXxl6g4
-  view_count: 1604
+  view_count: 2052
 ---
 

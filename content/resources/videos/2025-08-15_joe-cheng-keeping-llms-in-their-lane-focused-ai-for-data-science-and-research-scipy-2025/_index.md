@@ -25,7 +25,7 @@ external:  # updated automatically, do not edit
   duration: 1820
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:19.320736+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 6
   people:
   - Joe Cheng
@@ -34,6 +34,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Kk3xZpKKMyE/maxresdefault.jpg
   title: 'Joe Cheng - Keeping LLMs in Their Lane: Focused AI for Data Science and Research | SciPy 2025'
   url: https://www.youtube.com/watch?v=Kk3xZpKKMyE
-  view_count: 317
+  view_count: 323
 ---
 

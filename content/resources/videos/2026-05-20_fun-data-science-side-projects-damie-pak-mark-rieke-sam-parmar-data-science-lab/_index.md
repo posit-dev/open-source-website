@@ -288,8 +288,8 @@ external:  # updated automatically, do not edit
   duration: 3263
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.853405+00:00'
-  like_count: 14
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 15
   people:
   - Rich Iannone
   playlist: ''
@@ -301,6 +301,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/tFBDWLZpJuA/maxresdefault.jpg
   title: Fun data science side projects | Damie Pak, Mark Rieke, & Sam Parmar | Data Science Lab
   url: https://www.youtube.com/watch?v=tFBDWLZpJuA
-  view_count: 467
+  view_count: 481
 ---
 

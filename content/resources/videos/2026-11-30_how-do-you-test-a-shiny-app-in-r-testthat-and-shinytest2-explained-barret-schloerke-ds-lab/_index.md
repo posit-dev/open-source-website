@@ -32,8 +32,8 @@ external:  # updated automatically, do not edit
   duration: 3566
   has_captions: true
   language: en
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
-  like_count: 7
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 9
   people:
   - Barret Schloerke
   - Isabella Velásquez
@@ -55,6 +55,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/o84JsRaphMs/maxresdefault.jpg
   title: How do you test a Shiny App in R? testthat and shinytest2 explained | Barret Schloerke | DS Lab
   url: https://www.youtube.com/watch?v=o84JsRaphMs
-  view_count: 659
+  view_count: 961
 ---
 

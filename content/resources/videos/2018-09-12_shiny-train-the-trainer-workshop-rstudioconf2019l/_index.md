@@ -25,7 +25,7 @@ external:  # updated automatically, do not edit
   duration: 217
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:18.646077+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Joe Cheng
@@ -41,7 +41,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/7ev0noQ7vTM/maxresdefault.jpg
   title: Shiny Train-the-Trainer Workshop - rstudio::conf(2019L)
   url: https://www.youtube.com/watch?v=7ev0noQ7vTM
-  view_count: 791
+  view_count: 792
 ---
 image: thumbnail.jpg
 

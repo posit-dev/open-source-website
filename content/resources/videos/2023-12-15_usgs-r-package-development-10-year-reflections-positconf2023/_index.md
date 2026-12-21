@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 308
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:11.685579+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 9
   playlist: ''
   tags:
@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/w4roQNlPAkU/maxresdefault.jpg
   title: 'USGS R Package Development: 10-year Reflections - posit::conf(2023)'
   url: https://www.youtube.com/watch?v=w4roQNlPAkU
-  view_count: 547
+  view_count: 549
 ---
 image: thumbnail.jpg
 

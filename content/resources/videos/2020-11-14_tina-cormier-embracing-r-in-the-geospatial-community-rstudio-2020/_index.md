@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 1187
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 60
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 59
   playlist: ''
   software:
   - rstudio
@@ -31,7 +31,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/v9JdAJXqvAg/hqdefault.jpg
   title: Tina Cormier | Embracing R in the Geospatial Community | RStudio (2020)
   url: https://www.youtube.com/watch?v=v9JdAJXqvAg
-  view_count: 1640
+  view_count: 1643
 ---
 image: thumbnail.jpg
 

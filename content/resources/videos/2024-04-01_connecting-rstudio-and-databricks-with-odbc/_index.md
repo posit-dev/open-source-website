@@ -99,7 +99,7 @@ external:  # updated automatically, do not edit
   duration: 39
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:11.311406+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 6
   playlist: ''
   software:
@@ -154,7 +154,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/0TrRqbuqM3k/maxresdefault.jpg
   title: Connecting RStudio and Databricks with ODBC
   url: https://www.youtube.com/watch?v=0TrRqbuqM3k
-  view_count: 2070
+  view_count: 2146
 ---
 image: thumbnail.jpg
 

@@ -62,14 +62,14 @@ external:  # updated automatically, do not edit
   duration: 3444
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 5
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/v_sjHFa3UJ4/maxresdefault.jpg
   title: Benedikt Kahmen @ Generali | Data Science Hangout
   url: https://www.youtube.com/watch?v=v_sjHFa3UJ4
-  view_count: 461
+  view_count: 463
 ---
 image: thumbnail.jpg
 

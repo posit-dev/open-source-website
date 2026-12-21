@@ -46,8 +46,8 @@ external:  # updated automatically, do not edit
   duration: 1131
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.448309+00:00'
-  like_count: 12
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 14
   playlist: ''
   software:
   - pointblank
@@ -61,7 +61,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/OEcpFF0VQ4A/maxresdefault.jpg
   title: 'Zero Tolerance for Dirty Data: A Pointblank Prescription for Data Hygiene (Arnav Patel, Synovus)'
   url: https://www.youtube.com/watch?v=OEcpFF0VQ4A
-  view_count: 315
+  view_count: 357
 ---
 image: thumbnail.jpg
 

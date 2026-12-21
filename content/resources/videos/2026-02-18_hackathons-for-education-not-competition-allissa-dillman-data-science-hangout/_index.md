@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3306
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.250047+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 4
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/fCLw_XgaWsk/maxresdefault.jpg
   title: Hackathons for education, not competition | Allissa Dillman | Data Science Hangout
   url: https://www.youtube.com/watch?v=fCLw_XgaWsk
-  view_count: 180
+  view_count: 184
 ---
 image: thumbnail.jpg
 

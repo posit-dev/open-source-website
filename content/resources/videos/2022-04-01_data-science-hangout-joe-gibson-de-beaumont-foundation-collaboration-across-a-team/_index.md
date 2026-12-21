@@ -152,7 +152,7 @@ external:  # updated automatically, do not edit
   duration: 3555
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 15
   playlist: ''
   software:
@@ -162,7 +162,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/xkMt6aK0ZjE/maxresdefault.jpg
   title: Data Science Hangout | Joe Gibson, de Beaumont Foundation | Collaboration Across a Team
   url: https://www.youtube.com/watch?v=xkMt6aK0ZjE
-  view_count: 474
+  view_count: 476
 ---
 image: thumbnail.jpg
 

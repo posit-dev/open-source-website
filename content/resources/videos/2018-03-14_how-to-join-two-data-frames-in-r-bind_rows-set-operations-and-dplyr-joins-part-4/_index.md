@@ -139,7 +139,7 @@ external:  # updated automatically, do not edit
   duration: 443
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -165,7 +165,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/AuBgYDCg1Cg/maxresdefault.jpg
   title: 'How to Join Two Data Frames in R: bind_rows, Set Operations and dplyr Joins (Part 4)'
   url: https://www.youtube.com/watch?v=AuBgYDCg1Cg
-  view_count: 17577
+  view_count: 17687
 ---
 image: thumbnail.jpg
 

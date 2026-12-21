@@ -22,7 +22,7 @@ external:  # updated automatically, do not edit
   duration: 3602
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.379704+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 14
   playlist: ''
   software:
@@ -34,7 +34,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/wi1wxPpmIAo/maxresdefault.jpg
   title: Dan Negrey @ MarketBridge | Creating a framework for consistent measurement | Data Science Hangout
   url: https://www.youtube.com/watch?v=wi1wxPpmIAo
-  view_count: 781
+  view_count: 782
 ---
 image: thumbnail.jpg
 

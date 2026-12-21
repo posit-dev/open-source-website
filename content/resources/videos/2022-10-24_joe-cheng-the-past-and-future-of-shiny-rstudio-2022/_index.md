@@ -77,8 +77,8 @@ external:  # updated automatically, do not edit
   duration: 3488
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.087879+00:00'
-  like_count: 243
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 242
   people:
   - Joe Cheng
   playlist: ''
@@ -133,7 +133,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/HpqLXB_TnpI/maxresdefault.jpg
   title: Joe Cheng | The Past and Future of Shiny | RStudio (2022)
   url: https://www.youtube.com/watch?v=HpqLXB_TnpI
-  view_count: 11902
+  view_count: 11978
 ---
 image: thumbnail.jpg
 

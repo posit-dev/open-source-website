@@ -52,8 +52,8 @@ external:  # updated automatically, do not edit
   duration: 1203
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.659551+00:00'
-  like_count: 21
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 22
   playlist: ''
   software:
   - quarto
@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/4-dQ2Q985A0/maxresdefault.jpg
   title: Quarto for Business Collaboration & Technical Documentation in Word docx format (Bill Pikounis, J&J)
   url: https://www.youtube.com/watch?v=4-dQ2Q985A0
-  view_count: 517
+  view_count: 600
 ---
 image: thumbnail.jpg
 

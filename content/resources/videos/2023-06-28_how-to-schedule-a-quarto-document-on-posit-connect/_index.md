@@ -21,8 +21,8 @@ external:  # updated automatically, do not edit
   duration: 2295
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:12.906101+00:00'
-  like_count: 67
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 66
   playlist: ''
   software:
   - gt
@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/V82BBU9ldcM/maxresdefault.jpg
   title: How to schedule a Quarto document on Posit Connect
   url: https://www.youtube.com/watch?v=V82BBU9ldcM
-  view_count: 4125
+  view_count: 4160
 ---
 image: thumbnail.jpg
 

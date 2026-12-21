@@ -79,8 +79,8 @@ external:  # updated automatically, do not edit
   duration: 736
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:12.485150+00:00'
-  like_count: 626
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 629
   playlist: ''
   software:
   - quarto
@@ -132,7 +132,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/_VGJIPRGTy4/maxresdefault.jpg
   title: Quarto Dashboards | Charles Teague | Posit
   url: https://www.youtube.com/watch?v=_VGJIPRGTy4
-  view_count: 29436
+  view_count: 29749
 ---
 image: thumbnail.jpg
 

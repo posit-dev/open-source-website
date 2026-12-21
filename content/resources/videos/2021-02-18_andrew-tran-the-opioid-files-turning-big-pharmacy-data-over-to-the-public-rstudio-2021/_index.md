@@ -62,7 +62,7 @@ title: 'Andrew Tran | The Opioid Files: Turning big pharmacy data over to the pu
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 3
+  comment_count: 2
   date: '2021-02-18T18:57:33Z'
   definition: hd
   description: 'Through a community survey conducted over the summer, the RStudio tidymodels team learned that users felt the #1 priority for future development in the tidymodels package ecosystem should be ensembling, a statistical modeling technique involving the synthesis of multiple learning algorithms to improve predictive performance. This December, we were delighted to announce the initial release of stacks, a package for tidymodels-aligned ensembling. A particularly statistically-involved pesto recipe will help us get a sense for how the package works and how it advances the tidymodels package ecosystem as a whole.
@@ -74,7 +74,7 @@ external:  # updated automatically, do not edit
   duration: 1125
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:17.359913+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -130,7 +130,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/vCFsvcURTdI/maxresdefault.jpg
   title: 'Andrew Tran | The Opioid Files: Turning big pharmacy data over to the public | RStudio (2021)'
   url: https://www.youtube.com/watch?v=vCFsvcURTdI
-  view_count: 266
+  view_count: 271
 ---
 image: thumbnail.jpg
 

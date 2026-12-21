@@ -104,8 +104,8 @@ external:  # updated automatically, do not edit
   duration: 3461
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 42
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 43
   playlist: ''
   software:
   - ggsql
@@ -114,6 +114,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/sX1molasWig/maxresdefault.jpg
   title: Can you plot in SQL? You can NOW with ggsql! | Thomas Pedersen | Data Science Hangout
   url: https://www.youtube.com/watch?v=sX1molasWig
-  view_count: 3832
+  view_count: 3881
 ---
 

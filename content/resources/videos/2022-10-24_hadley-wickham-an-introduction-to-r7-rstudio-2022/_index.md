@@ -33,8 +33,8 @@ external:  # updated automatically, do not edit
   duration: 1079
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.440897+00:00'
-  like_count: 242
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 241
   people:
   - Hadley Wickham
   playlist: ''
@@ -45,7 +45,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/P3FxCvSueag/maxresdefault.jpg
   title: Hadley Wickham | An introduction to R7 | RStudio (2022)
   url: https://www.youtube.com/watch?v=P3FxCvSueag
-  view_count: 11783
+  view_count: 11833
 ---
 image: thumbnail.jpg
 

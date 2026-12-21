@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 143
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:14.441497+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 59
   people:
   - Rich Iannone
@@ -121,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/l-AQ4yAQXy0/maxresdefault.jpg
   title: Let's Create a Quarto Doc & Share it on Quarto.Pub | Table Contest 2024
   url: https://www.youtube.com/watch?v=l-AQ4yAQXy0
-  view_count: 4094
+  view_count: 4112
 ---
 image: thumbnail.jpg
 

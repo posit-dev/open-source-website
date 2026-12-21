@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 464
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:16.539590+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 20
   people:
   - RStudio Team
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/T2DzDs0ksZY/maxresdefault.jpg
   title: Katherine Kopp | COVID vaccine distribution Shiny app walkthrough (mock data) | RStudio
   url: https://www.youtube.com/watch?v=T2DzDs0ksZY
-  view_count: 2122
+  view_count: 2123
 ---
 image: thumbnail.jpg
 

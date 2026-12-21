@@ -25,7 +25,7 @@ external:  # updated automatically, do not edit
   duration: 3617
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.332551+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 18
   people:
   - Joe Cheng
@@ -41,7 +41,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/r0N87By95rI/maxresdefault.jpg
   title: Shiny community, hackathons, and his AI mindset | Joe Cheng | Data Science Hangout
   url: https://www.youtube.com/watch?v=r0N87By95rI
-  view_count: 938
+  view_count: 941
 ---
 image: thumbnail.jpg
 

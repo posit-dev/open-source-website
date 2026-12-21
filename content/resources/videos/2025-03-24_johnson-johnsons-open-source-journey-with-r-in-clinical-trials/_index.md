@@ -53,7 +53,7 @@ external:  # updated automatically, do not edit
   duration: 3471
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:09.332272+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 16
   playlist: ''
   tags:
@@ -101,7 +101,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/FgyxVFj6p1s/maxresdefault.jpg
   title: Johnson & Johnson's Open Source Journey with R in Clinical Trials
   url: https://www.youtube.com/watch?v=FgyxVFj6p1s
-  view_count: 1153
+  view_count: 1202
 ---
 image: thumbnail.jpg
 

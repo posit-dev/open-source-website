@@ -36,14 +36,14 @@ external:  # updated automatically, do not edit
   duration: 123
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 2
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 1
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/rCozjsBF6qs/maxresdefault.jpg
   title: 'Enabling SSL SERIES 2/4: Trusted CA store'
   url: https://www.youtube.com/watch?v=rCozjsBF6qs
-  view_count: 84
+  view_count: 94
 ---
 image: thumbnail.jpg
 

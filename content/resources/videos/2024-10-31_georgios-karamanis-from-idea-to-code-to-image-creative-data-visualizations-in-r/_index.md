@@ -37,8 +37,8 @@ external:  # updated automatically, do not edit
   duration: 1106
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.192543+00:00'
-  like_count: 21
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 20
   playlist: ''
   software:
   - ggplot2
@@ -46,7 +46,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/mMSitMwXem0/maxresdefault.jpg
   title: 'Georgios Karamanis - From idea to code to image: Creative data visualizations in R'
   url: https://www.youtube.com/watch?v=mMSitMwXem0
-  view_count: 622
+  view_count: 656
 ---
 image: thumbnail.jpg
 

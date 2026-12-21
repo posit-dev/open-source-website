@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   duration: 1150
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.088330+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 72
   playlist: ''
   software:
@@ -42,7 +42,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/dUBnitXf5mk/maxresdefault.jpg
   title: June Choe | Cracking open ggplot internals with {ggtrace} | RStudio (2022)
   url: https://www.youtube.com/watch?v=dUBnitXf5mk
-  view_count: 2261
+  view_count: 2289
 ---
 image: thumbnail.jpg
 

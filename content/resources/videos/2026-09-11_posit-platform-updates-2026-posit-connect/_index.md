@@ -55,8 +55,8 @@ external:  # updated automatically, do not edit
   duration: 800
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.406076+00:00'
-  like_count: 12
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 22
   playlist: ''
   software:
   - webinars
@@ -104,6 +104,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/n-fEW2rExlc/hqdefault.jpg
   title: Posit Platform Updates 2026 | Posit Connect
   url: https://www.youtube.com/watch?v=n-fEW2rExlc
-  view_count: 2678
+  view_count: 3563
 ---
 

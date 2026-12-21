@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 1098
   has_captions: true
   language: en
-  last_updated: '2026-12-18T05:08:17.036864+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 1
   playlist: ''
   software:
@@ -28,6 +28,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/72QFyAVlozI/maxresdefault.jpg
   title: AI/ML SOS IDK | Olivia Hebner and Kathryn Cronquist | posit::conf(2026)
   url: https://www.youtube.com/watch?v=72QFyAVlozI
-  view_count: 250
+  view_count: 275
 ---
 

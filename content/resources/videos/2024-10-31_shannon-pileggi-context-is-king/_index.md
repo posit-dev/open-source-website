@@ -36,14 +36,14 @@ external:  # updated automatically, do not edit
   duration: 1187
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.192434+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 51
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/eoI9QZdHBMw/maxresdefault.jpg
   title: Shannon Pileggi - Context is King
   url: https://www.youtube.com/watch?v=eoI9QZdHBMw
-  view_count: 1383
+  view_count: 1394
 ---
 image: thumbnail.jpg
 

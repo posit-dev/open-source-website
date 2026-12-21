@@ -70,7 +70,7 @@ external:  # updated automatically, do not edit
   duration: 1122
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 8
   playlist: ''
   software:
@@ -130,7 +130,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Ns63PFJ6ZPc/hqdefault.jpg
   title: Ellis Hughes | Approaches to Assay Processing Package Validation | RStudio (2020)
   url: https://www.youtube.com/watch?v=Ns63PFJ6ZPc
-  view_count: 339
+  view_count: 340
 ---
 image: thumbnail.jpg
 

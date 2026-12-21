@@ -66,8 +66,8 @@ external:  # updated automatically, do not edit
   duration: 1336
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:10.945323+00:00'
-  like_count: 387
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 388
   playlist: ''
   software:
   - shiny-python
@@ -122,7 +122,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/I2W7i7QyJPI/maxresdefault.jpg
   title: How to Build, Deploy, & Share a Python Application in 20 minutes! (Using Shiny)
   url: https://www.youtube.com/watch?v=I2W7i7QyJPI
-  view_count: 23291
+  view_count: 24232
 ---
 image: thumbnail.jpg
 

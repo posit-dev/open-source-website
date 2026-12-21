@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 56
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:08.948775+00:00'
-  like_count: 48
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 49
   playlist: ''
   software:
   - positron
@@ -118,7 +118,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/EA1Q_VufmiQ/maxresdefault.jpg
   title: Data Exploration 101
   url: https://www.youtube.com/watch?v=EA1Q_VufmiQ
-  view_count: 2637
+  view_count: 2667
 ---
 image: thumbnail.jpg
 

@@ -62,13 +62,13 @@ external:  # updated automatically, do not edit
   duration: 3265
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 8
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/2OjZjMduTUU/maxresdefault.jpg
   title: Teaching modern data science through sports | Michael Czahor | Data Science Hangout
   url: https://www.youtube.com/watch?v=2OjZjMduTUU
-  view_count: 1305
+  view_count: 1312
 ---
 

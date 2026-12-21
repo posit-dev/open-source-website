@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 312
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 5
   playlist: ''
   software:
@@ -118,6 +118,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/qGN8cPyUm5g/maxresdefault.jpg
   title: 'Positron on Amazon SageMaker Studio: a 5-minute walkthrough'
   url: https://www.youtube.com/watch?v=qGN8cPyUm5g
-  view_count: 1022
+  view_count: 1049
 ---
 

@@ -95,8 +95,8 @@ external:  # updated automatically, do not edit
   duration: 1390
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.539705+00:00'
-  like_count: 137
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 136
   playlist: ''
   software:
   - bslib
@@ -154,7 +154,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/z-uFVfsaVzc/maxresdefault.jpg
   title: Tom Mock & Shannon Haggerty | Theming Shiny and RMarkdown with {thematic} & {bslib} | RStudio
   url: https://www.youtube.com/watch?v=z-uFVfsaVzc
-  view_count: 5176
+  view_count: 5197
 ---
 image: thumbnail.jpg
 

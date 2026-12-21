@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   duration: 1264
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.448358+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 4
   people:
   - James Blair
@@ -43,7 +43,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/D3UAslMqEZc/maxresdefault.jpg
   title: 'Posit and the modern data stack: Using Posit, Snowflake, and Databricks (James Blair)'
   url: https://www.youtube.com/watch?v=D3UAslMqEZc
-  view_count: 210
+  view_count: 255
 ---
 image: thumbnail.jpg
 

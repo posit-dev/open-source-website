@@ -68,8 +68,8 @@ external:  # updated automatically, do not edit
   duration: 52
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:11.311155+00:00'
-  like_count: 17
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 16
   playlist: ''
   tags:
   - rstudio
@@ -119,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/eNmZPrzLnj4/maxresdefault.jpg
   title: Starting a People Analytics team
   url: https://www.youtube.com/watch?v=eNmZPrzLnj4
-  view_count: 1052
+  view_count: 1056
 ---
 image: thumbnail.jpg
 

@@ -53,7 +53,7 @@ title: Why he created pandas, the future of data systems - Wes McKinney - The Da
 
 external:  # updated automatically, do not edit
   channel: The Data Scientist Show
-  comment_count: 4
+  comment_count: 5
   date: '2024-04-25T23:24:21Z'
   definition: hd
   description: 'Wes McKinney is the co-creator of pandas library and he is the cofounder of Voltron data. Currently he is a principal Architect at Posit and an investor in data systems. Subscribe to Daliana''s newsletter on www.dalianaliu.com for more on data science and career.
@@ -102,14 +102,14 @@ external:  # updated automatically, do not edit
   duration: 3145
   has_captions: false
   language: en-US
-  last_updated: '2026-09-18T13:58:21.308849+00:00'
-  like_count: 64
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 66
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   tags: []
   thumbnail: https://i.ytimg.com/vi/6XahIfllSTw/maxresdefault.jpg
   title: Why he created pandas, the future of data systems - Wes McKinney - The Data Scientist Show #086
   url: https://www.youtube.com/watch?v=6XahIfllSTw
-  view_count: 1960
+  view_count: 1996
 ---
 image: thumbnail.jpg
 

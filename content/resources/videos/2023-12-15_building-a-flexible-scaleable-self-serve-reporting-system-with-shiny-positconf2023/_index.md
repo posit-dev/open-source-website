@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1179
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.092903+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 14
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/CoAsWA9_X2Y/maxresdefault.jpg
   title: Building a Flexible, Scaleable Self-Serve Reporting System with Shiny - posit::conf(2023)
   url: https://www.youtube.com/watch?v=CoAsWA9_X2Y
-  view_count: 678
+  view_count: 687
 ---
 image: thumbnail.jpg
 

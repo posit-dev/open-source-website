@@ -11,21 +11,21 @@ title: 'Data Visualization for Python 🧑🏻‍💻#dataanalysis #pythontutori
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 4
+  comment_count: 3
   date: '2025-02-27T14:00:49Z'
   definition: hd
   description: 'Data Visualization for Python 🧑🏻‍💻#dataanalysis #pythontutorial #pythonforbeginners #pythoncontent #positshorts'
   duration: 54
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:09.332384+00:00'
-  like_count: 90
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 89
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/ft_vV6l66YM/maxresdefault.jpg
   title: 'Data Visualization for Python 🧑🏻‍💻#dataanalysis #pythontutorial #pythonforbeginners #pythoncontent'
   url: https://www.youtube.com/watch?v=ft_vV6l66YM
-  view_count: 2513
+  view_count: 2529
 ---
 image: thumbnail.jpg
 

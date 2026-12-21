@@ -172,7 +172,7 @@ external:  # updated automatically, do not edit
   duration: 1740
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 170
   playlist: ''
   software:
@@ -195,7 +195,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/xnJuXOw7iu8/maxresdefault.jpg
   title: How to Automate Reporting with Quarto Dashboards and Scheduled Rendering on Posit Connect
   url: https://www.youtube.com/watch?v=xnJuXOw7iu8
-  view_count: 9395
+  view_count: 9566
 ---
 image: thumbnail.jpg
 

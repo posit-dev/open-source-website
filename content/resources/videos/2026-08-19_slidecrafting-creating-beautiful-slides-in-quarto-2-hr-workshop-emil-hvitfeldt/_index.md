@@ -118,8 +118,8 @@ external:  # updated automatically, do not edit
   duration: 6545
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.406275+00:00'
-  like_count: 53
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 60
   people:
   - Emil Hvitfeldt
   - Isabel Zimmerman
@@ -131,6 +131,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/xpFy0UGeb9Q/maxresdefault.jpg
   title: Slidecrafting - Creating beautiful slides in Quarto | 2-hr workshop | Emil Hvitfeldt
   url: https://www.youtube.com/watch?v=xpFy0UGeb9Q
-  view_count: 1858
+  view_count: 2308
 ---
 

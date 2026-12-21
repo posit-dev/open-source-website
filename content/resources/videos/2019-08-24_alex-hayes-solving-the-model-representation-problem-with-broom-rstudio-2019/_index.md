@@ -60,7 +60,7 @@ external:  # updated automatically, do not edit
   duration: 1231
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 58
   playlist: ''
   software:
@@ -112,7 +112,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/gLZyvY5_kWQ/maxresdefault.jpg
   title: Alex Hayes | Solving the model representation problem with broom | RStudio (2019)
   url: https://www.youtube.com/watch?v=gLZyvY5_kWQ
-  view_count: 1895
+  view_count: 1928
 ---
 image: thumbnail.jpg
 

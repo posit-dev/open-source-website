@@ -34,7 +34,7 @@ external:  # updated automatically, do not edit
   duration: 1016
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.005817+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -53,7 +53,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ywXZp7guvRE/maxresdefault.jpg
   title: Interacting with Databases by Bárbara Borges from Shiny from useR! Brussels 2017
   url: https://www.youtube.com/watch?v=ywXZp7guvRE
-  view_count: 8372
+  view_count: 8389
 ---
 image: thumbnail.jpg
 

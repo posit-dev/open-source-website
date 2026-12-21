@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 3287
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.768466+00:00'
-  like_count: 156
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 154
   people:
   - Julia Silge
   playlist: ''
@@ -31,7 +31,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/2s1PKfb5fHU/maxresdefault.jpg
   title: Data Science in People Analytics | Led by Elizabeth Esarove, AT&T
   url: https://www.youtube.com/watch?v=2s1PKfb5fHU
-  view_count: 8455
+  view_count: 8531
 ---
 image: thumbnail.jpg
 

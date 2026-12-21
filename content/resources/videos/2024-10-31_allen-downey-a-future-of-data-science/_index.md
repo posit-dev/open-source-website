@@ -32,14 +32,14 @@ external:  # updated automatically, do not edit
   duration: 3509
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670399+00:00'
-  like_count: 668
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 669
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/YKMZIzYBgTk/maxresdefault.jpg
   title: Allen Downey - A future of data science
   url: https://www.youtube.com/watch?v=YKMZIzYBgTk
-  view_count: 23626
+  view_count: 23820
 ---
 image: thumbnail.jpg
 

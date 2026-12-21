@@ -37,7 +37,7 @@ external:  # updated automatically, do not edit
   duration: 1157
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670617+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   software:
@@ -46,7 +46,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/kYnqxQvIFNQ/maxresdefault.jpg
   title: Joseph Richey - Leveraging Data in a Volunteer Fire Department
   url: https://www.youtube.com/watch?v=kYnqxQvIFNQ
-  view_count: 214
+  view_count: 216
 ---
 image: thumbnail.jpg
 

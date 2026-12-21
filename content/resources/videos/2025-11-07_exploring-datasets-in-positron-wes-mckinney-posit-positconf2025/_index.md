@@ -46,8 +46,8 @@ external:  # updated automatically, do not edit
   duration: 1154
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.448241+00:00'
-  like_count: 50
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 51
   playlist: ''
   software:
   - positron
@@ -61,7 +61,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/R71WCIO6RyY/maxresdefault.jpg
   title: Exploring Datasets in Positron (Wes McKinney, Posit) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=R71WCIO6RyY
-  view_count: 1764
+  view_count: 1976
 ---
 image: thumbnail.jpg
 

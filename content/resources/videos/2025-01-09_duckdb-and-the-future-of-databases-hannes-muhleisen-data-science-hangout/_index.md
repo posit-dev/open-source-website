@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 3515
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.332734+00:00'
-  like_count: 65
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 64
   people:
   - Emil Hvitfeldt
   playlist: ''
@@ -31,7 +31,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/GvgbcWtHgVY/maxresdefault.jpg
   title: DuckDB and the future of databases | Hannes Mühleisen | Data Science Hangout
   url: https://www.youtube.com/watch?v=GvgbcWtHgVY
-  view_count: 2489
+  view_count: 2525
 ---
 image: thumbnail.jpg
 

@@ -67,8 +67,8 @@ external:  # updated automatically, do not edit
   duration: 3048
   has_captions: false
   language: en
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
-  like_count: 15
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 16
   people:
   - Mine Çetinkaya-Rundel
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -81,6 +81,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/UuhXXIa7Ddg/maxresdefault.jpg
   title: Beyond the Prompt
   url: https://www.youtube.com/watch?v=UuhXXIa7Ddg
-  view_count: 594
+  view_count: 669
 ---
 

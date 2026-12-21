@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   duration: 1252
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 18
   playlist: ''
   software:
@@ -124,7 +124,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/UHwp8T_fmEI/hqdefault.jpg
   title: 'Jesse Sadler | vctrs: Creating custom vector classes with the vctrs package | RStudio (2020)'
   url: https://www.youtube.com/watch?v=UHwp8T_fmEI
-  view_count: 736
+  view_count: 747
 ---
 image: thumbnail.jpg
 

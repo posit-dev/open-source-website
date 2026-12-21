@@ -46,14 +46,14 @@ external:  # updated automatically, do not edit
   duration: 3999
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.153999+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 52
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/-zhTXiiCj58/maxresdefault.jpg
   title: Andy Choens | R in Epidemiology | Posit
   url: https://www.youtube.com/watch?v=-zhTXiiCj58
-  view_count: 3401
+  view_count: 3454
 ---
 image: thumbnail.jpg
 

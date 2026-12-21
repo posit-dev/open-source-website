@@ -234,8 +234,8 @@ external:  # updated automatically, do not edit
   duration: 3415
   has_captions: true
   language: en
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
-  like_count: 26
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 27
   playlist: ''
   software:
   - bslib
@@ -246,6 +246,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/m-EHamzqOZE/maxresdefault.jpg
   title: How to build dynamic reactive inputs in Shiny with {irid} | Kyle Husmann | Data Science Lab
   url: https://www.youtube.com/watch?v=m-EHamzqOZE
-  view_count: 1700
+  view_count: 1827
 ---
 

@@ -32,14 +32,14 @@ external:  # updated automatically, do not edit
   duration: 1221
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670686+00:00'
-  like_count: 72
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 75
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/oYA_DXzN40A/maxresdefault.jpg
   title: 'Daniel Sjoberg - gtsummary: Streamlining Summary Tables for Research and Regulatory Submissions'
   url: https://www.youtube.com/watch?v=oYA_DXzN40A
-  view_count: 2022
+  view_count: 2118
 ---
 image: thumbnail.jpg
 

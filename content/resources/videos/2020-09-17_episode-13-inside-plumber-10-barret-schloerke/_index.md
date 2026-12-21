@@ -93,7 +93,7 @@ external:  # updated automatically, do not edit
   duration: 1996
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 44
   people:
   - Barret Schloerke
@@ -107,6 +107,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/qOQMdtPdfU4/maxresdefault.jpg
   title: 'Episode 13: Inside Plumber 1.0 (Barret Schloerke)'
   url: https://www.youtube.com/watch?v=qOQMdtPdfU4
-  view_count: 1137
+  view_count: 1139
 ---
 

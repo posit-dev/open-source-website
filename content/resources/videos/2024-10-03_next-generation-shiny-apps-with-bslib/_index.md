@@ -25,8 +25,8 @@ external:  # updated automatically, do not edit
   duration: 11328
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:20.753563+00:00'
-  like_count: 100
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 103
   people:
   - Garrick Aden-Buie
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -41,7 +41,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/vzXTFbnKAqc/maxresdefault.jpg
   title: Next Generation Shiny Apps with {bslib}
   url: https://www.youtube.com/watch?v=vzXTFbnKAqc
-  view_count: 3978
+  view_count: 4239
 ---
 image: thumbnail.jpg
 

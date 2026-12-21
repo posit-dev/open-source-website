@@ -66,8 +66,8 @@ external:  # updated automatically, do not edit
   duration: 2104
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:10.945004+00:00'
-  like_count: 80
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 84
   people:
   - Joe Cheng
   playlist: ''
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/SLkA-Z8HTAE/maxresdefault.jpg
   title: How to make Interactive Python Dashboards! (Reactivity in Shiny)
   url: https://www.youtube.com/watch?v=SLkA-Z8HTAE
-  view_count: 4484
+  view_count: 4619
 ---
 image: thumbnail.jpg
 

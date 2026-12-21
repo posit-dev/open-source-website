@@ -153,8 +153,8 @@ external:  # updated automatically, do not edit
   duration: 1925
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 510
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 526
   people:
   - Joe Cheng
   playlist: ''
@@ -182,7 +182,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/owDd1CJ17uQ/maxresdefault.jpg
   title: How to Use LLM APIs for Data Analysis in R and Python, from Zero to Deployed App
   url: https://www.youtube.com/watch?v=owDd1CJ17uQ
-  view_count: 16035
+  view_count: 16835
 ---
 image: thumbnail.jpg
 

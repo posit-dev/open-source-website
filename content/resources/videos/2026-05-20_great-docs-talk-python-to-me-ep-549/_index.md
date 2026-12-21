@@ -26,7 +26,7 @@ external:  # updated automatically, do not edit
   duration: 4264
   has_captions: true
   language: en-US
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 16
   people:
   - Michael Chow
@@ -43,6 +43,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/rj2hY2Bsi30/maxresdefault.jpg
   title: Great Docs - Talk Python to Me Ep. 549
   url: https://www.youtube.com/watch?v=rj2hY2Bsi30
-  view_count: 726
+  view_count: 810
 ---
 

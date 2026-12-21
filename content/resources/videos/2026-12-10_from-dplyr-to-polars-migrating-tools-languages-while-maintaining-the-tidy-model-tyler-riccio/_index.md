@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 1173
   has_captions: true
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 20
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 23
   playlist: ''
   software:
   - dplyr
@@ -30,6 +30,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/iSZzO4YhHo4/maxresdefault.jpg
   title: 'From dplyr to Polars: Migrating Tools & Languages While Maintaining the Tidy Model | Tyler Riccio'
   url: https://www.youtube.com/watch?v=iSZzO4YhHo4
-  view_count: 1560
+  view_count: 1758
 ---
 

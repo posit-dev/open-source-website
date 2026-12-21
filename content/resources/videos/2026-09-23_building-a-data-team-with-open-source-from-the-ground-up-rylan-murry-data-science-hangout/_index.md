@@ -62,13 +62,13 @@ external:  # updated automatically, do not edit
   duration: 3273
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 8
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/T1TMKcHO1KQ/maxresdefault.jpg
   title: Building a data team with open source from the ground up | Rylan Murry | Data Science Hangout
   url: https://www.youtube.com/watch?v=T1TMKcHO1KQ
-  view_count: 989
+  view_count: 997
 ---
 

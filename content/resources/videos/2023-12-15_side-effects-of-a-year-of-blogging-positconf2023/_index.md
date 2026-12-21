@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 1010
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.093314+00:00'
-  like_count: 17
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 16
   playlist: ''
   tags:
   - databricks
@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/PQvnizEJ2eQ/maxresdefault.jpg
   title: Side Effects of a Year of Blogging - posit::conf(2023)
   url: https://www.youtube.com/watch?v=PQvnizEJ2eQ
-  view_count: 447
+  view_count: 449
 ---
 image: thumbnail.jpg
 

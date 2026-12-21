@@ -20,7 +20,7 @@ external:  # updated automatically, do not edit
   duration: 3318
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.249223+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 16
   playlist: ''
   software:
@@ -30,6 +30,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/2WiCs5KsMoE/maxresdefault.jpg
   title: Regression models still rule in P&C Insurance | Jim Weiss | Data Science Hangout
   url: https://www.youtube.com/watch?v=2WiCs5KsMoE
-  view_count: 556
+  view_count: 596
 ---
 

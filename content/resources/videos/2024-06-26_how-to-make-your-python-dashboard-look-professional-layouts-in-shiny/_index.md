@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 2007
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:10.944943+00:00'
-  like_count: 83
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 84
   playlist: ''
   software:
   - shiny-python
@@ -118,7 +118,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/jemk7DoN4qk/maxresdefault.jpg
   title: How to make your Python Dashboard look Professional! (Layouts in Shiny)
   url: https://www.youtube.com/watch?v=jemk7DoN4qk
-  view_count: 4275
+  view_count: 4409
 ---
 image: thumbnail.jpg
 

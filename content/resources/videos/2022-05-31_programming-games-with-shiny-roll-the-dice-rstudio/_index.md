@@ -125,7 +125,7 @@ external:  # updated automatically, do not edit
   duration: 2237
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:15.367252+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Barret Schloerke
@@ -185,7 +185,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/GNZY7gHSgzM/maxresdefault.jpg
   title: Programming Games with Shiny || Roll the Dice || RStudio
   url: https://www.youtube.com/watch?v=GNZY7gHSgzM
-  view_count: 2194
+  view_count: 2217
 ---
 image: thumbnail.jpg
 

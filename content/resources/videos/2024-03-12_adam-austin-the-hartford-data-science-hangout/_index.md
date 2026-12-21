@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3453
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:11.311832+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/P5FoihQovGM/maxresdefault.jpg
   title: Adam Austin @ The Hartford | Data Science Hangout
   url: https://www.youtube.com/watch?v=P5FoihQovGM
-  view_count: 539
+  view_count: 548
 ---
 image: thumbnail.jpg
 

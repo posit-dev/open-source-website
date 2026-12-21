@@ -57,15 +57,15 @@ title: 'Positron 101: Make your DS life easier'
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 10
+  comment_count: 13
   date: '2025-08-18T16:35:54Z'
   definition: hd
   description: 'Personally, I think the Plots pane is 🔥 #datascience #datasciencetok #python #swe #datavisualization #dataanalytics #codinglife #vscode #ide #rstudio #positron #pycharm #jupyter #positshorts'
   duration: 56
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:08.948811+00:00'
-  like_count: 153
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 162
   playlist: ''
   software:
   - positron
@@ -118,7 +118,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/PxMGHBJU1X4/maxresdefault.jpg
   title: 'Positron 101: Make your DS life easier'
   url: https://www.youtube.com/watch?v=PxMGHBJU1X4
-  view_count: 6935
+  view_count: 7873
 ---
 image: thumbnail.jpg
 

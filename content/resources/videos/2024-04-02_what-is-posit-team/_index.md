@@ -76,14 +76,14 @@ external:  # updated automatically, do not edit
   duration: 1206
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:11.311323+00:00'
-  like_count: 64
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 65
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/434PZ2nMiJE/maxresdefault.jpg
   title: What is Posit Team?
   url: https://www.youtube.com/watch?v=434PZ2nMiJE
-  view_count: 4131
+  view_count: 4255
 ---
 image: thumbnail.jpg
 

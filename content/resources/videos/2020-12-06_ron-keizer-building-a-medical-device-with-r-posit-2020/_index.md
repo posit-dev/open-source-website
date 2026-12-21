@@ -63,8 +63,8 @@ external:  # updated automatically, do not edit
   duration: 1193
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 40
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 42
   playlist: ''
   tags:
   - rstudio::conf(2020)
@@ -116,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/6q2U48zFOR0/hqdefault.jpg
   title: Ron Keizer | Building a Medical Device with R | Posit (2020)
   url: https://www.youtube.com/watch?v=6q2U48zFOR0
-  view_count: 936
+  view_count: 944
 ---
 image: thumbnail.jpg
 

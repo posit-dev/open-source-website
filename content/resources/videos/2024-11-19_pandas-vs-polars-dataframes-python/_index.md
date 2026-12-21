@@ -62,7 +62,7 @@ external:  # updated automatically, do not edit
   duration: 43
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670167+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 23
   playlist: ''
   tags:
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/hI-MCrupbtY/maxresdefault.jpg
   title: 'pandas vs Polars DataFrames? 👨🏻‍🍳 #python'
   url: https://www.youtube.com/watch?v=hI-MCrupbtY
-  view_count: 1412
+  view_count: 1433
 ---
 image: thumbnail.jpg
 

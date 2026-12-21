@@ -114,7 +114,7 @@ external:  # updated automatically, do not edit
   duration: 4076
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.154114+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 78
   people:
   - RStudio Team
@@ -169,7 +169,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/_XNKSEQTo30/maxresdefault.jpg
   title: RStudio Team Deep Dive | In A Hosted Environment
   url: https://www.youtube.com/watch?v=_XNKSEQTo30
-  view_count: 2924
+  view_count: 2927
 ---
 image: thumbnail.jpg
 

@@ -56,8 +56,8 @@ external:  # updated automatically, do not edit
   duration: 728
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.440843+00:00'
-  like_count: 156
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 153
   playlist: ''
   software:
   - rstudio
@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Knnn6w5_g7w/maxresdefault.jpg
   title: 'Peter Gandenberger | Dashboard-Builder: Building Shiny Apps without writing any code | RStudio'
   url: https://www.youtube.com/watch?v=Knnn6w5_g7w
-  view_count: 5053
+  view_count: 5057
 ---
 image: thumbnail.jpg
 

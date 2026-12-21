@@ -44,14 +44,14 @@ external:  # updated automatically, do not edit
   duration: 3859
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.768062+00:00'
-  like_count: 227
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 226
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/nqJsLSLd39A/maxresdefault.jpg
   title: Shifting to an Open-Source Backbone in Clinical Trials with Roche
   url: https://www.youtube.com/watch?v=nqJsLSLd39A
-  view_count: 13062
+  view_count: 13229
 ---
 image: thumbnail.jpg
 

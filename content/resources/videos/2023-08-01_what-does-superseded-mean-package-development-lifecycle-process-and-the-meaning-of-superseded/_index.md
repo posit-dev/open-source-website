@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 30
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:12.905844+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 5
   people:
   - Hadley Wickham
@@ -121,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/2ySYKkaTcOE/maxresdefault.jpg
   title: What does superseded mean? Package development lifecycle process and the meaning of  superseded.
   url: https://www.youtube.com/watch?v=2ySYKkaTcOE
-  view_count: 1283
+  view_count: 1297
 ---
 image: thumbnail.jpg
 

@@ -52,8 +52,8 @@ external:  # updated automatically, do not edit
   duration: 1044
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.098869+00:00'
-  like_count: 20
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 21
   playlist: ''
   software:
   - quarto
@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Q7y0YqCuvHc/maxresdefault.jpg
   title: Teaching data visualization with R entirely in Quarto (Claus Wilke, UT Austin) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=Q7y0YqCuvHc
-  view_count: 578
+  view_count: 642
 ---
 image: thumbnail.jpg
 

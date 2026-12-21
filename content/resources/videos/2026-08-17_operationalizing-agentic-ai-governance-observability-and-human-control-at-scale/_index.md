@@ -68,8 +68,8 @@ external:  # updated automatically, do not edit
   duration: 3708
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.406300+00:00'
-  like_count: 6
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 7
   playlist: ''
   tags:
   - rstudio
@@ -119,6 +119,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/wh-6Rx20Qjw/maxresdefault.jpg
   title: 'Operationalizing Agentic AI: Governance, Observability, and Human Control at Scale'
   url: https://www.youtube.com/watch?v=wh-6Rx20Qjw
-  view_count: 298
+  view_count: 390
 ---
 

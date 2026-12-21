@@ -52,7 +52,7 @@ title: Brad Lindblad | Professional Financial Reports with {rmarkdown} | Posit
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 4
+  comment_count: 3
   date: '2022-03-22T14:19:35Z'
   definition: hd
   description: '✨ GitHub: https://github.com/bradlindblad/pro_reports_talk
@@ -95,8 +95,8 @@ external:  # updated automatically, do not edit
   duration: 1534
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:15.783968+00:00'
-  like_count: 241
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 243
   playlist: ''
   software:
   - bookdown
@@ -108,7 +108,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/JsaGSrM8aZ0/maxresdefault.jpg
   title: Brad Lindblad | Professional Financial Reports with {rmarkdown} | Posit
   url: https://www.youtube.com/watch?v=JsaGSrM8aZ0
-  view_count: 8029
+  view_count: 8080
 ---
 image: thumbnail.jpg
 

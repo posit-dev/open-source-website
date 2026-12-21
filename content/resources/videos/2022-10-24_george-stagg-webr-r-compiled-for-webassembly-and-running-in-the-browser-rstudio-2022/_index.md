@@ -33,8 +33,8 @@ external:  # updated automatically, do not edit
   duration: 302
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.088038+00:00'
-  like_count: 31
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 30
   people:
   - George Stagg
   playlist: ''
@@ -45,7 +45,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/_PyrtxTW8yM/maxresdefault.jpg
   title: 'George Stagg | WebR: R compiled for WebAssembly and running in the browser | RStudio (2022)'
   url: https://www.youtube.com/watch?v=_PyrtxTW8yM
-  view_count: 1300
+  view_count: 1304
 ---
 image: thumbnail.jpg
 

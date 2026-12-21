@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1089
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:11.685917+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 23
   people:
   - Julia Silge
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/LGXi2R70pVc/maxresdefault.jpg
   title: Reliable Maintenance of Machine Learning Models - posit::conf(2023)
   url: https://www.youtube.com/watch?v=LGXi2R70pVc
-  view_count: 715
+  view_count: 722
 ---
 image: thumbnail.jpg
 

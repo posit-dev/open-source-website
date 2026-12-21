@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   duration: 1749
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 52
   people:
   - RStudio Team
@@ -75,7 +75,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/l9lrRhFZs8Y/maxresdefault.jpg
   title: Oliver Bridges - Smart DCC | Energy Meetup | RStudio
   url: https://www.youtube.com/watch?v=l9lrRhFZs8Y
-  view_count: 1512
+  view_count: 1522
 ---
 image: thumbnail.jpg
 

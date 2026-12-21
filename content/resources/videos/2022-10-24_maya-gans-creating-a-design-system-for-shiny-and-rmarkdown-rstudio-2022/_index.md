@@ -27,7 +27,7 @@ external:  # updated automatically, do not edit
   duration: 705
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.441206+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 18
   playlist: ''
   software:
@@ -38,7 +38,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/pjDw85Scwgc/maxresdefault.jpg
   title: Maya Gans | Creating a Design System for Shiny and RMarkdown | RStudio (2022)
   url: https://www.youtube.com/watch?v=pjDw85Scwgc
-  view_count: 767
+  view_count: 770
 ---
 image: thumbnail.jpg
 

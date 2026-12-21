@@ -28,8 +28,8 @@ external:  # updated automatically, do not edit
   duration: 4208
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:20.752393+00:00'
-  like_count: 725
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 719
   people:
   - Jeroen Janssens
   - Thijs Nieuwdorp
@@ -69,7 +69,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/XZKs1CmJPb8/maxresdefault.jpg
   title: '885: Python Polars: The Definitive Guide — with Jeroen Janssens and Thijs Nieuwdorp'
   url: https://www.youtube.com/watch?v=XZKs1CmJPb8
-  view_count: 15159
+  view_count: 15221
 ---
 image: thumbnail.jpg
 

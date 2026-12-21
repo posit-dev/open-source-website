@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   duration: 3513
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.332565+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 21
   people:
   - Julia Silge
@@ -33,7 +33,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/MZ4woL4l6Wc/maxresdefault.jpg
   title: The changing landscape of data science | Kanchana Padmanabhan | Data Science Hangout
   url: https://www.youtube.com/watch?v=MZ4woL4l6Wc
-  view_count: 766
+  view_count: 778
 ---
 image: thumbnail.jpg
 

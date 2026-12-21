@@ -57,7 +57,7 @@ external:  # updated automatically, do not edit
   duration: 949
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.098692+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   software:
@@ -72,7 +72,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/V6Cgsecotg8/maxresdefault.jpg
   title: Who are 'the ggplot2 extenders' and how to become one (Gina Reynolds) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=V6Cgsecotg8
-  view_count: 164
+  view_count: 191
 ---
 image: thumbnail.jpg
 

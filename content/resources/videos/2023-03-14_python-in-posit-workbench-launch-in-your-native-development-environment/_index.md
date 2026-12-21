@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   duration: 47
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.379811+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 27
   playlist: ''
   software:
@@ -116,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/hM9Wsg3RFPk/maxresdefault.jpg
   title: Python in Posit Workbench | Launch in Your Native Development Environment
   url: https://www.youtube.com/watch?v=hM9Wsg3RFPk
-  view_count: 2188
+  view_count: 2286
 ---
 image: thumbnail.jpg
 

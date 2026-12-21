@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 1833
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.154445+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 131
   people:
   - RStudio Team
@@ -124,7 +124,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/gCZ7oueZw6Q/maxresdefault.jpg
   title: Teaching and learning with RStudio Cloud | RStudio
   url: https://www.youtube.com/watch?v=gCZ7oueZw6Q
-  view_count: 6532
+  view_count: 6649
 ---
 image: thumbnail.jpg
 

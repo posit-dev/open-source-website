@@ -24,8 +24,8 @@ external:  # updated automatically, do not edit
   duration: 1496
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:11.312088+00:00'
-  like_count: 70
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 69
   people:
   - Winston Chang
   playlist: ''
@@ -39,7 +39,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/pBPF00M_bfU/maxresdefault.jpg
   title: How to write and deploy a Python web app with Shiny Express and Posit Team
   url: https://www.youtube.com/watch?v=pBPF00M_bfU
-  view_count: 4365
+  view_count: 4419
 ---
 image: thumbnail.jpg
 

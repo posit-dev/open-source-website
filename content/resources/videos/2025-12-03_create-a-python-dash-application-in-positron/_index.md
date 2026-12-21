@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 1067
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.658920+00:00'
-  like_count: 27
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 29
   playlist: ''
   software:
   - positron
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/KlHKKnPC9PM/maxresdefault.jpg
   title: Create a Python Dash Application in Positron
   url: https://www.youtube.com/watch?v=KlHKKnPC9PM
-  view_count: 1048
+  view_count: 1259
 ---
 image: thumbnail.jpg
 

@@ -23,8 +23,8 @@ external:  # updated automatically, do not edit
   duration: 3450
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 86
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 95
   playlist: ''
   software:
   - bslib
@@ -36,6 +36,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/QsmPw8OJlrQ/maxresdefault.jpg
   title: How do you build a Shiny app in 2027? | Dan Chen | Data Science Lab
   url: https://www.youtube.com/watch?v=QsmPw8OJlrQ
-  view_count: 5506
+  view_count: 6499
 ---
 

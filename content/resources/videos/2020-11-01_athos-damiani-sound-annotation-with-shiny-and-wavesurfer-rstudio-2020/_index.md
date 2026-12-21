@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 301
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:18.221405+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 22
   playlist: ''
   software:
@@ -121,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/fhf9NdacAo4/hqdefault.jpg
   title: Athos Damiani | Sound annotation with Shiny and wavesurfer | RStudio (2020)
   url: https://www.youtube.com/watch?v=fhf9NdacAo4
-  view_count: 753
+  view_count: 757
 ---
 image: thumbnail.jpg
 

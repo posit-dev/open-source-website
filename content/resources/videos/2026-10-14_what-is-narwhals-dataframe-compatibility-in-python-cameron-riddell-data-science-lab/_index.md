@@ -125,8 +125,8 @@ external:  # updated automatically, do not edit
   duration: 3180
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 18
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 19
   playlist: ''
   software:
   - positron
@@ -134,6 +134,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/hCHucCkf-RI/maxresdefault.jpg
   title: What is Narwhals? DataFrame compatibility in Python | Cameron Riddell | Data Science Lab
   url: https://www.youtube.com/watch?v=hCHucCkf-RI
-  view_count: 1707
+  view_count: 1747
 ---
 

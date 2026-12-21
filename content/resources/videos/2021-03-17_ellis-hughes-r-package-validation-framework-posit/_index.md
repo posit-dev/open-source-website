@@ -78,7 +78,7 @@ external:  # updated automatically, do not edit
   duration: 1199
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.945807+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 26
   playlist: ''
   software:
@@ -132,7 +132,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/1Bxk2wReFzE/maxresdefault.jpg
   title: Ellis Hughes | R Package Validation Framework | Posit
   url: https://www.youtube.com/watch?v=1Bxk2wReFzE
-  view_count: 1569
+  view_count: 1574
 ---
 image: thumbnail.jpg
 

@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 3180
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.407088+00:00'
-  like_count: 25
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 26
   people:
   - Charlie Gao
   playlist: ''
@@ -31,6 +31,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/t6RfkTfD-vA/maxresdefault.jpg
   title: Building Reproducible Pipelines in R | Will Landau | Data Science Hangout
   url: https://www.youtube.com/watch?v=t6RfkTfD-vA
-  view_count: 941
+  view_count: 996
 ---
 

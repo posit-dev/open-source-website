@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   duration: 3365
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.005897+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   tags:
@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/VSTgNfuKa7s/maxresdefault.jpg
   title: Interactive Graphics
   url: https://www.youtube.com/watch?v=VSTgNfuKa7s
-  view_count: 17801
+  view_count: 17819
 ---
 image: thumbnail.jpg
 

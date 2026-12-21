@@ -39,8 +39,8 @@ external:  # updated automatically, do not edit
   duration: 3620
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 10
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 12
   playlist: ''
   software:
   - positron
@@ -83,6 +83,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/YH9k0oNpsnY/maxresdefault.jpg
   title: Regeneron says the analytical platform era is dead | Hybrid GxP Environment with SAS and Posit
   url: https://www.youtube.com/watch?v=YH9k0oNpsnY
-  view_count: 1704
+  view_count: 1891
 ---
 

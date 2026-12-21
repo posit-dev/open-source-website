@@ -25,8 +25,8 @@ external:  # updated automatically, do not edit
   duration: 1200
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670384+00:00'
-  like_count: 72
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 73
   playlist: ''
   software:
   - quarto
@@ -34,7 +34,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/U8_Dc_ru8fg/maxresdefault.jpg
   title: Tyler Morgan-Wall - Quarto, AI, and the Art of Getting Your Life Back
   url: https://www.youtube.com/watch?v=U8_Dc_ru8fg
-  view_count: 2899
+  view_count: 2946
 ---
 image: thumbnail.jpg
 

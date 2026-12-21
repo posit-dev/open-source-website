@@ -22,7 +22,7 @@ external:  # updated automatically, do not edit
   duration: 225
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.379660+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 34
   playlist: ''
   software:
@@ -34,7 +34,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/q7yCapEdzhk/maxresdefault.jpg
   title: Leveraging Pins with Posit Connect
   url: https://www.youtube.com/watch?v=q7yCapEdzhk
-  view_count: 2783
+  view_count: 2834
 ---
 image: thumbnail.jpg
 

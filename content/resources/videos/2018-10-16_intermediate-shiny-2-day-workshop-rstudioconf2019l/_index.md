@@ -68,7 +68,7 @@ external:  # updated automatically, do not edit
   duration: 109
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:18.646062+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Joe Cheng
@@ -81,7 +81,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/U3ZaNcSkttw/maxresdefault.jpg
   title: Intermediate Shiny   2-Day-Workshop - rstudio::conf(2019L)
   url: https://www.youtube.com/watch?v=U3ZaNcSkttw
-  view_count: 615
+  view_count: 616
 ---
 image: thumbnail.jpg
 

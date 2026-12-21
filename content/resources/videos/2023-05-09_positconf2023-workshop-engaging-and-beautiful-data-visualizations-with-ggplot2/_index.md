@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   duration: 135
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.378897+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 1
   playlist: ''
   software:
@@ -116,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/BGqlKMIh0rE/maxresdefault.jpg
   title: 'posit::conf(2023) Workshop: Engaging and Beautiful Data Visualizations with ggplot2'
   url: https://www.youtube.com/watch?v=BGqlKMIh0rE
-  view_count: 587
+  view_count: 600
 ---
 image: thumbnail.jpg
 

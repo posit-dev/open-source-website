@@ -66,8 +66,8 @@ external:  # updated automatically, do not edit
   duration: 1708
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.379683+00:00'
-  like_count: 841
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 836
   people:
   - Hadley Wickham
   playlist: ''
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/EGAs7zuRutY/maxresdefault.jpg
   title: 'Hadley Wickham | {purrr} 1.0: A complete and consistent set of tools for functions and vectors'
   url: https://www.youtube.com/watch?v=EGAs7zuRutY
-  view_count: 26977
+  view_count: 27294
 ---
 image: thumbnail.jpg
 

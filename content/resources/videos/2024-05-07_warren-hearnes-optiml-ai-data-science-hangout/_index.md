@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3564
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.945447+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 8
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/y3QyZt9bCAA/maxresdefault.jpg
   title: Warren Hearnes @ OptiML AI | Data Science Hangout
   url: https://www.youtube.com/watch?v=y3QyZt9bCAA
-  view_count: 426
+  view_count: 429
 ---
 image: thumbnail.jpg
 

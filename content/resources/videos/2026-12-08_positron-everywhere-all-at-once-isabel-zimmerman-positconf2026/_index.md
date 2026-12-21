@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 1081
   has_captions: true
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 10
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 11
   people:
   - Isabel Zimmerman
   playlist: ''
@@ -31,6 +31,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/2tiWQm6sjIw/maxresdefault.jpg
   title: Positron Everywhere All At Once | Isabel Zimmerman | posit::conf(2026)
   url: https://www.youtube.com/watch?v=2tiWQm6sjIw
-  view_count: 989
+  view_count: 1063
 ---
 

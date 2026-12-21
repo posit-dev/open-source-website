@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3385
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.949398+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 11
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/3C7rTqHo3BU/maxresdefault.jpg
   title: Inside Sports Analytics | Nick Wan | Data Science Hangout
   url: https://www.youtube.com/watch?v=3C7rTqHo3BU
-  view_count: 542
+  view_count: 555
 ---
 image: thumbnail.jpg
 

@@ -92,8 +92,8 @@ external:  # updated automatically, do not edit
   duration: 51
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 17
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 18
   playlist: ''
   software:
   - positron
@@ -146,6 +146,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/_McE2CHz2Yc/maxresdefault.jpg
   title: 'Customize Positron IDE Layout: Move Panels, Terminals & Sidebars'
   url: https://www.youtube.com/watch?v=_McE2CHz2Yc
-  view_count: 1025
+  view_count: 1400
 ---
 

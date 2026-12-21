@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 1180
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:12.905509+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 24
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/u_83BQROPX0/maxresdefault.jpg
   title: How to mitigate package security risks with Posit Package Manager
   url: https://www.youtube.com/watch?v=u_83BQROPX0
-  view_count: 1476
+  view_count: 1511
 ---
 image: thumbnail.jpg
 

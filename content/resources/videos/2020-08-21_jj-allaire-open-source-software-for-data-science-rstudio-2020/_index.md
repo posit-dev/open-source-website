@@ -66,8 +66,8 @@ external:  # updated automatically, do not edit
   duration: 2460
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:18.221958+00:00'
-  like_count: 119
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 120
   people:
   - JJ Allaire
   playlist: ''
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/DskltmWKOVY/maxresdefault.jpg
   title: J.J. Allaire | Open Source Software for Data Science | RStudio (2020)
   url: https://www.youtube.com/watch?v=DskltmWKOVY
-  view_count: 7177
+  view_count: 7212
 ---
 image: thumbnail.jpg
 

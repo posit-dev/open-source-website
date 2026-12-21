@@ -44,7 +44,7 @@ external:  # updated automatically, do not edit
   duration: 868
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.768679+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 10
   playlist: ''
   software:
@@ -54,7 +54,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Nd5uMHFsY88/maxresdefault.jpg
   title: Ivonne Carrillo Dominguez | R Shiny - From Conception to the Cloud | Posit (2022)
   url: https://www.youtube.com/watch?v=Nd5uMHFsY88
-  view_count: 547
+  view_count: 549
 ---
 image: thumbnail.jpg
 

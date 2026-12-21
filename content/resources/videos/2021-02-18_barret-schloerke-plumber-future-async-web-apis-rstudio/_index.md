@@ -77,7 +77,7 @@ external:  # updated automatically, do not edit
   duration: 499
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:17.359887+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Barret Schloerke
@@ -135,7 +135,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/UDGeLpiMSj4/maxresdefault.jpg
   title: 'Barret Schloerke | plumber + future: Async Web APIs | RStudio'
   url: https://www.youtube.com/watch?v=UDGeLpiMSj4
-  view_count: 1185
+  view_count: 1187
 ---
 image: thumbnail.jpg
 

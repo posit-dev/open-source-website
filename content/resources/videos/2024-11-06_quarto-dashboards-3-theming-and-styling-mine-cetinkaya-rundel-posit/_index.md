@@ -68,8 +68,8 @@ external:  # updated automatically, do not edit
   duration: 1016
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670311+00:00'
-  like_count: 107
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 109
   people:
   - Mine Çetinkaya-Rundel
   playlist: ''
@@ -127,7 +127,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/NigWSB-jG4Y/maxresdefault.jpg
   title: 'Quarto Dashboards 3: Theming and Styling | Mine Çetinkaya-Rundel | Posit'
   url: https://www.youtube.com/watch?v=NigWSB-jG4Y
-  view_count: 4865
+  view_count: 5053
 ---
 image: thumbnail.jpg
 

@@ -70,8 +70,8 @@ external:  # updated automatically, do not edit
   duration: 45
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.406131+00:00'
-  like_count: 56
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 58
   playlist: ''
   software:
   - positron
@@ -124,6 +124,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/esC-vY0lDpM/maxresdefault.jpg
   title: Preview Parquet files easily in the Positron IDE
   url: https://www.youtube.com/watch?v=esC-vY0lDpM
-  view_count: 1643
+  view_count: 1989
 ---
 

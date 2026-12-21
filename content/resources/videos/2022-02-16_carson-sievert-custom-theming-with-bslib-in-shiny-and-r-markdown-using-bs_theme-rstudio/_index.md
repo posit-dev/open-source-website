@@ -167,7 +167,7 @@ external:  # updated automatically, do not edit
   duration: 1429
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:15.784329+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Carson Sievert
@@ -229,7 +229,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/WisrcQ89igY/maxresdefault.jpg
   title: Carson Sievert || Custom Theming with {bslib} in Shiny and R Markdown using bs_theme() || RStudio
   url: https://www.youtube.com/watch?v=WisrcQ89igY
-  view_count: 4056
+  view_count: 4070
 ---
 image: thumbnail.jpg
 

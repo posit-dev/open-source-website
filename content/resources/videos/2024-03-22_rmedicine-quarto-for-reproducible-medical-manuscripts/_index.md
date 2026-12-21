@@ -21,8 +21,8 @@ external:  # updated automatically, do not edit
   duration: 4100
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:21.309064+00:00'
-  like_count: 91
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 94
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
   - quarto
@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/NK1onTLcgY4/maxresdefault.jpg
   title: 'R/Medicine: Quarto for Reproducible Medical Manuscripts'
   url: https://www.youtube.com/watch?v=NK1onTLcgY4
-  view_count: 5104
+  view_count: 5241
 ---
 image: thumbnail.jpg
 

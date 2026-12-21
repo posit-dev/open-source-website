@@ -286,8 +286,8 @@ external:  # updated automatically, do not edit
   duration: 3324
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.406622+00:00'
-  like_count: 19
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 20
   people:
   - Garrick Aden-Buie
   - Isabella Velásquez
@@ -301,6 +301,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/yXYGhRCSEL4/maxresdefault.jpg
   title: Data Science Side Projects | Dylan Poulsen, Libby Heeren, Isabella Velasquez | Data Science Lab
   url: https://www.youtube.com/watch?v=yXYGhRCSEL4
-  view_count: 495
+  view_count: 593
 ---
 

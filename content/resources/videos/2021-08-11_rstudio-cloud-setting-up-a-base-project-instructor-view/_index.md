@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   duration: 149
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.539191+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 12
   people:
   - RStudio Team
@@ -125,7 +125,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Cs___eT4v-0/maxresdefault.jpg
   title: RStudio Cloud | Setting Up a Base Project | Instructor View
   url: https://www.youtube.com/watch?v=Cs___eT4v-0
-  view_count: 1502
+  view_count: 1517
 ---
 image: thumbnail.jpg
 

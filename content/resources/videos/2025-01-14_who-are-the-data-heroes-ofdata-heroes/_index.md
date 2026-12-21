@@ -62,7 +62,7 @@ external:  # updated automatically, do not edit
   duration: 91
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.332690+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 27
   playlist: ''
   tags:
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/pxZiI2GRy3A/maxresdefault.jpg
   title: Who are the data heroes of...data heroes? 💫
   url: https://www.youtube.com/watch?v=pxZiI2GRy3A
-  view_count: 856
+  view_count: 858
 ---
 image: thumbnail.jpg
 

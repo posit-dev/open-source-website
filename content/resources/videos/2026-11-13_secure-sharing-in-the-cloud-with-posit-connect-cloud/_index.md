@@ -74,7 +74,7 @@ external:  # updated automatically, do not edit
   duration: 3396
   has_captions: false
   language: ''
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 4
   playlist: ''
   software:
@@ -84,6 +84,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/EeFa708AgAE/maxresdefault.jpg
   title: Secure Sharing in the Cloud with Posit Connect Cloud
   url: https://www.youtube.com/watch?v=EeFa708AgAE
-  view_count: 771
+  view_count: 796
 ---
 

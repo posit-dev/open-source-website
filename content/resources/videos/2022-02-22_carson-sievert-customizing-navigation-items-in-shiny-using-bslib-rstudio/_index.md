@@ -153,7 +153,7 @@ external:  # updated automatically, do not edit
   duration: 491
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:15.784189+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Carson Sievert
@@ -215,7 +215,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/VNbab8bro2c/maxresdefault.jpg
   title: Carson Sievert || Customizing Navigation Items in Shiny using {bslib} || RStudio
   url: https://www.youtube.com/watch?v=VNbab8bro2c
-  view_count: 3256
+  view_count: 3297
 ---
 image: thumbnail.jpg
 

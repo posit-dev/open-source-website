@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3392
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.949251+00:00'
-  like_count: 21
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 20
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/kyMlO805hHE/maxresdefault.jpg
   title: Data Science Career Growth | Pallas Horwitz | Data Science Hangout
   url: https://www.youtube.com/watch?v=kyMlO805hHE
-  view_count: 632
+  view_count: 637
 ---
 image: thumbnail.jpg
 

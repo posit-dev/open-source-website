@@ -27,8 +27,8 @@ external:  # updated automatically, do not edit
   duration: 2098
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.321149+00:00'
-  like_count: 9
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 10
   people:
   - Hadley Wickham
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -39,7 +39,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/rFE86rbBPw8/maxresdefault.jpg
   title: 'Keynote: I Wrote This Talk with an LLM - Hadley Wickham'
   url: https://www.youtube.com/watch?v=rFE86rbBPw8
-  view_count: 422
+  view_count: 463
 ---
 image: thumbnail.jpg
 

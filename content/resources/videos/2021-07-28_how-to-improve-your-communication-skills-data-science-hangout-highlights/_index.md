@@ -63,8 +63,8 @@ external:  # updated automatically, do not edit
   duration: 111
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 32
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 33
   playlist: ''
   software:
   - rstudio
@@ -116,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/SUZw5GjKNRg/maxresdefault.jpg
   title: How to Improve Your Communication Skills | Data Science Hangout Highlights
   url: https://www.youtube.com/watch?v=SUZw5GjKNRg
-  view_count: 1685
+  view_count: 1715
 ---
 image: thumbnail.jpg
 

@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 3319
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 79
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 83
   playlist: ''
   software:
   - nanoparquet
@@ -30,6 +30,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/2mQ4kc9J9uQ/maxresdefault.jpg
   title: What is a Parquet file anyway? Why is Parquet good? | Nic Crane | Data Science Lab
   url: https://www.youtube.com/watch?v=2mQ4kc9J9uQ
-  view_count: 14048
+  view_count: 14908
 ---
 

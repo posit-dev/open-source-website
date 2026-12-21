@@ -33,8 +33,8 @@ external:  # updated automatically, do not edit
   duration: 1107
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.192912+00:00'
-  like_count: 70
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 71
   playlist: ''
   software:
   - quarto
@@ -42,7 +42,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/VJEBg1Ke0lE/maxresdefault.jpg
   title: Meghan Hall - Designing and Deploying Internal Quarto Templates
   url: https://www.youtube.com/watch?v=VJEBg1Ke0lE
-  view_count: 3652
+  view_count: 3921
 ---
 image: thumbnail.jpg
 

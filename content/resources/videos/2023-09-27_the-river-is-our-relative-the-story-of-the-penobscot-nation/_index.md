@@ -125,8 +125,8 @@ external:  # updated automatically, do not edit
   duration: 349
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:12.905485+00:00'
-  like_count: 126
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 129
   playlist: ''
   software:
   - rstudio
@@ -178,7 +178,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/8VCr_bohahw/maxresdefault.jpg
   title: The River is our Relative | The Story of the Penobscot Nation
   url: https://www.youtube.com/watch?v=8VCr_bohahw
-  view_count: 8739
+  view_count: 9288
 ---
 image: thumbnail.jpg
 

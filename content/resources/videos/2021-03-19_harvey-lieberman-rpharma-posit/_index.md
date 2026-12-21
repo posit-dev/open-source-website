@@ -87,7 +87,7 @@ external:  # updated automatically, do not edit
   duration: 638
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.539948+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 29
   playlist: ''
   software:
@@ -142,7 +142,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/3sU_ehLtQWM/maxresdefault.jpg
   title: Harvey Lieberman | R/Pharma | Posit
   url: https://www.youtube.com/watch?v=3sU_ehLtQWM
-  view_count: 1413
+  view_count: 1424
 ---
 image: thumbnail.jpg
 

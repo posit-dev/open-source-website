@@ -37,7 +37,7 @@ external:  # updated automatically, do not edit
   duration: 1854
   has_captions: false
   language: en-US
-  last_updated: '2026-09-18T13:58:20.753445+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 29
   people:
   - Michael Chow
@@ -46,7 +46,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/08yLWPpFdo4/hqdefault.jpg
   title: 'Talks - Michael Chow, Richard Iannone: Making Beautiful, Publication Quality Tables in Python...'
   url: https://www.youtube.com/watch?v=08yLWPpFdo4
-  view_count: 983
+  view_count: 993
 ---
 image: thumbnail.jpg
 

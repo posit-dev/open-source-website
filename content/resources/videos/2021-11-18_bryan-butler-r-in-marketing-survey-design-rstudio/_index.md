@@ -39,8 +39,8 @@ external:  # updated automatically, do not edit
   duration: 3599
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.154026+00:00'
-  like_count: 56
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 57
   playlist: ''
   software:
   - rstudio
@@ -48,7 +48,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/4Gt1VIP07nc/maxresdefault.jpg
   title: Bryan Butler | R in Marketing - Survey Design | RStudio
   url: https://www.youtube.com/watch?v=4Gt1VIP07nc
-  view_count: 1861
+  view_count: 1888
 ---
 image: thumbnail.jpg
 

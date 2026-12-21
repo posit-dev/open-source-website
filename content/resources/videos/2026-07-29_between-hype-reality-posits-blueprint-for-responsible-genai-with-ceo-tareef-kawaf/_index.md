@@ -18,13 +18,13 @@ external:  # updated automatically, do not edit
   duration: 2727
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 21
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 23
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/XO1AHlgQBeo/maxresdefault.jpg
   title: Between Hype & Reality - Posit’s Blueprint for Responsible GenAI with CEO, Tareef Kawaf
   url: https://www.youtube.com/watch?v=XO1AHlgQBeo
-  view_count: 1037
+  view_count: 1224
 ---
 

@@ -46,8 +46,8 @@ external:  # updated automatically, do not edit
   duration: 932
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:20.752247+00:00'
-  like_count: 25
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 24
   people:
   - Charlie Gao
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -59,7 +59,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/sGLD8oVquho/maxresdefault.jpg
   title: The Future of Asynchronous Programming in R - Charlie Gao
   url: https://www.youtube.com/watch?v=sGLD8oVquho
-  view_count: 523
+  view_count: 530
 ---
 image: thumbnail.jpg
 

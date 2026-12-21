@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3438
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670270+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 3
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/z8wfjfjpA0o/maxresdefault.jpg
   title: Data Science in CPG and the Zero-to-One journey | Joel Ash @ Kraft Heinz | Data Science Hangout
   url: https://www.youtube.com/watch?v=z8wfjfjpA0o
-  view_count: 304
+  view_count: 308
 ---
 image: thumbnail.jpg
 

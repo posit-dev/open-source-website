@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3387
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 34
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/GBNzhIkObyE/maxresdefault.jpg
   title: Kelly O'Briant | Build Your Ideal Showcase of Data Products | RStudio Connect 1.9.0
   url: https://www.youtube.com/watch?v=GBNzhIkObyE
-  view_count: 2040
+  view_count: 2043
 ---
 image: thumbnail.jpg
 

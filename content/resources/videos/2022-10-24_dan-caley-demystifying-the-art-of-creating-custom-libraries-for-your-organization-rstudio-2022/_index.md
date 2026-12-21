@@ -25,7 +25,7 @@ external:  # updated automatically, do not edit
   duration: 890
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.088403+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 5
   playlist: ''
   software:
@@ -34,7 +34,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/nmVrZ5YT9mQ/maxresdefault.jpg
   title: Dan Caley | Demystifying the art of creating custom libraries for your organization | RStudio (2022)
   url: https://www.youtube.com/watch?v=nmVrZ5YT9mQ
-  view_count: 160
+  view_count: 164
 ---
 image: thumbnail.jpg
 

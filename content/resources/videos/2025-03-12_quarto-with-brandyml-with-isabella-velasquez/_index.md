@@ -38,8 +38,8 @@ external:  # updated automatically, do not edit
   duration: 3389
   has_captions: false
   language: en-US
-  last_updated: '2026-09-18T13:58:20.752701+00:00'
-  like_count: 36
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 39
   people:
   - Isabella Velásquez
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -49,7 +49,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/mTuhQ64P3qc/maxresdefault.jpg
   title: Quarto with brand.yml with Isabella Velásquez
   url: https://www.youtube.com/watch?v=mTuhQ64P3qc
-  view_count: 1280
+  view_count: 1380
 ---
 image: thumbnail.jpg
 

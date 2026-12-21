@@ -99,8 +99,8 @@ external:  # updated automatically, do not edit
   duration: 1848
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 148
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 159
   playlist: ''
   software:
   - positron
@@ -108,7 +108,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/mru9z50IOhI/maxresdefault.jpg
   title: 'Getting Started with Positron: A Quick Tour'
   url: https://www.youtube.com/watch?v=mru9z50IOhI
-  view_count: 9348
+  view_count: 11126
 ---
 image: thumbnail.jpg
 

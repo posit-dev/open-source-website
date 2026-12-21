@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 328
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:11.685758+00:00'
-  like_count: 13
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 12
   playlist: ''
   tags:
   - rstudio
@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/mgOJXWvqnxY/maxresdefault.jpg
   title: 'The People of Posit: Bringing Personality to R Packages - posit::conf(2023)'
   url: https://www.youtube.com/watch?v=mgOJXWvqnxY
-  view_count: 453
+  view_count: 456
 ---
 image: thumbnail.jpg
 

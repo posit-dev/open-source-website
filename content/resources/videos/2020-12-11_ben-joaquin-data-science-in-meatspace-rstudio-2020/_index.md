@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1315
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:17.860966+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 15
   playlist: ''
   software:
@@ -121,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/DCa3zyUetSI/hqdefault.jpg
   title: Ben Joaquin | Data Science in Meatspace | RStudio (2020)
   url: https://www.youtube.com/watch?v=DCa3zyUetSI
-  view_count: 377
+  view_count: 380
 ---
 image: thumbnail.jpg
 

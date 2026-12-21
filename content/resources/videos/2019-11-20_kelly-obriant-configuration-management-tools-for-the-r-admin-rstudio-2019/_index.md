@@ -60,7 +60,7 @@ external:  # updated automatically, do not edit
   duration: 1124
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 16
   playlist: ''
   software:
@@ -111,7 +111,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/dM_UKXZqQAI/maxresdefault.jpg
   title: Kelly O'Briant | Configuration management tools for the R admin | RStudio (2019)
   url: https://www.youtube.com/watch?v=dM_UKXZqQAI
-  view_count: 1153
+  view_count: 1158
 ---
 image: thumbnail.jpg
 

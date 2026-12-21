@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3383
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.250119+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 27
   people:
   - Mine Çetinkaya-Rundel
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/xYdAN9OyE7M/maxresdefault.jpg
   title: The dessert-first approach to teaching data science | Mine Cetinkaya-Rundel | Data Science Hangout
   url: https://www.youtube.com/watch?v=xYdAN9OyE7M
-  view_count: 840
+  view_count: 888
 ---
 image: thumbnail.jpg
 

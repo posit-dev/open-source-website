@@ -77,7 +77,7 @@ external:  # updated automatically, do not edit
   duration: 3941
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.441179+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 112
   people:
   - Mine Çetinkaya-Rundel
@@ -133,7 +133,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/p7Hxu4coDl8/maxresdefault.jpg
   title: 'Mine Çetinkaya-Rundel & Julia Stewart Lowndes | Hello Quarto: Share, Collaborate, Teach, Reimagine'
   url: https://www.youtube.com/watch?v=p7Hxu4coDl8
-  view_count: 5134
+  view_count: 5203
 ---
 image: thumbnail.jpg
 

@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 1751
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:10.631015+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/RTr5D4xV5_Q/maxresdefault.jpg
   title: Workflow Demo Live Q&A - October 30th!
   url: https://www.youtube.com/watch?v=RTr5D4xV5_Q
-  view_count: 576
+  view_count: 578
 ---
 image: thumbnail.jpg
 

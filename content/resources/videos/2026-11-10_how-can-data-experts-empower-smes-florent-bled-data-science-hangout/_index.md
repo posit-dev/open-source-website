@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 3406
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 2
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 4
   playlist: ''
   software:
   - quarto
@@ -30,6 +30,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/EETn08zQMYw/maxresdefault.jpg
   title: How can data experts empower SMEs? | Florent Bled | Data Science Hangout
   url: https://www.youtube.com/watch?v=EETn08zQMYw
-  view_count: 560
+  view_count: 750
 ---
 

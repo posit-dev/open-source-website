@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 2311
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:16.153877+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 30
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/PSiAwbRmYaA/maxresdefault.jpg
   title: 'Community Meetup | Suteja Kanura | R in Retail: ML Ops - AI as an Engineering Discipline'
   url: https://www.youtube.com/watch?v=PSiAwbRmYaA
-  view_count: 1126
+  view_count: 1128
 ---
 image: thumbnail.jpg
 

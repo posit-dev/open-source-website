@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   duration: 1231
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.093121+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 14
   playlist: ''
   software:
@@ -124,7 +124,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/YwDdL_O7wSs/maxresdefault.jpg
   title: Using R to develop production modeling workflows at Mayo Clinic - posit::conf(2023)
   url: https://www.youtube.com/watch?v=YwDdL_O7wSs
-  view_count: 622
+  view_count: 626
 ---
 image: thumbnail.jpg
 

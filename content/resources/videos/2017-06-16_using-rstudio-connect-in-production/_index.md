@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   duration: 2294
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.005866+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/FSIoYWTHnQI/maxresdefault.jpg
   title: Using RStudio Connect in Production
   url: https://www.youtube.com/watch?v=FSIoYWTHnQI
-  view_count: 1926
+  view_count: 1930
 ---
 image: thumbnail.jpg
 

@@ -66,8 +66,8 @@ external:  # updated automatically, do not edit
   duration: 1199
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.093471+00:00'
-  like_count: 32
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 33
   playlist: ''
   software:
   - fontawesome
@@ -122,7 +122,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/EihuM4oyOvs/maxresdefault.jpg
   title: Extending Quarto - posit::conf(2023)
   url: https://www.youtube.com/watch?v=EihuM4oyOvs
-  view_count: 2088
+  view_count: 2108
 ---
 image: thumbnail.jpg
 

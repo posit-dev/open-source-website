@@ -62,7 +62,7 @@ external:  # updated automatically, do not edit
   duration: 1217
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:18.645909+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 22
   playlist: ''
   software:
@@ -116,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/uPw21GkBEHY/maxresdefault.jpg
   title: Karl Broman | R qtl2 Rewrite of a very old R package | RStudio (2019)
   url: https://www.youtube.com/watch?v=uPw21GkBEHY
-  view_count: 1489
+  view_count: 1510
 ---
 image: thumbnail.jpg
 

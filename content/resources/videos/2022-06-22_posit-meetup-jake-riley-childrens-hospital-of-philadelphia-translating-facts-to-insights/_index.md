@@ -198,7 +198,7 @@ external:  # updated automatically, do not edit
   duration: 3099
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 16
   people:
   - Hadley Wickham
@@ -213,7 +213,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Ino-SzgNHR4/maxresdefault.jpg
   title: Posit Meetup | Jake Riley, Children's Hospital of Philadelphia | Translating Facts to Insights
   url: https://www.youtube.com/watch?v=Ino-SzgNHR4
-  view_count: 733
+  view_count: 734
 ---
 image: thumbnail.jpg
 

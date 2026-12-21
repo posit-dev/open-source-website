@@ -20,7 +20,7 @@ external:  # updated automatically, do not edit
   duration: 3195
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 12
   playlist: ''
   software:
@@ -30,6 +30,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/0FOtSYUL1c0/maxresdefault.jpg
   title: Shiny apps for making medical research accessible | Kimberly Olney | Data Science Hangout
   url: https://www.youtube.com/watch?v=0FOtSYUL1c0
-  view_count: 1268
+  view_count: 1283
 ---
 

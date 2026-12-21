@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 1770
   has_captions: false
   language: en-US
-  last_updated: '2026-09-18T13:58:06.853862+00:00'
-  like_count: 105
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 113
   playlist: ''
   software:
   - positron
@@ -30,6 +30,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/4er6aua7zyI/maxresdefault.jpg
   title: Introducing Posit AI for Positron and RStudio
   url: https://www.youtube.com/watch?v=4er6aua7zyI
-  view_count: 5811
+  view_count: 7159
 ---
 

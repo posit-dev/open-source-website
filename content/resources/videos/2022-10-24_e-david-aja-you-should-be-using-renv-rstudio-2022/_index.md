@@ -26,8 +26,8 @@ external:  # updated automatically, do not edit
   duration: 655
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.440786+00:00'
-  like_count: 105
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 104
   playlist: ''
   software:
   - renv
@@ -36,7 +36,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/GwVx_pf2uz4/maxresdefault.jpg
   title: E. David Aja | You should be using renv | RStudio (2022)
   url: https://www.youtube.com/watch?v=GwVx_pf2uz4
-  view_count: 4545
+  view_count: 4582
 ---
 image: thumbnail.jpg
 

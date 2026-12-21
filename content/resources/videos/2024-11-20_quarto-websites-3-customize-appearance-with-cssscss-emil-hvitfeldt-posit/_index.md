@@ -66,8 +66,8 @@ external:  # updated automatically, do not edit
   duration: 1968
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670103+00:00'
-  like_count: 84
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 87
   people:
   - Charlotte Wickham
   - Emil Hvitfeldt
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/pAN2Hiq0XGs/maxresdefault.jpg
   title: 'Quarto Websites 3: Customize appearance with CSS/SCSS | Emil Hvitfeldt | Posit'
   url: https://www.youtube.com/watch?v=pAN2Hiq0XGs
-  view_count: 4738
+  view_count: 4925
 ---
 image: thumbnail.jpg
 

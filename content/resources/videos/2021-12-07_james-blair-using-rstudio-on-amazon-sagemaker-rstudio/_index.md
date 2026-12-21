@@ -76,7 +76,7 @@ external:  # updated automatically, do not edit
   duration: 3713
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.153844+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 86
   people:
   - James Blair
@@ -87,7 +87,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/fmgSVRWgXDg/maxresdefault.jpg
   title: James Blair | Using RStudio on Amazon SageMaker | RStudio
   url: https://www.youtube.com/watch?v=fmgSVRWgXDg
-  view_count: 4705
+  view_count: 4717
 ---
 image: thumbnail.jpg
 

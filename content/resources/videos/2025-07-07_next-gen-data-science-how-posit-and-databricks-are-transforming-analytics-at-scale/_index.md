@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   duration: 1167
   has_captions: false
   language: en-US
-  last_updated: '2026-09-18T13:58:20.752538+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 6
   people:
   - James Blair
@@ -33,7 +33,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Z6ETyHRo8kM/hqdefault.jpg
   title: 'Next-Gen Data Science: How Posit and Databricks Are Transforming Analytics at Scale'
   url: https://www.youtube.com/watch?v=Z6ETyHRo8kM
-  view_count: 360
+  view_count: 381
 ---
 image: thumbnail.jpg
 

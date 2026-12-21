@@ -25,8 +25,8 @@ external:  # updated automatically, do not edit
   duration: 666
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.191993+00:00'
-  like_count: 7
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 6
   playlist: ''
   software:
   - tidyverse
@@ -34,7 +34,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Pw-wvDYD0Ks/maxresdefault.jpg
   title: 'Hubert Halun - Art of R Packages: Forging Community with Hex Stickers'
   url: https://www.youtube.com/watch?v=Pw-wvDYD0Ks
-  view_count: 287
+  view_count: 299
 ---
 image: thumbnail.jpg
 

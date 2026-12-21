@@ -61,7 +61,7 @@ external:  # updated automatically, do not edit
   duration: 1331
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 15
   playlist: ''
   software:
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/FHuaI-Gb-44/maxresdefault.jpg
   title: Hilary Parker | Cultivating creativity in data work | RStudio (2019)
   url: https://www.youtube.com/watch?v=FHuaI-Gb-44
-  view_count: 1016
+  view_count: 1033
 ---
 image: thumbnail.jpg
 

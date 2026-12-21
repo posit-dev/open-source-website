@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 2830
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:10.944776+00:00'
-  like_count: 72
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 73
   playlist: ''
   software:
   - shiny-python
@@ -118,7 +118,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/uYZUS-eFbqw/maxresdefault.jpg
   title: How to Perfect Your Python Dashboard with Advanced Styling! (HTML/CSS - Shiny for Python)
   url: https://www.youtube.com/watch?v=uYZUS-eFbqw
-  view_count: 3365
+  view_count: 3479
 ---
 image: thumbnail.jpg
 

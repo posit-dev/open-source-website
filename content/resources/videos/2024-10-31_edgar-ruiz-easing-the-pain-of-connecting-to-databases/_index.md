@@ -27,7 +27,7 @@ external:  # updated automatically, do not edit
   duration: 1049
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.630606+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 15
   people:
   - Edgar Ruiz
@@ -39,7 +39,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/NCFG88m9ZSs/maxresdefault.jpg
   title: Edgar Ruiz - Easing the pain of connecting to databases
   url: https://www.youtube.com/watch?v=NCFG88m9ZSs
-  view_count: 658
+  view_count: 663
 ---
 image: thumbnail.jpg
 

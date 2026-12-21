@@ -53,8 +53,8 @@ external:  # updated automatically, do not edit
   duration: 1173
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.098671+00:00'
-  like_count: 8
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 9
   playlist: ''
   software:
   - quarto
@@ -69,7 +69,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/QR7mdgM8Hf0/maxresdefault.jpg
   title: 'maidr: Empowering Accessible, Multimodal Data Visualizations (JooYoung Seo) | posit::conf(2025)'
   url: https://www.youtube.com/watch?v=QR7mdgM8Hf0
-  view_count: 240
+  view_count: 266
 ---
 image: thumbnail.jpg
 

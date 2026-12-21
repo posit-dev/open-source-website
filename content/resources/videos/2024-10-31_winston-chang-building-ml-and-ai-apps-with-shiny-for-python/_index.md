@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   duration: 1207
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.192810+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 16
   people:
   - Winston Chang
@@ -33,7 +33,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/TYHiwWlpGOM/maxresdefault.jpg
   title: Winston Chang - Building ML and AI apps with Shiny for Python
   url: https://www.youtube.com/watch?v=TYHiwWlpGOM
-  view_count: 997
+  view_count: 1004
 ---
 image: thumbnail.jpg
 

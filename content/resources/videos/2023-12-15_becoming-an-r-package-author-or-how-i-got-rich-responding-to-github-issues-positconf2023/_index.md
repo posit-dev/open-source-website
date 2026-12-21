@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 1108
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.484698+00:00'
-  like_count: 21
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 22
   playlist: ''
   tags:
   - databricks
@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/18vfcf46ozE/maxresdefault.jpg
   title: Becoming an R Package Author (or How I Got Rich Responding to GitHub Issues) - posit::conf(2023)
   url: https://www.youtube.com/watch?v=18vfcf46ozE
-  view_count: 499
+  view_count: 506
 ---
 image: thumbnail.jpg
 

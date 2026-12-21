@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1118
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.092796+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 8
   playlist: ''
   tags:
@@ -119,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/BofC1936o8k/maxresdefault.jpg
   title: Democratizing Access to Education Data - posit::conf(2023)
   url: https://www.youtube.com/watch?v=BofC1936o8k
-  view_count: 340
+  view_count: 341
 ---
 image: thumbnail.jpg
 

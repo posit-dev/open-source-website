@@ -62,7 +62,7 @@ external:  # updated automatically, do not edit
   duration: 55
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:11.311352+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 25
   playlist: ''
   tags:
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ra9SbjDYL9o/maxresdefault.jpg
   title: How to get your boss to pay attention to your work 👀
   url: https://www.youtube.com/watch?v=ra9SbjDYL9o
-  view_count: 1348
+  view_count: 1351
 ---
 image: thumbnail.jpg
 

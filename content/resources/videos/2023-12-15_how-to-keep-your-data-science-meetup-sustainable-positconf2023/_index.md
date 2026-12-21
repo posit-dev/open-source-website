@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1071
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:11.685828+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 12
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/QfcC56gSC9g/maxresdefault.jpg
   title: How to Keep Your Data Science Meetup Sustainable - posit::conf(2023)
   url: https://www.youtube.com/watch?v=QfcC56gSC9g
-  view_count: 429
+  view_count: 432
 ---
 image: thumbnail.jpg
 

@@ -36,8 +36,8 @@ external:  # updated automatically, do not edit
   duration: 3267
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:20.752354+00:00'
-  like_count: 29
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 30
   people:
   - Jeroen Janssens
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -59,7 +59,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/siPGvvrfylQ/maxresdefault.jpg
   title: 'KEYNOTE: Dr. Jeroen Janssens - Embrace the Unix Command Line and Supercharge Your PyData Workflow'
   url: https://www.youtube.com/watch?v=siPGvvrfylQ
-  view_count: 544
+  view_count: 569
 ---
 image: thumbnail.jpg
 

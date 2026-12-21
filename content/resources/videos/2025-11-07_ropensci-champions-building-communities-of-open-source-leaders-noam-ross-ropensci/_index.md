@@ -44,7 +44,7 @@ external:  # updated automatically, do not edit
   duration: 1533
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.099221+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   playlist: ''
   tags:
@@ -56,7 +56,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/-atDblWsOBU/maxresdefault.jpg
   title: 'rOpenSci Champions: Building Communities of Open-Source Leaders (Noam Ross, rOpenSci)'
   url: https://www.youtube.com/watch?v=-atDblWsOBU
-  view_count: 57
+  view_count: 63
 ---
 image: thumbnail.jpg
 

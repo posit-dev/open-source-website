@@ -107,7 +107,7 @@ external:  # updated automatically, do not edit
   duration: 67
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 80
   playlist: ''
   software:
@@ -160,6 +160,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ptH69NGHAOc/maxresdefault.jpg
   title: Five data validation libraries for Python Polars
   url: https://www.youtube.com/watch?v=ptH69NGHAOc
-  view_count: 2671
+  view_count: 2751
 ---
 

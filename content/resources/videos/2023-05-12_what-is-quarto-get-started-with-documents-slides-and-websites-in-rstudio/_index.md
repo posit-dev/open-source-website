@@ -138,8 +138,8 @@ external:  # updated automatically, do not edit
   duration: 1367
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 986
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 1015
   playlist: ''
   software:
   - quarto
@@ -162,7 +162,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/_f3latmOhew/maxresdefault.jpg
   title: What Is Quarto? Get Started with Documents, Slides and Websites in RStudio
   url: https://www.youtube.com/watch?v=_f3latmOhew
-  view_count: 89021
+  view_count: 94927
 ---
 image: thumbnail.jpg
 

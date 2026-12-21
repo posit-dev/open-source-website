@@ -39,7 +39,7 @@ external:  # updated automatically, do not edit
   duration: 986
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.087894+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 9
   playlist: ''
   software:
@@ -50,7 +50,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/K2VYzU0XCmA/maxresdefault.jpg
   title: Lewis Kirvan | Sometimes you just need words | RStudio (2022)
   url: https://www.youtube.com/watch?v=K2VYzU0XCmA
-  view_count: 571
+  view_count: 572
 ---
 image: thumbnail.jpg
 

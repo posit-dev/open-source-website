@@ -45,7 +45,7 @@ external:  # updated automatically, do not edit
   duration: 1041
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.659431+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 11
   playlist: ''
   tags:
@@ -58,7 +58,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/RxwU1cZ5FiA/maxresdefault.jpg
   title: 'History repeats itself: What the Du Bois Challenge taught me about reproducing design (Simi Ndaba)'
   url: https://www.youtube.com/watch?v=RxwU1cZ5FiA
-  view_count: 193
+  view_count: 199
 ---
 image: thumbnail.jpg
 

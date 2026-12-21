@@ -62,8 +62,8 @@ external:  # updated automatically, do not edit
   duration: 1304
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:18.222397+00:00'
-  like_count: 27
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 26
   playlist: ''
   software:
   - rmarkdown
@@ -116,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/B5OuV2CzuRQ/maxresdefault.jpg
   title: Hao Zhu | Empowering a data team with RStudio addins | RStudio (2019)
   url: https://www.youtube.com/watch?v=B5OuV2CzuRQ
-  view_count: 1287
+  view_count: 1288
 ---
 image: thumbnail.jpg
 

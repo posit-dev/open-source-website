@@ -52,7 +52,7 @@ external:  # updated automatically, do not edit
   duration: 742
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.441005+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   software:
@@ -62,7 +62,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/c9oU7ALJS3o/maxresdefault.jpg
   title: Bryan Shalloway | From summarizing projects to setting tags, uses of parsing R files | RStudio
   url: https://www.youtube.com/watch?v=c9oU7ALJS3o
-  view_count: 530
+  view_count: 535
 ---
 image: thumbnail.jpg
 

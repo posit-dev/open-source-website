@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   duration: 2441
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 81
   people:
   - Julia Silge
@@ -119,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/th79W4rv67g/maxresdefault.jpg
   title: David Robinson | The unreasonable effectiveness of public work | RStudio (2019)
   url: https://www.youtube.com/watch?v=th79W4rv67g
-  view_count: 2813
+  view_count: 2850
 ---
 image: thumbnail.jpg
 

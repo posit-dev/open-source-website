@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1233
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 43
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Q8xhZ2rLr5g/hqdefault.jpg
   title: David Smith | MLOps for R with Azure Machine Learning | RStudio (2020)
   url: https://www.youtube.com/watch?v=Q8xhZ2rLr5g
-  view_count: 2536
+  view_count: 2543
 ---
 image: thumbnail.jpg
 

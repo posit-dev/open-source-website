@@ -51,8 +51,8 @@ external:  # updated automatically, do not edit
   duration: 3560
   has_captions: false
   language: en-US
-  last_updated: '2026-09-18T13:58:20.752281+00:00'
-  like_count: 21
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 22
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
   - shiny-r
@@ -60,7 +60,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ioLuM0J3mQw/hqdefault.jpg
   title: AI and Shiny | Keynote ShinyConf 2025
   url: https://www.youtube.com/watch?v=ioLuM0J3mQw
-  view_count: 710
+  view_count: 739
 ---
 image: thumbnail.jpg
 

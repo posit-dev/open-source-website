@@ -49,7 +49,7 @@ external:  # updated automatically, do not edit
   duration: 1013
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.448292+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 14
   people:
   - Jeroen Janssens
@@ -68,7 +68,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/4Lg6g1WA7Fw/maxresdefault.jpg
   title: 'Polyglot Data Science: Why and How to Combine R and Python (Jeroen Janssens) | posit::conf(2025)'
   url: https://www.youtube.com/watch?v=4Lg6g1WA7Fw
-  view_count: 428
+  view_count: 511
 ---
 image: thumbnail.jpg
 

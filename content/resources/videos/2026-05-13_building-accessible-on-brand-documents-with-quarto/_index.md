@@ -46,8 +46,8 @@ external:  # updated automatically, do not edit
   duration: 3081
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.320702+00:00'
-  like_count: 10
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 11
   people:
   - Charlotte Wickham
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -59,7 +59,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ouupXnDNpBo/maxresdefault.jpg
   title: Building Accessible, On-Brand Documents with Quarto
   url: https://www.youtube.com/watch?v=ouupXnDNpBo
-  view_count: 358
+  view_count: 407
 ---
 
 ## Resources

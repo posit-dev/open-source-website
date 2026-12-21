@@ -62,8 +62,8 @@ external:  # updated automatically, do not edit
   duration: 296
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.379720+00:00'
-  like_count: 16
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 15
   playlist: ''
   tags:
   - rstudio
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Fp1t24kaFYQ/maxresdefault.jpg
   title: Open Source in Pharma with Phil Bowsher
   url: https://www.youtube.com/watch?v=Fp1t24kaFYQ
-  view_count: 1206
+  view_count: 1252
 ---
 image: thumbnail.jpg
 

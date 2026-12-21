@@ -79,8 +79,8 @@ external:  # updated automatically, do not edit
   duration: 2428
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 10
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 11
   people:
   - Simon Couch
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -97,7 +97,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/isLtPxWNNIA/maxresdefault.jpg
   title: Simon Couch - Practical AI for data science
   url: https://www.youtube.com/watch?v=isLtPxWNNIA
-  view_count: 211
+  view_count: 247
 ---
 image: thumbnail.jpg
 

@@ -29,8 +29,8 @@ external:  # updated automatically, do not edit
   duration: 3579
   has_captions: true
   language: en
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
-  like_count: 22
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 23
   playlist: ''
   software:
   - cli
@@ -48,6 +48,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/y8A8uoWOi-U/maxresdefault.jpg
   title: How do you get started with unit testing in R? | Jacci Ziebert | Data Science Lab
   url: https://www.youtube.com/watch?v=y8A8uoWOi-U
-  view_count: 1739
+  view_count: 1903
 ---
 

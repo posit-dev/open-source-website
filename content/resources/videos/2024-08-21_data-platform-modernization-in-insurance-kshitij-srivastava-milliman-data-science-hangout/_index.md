@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3232
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.631663+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 8
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/PEPkcLJS26w/maxresdefault.jpg
   title: Data platform modernization in insurance | Kshitij Srivastava @ Milliman | Data Science Hangout
   url: https://www.youtube.com/watch?v=PEPkcLJS26w
-  view_count: 460
+  view_count: 468
 ---
 image: thumbnail.jpg
 

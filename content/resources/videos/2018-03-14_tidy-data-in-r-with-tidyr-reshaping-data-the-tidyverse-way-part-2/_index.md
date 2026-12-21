@@ -179,7 +179,7 @@ external:  # updated automatically, do not edit
   duration: 1056
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -204,7 +204,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/1ELALQlO-yM/maxresdefault.jpg
   title: 'Tidy Data in R with tidyr: Reshaping Data the Tidyverse Way (Part 2)'
   url: https://www.youtube.com/watch?v=1ELALQlO-yM
-  view_count: 68093
+  view_count: 68327
 ---
 image: thumbnail.jpg
 

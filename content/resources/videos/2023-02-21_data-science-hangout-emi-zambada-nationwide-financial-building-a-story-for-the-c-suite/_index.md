@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3670
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.767780+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 13
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/lR49L_if5-0/maxresdefault.jpg
   title: Data Science Hangout | Emi Zambada, Nationwide Financial | Building a story for the C-suite
   url: https://www.youtube.com/watch?v=lR49L_if5-0
-  view_count: 592
+  view_count: 595
 ---
 image: thumbnail.jpg
 

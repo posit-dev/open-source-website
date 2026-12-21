@@ -33,7 +33,7 @@ external:  # updated automatically, do not edit
   duration: 1147
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.192984+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   playlist: ''
   software:
@@ -42,7 +42,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ctv0jOV8AXs/maxresdefault.jpg
   title: Sep Dadsetan - CONNECTing with our clients
   url: https://www.youtube.com/watch?v=ctv0jOV8AXs
-  view_count: 139
+  view_count: 145
 ---
 image: thumbnail.jpg
 

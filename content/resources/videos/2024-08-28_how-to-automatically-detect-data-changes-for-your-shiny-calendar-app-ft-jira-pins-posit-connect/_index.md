@@ -22,7 +22,7 @@ external:  # updated automatically, do not edit
   duration: 1513
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:10.631605+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 62
   people:
   - Isabella Velásquez
@@ -35,7 +35,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/u2OK8IWJWhk/maxresdefault.jpg
   title: 'How to automatically detect data changes for your Shiny Calendar app (ft: Jira, pins, Posit Connect)'
   url: https://www.youtube.com/watch?v=u2OK8IWJWhk
-  view_count: 3490
+  view_count: 3532
 ---
 image: thumbnail.jpg
 

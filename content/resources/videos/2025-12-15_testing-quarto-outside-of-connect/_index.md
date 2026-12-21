@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 156
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 3
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 2
   playlist: ''
   software:
   - quarto
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/KLYiv6-4Wc0/maxresdefault.jpg
   title: Testing Quarto outside of Connect
   url: https://www.youtube.com/watch?v=KLYiv6-4Wc0
-  view_count: 95
+  view_count: 104
 ---
 image: thumbnail.jpg
 

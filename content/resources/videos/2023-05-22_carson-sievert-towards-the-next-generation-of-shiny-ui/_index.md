@@ -47,7 +47,7 @@ external:  # updated automatically, do not edit
   duration: 2195
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:21.637933+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 91
   people:
   - Carson Sievert
@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/avZ7TDTRnVo/maxresdefault.jpg
   title: 'Carson Sievert: Towards the next generation of Shiny UI'
   url: https://www.youtube.com/watch?v=avZ7TDTRnVo
-  view_count: 3680
+  view_count: 3692
 ---
 image: thumbnail.jpg
 

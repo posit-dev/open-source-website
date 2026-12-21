@@ -60,7 +60,7 @@ external:  # updated automatically, do not edit
   duration: 1267
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 111
   playlist: ''
   software:
@@ -111,7 +111,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/sB8CYGlPN0o/maxresdefault.jpg
   title: Tyler Morgan-Wall | 3D mapping, plotting, and printing with rayshader | RStudio (2019)
   url: https://www.youtube.com/watch?v=sB8CYGlPN0o
-  view_count: 2728
+  view_count: 2736
 ---
 image: thumbnail.jpg
 

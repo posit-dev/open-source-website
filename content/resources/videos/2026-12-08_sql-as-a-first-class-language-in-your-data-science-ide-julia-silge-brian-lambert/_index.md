@@ -22,7 +22,7 @@ external:  # updated automatically, do not edit
   duration: 991
   has_captions: true
   language: en-US
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 27
   people:
   - Brian Lambert
@@ -35,6 +35,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/1588ST2Ew5E/maxresdefault.jpg
   title: SQL as a first-class language in your data science IDE | Julia Silge & Brian Lambert
   url: https://www.youtube.com/watch?v=1588ST2Ew5E
-  view_count: 1137
+  view_count: 1205
 ---
 

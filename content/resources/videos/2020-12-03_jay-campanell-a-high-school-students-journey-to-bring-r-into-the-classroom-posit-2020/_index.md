@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   duration: 240
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 32
   playlist: ''
   tags:
@@ -116,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/5gt7Jol9loU/hqdefault.jpg
   title: Jay Campanell | A high school student’s journey to bring R into the classroom | Posit (2020)
   url: https://www.youtube.com/watch?v=5gt7Jol9loU
-  view_count: 767
+  view_count: 768
 ---
 image: thumbnail.jpg
 

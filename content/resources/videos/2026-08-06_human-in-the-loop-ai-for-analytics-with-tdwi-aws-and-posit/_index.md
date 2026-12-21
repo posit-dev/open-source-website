@@ -88,7 +88,7 @@ external:  # updated automatically, do not edit
   duration: 3677
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.406409+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 5
   people:
   - James Blair
@@ -143,6 +143,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/HZtcWT9R8Us/maxresdefault.jpg
   title: Human-in-the-Loop AI for Analytics with TDWI, AWS and Posit
   url: https://www.youtube.com/watch?v=HZtcWT9R8Us
-  view_count: 306
+  view_count: 340
 ---
 

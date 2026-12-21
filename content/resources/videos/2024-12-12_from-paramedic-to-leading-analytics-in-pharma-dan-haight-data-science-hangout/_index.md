@@ -122,8 +122,8 @@ external:  # updated automatically, do not edit
   duration: 3472
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:09.332857+00:00'
-  like_count: 5
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 6
   playlist: ''
   software:
   - shiny-assistant
@@ -132,7 +132,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/9_dmsendWeU/maxresdefault.jpg
   title: From paramedic to leading analytics in pharma | Dan Haight | Data Science Hangout
   url: https://www.youtube.com/watch?v=9_dmsendWeU
-  view_count: 327
+  view_count: 340
 ---
 image: thumbnail.jpg
 

@@ -58,7 +58,7 @@ title: Strategic Budget Optimization through Marketing Mix Modeling (MMM)
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 0
+  comment_count: 1
   date: '2026-02-25T17:00:10Z'
   definition: hd
   description: 'Stop guessing which channels drive growth.
@@ -108,8 +108,8 @@ external:  # updated automatically, do not edit
   duration: 1261
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 14
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 16
   people:
   - Isabella Velásquez
   playlist: ''
@@ -121,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/7yMwT4likZU/maxresdefault.jpg
   title: Strategic Budget Optimization through Marketing Mix Modeling (MMM)
   url: https://www.youtube.com/watch?v=7yMwT4likZU
-  view_count: 526
+  view_count: 582
 ---
 image: thumbnail.jpg
 

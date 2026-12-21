@@ -288,8 +288,8 @@ external:  # updated automatically, do not edit
   duration: 2623
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 33
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 34
   playlist: ''
   software:
   - mcptools
@@ -342,6 +342,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ZTJKDJz3ERI/maxresdefault.jpg
   title: 'MCP Servers Explained: Hosting MCP Servers on Posit Connect | Workflow Demo Series'
   url: https://www.youtube.com/watch?v=ZTJKDJz3ERI
-  view_count: 3821
+  view_count: 3968
 ---
 

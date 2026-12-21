@@ -38,8 +38,8 @@ external:  # updated automatically, do not edit
   duration: 1151
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.192452+00:00'
-  like_count: 94
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 100
   playlist: ''
   software:
   - quarto
@@ -48,7 +48,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/fsfoqpQYN2k/maxresdefault.jpg
   title: Mine Cetinkaya-Rundel - Reproducible, dynamic, and elegant books with Quarto
   url: https://www.youtube.com/watch?v=fsfoqpQYN2k
-  view_count: 3578
+  view_count: 3935
 ---
 image: thumbnail.jpg
 

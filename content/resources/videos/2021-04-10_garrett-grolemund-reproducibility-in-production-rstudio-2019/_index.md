@@ -88,8 +88,8 @@ external:  # updated automatically, do not edit
   duration: 3204
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.539665+00:00'
-  like_count: 41
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 42
   playlist: ''
   software:
   - lubridate
@@ -144,7 +144,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/n04FjueWmj0/maxresdefault.jpg
   title: Garrett Grolemund | Reproducibility in Production | RStudio (2019)
   url: https://www.youtube.com/watch?v=n04FjueWmj0
-  view_count: 1607
+  view_count: 1623
 ---
 image: thumbnail.jpg
 

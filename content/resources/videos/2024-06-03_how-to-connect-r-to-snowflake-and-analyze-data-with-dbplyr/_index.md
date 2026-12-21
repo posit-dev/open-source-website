@@ -146,8 +146,8 @@ external:  # updated automatically, do not edit
   duration: 514
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 54
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 56
   people:
   - James Blair
   playlist: ''
@@ -176,7 +176,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/b-H0KdXOvGU/maxresdefault.jpg
   title: How to Connect R to Snowflake and Analyze Data with dbplyr
   url: https://www.youtube.com/watch?v=b-H0KdXOvGU
-  view_count: 2701
+  view_count: 2765
 ---
 image: thumbnail.jpg
 

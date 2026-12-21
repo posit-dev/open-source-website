@@ -68,8 +68,8 @@ external:  # updated automatically, do not edit
   duration: 1058
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.484966+00:00'
-  like_count: 117
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 118
   playlist: ''
   software:
   - rstudio
@@ -127,7 +127,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/R7XNqcCZnLg/maxresdefault.jpg
   title: 'tidymodels: Adventures in Rewriting a Modeling Pipeline - posit::conf(2023)'
   url: https://www.youtube.com/watch?v=R7XNqcCZnLg
-  view_count: 4187
+  view_count: 4289
 ---
 image: thumbnail.jpg
 

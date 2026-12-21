@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 1237
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 43
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 42
   playlist: ''
   software:
   - rstudio
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/L-kRMiYwRC4/hqdefault.jpg
   title: Namita Nandakumar | R + Tidyverse in Sports | RStudio (2020)
   url: https://www.youtube.com/watch?v=L-kRMiYwRC4
-  view_count: 1101
+  view_count: 1106
 ---
 image: thumbnail.jpg
 

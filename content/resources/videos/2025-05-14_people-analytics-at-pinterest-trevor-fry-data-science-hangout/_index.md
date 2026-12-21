@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3281
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.949382+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 15
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Op-yGX31n1g/maxresdefault.jpg
   title: People Analytics at Pinterest | Trevor Fry | Data Science Hangout
   url: https://www.youtube.com/watch?v=Op-yGX31n1g
-  view_count: 682
+  view_count: 697
 ---
 image: thumbnail.jpg
 

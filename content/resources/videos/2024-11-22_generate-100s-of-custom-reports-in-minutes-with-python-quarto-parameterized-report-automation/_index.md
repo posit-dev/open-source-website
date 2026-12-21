@@ -167,8 +167,8 @@ external:  # updated automatically, do not edit
   duration: 1551
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:09.670026+00:00'
-  like_count: 179
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 186
   playlist: ''
   software:
   - quarto
@@ -220,7 +220,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/_kjs_u3Ctt4/maxresdefault.jpg
   title: Generate 100s of custom reports in minutes with Python & Quarto! (Parameterized report automation)
   url: https://www.youtube.com/watch?v=_kjs_u3Ctt4
-  view_count: 9635
+  view_count: 10305
 ---
 image: thumbnail.jpg
 

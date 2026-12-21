@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 1760
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:19.006070+00:00'
-  like_count: 6
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 19
   people:
   - Hadley Wickham
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -31,6 +31,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/mgKLSd8rnP0/maxresdefault.jpg
   title: 'Grammars of Data: lessons from ~20 years of the tidyverse - Hadley Wickham | SciPy 2026'
   url: https://www.youtube.com/watch?v=mgKLSd8rnP0
-  view_count: 226
+  view_count: 786
 ---
 

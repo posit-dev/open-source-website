@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 321
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 9
   playlist: ''
   software:
@@ -119,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/zEvN0_9i-vs/hqdefault.jpg
   title: Mike K Smith | Learn to teach, for goodness sake | RStudio (2020)
   url: https://www.youtube.com/watch?v=zEvN0_9i-vs
-  view_count: 372
+  view_count: 373
 ---
 image: thumbnail.jpg
 

@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 1089
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:11.686039+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 4
   playlist: ''
   tags:
@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/MerXS6LJybA/maxresdefault.jpg
   title: You Can Lead a Horse to Water...Changing the Data Science Culture for Veterinary Scientists
   url: https://www.youtube.com/watch?v=MerXS6LJybA
-  view_count: 219
+  view_count: 220
 ---
 image: thumbnail.jpg
 

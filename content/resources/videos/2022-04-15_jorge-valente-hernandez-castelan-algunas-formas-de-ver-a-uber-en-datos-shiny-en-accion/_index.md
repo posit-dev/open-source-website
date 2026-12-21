@@ -76,7 +76,7 @@ external:  # updated automatically, do not edit
   duration: 2443
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 31
   playlist: ''
   software:
@@ -86,7 +86,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/wXiNaKxEbNI/maxresdefault.jpg
   title: 'Jorge Valente Hernández Castelán | Algunas formas de ver a Uber en datos: Shiny en acción'
   url: https://www.youtube.com/watch?v=wXiNaKxEbNI
-  view_count: 707
+  view_count: 709
 ---
 image: thumbnail.jpg
 

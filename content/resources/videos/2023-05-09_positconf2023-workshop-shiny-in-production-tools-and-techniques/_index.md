@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 337
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.379302+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 8
   playlist: ''
   software:
@@ -118,7 +118,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/MlRwhDYI5Ec/maxresdefault.jpg
   title: 'posit::conf(2023) Workshop: Shiny in Production: Tools and Techniques'
   url: https://www.youtube.com/watch?v=MlRwhDYI5Ec
-  view_count: 403
+  view_count: 404
 ---
 image: thumbnail.jpg
 

@@ -103,8 +103,8 @@ external:  # updated automatically, do not edit
   duration: 97
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 40
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 42
   playlist: ''
   software:
   - positron
@@ -125,7 +125,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/WkKWsrf_2TI/maxresdefault.jpg
   title: How to Install a Python Package with pip in Positron (Your First Library in 2 Minutes)
   url: https://www.youtube.com/watch?v=WkKWsrf_2TI
-  view_count: 7681
+  view_count: 8192
 ---
 image: thumbnail.jpg
 

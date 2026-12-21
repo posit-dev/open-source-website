@@ -36,14 +36,14 @@ external:  # updated automatically, do not edit
   duration: 175
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 2
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 1
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/QVG_7WlNMas/maxresdefault.jpg
   title: 'Enabling SSL SERIES 1/4: Creating an SSL Cert'
   url: https://www.youtube.com/watch?v=QVG_7WlNMas
-  view_count: 173
+  view_count: 188
 ---
 image: thumbnail.jpg
 

@@ -198,8 +198,8 @@ external:  # updated automatically, do not edit
   duration: 3237
   has_captions: true
   language: en
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
-  like_count: 3
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 9
   people:
   - Barret Schloerke
   - Shiny Team
@@ -211,6 +211,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/vjjBlQvMQtw/maxresdefault.jpg
   title: How to test Shiny for Python using Playwright | Barret Schloerke | Data Science Lab
   url: https://www.youtube.com/watch?v=vjjBlQvMQtw
-  view_count: 293
+  view_count: 708
 ---
 

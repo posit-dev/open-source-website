@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 39
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:10.945388+00:00'
-  like_count: 83
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 84
   playlist: ''
   software:
   - quarto
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/EqgAgHnAaJg/maxresdefault.jpg
   title: 'How to get eye catching themes in Quarto #pythontutorial #datascience #datascientist'
   url: https://www.youtube.com/watch?v=EqgAgHnAaJg
-  view_count: 2743
+  view_count: 2798
 ---
 image: thumbnail.jpg
 

@@ -62,7 +62,7 @@ external:  # updated automatically, do not edit
   duration: 84
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.378845+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 3
   playlist: ''
   tags:
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/kq0b8cPttTc/maxresdefault.jpg
   title: 'posit::conf(2023) Workshop: Data Science Workflows with Posit Tools — Python Focus'
   url: https://www.youtube.com/watch?v=kq0b8cPttTc
-  view_count: 430
+  view_count: 434
 ---
 image: thumbnail.jpg
 

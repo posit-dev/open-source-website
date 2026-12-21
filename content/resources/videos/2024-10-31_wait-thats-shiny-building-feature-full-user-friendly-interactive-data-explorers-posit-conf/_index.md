@@ -37,7 +37,7 @@ external:  # updated automatically, do not edit
   duration: 1079
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670831+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 35
   playlist: ''
   software:
@@ -46,7 +46,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/SAbV6d7Pn0U/maxresdefault.jpg
   title: Wait, that’s Shiny? Building feature-full, user-friendly interactive data explorers - Posit Conf
   url: https://www.youtube.com/watch?v=SAbV6d7Pn0U
-  view_count: 1388
+  view_count: 1420
 ---
 image: thumbnail.jpg
 

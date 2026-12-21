@@ -23,7 +23,7 @@ external:  # updated automatically, do not edit
   duration: 3052
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:18.646139+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -38,7 +38,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/w9GN7BqDfiE/maxresdefault.jpg
   title: Introducing Notebooks | RStudio Webinar - 2016
   url: https://www.youtube.com/watch?v=w9GN7BqDfiE
-  view_count: 6931
+  view_count: 6942
 ---
 image: thumbnail.jpg
 

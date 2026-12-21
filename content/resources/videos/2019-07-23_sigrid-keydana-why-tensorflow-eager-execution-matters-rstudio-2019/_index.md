@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1267
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 17
   playlist: ''
   software:
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/gQH5YvviKp8/maxresdefault.jpg
   title: Sigrid Keydana | Why TensorFlow eager execution matters | RStudio (2019)
   url: https://www.youtube.com/watch?v=gQH5YvviKp8
-  view_count: 527
+  view_count: 529
 ---
 image: thumbnail.jpg
 

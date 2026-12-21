@@ -66,8 +66,8 @@ external:  # updated automatically, do not edit
   duration: 3027
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 493
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 492
   people:
   - Joe Cheng
   playlist: ''
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Wy3TY0gOmJw/maxresdefault.jpg
   title: 'Joe Cheng | Shiny in production: Principles, practices, and tools | RStudio (2019)'
   url: https://www.youtube.com/watch?v=Wy3TY0gOmJw
-  view_count: 28354
+  view_count: 28403
 ---
 image: thumbnail.jpg
 

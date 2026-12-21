@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3483
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.332924+00:00'
-  like_count: 12
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 13
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/Qzy6Iu9A_hg/maxresdefault.jpg
   title: From Chemical Engineer to Dow Data Science Leader | Michael Hausinger | Data Science Hangout
   url: https://www.youtube.com/watch?v=Qzy6Iu9A_hg
-  view_count: 588
+  view_count: 602
 ---
 image: thumbnail.jpg
 

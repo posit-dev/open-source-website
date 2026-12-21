@@ -181,8 +181,8 @@ external:  # updated automatically, do not edit
   duration: 3262
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.407123+00:00'
-  like_count: 16
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 19
   playlist: ''
   software:
   - shiny-r
@@ -190,6 +190,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/MnfmCHkvmK8/maxresdefault.jpg
   title: Fan Analytics at the NHL | Jamie Shive | Data Science Hangout
   url: https://www.youtube.com/watch?v=MnfmCHkvmK8
-  view_count: 528
+  view_count: 602
 ---
 

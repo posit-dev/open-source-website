@@ -139,7 +139,7 @@ external:  # updated automatically, do not edit
   duration: 846
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   playlist: ''
   software:
@@ -196,6 +196,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/VgOgzPRcyuQ/maxresdefault.jpg
   title: 'Beating the 4% Problem: How Posit + Snowflake Deliver Real AI ROI | CDO Vision Los Angeles 2026'
   url: https://www.youtube.com/watch?v=VgOgzPRcyuQ
-  view_count: 768
+  view_count: 812
 ---
 

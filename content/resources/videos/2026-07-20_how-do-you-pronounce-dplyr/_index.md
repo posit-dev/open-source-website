@@ -68,8 +68,8 @@ external:  # updated automatically, do not edit
   duration: 30
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.407030+00:00'
-  like_count: 62
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 66
   playlist: ''
   software:
   - dplyr
@@ -126,6 +126,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/NFFo7OB2_iw/maxresdefault.jpg
   title: How do you pronounce "dplyr"?
   url: https://www.youtube.com/watch?v=NFFo7OB2_iw
-  view_count: 2871
+  view_count: 3392
 ---
 

@@ -33,8 +33,8 @@ external:  # updated automatically, do not edit
   duration: 1122
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670418+00:00'
-  like_count: 107
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 108
   playlist: ''
   software:
   - quarto
@@ -42,7 +42,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/fzykFa6c3LI/maxresdefault.jpg
   title: 'Sean Nguyen - Beyond Dashboards: Dynamic Data Storytelling with Python, R, and Quarto Emails'
   url: https://www.youtube.com/watch?v=fzykFa6c3LI
-  view_count: 4192
+  view_count: 4250
 ---
 image: thumbnail.jpg
 

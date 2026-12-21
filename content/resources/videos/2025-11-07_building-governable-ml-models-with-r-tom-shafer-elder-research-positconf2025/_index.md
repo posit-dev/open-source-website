@@ -27,7 +27,7 @@ external:  # updated automatically, do not edit
   duration: 1197
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.098889+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   tags:
@@ -40,7 +40,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ZbMTCS50Sqk/maxresdefault.jpg
   title: Building Governable ML Models with R (Tom Shafer, Elder Research) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=ZbMTCS50Sqk
-  view_count: 292
+  view_count: 335
 ---
 image: thumbnail.jpg
 

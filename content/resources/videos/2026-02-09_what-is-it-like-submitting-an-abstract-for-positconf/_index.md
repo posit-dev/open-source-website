@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 1012
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.250101+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 17
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/aKN8qlLjld4/maxresdefault.jpg
   title: What is it like submitting an abstract for posit::conf()?
   url: https://www.youtube.com/watch?v=aKN8qlLjld4
-  view_count: 420
+  view_count: 463
 ---
 image: thumbnail.jpg
 

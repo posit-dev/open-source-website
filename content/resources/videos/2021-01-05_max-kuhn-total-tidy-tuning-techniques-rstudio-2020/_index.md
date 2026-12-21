@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   duration: 1400
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 105
   people:
   - Max Kuhn
@@ -125,7 +125,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/amg8bByYwSY/hqdefault.jpg
   title: Max Kuhn | Total Tidy Tuning Techniques | RStudio (2020)
   url: https://www.youtube.com/watch?v=amg8bByYwSY
-  view_count: 2942
+  view_count: 2964
 ---
 image: thumbnail.jpg
 

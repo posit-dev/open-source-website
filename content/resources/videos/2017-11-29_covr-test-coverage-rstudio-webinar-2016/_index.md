@@ -24,7 +24,7 @@ external:  # updated automatically, do not edit
   duration: 2260
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:18.646144+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -39,7 +39,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/wP82XSFEiYs/maxresdefault.jpg
   title: Covr Test Coverage | RStudio Webinar - 2016
   url: https://www.youtube.com/watch?v=wP82XSFEiYs
-  view_count: 681
+  view_count: 683
 ---
 image: thumbnail.jpg
 

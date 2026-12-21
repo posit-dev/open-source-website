@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1788
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.539818+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 67
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/_DG4XmRl3S4/maxresdefault.jpg
   title: Filip Stachura & Marek Rogala | Empowering Data Scientists to Build Spectacular Shiny Apps | RStudio
   url: https://www.youtube.com/watch?v=_DG4XmRl3S4
-  view_count: 2204
+  view_count: 2205
 ---
 image: thumbnail.jpg
 

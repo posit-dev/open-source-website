@@ -78,8 +78,8 @@ external:  # updated automatically, do not edit
   duration: 1089
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.099120+00:00'
-  like_count: 9
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 10
   playlist: ''
   tags:
   - posit::conf(2025)
@@ -90,7 +90,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/UseltnRVoFo/maxresdefault.jpg
   title: 'R-multiverse: a new way to publish R packages (Will Landau, Eli Lilly) | posit::conf(2025)'
   url: https://www.youtube.com/watch?v=UseltnRVoFo
-  view_count: 224
+  view_count: 246
 ---
 image: thumbnail.jpg
 

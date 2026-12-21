@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 185
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:18.220916+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 30
   playlist: ''
   software:
@@ -122,7 +122,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/xwItECnphRU/hqdefault.jpg
   title: Javier Luraschi | Datasets in Reproducible Research with 'pins' | RStudio (2020)
   url: https://www.youtube.com/watch?v=xwItECnphRU
-  view_count: 518
+  view_count: 522
 ---
 image: thumbnail.jpg
 

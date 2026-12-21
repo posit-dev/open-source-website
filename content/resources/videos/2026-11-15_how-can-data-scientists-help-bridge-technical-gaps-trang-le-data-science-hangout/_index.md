@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3186
   has_captions: true
   language: en
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 13
   playlist: ''
   software:
@@ -28,6 +28,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/JFPy0oDBDOg/maxresdefault.jpg
   title: How can data scientists help bridge technical gaps? | Trang Le | Data Science Hangout
   url: https://www.youtube.com/watch?v=JFPy0oDBDOg
-  view_count: 1029
+  view_count: 1097
 ---
 

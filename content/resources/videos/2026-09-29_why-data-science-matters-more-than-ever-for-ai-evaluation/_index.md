@@ -85,7 +85,7 @@ external:  # updated automatically, do not edit
   duration: 697
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   people:
   - James Blair
@@ -138,6 +138,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Pn5QAcCycC8/maxresdefault.jpg
   title: Why data science matters more than ever for AI evaluation
   url: https://www.youtube.com/watch?v=Pn5QAcCycC8
-  view_count: 1058
+  view_count: 1086
 ---
 

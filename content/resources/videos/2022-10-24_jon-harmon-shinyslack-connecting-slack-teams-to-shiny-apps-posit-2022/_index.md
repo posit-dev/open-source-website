@@ -25,7 +25,7 @@ external:  # updated automatically, do not edit
   duration: 290
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.768637+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   playlist: ''
   software:
@@ -34,7 +34,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/DhmxA08bstQ/maxresdefault.jpg
   title: 'Jon Harmon | {shinyslack}: Connecting Slack Teams to Shiny Apps | Posit (2022)'
   url: https://www.youtube.com/watch?v=DhmxA08bstQ
-  view_count: 495
+  view_count: 496
 ---
 image: thumbnail.jpg
 

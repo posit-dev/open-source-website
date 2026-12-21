@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 4431
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.154087+00:00'
-  like_count: 44
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 43
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/e2h-BVgY4VA/maxresdefault.jpg
   title: Posit Meetup | Hlynur Hallgrímsson, City of Reykjavík | R in Public Sector
   url: https://www.youtube.com/watch?v=e2h-BVgY4VA
-  view_count: 2340
+  view_count: 2350
 ---
 image: thumbnail.jpg
 

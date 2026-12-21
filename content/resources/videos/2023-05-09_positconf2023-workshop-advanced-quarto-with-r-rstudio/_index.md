@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 137
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:12.906495+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 25
   playlist: ''
   software:
@@ -118,7 +118,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/UXkiwU_hfkg/maxresdefault.jpg
   title: 'posit::conf(2023) Workshop: Advanced Quarto with R + RStudio'
   url: https://www.youtube.com/watch?v=UXkiwU_hfkg
-  view_count: 2422
+  view_count: 2427
 ---
 image: thumbnail.jpg
 

@@ -57,8 +57,8 @@ external:  # updated automatically, do not edit
   duration: 1201
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.659626+00:00'
-  like_count: 25
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 26
   playlist: ''
   software:
   - quarto
@@ -73,7 +73,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/VwoeFKNvN5k/maxresdefault.jpg
   title: surveydown (John Paul Helveston, GWU) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=VwoeFKNvN5k
-  view_count: 665
+  view_count: 747
 ---
 image: thumbnail.jpg
 

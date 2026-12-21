@@ -36,14 +36,14 @@ external:  # updated automatically, do not edit
   duration: 1005
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.088286+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 19
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/wzcz4xNGeTI/maxresdefault.jpg
   title: 'Tan Ho | Project Immortality: Using GitHub To Make Your Work Live Forever | Posit (2022)'
   url: https://www.youtube.com/watch?v=wzcz4xNGeTI
-  view_count: 672
+  view_count: 681
 ---
 image: thumbnail.jpg
 

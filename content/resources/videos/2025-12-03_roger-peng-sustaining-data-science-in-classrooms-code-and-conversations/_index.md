@@ -54,14 +54,14 @@ external:  # updated automatically, do not edit
   duration: 2706
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 17
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 18
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/WhpHBDiR10Q/maxresdefault.jpg
   title: 'Roger Peng: Sustaining data science — in classrooms, code, and conversations'
   url: https://www.youtube.com/watch?v=WhpHBDiR10Q
-  view_count: 627
+  view_count: 873
 ---
 image: thumbnail.jpg
 

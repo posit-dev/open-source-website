@@ -244,7 +244,7 @@ external:  # updated automatically, do not edit
   duration: 3293
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.853733+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 17
   playlist: ''
   software:
@@ -256,6 +256,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/QKYw4AxcT_8/maxresdefault.jpg
   title: Building Reproducible LLM Workflows | Leslie Emery | Data Science Hangout
   url: https://www.youtube.com/watch?v=QKYw4AxcT_8
-  view_count: 614
+  view_count: 648
 ---
 

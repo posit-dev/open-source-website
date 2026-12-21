@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   duration: 3498
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.406598+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 13
   people:
   - Neal Richardson
@@ -116,6 +116,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ZClFy-qGqHQ/maxresdefault.jpg
   title: Hosting MCP servers securely with Posit Connect
   url: https://www.youtube.com/watch?v=ZClFy-qGqHQ
-  view_count: 489
+  view_count: 583
 ---
 

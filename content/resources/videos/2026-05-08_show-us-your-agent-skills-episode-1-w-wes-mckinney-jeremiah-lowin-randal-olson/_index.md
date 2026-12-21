@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 6226
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.320640+00:00'
-  like_count: 111
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 114
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
   - tufte
@@ -28,6 +28,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Pq3xuChdwxQ/maxresdefault.jpg
   title: Show Us Your (Agent) Skills Episode 1 - w/ Wes McKinney, Jeremiah Lowin, & Randal Olson
   url: https://www.youtube.com/watch?v=Pq3xuChdwxQ
-  view_count: 4717
+  view_count: 4994
 ---
 

@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   duration: 226
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.088136+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 16
   playlist: ''
   software:
@@ -42,7 +42,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/kTtRr4kUJro/maxresdefault.jpg
   title: Dewey Dunnington | Accelerating geospatial computing using Apache Arrow | RStudio (2022)
   url: https://www.youtube.com/watch?v=kTtRr4kUJro
-  view_count: 733
+  view_count: 752
 ---
 image: thumbnail.jpg
 

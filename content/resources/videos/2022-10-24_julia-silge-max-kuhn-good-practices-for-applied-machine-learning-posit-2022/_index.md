@@ -34,8 +34,8 @@ external:  # updated automatically, do not edit
   duration: 3418
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.768733+00:00'
-  like_count: 230
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 231
   people:
   - Julia Silge
   - Max Kuhn
@@ -47,7 +47,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/015rGZe2Lkk/maxresdefault.jpg
   title: Julia Silge & Max Kuhn | Good Practices for Applied Machine Learning | Posit (2022)
   url: https://www.youtube.com/watch?v=015rGZe2Lkk
-  view_count: 7974
+  view_count: 8013
 ---
 image: thumbnail.jpg
 

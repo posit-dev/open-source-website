@@ -61,7 +61,7 @@ external:  # updated automatically, do not edit
   duration: 1226
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 53
   playlist: ''
   software:
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/UGAuXyxdrvA/maxresdefault.jpg
   title: 'Kara Woo | Boxplots: a case study in debugging and perseverance | RStudio (2019)'
   url: https://www.youtube.com/watch?v=UGAuXyxdrvA
-  view_count: 3680
+  view_count: 3683
 ---
 image: thumbnail.jpg
 

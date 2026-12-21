@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3312
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.949367+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 22
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/qUQ3MIDNyQc/maxresdefault.jpg
   title: Being a Data Viz Consultant | Cara Thompson | Data Science Hangout
   url: https://www.youtube.com/watch?v=qUQ3MIDNyQc
-  view_count: 1008
+  view_count: 1013
 ---
 image: thumbnail.jpg
 

@@ -68,7 +68,7 @@ external:  # updated automatically, do not edit
   duration: 48
   has_captions: false
   language: en
-  last_updated: '2026-12-18T05:08:17.036864+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 1
   playlist: ''
   tags:
@@ -119,6 +119,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/zZF7W6XvBts/maxresdefault.jpg
   title: Clickable 3D Solar System at 30 FPS in Python
   url: https://www.youtube.com/watch?v=zZF7W6XvBts
-  view_count: 195
+  view_count: 253
 ---
 

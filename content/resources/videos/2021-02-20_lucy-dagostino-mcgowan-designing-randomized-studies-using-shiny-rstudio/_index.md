@@ -75,7 +75,7 @@ external:  # updated automatically, do not edit
   duration: 308
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.946352+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -131,7 +131,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/_-hY_YIrvzQ/maxresdefault.jpg
   title: Lucy D'Agostino McGowan | Designing Randomized Studies using Shiny | RStudio
   url: https://www.youtube.com/watch?v=_-hY_YIrvzQ
-  view_count: 283
+  view_count: 291
 ---
 image: thumbnail.jpg
 

@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 2043
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:21.308516+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 3
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   tags: []
   thumbnail: https://i.ytimg.com/vi/mtfu_D3pAlo/hqdefault.jpg
   title: Lightning Talks (PyCascades 2024)
   url: https://www.youtube.com/watch?v=mtfu_D3pAlo
-  view_count: 161
+  view_count: 163
 ---
 image: thumbnail.jpg
 

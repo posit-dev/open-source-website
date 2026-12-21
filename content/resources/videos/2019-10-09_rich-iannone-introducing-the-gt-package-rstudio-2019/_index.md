@@ -63,8 +63,8 @@ external:  # updated automatically, do not edit
   duration: 1299
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 309
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 308
   people:
   - Rich Iannone
   playlist: ''
@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/h1KAjSfSbmk/maxresdefault.jpg
   title: Rich Iannone | Introducing the gt package | RStudio (2019)
   url: https://www.youtube.com/watch?v=h1KAjSfSbmk
-  view_count: 9994
+  view_count: 10007
 ---
 image: thumbnail.jpg
 

@@ -65,8 +65,8 @@ external:  # updated automatically, do not edit
   duration: 1127
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.092730+00:00'
-  like_count: 11
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 12
   people:
   - Andrew Holz
   playlist: ''
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/0kBln8OFumY/maxresdefault.jpg
   title: Oops I'm a Manager - On More Effective 1-on-1 Meetings - posit::conf(2023)
   url: https://www.youtube.com/watch?v=0kBln8OFumY
-  view_count: 618
+  view_count: 627
 ---
 image: thumbnail.jpg
 

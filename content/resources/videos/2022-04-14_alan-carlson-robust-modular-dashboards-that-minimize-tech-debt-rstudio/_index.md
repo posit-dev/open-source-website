@@ -101,7 +101,7 @@ external:  # updated automatically, do not edit
   duration: 2484
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:15.783797+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 74
   people:
   - RStudio Team
@@ -115,7 +115,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ssmwUBSpF-8/hqdefault.jpg
   title: Alan Carlson | Robust, modular dashboards that minimize tech debt | RStudio
   url: https://www.youtube.com/watch?v=ssmwUBSpF-8
-  view_count: 2578
+  view_count: 2582
 ---
 image: thumbnail.jpg
 

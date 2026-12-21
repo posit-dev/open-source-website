@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 110
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.441515+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 165
   people:
   - Isabella Velásquez
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/t8qtcDyCRFA/maxresdefault.jpg
   title: Create & Publish a Quarto Blog on Quarto Pub in 100 Seconds | Quarto Pub
   url: https://www.youtube.com/watch?v=t8qtcDyCRFA
-  view_count: 9371
+  view_count: 9456
 ---
 image: thumbnail.jpg
 

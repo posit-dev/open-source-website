@@ -68,7 +68,7 @@ external:  # updated automatically, do not edit
   duration: 88
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:12.906518+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 18
   people:
   - Max Kuhn
@@ -127,7 +127,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/-n9G6YTCHh4/maxresdefault.jpg
   title: 'posit::conf(2023) Workshop: Advanced tidymodels'
   url: https://www.youtube.com/watch?v=-n9G6YTCHh4
-  view_count: 1908
+  view_count: 1916
 ---
 image: thumbnail.jpg
 

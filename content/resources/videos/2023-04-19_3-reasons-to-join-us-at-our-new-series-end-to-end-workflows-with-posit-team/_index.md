@@ -60,14 +60,14 @@ external:  # updated automatically, do not edit
   duration: 120
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.379626+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 29
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/taTXGVnDZeo/maxresdefault.jpg
   title: '3 reasons to join us at our new series: End-to-end workflows with Posit Team'
   url: https://www.youtube.com/watch?v=taTXGVnDZeo
-  view_count: 905
+  view_count: 907
 ---
 image: thumbnail.jpg
 

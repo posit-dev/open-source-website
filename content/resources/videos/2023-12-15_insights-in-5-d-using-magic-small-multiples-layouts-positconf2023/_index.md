@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 347
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:11.685676+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 19
   playlist: ''
   tags:
@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/huRcd6pB5O8/maxresdefault.jpg
   title: Insights in 5-D! (Using magic small-multiples layouts) - posit::conf(2023)
   url: https://www.youtube.com/watch?v=huRcd6pB5O8
-  view_count: 609
+  view_count: 613
 ---
 image: thumbnail.jpg
 

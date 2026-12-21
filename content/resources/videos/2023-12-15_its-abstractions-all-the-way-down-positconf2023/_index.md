@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 3760
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:11.685784+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 59
   playlist: ''
   tags:
@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Pa1PNfoOp-I/maxresdefault.jpg
   title: It's Abstractions All the Way Down... - posit::conf(2023)
   url: https://www.youtube.com/watch?v=Pa1PNfoOp-I
-  view_count: 2959
+  view_count: 2992
 ---
 image: thumbnail.jpg
 

@@ -20,7 +20,7 @@ external:  # updated automatically, do not edit
   duration: 3846
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 12
   people:
   - Hadley Wickham
@@ -30,6 +30,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/6mhkvUcodl0/maxresdefault.jpg
   title: Nobody Remembers Your 20 Charts — with Ruth Milligan
   url: https://www.youtube.com/watch?v=6mhkvUcodl0
-  view_count: 948
+  view_count: 1152
 ---
 

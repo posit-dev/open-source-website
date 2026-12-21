@@ -24,7 +24,7 @@ external:  # updated automatically, do not edit
   duration: 2225
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.005646+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -39,7 +39,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/NCKAB5K89VI/maxresdefault.jpg
   title: What's New in Dplyr (0.7.0) | RStudio Webinar - 2017
   url: https://www.youtube.com/watch?v=NCKAB5K89VI
-  view_count: 504
+  view_count: 505
 ---
 image: thumbnail.jpg
 

@@ -18,13 +18,13 @@ external:  # updated automatically, do not edit
   duration: 1163
   has_captions: true
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 23
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 27
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/NIpOSsMxgp8/maxresdefault.jpg
   title: Another one writes the code | Mine Cetinkaya-Rundel | posit::conf(2026)
   url: https://www.youtube.com/watch?v=NIpOSsMxgp8
-  view_count: 1301
+  view_count: 1559
 ---
 

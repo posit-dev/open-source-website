@@ -56,7 +56,7 @@ external:  # updated automatically, do not edit
   duration: 4045
   has_captions: false
   language: ''
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 10
   people:
   - Michael Chow
@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Ss-xCQlp2jM/maxresdefault.jpg
   title: 'Michael Chow: From psychology and Python to constrained creativity'
   url: https://www.youtube.com/watch?v=Ss-xCQlp2jM
-  view_count: 302
+  view_count: 335
 ---
 image: thumbnail.jpg
 
