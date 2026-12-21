@@ -30,8 +30,8 @@ You can get it from the [download page](https://quarto.org/docs/download/index.h
 
 Posit Security published two advisories for these issues:
 
-- [PSA-2026-0011](PSA_0011_URL) (CVE-2026-135889): the `quarto preview` server had no authentication on its control endpoints. While a preview was running, a web page that you visited could make Quarto re-render the open document, read the preview's render log, and stop the preview. This affects Quarto 1.11.9 and earlier, and the 1.12 pre-releases.
-- [PSA-2026-0021](PSA_0021_URL) (CVE-2026-152294): when RStudio or Positron previews a Shiny document, Quarto starts a small control service so the IDE can ask it to re-render or stop the preview. Since 1.8.24, this service listened on all network interfaces on port 8000 instead of only on the machine itself. Anyone who could reach that port could read files in the previewed document's folder, stop the preview, and make it re-render. This affects Quarto 1.8.24 through 1.11.9.
+- [PSA-2026-0011](https://docs.posit.co/announcements/posts/PSA-2026-0011.html) (CVE-2026-135889): the `quarto preview` server had no authentication on its control endpoints. While a preview was running, a web page that you visited could make Quarto re-render the open document, read the preview's render log, and stop the preview. This affects Quarto 1.11.9 and earlier, and the 1.12 pre-releases.
+- [PSA-2026-0021](https://docs.posit.co/announcements/posts/PSA-2026-0021.html) (CVE-2026-152294): when RStudio or Positron previews a Shiny document, Quarto starts a small control service so the IDE can ask it to re-render or stop the preview. Since 1.8.24, this service listened on all network interfaces on port 8000 instead of only on the machine itself. Anyone who could reach that port could read files in the previewed document's folder, stop the preview, and make it re-render. This affects Quarto 1.8.24 through 1.11.9.
 
 Neither issue lets an attacker supply their own code or write files. A security researcher reported the first issue to Posit through coordinated disclosure.
 
