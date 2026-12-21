@@ -11,21 +11,21 @@ title: Creator of Python library Pandas says his most rewarding part of building
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 7
+  comment_count: 8
   date: '2024-06-03T18:13:32Z'
   definition: hd
   description: '#positshorts'
   duration: 42
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:10.945162+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 130
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/7O0qMWrmpqI/maxresdefault.jpg
   title: Creator of Python library Pandas says his most rewarding part of building it👨‍💻
   url: https://www.youtube.com/watch?v=7O0qMWrmpqI
-  view_count: 3137
+  view_count: 3155
 ---
 image: thumbnail.jpg
 

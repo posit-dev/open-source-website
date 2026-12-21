@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   duration: 965
   has_captions: true
   language: en
-  last_updated: '2026-12-18T05:08:17.036864+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 10
   playlist: ''
   software:
@@ -32,6 +32,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/nD4aAgfc8OA/maxresdefault.jpg
   title: 'Positron and the Three Bears: Teaching Python with Positron | Marc Dotson | posit::conf(2026)'
   url: https://www.youtube.com/watch?v=nD4aAgfc8OA
-  view_count: 472
+  view_count: 526
 ---
 

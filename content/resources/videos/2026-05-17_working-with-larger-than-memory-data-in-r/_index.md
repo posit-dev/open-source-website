@@ -61,8 +61,8 @@ external:  # updated automatically, do not edit
   duration: 8178
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.320687+00:00'
-  like_count: 31
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 33
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
   - dplyr
@@ -74,6 +74,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/lsc1U3pYs6k/maxresdefault.jpg
   title: Working with Larger than Memory Data in R
   url: https://www.youtube.com/watch?v=lsc1U3pYs6k
-  view_count: 652
+  view_count: 746
 ---
 

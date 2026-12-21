@@ -65,8 +65,8 @@ external:  # updated automatically, do not edit
   duration: 51
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.854019+00:00'
-  like_count: 133
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 134
   playlist: ''
   software:
   - positron
@@ -120,6 +120,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/2PjnbjKMCIA/maxresdefault.jpg
   title: What is literate programming?
   url: https://www.youtube.com/watch?v=2PjnbjKMCIA
-  view_count: 4004
+  view_count: 4112
 ---
 

@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 1187
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.484864+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 100
   people:
   - Emil Hvitfeldt
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/CblUFMoC9yg/maxresdefault.jpg
   title: Styling and Templating Quarto Documents - posit::conf(2023)
   url: https://www.youtube.com/watch?v=CblUFMoC9yg
-  view_count: 4090
+  view_count: 4217
 ---
 image: thumbnail.jpg
 

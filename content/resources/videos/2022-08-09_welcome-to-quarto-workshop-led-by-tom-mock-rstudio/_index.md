@@ -25,7 +25,7 @@ external:  # updated automatically, do not edit
   duration: 8551
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:15.366807+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 950
   playlist: ''
   software:
@@ -40,7 +40,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/yvi5uXQMvu4/maxresdefault.jpg
   title: Welcome to Quarto Workshop! | Led by Tom Mock, RStudio
   url: https://www.youtube.com/watch?v=yvi5uXQMvu4
-  view_count: 42219
+  view_count: 42558
 ---
 image: thumbnail.jpg
 

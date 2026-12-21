@@ -26,7 +26,7 @@ external:  # updated automatically, do not edit
   duration: 1123
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.087774+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 26
   playlist: ''
   software:
@@ -36,7 +36,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/7wHMaUmoWFA/maxresdefault.jpg
   title: 'Ryan E Wade | The R integration in Power BI: Why R developers should be Interested | RStudio (2022)'
   url: https://www.youtube.com/watch?v=7wHMaUmoWFA
-  view_count: 1109
+  view_count: 1113
 ---
 image: thumbnail.jpg
 

@@ -40,7 +40,7 @@ title: What are data agents? What is the commons package?
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 4
+  comment_count: 5
   date: '2026-10-28T16:17:34Z'
   definition: hd
   description: 'AI has made it possible to produce a plausible-looking analysis in seconds now. Although, what happens when a manager, board member, or auditor looks at that number and asks:
@@ -76,13 +76,13 @@ external:  # updated automatically, do not edit
   duration: 1584
   has_captions: false
   language: ''
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
-  like_count: 55
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 59
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/4rUzyOIvAog/hqdefault.jpg
   title: What are data agents? What is the commons package?
   url: https://www.youtube.com/watch?v=4rUzyOIvAog
-  view_count: 3757
+  view_count: 4297
 ---
 

@@ -90,8 +90,8 @@ external:  # updated automatically, do not edit
   duration: 3524
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 44
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 50
   people:
   - Rich Iannone
   playlist: ''
@@ -105,6 +105,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/rthgRFzx30g/maxresdefault.jpg
   title: How do you validate data in R using Pointblank? | Rich Iannone | Data Science Lab
   url: https://www.youtube.com/watch?v=rthgRFzx30g
-  view_count: 3522
+  view_count: 3930
 ---
 

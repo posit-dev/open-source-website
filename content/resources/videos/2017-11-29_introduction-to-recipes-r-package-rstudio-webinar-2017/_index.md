@@ -23,7 +23,7 @@ external:  # updated automatically, do not edit
   duration: 3342
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.005730+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -38,7 +38,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/v6pS061sUlw/maxresdefault.jpg
   title: Introduction to Recipes (R Package) | RStudio Webinar - 2017
   url: https://www.youtube.com/watch?v=v6pS061sUlw
-  view_count: 4411
+  view_count: 4446
 ---
 image: thumbnail.jpg
 

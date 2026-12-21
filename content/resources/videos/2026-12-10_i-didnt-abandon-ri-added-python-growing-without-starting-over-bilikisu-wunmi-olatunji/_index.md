@@ -100,13 +100,13 @@ external:  # updated automatically, do not edit
   duration: 934
   has_captions: true
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 9
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 10
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/8G3UL5mhbdA/maxresdefault.jpg
   title: 'I Didn''t Abandon R—I Added Python: Growing Without Starting Over | Bilikisu Wunmi Olatunji'
   url: https://www.youtube.com/watch?v=8G3UL5mhbdA
-  view_count: 660
+  view_count: 736
 ---
 

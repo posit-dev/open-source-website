@@ -23,7 +23,7 @@ external:  # updated automatically, do not edit
   duration: 149
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:18.646039+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -37,7 +37,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/z_Iu5-ZQMuk/maxresdefault.jpg
   title: Collaboration with RStudio Connect - Push Button Publishing + Github.
   url: https://www.youtube.com/watch?v=z_Iu5-ZQMuk
-  view_count: 3844
+  view_count: 3906
 ---
 image: thumbnail.jpg
 

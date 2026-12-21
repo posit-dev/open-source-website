@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 1212
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 70
   playlist: ''
   software:
@@ -119,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/LGy5kPWMJnQ/hqdefault.jpg
   title: Alicia Schep | Auto-magic Package Development | RStudio (2020)
   url: https://www.youtube.com/watch?v=LGy5kPWMJnQ
-  view_count: 1206
+  view_count: 1208
 ---
 image: thumbnail.jpg
 

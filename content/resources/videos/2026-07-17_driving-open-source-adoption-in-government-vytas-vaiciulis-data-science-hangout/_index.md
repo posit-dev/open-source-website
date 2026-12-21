@@ -207,8 +207,8 @@ external:  # updated automatically, do not edit
   duration: 3198
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.407069+00:00'
-  like_count: 9
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 8
   playlist: ''
   software:
   - positron
@@ -218,6 +218,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/OZGVaR1reAo/maxresdefault.jpg
   title: Driving Open Source Adoption in Government | Vytas Vaiciulis | Data Science Hangout
   url: https://www.youtube.com/watch?v=OZGVaR1reAo
-  view_count: 395
+  view_count: 440
 ---
 

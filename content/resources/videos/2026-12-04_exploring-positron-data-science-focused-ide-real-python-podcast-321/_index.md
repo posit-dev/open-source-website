@@ -32,8 +32,8 @@ external:  # updated automatically, do not edit
   duration: 3965
   has_captions: false
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 10
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 11
   people:
   - Isabel Zimmerman
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -61,6 +61,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/6Lr1a90Awno/maxresdefault.jpg
   title: 'Exploring Positron: Data Science Focused IDE | Real Python Podcast #321'
   url: https://www.youtube.com/watch?v=6Lr1a90Awno
-  view_count: 1630
+  view_count: 1696
 ---
 

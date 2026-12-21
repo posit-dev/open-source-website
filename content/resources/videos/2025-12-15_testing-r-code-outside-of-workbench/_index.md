@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 98
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 4
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 3
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/woJBoCvu7v8/maxresdefault.jpg
   title: Testing R code outside of Workbench
   url: https://www.youtube.com/watch?v=woJBoCvu7v8
-  view_count: 211
+  view_count: 270
 ---
 image: thumbnail.jpg
 

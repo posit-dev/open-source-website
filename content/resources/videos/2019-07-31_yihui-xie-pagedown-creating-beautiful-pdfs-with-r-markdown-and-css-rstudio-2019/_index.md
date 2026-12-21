@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 1259
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 401
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 400
   playlist: ''
   software:
   - pagedown
@@ -119,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/GCmnvXXrpRk/maxresdefault.jpg
   title: Yihui Xie | pagedown Creating beautiful PDFs with R Markdown and CSS | RStudio (2019)
   url: https://www.youtube.com/watch?v=GCmnvXXrpRk
-  view_count: 17799
+  view_count: 17822
 ---
 image: thumbnail.jpg
 

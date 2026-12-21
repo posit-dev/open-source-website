@@ -23,8 +23,8 @@ external:  # updated automatically, do not edit
   duration: 6328
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:14.441429+00:00'
-  like_count: 534
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 535
   people:
   - Emil Hvitfeldt
   playlist: ''
@@ -37,7 +37,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/hbf7Ai3jnxY/maxresdefault.jpg
   title: Beautiful reports and presentations with Quarto | Led by Tom Mock, RStudio
   url: https://www.youtube.com/watch?v=hbf7Ai3jnxY
-  view_count: 31547
+  view_count: 31982
 ---
 image: thumbnail.jpg
 

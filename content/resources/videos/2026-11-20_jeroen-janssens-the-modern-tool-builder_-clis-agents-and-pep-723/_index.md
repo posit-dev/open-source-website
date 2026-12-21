@@ -34,8 +34,8 @@ external:  # updated automatically, do not edit
   duration: 2078
   has_captions: false
   language: en
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
-  like_count: 1
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 2
   people:
   - Jeroen Janssens
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -59,6 +59,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ZHYA-v4Vk2g/maxresdefault.jpg
   title: Jeroen Janssens - The Modern Tool Builder_ CLIs, Agents, and PEP 723
   url: https://www.youtube.com/watch?v=ZHYA-v4Vk2g
-  view_count: 259
+  view_count: 290
 ---
 

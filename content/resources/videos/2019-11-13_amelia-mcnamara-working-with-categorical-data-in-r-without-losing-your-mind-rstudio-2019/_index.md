@@ -63,8 +63,8 @@ external:  # updated automatically, do not edit
   duration: 1229
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 147
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 148
   playlist: ''
   software:
   - dplyr
@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/uLcd6tRTUEY/maxresdefault.jpg
   title: Amelia McNamara | Working with categorical data in R without losing your mind | RStudio (2019)
   url: https://www.youtube.com/watch?v=uLcd6tRTUEY
-  view_count: 7513
+  view_count: 7536
 ---
 image: thumbnail.jpg
 

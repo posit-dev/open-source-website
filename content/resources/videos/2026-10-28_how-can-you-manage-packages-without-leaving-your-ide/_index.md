@@ -69,7 +69,7 @@ external:  # updated automatically, do not edit
   duration: 77
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 15
   playlist: ''
   software:
@@ -122,6 +122,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/aYmMgJPUpu0/maxresdefault.jpg
   title: How can you manage packages without leaving your IDE?
   url: https://www.youtube.com/watch?v=aYmMgJPUpu0
-  view_count: 813
+  view_count: 854
 ---
 

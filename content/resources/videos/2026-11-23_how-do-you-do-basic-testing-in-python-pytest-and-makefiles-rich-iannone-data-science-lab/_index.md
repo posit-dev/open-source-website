@@ -22,8 +22,8 @@ external:  # updated automatically, do not edit
   duration: 3376
   has_captions: true
   language: en
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
-  like_count: 7
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 8
   people:
   - Rich Iannone
   playlist: ''
@@ -35,6 +35,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/GQKIwvbUDlw/maxresdefault.jpg
   title: How do you do basic testing in Python? (pytest and makefiles) | Rich Iannone | Data Science Lab
   url: https://www.youtube.com/watch?v=GQKIwvbUDlw
-  view_count: 774
+  view_count: 909
 ---
 

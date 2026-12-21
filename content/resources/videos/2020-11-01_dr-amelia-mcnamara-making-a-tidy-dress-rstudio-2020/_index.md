@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 292
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 11
   playlist: ''
   software:
@@ -121,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/82Byshg0Z-k/hqdefault.jpg
   title: Dr. Amelia McNamara | Making a tidy dress | RStudio (2020)
   url: https://www.youtube.com/watch?v=82Byshg0Z-k
-  view_count: 319
+  view_count: 321
 ---
 image: thumbnail.jpg
 

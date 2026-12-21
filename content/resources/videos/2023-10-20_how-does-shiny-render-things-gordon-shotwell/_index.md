@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 1356
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:12.905283+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 42
   playlist: ''
   software:
@@ -118,7 +118,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/jvV4y2xogf8/maxresdefault.jpg
   title: How does Shiny render things?  | Gordon Shotwell
   url: https://www.youtube.com/watch?v=jvV4y2xogf8
-  view_count: 1907
+  view_count: 1913
 ---
 image: thumbnail.jpg
 

@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1156
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 28
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/e-wACDwvyvg/hqdefault.jpg
   title: Javier Luraschi | Updates on Spark, MLflow, and the broader ML ecosystem | RStudio (2020)
   url: https://www.youtube.com/watch?v=e-wACDwvyvg
-  view_count: 603
+  view_count: 606
 ---
 image: thumbnail.jpg
 

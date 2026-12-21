@@ -83,7 +83,7 @@ external:  # updated automatically, do not edit
   duration: 3618
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.944758+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 8
   playlist: ''
   software:
@@ -92,7 +92,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ouuq2-HIGWw/maxresdefault.jpg
   title: Using data to help artists maximize their potential | Adam Husein @ Firebird | Data Science Hangout
   url: https://www.youtube.com/watch?v=ouuq2-HIGWw
-  view_count: 534
+  view_count: 545
 ---
 image: thumbnail.jpg
 

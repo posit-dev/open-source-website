@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 61
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:12.485737+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 44
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/NmI-C3LM6Gg/maxresdefault.jpg
   title: 'Using multiple cursors is easy! Mac: Option, Control, Up or Down. Windows: Control, Alt, Up or Down'
   url: https://www.youtube.com/watch?v=NmI-C3LM6Gg
-  view_count: 5457
+  view_count: 5544
 ---
 image: thumbnail.jpg
 

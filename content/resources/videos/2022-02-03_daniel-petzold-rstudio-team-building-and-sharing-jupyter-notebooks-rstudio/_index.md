@@ -60,7 +60,7 @@ external:  # updated automatically, do not edit
   duration: 407
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:15.784499+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 44
   people:
   - RStudio Team
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/x8Wf8qXAGDI/maxresdefault.jpg
   title: 'Daniel Petzold || RStudio Team: Building and Sharing Jupyter Notebooks || RStudio'
   url: https://www.youtube.com/watch?v=x8Wf8qXAGDI
-  view_count: 4279
+  view_count: 4299
 ---
 image: thumbnail.jpg
 

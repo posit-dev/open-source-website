@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 39
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:10.945522+00:00'
-  like_count: 750
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 766
   playlist: ''
   software:
   - shiny-python
@@ -30,7 +30,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/mIz7NZ2hbvM/maxresdefault.jpg
   title: Shiny for Python vs Streamlit
   url: https://www.youtube.com/watch?v=mIz7NZ2hbvM
-  view_count: 46208
+  view_count: 49116
 ---
 image: thumbnail.jpg
 

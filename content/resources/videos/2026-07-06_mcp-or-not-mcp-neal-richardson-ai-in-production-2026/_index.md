@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 1016
   has_captions: true
   language: en-GB
-  last_updated: '2026-09-18T13:58:19.006089+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 5
   people:
   - Neal Richardson
@@ -28,6 +28,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/1mtWbxQE8S8/maxresdefault.jpg
   title: MCP, or Not MCP — Neal Richardson | AI in Production 2026
   url: https://www.youtube.com/watch?v=1mtWbxQE8S8
-  view_count: 113
+  view_count: 165
 ---
 

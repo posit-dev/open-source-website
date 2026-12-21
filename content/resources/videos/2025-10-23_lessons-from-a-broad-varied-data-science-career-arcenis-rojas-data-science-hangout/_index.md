@@ -23,7 +23,7 @@ external:  # updated automatically, do not edit
   duration: 3304
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.448429+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 4
   playlist: ''
   software:
@@ -36,7 +36,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/OOfPkCUSDJ4/maxresdefault.jpg
   title: Lessons from a Broad & Varied Data Science Career | Arcenis Rojas | Data Science Hangout
   url: https://www.youtube.com/watch?v=OOfPkCUSDJ4
-  view_count: 213
+  view_count: 219
 ---
 image: thumbnail.jpg
 

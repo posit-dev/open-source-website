@@ -65,8 +65,8 @@ external:  # updated automatically, do not edit
   duration: 1126
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.093203+00:00'
-  like_count: 38
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 39
   playlist: ''
   software:
   - rstudio
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ZCEadMMY6mE/maxresdefault.jpg
   title: Large Language Models in RStudio - posit::conf(2023)
   url: https://www.youtube.com/watch?v=ZCEadMMY6mE
-  view_count: 1679
+  view_count: 1698
 ---
 image: thumbnail.jpg
 

@@ -191,7 +191,7 @@ external:  # updated automatically, do not edit
   duration: 3207
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.853516+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 13
   playlist: ''
   software:
@@ -202,6 +202,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/EEXnG0WgiQA/maxresdefault.jpg
   title: The Three-Click Rule for Executive Dashboards | Jason Frederick | Data Science Hangout
   url: https://www.youtube.com/watch?v=EEXnG0WgiQA
-  view_count: 471
+  view_count: 505
 ---
 

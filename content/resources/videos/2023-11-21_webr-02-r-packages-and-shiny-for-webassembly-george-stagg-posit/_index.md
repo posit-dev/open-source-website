@@ -68,8 +68,8 @@ external:  # updated automatically, do not edit
   duration: 775
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:12.485533+00:00'
-  like_count: 81
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 80
   people:
   - George Stagg
   playlist: ''
@@ -127,7 +127,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/CRKuH3ISPgI/maxresdefault.jpg
   title: 'webR 0.2: R Packages and Shiny for WebAssembly | George Stagg | Posit'
   url: https://www.youtube.com/watch?v=CRKuH3ISPgI
-  view_count: 2866
+  view_count: 2898
 ---
 image: thumbnail.jpg
 

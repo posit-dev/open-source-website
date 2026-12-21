@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   duration: 1300
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.320955+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ESUvuemGmPQ/maxresdefault.jpg
   title: 'Daniel Chen - LLMs, Chatbots, and Dashboards: Visualize Your Data with Natural Language'
   url: https://www.youtube.com/watch?v=ESUvuemGmPQ
-  view_count: 199
+  view_count: 220
 ---
 image: thumbnail.jpg
 

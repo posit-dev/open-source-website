@@ -65,8 +65,8 @@ external:  # updated automatically, do not edit
   duration: 46
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.854219+00:00'
-  like_count: 222
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 225
   playlist: ''
   software:
   - dplyr
@@ -120,6 +120,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ZR0_KGpgcxY/maxresdefault.jpg
   title: What's new in dplyr 1.2.0
   url: https://www.youtube.com/watch?v=ZR0_KGpgcxY
-  view_count: 4524
+  view_count: 4614
 ---
 

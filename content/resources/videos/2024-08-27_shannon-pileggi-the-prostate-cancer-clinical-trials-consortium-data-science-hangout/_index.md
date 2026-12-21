@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3490
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.631644+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 3
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/8yV7aQbF298/maxresdefault.jpg
   title: Shannon Pileggi @ The Prostate Cancer Clinical Trials Consortium | Data Science Hangout
   url: https://www.youtube.com/watch?v=8yV7aQbF298
-  view_count: 275
+  view_count: 278
 ---
 image: thumbnail.jpg
 

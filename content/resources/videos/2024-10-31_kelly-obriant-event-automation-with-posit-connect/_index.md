@@ -28,14 +28,14 @@ external:  # updated automatically, do not edit
   duration: 327
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.630684+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 6
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/DrTCC9sorE8/maxresdefault.jpg
   title: Kelly O'Briant - Event Automation with Posit Connect
   url: https://www.youtube.com/watch?v=DrTCC9sorE8
-  view_count: 503
+  view_count: 512
 ---
 image: thumbnail.jpg
 

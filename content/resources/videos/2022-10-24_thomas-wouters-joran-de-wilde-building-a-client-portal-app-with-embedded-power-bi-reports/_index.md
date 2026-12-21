@@ -39,7 +39,7 @@ external:  # updated automatically, do not edit
   duration: 1125
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.087734+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   software:
@@ -50,7 +50,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/4vU95lBCfxo/maxresdefault.jpg
   title: Thomas Wouters & Joran De Wilde | Building a client portal app with embedded Power BI reports
   url: https://www.youtube.com/watch?v=4vU95lBCfxo
-  view_count: 654
+  view_count: 659
 ---
 image: thumbnail.jpg
 

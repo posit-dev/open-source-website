@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 1133
   has_captions: true
   language: en
-  last_updated: '2026-12-18T05:08:17.036864+00:00'
-  like_count: 2
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 13
   playlist: ''
   software:
   - ggplot2
@@ -28,6 +28,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/pmRyb2ns2Dc/maxresdefault.jpg
   title: 'Reusing ''ggplot2'' code: how to design better plot helper functions | Cynthia Huang'
   url: https://www.youtube.com/watch?v=pmRyb2ns2Dc
-  view_count: 404
+  view_count: 1350
 ---
 

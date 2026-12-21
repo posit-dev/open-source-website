@@ -22,8 +22,8 @@ external:  # updated automatically, do not edit
   duration: 1137
   has_captions: true
   language: en
-  last_updated: '2026-12-18T05:08:17.036864+00:00'
-  like_count: 10
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 11
   people:
   - Nick Strayer
   playlist: ''
@@ -35,6 +35,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/5hI-n8k9oiA/maxresdefault.jpg
   title: 'Positron Notebooks: Built Around How You Actually Work | Nick Strayer | posit::conf(2026)'
   url: https://www.youtube.com/watch?v=5hI-n8k9oiA
-  view_count: 1235
+  view_count: 1333
 ---
 

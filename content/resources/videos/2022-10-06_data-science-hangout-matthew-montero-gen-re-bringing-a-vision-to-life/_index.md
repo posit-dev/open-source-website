@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3554
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 6
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/LoVaLRLblmE/maxresdefault.jpg
   title: Data Science Hangout | Matthew Montero, Gen Re | Bringing a Vision to Life
   url: https://www.youtube.com/watch?v=LoVaLRLblmE
-  view_count: 592
+  view_count: 593
 ---
 image: thumbnail.jpg
 

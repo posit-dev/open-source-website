@@ -69,8 +69,8 @@ external:  # updated automatically, do not edit
   duration: 3287
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 9
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 10
   playlist: ''
   software:
   - shiny-r
@@ -78,6 +78,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/gWsk9spdjiE/maxresdefault.jpg
   title: How can AI & ML work together to solve problems? | Amanda Perez & Romina Mir | Data Science Hangout
   url: https://www.youtube.com/watch?v=gWsk9spdjiE
-  view_count: 1193
+  view_count: 1267
 ---
 

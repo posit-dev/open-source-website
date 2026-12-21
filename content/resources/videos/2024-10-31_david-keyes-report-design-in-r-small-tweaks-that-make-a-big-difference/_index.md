@@ -37,8 +37,8 @@ external:  # updated automatically, do not edit
   duration: 1200
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.192950+00:00'
-  like_count: 169
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 173
   playlist: ''
   software:
   - quarto
@@ -46,7 +46,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/bp1SMhLoz_M/maxresdefault.jpg
   title: 'David Keyes - Report Design in R: Small Tweaks that Make a Big Difference'
   url: https://www.youtube.com/watch?v=bp1SMhLoz_M
-  view_count: 4677
+  view_count: 4904
 ---
 image: thumbnail.jpg
 

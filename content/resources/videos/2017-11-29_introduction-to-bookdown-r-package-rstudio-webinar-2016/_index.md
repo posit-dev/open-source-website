@@ -23,7 +23,7 @@ external:  # updated automatically, do not edit
   duration: 3222
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.005492+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -38,7 +38,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/dVqVscgwSpw/maxresdefault.jpg
   title: Introduction to Bookdown (R Package) | RStudio Webinar - 2016
   url: https://www.youtube.com/watch?v=dVqVscgwSpw
-  view_count: 15665
+  view_count: 15691
 ---
 image: thumbnail.jpg
 

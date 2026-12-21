@@ -269,8 +269,8 @@ external:  # updated automatically, do not edit
   duration: 675
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 18
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 19
   playlist: ''
   tags:
   - rstudio
@@ -315,6 +315,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ZNHOT_AjmYY/maxresdefault.jpg
   title: 'Pharmacometrics in R: Population PK Modeling with nlmixr2'
   url: https://www.youtube.com/watch?v=ZNHOT_AjmYY
-  view_count: 1498
+  view_count: 1570
 ---
 

@@ -60,14 +60,14 @@ title: How to use the native pipe in R
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 5
+  comment_count: 6
   date: '2026-05-04T19:09:53Z'
   definition: hd
   description: 'It can be done! Anonymously...#datascience #datascience #datasciencetok #python #swe #datavisualization #dataanalytics #codinglife #vscode #ide #rstudio #positron #pycharm #jupyter #cursor #windsurf #positshorts #polars #datavalidation #validation #pydantic #tidyverse #rstats #r #dplyr #databases #sql #rlang'
   duration: 78
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:06.853675+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 76
   playlist: ''
   software:
@@ -124,6 +124,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/R06N2xJYNPA/maxresdefault.jpg
   title: How to use the native pipe in R
   url: https://www.youtube.com/watch?v=R06N2xJYNPA
-  view_count: 1868
+  view_count: 1914
 ---
 

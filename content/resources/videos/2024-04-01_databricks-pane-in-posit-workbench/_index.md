@@ -99,7 +99,7 @@ external:  # updated automatically, do not edit
   duration: 55
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:11.311528+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 4
   playlist: ''
   software:
@@ -152,7 +152,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/rnDdds4EZNQ/maxresdefault.jpg
   title: Databricks Pane in Posit Workbench
   url: https://www.youtube.com/watch?v=rnDdds4EZNQ
-  view_count: 563
+  view_count: 580
 ---
 image: thumbnail.jpg
 

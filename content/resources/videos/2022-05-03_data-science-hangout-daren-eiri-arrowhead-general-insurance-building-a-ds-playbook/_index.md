@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 4196
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 8
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 7
   playlist: ''
   software:
   - rstudio
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/XcjDYIVn9j0/maxresdefault.jpg
   title: Data Science Hangout | Daren Eiri, Arrowhead General Insurance | Building a DS Playbook
   url: https://www.youtube.com/watch?v=XcjDYIVn9j0
-  view_count: 499
+  view_count: 503
 ---
 image: thumbnail.jpg
 

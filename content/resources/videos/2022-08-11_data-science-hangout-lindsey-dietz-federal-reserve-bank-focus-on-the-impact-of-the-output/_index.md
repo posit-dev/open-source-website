@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 4157
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 19
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/7NHe32HvhB0/maxresdefault.jpg
   title: Data Science Hangout | Lindsey Dietz, Federal Reserve Bank | Focus on the impact of the output
   url: https://www.youtube.com/watch?v=7NHe32HvhB0
-  view_count: 1010
+  view_count: 1014
 ---
 image: thumbnail.jpg
 

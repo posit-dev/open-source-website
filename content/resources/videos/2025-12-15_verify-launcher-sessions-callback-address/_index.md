@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 136
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:07.250611+00:00'
-  like_count: 2
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 1
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/soxOqpyiAa8/maxresdefault.jpg
   title: Verify launcher-sessions-callback-address
   url: https://www.youtube.com/watch?v=soxOqpyiAa8
-  view_count: 48
+  view_count: 50
 ---
 image: thumbnail.jpg
 

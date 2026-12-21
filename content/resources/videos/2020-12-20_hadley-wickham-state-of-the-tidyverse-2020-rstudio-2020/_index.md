@@ -23,8 +23,8 @@ external:  # updated automatically, do not edit
   duration: 1403
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 258
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 259
   people:
   - Hadley Wickham
   playlist: ''
@@ -37,7 +37,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/OwwYfxB8CA0/hqdefault.jpg
   title: Hadley Wickham | State of the Tidyverse 2020 | RStudio (2020)
   url: https://www.youtube.com/watch?v=OwwYfxB8CA0
-  view_count: 11749
+  view_count: 11778
 ---
 image: thumbnail.jpg
 

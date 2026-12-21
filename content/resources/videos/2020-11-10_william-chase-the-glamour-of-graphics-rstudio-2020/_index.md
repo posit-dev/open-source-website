@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 1281
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 168
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 169
   playlist: ''
   software:
   - rstudio
@@ -119,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/h5cTacaWE6I/hqdefault.jpg
   title: William Chase | The Glamour of Graphics | RStudio (2020)
   url: https://www.youtube.com/watch?v=h5cTacaWE6I
-  view_count: 4430
+  view_count: 4462
 ---
 image: thumbnail.jpg
 

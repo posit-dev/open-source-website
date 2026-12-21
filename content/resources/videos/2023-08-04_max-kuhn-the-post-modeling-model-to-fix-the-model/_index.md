@@ -50,7 +50,7 @@ external:  # updated automatically, do not edit
   duration: 1121
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:21.309372+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 72
   people:
   - Max Kuhn
@@ -61,7 +61,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/3omi4lm1da0/maxresdefault.jpg
   title: Max Kuhn - The Post-Modeling Model to Fix the Model
   url: https://www.youtube.com/watch?v=3omi4lm1da0
-  view_count: 2277
+  view_count: 2298
 ---
 image: thumbnail.jpg
 

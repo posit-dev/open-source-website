@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1204
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 47
   playlist: ''
   software:
@@ -121,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/MoFyXM7MIYQ/hqdefault.jpg
   title: 'Ian Lyttle | Small Team, Big Value: Using R to Design Visualizations | RStudio (2020)'
   url: https://www.youtube.com/watch?v=MoFyXM7MIYQ
-  view_count: 1842
+  view_count: 1845
 ---
 image: thumbnail.jpg
 

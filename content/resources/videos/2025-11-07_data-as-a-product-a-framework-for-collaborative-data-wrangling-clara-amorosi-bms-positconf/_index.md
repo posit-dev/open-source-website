@@ -50,7 +50,7 @@ external:  # updated automatically, do not edit
   duration: 1211
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.099374+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 5
   playlist: ''
   tags:
@@ -62,7 +62,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/RrBdbbinS1E/maxresdefault.jpg
   title: 'Data-as-a-product: A framework for collaborative data wrangling (Clara Amorosi, BMS) | posit::conf'
   url: https://www.youtube.com/watch?v=RrBdbbinS1E
-  view_count: 156
+  view_count: 190
 ---
 image: thumbnail.jpg
 

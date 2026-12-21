@@ -33,8 +33,8 @@ external:  # updated automatically, do not edit
   duration: 5214
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.320880+00:00'
-  like_count: 68
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 74
   people:
   - Jeroen Janssens
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -56,7 +56,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ZXOSW2rlOAc/maxresdefault.jpg
   title: 'Jeroen Janssens - Python Polars: The Definitive Crash Course - PyData Global 2025'
   url: https://www.youtube.com/watch?v=ZXOSW2rlOAc
-  view_count: 2947
+  view_count: 4007
 ---
 image: thumbnail.jpg
 

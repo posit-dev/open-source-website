@@ -75,7 +75,7 @@ external:  # updated automatically, do not edit
   duration: 913
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:17.359735+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -131,7 +131,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Mb7wZZ6nPLA/maxresdefault.jpg
   title: 'Malcolm Barrett | You''re Already Ready: Zen and the Art of R Package Development | RStudio'
   url: https://www.youtube.com/watch?v=Mb7wZZ6nPLA
-  view_count: 457
+  view_count: 476
 ---
 image: thumbnail.jpg
 

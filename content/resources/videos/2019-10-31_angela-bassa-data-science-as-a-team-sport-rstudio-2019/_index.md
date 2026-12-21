@@ -61,7 +61,7 @@ external:  # updated automatically, do not edit
   duration: 1408
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 34
   playlist: ''
   software:
@@ -114,7 +114,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ilnNSrZ-qwY/maxresdefault.jpg
   title: Angela Bassa | Data science as a team sport | RStudio (2019)
   url: https://www.youtube.com/watch?v=ilnNSrZ-qwY
-  view_count: 1319
+  view_count: 1321
 ---
 image: thumbnail.jpg
 

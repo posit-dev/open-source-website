@@ -51,8 +51,8 @@ external:  # updated automatically, do not edit
   duration: 2038
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:09.332885+00:00'
-  like_count: 280
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 286
   playlist: ''
   software:
   - quarto
@@ -92,7 +92,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/TS0w-tSH3Jc/maxresdefault.jpg
   title: Fastest way to Convert Jupyter Notebooks into Analytics Reports! (using Quarto)
   url: https://www.youtube.com/watch?v=TS0w-tSH3Jc
-  view_count: 13504
+  view_count: 14238
 ---
 image: thumbnail.jpg
 

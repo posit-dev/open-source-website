@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 3814
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 8
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 9
   playlist: ''
   software:
   - rstudio
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/iKj6SK9Wvos/maxresdefault.jpg
   title: Data Science Hangout | Wayne Jones, Shell | Thinking Empathetically & Using Your Initiative
   url: https://www.youtube.com/watch?v=iKj6SK9Wvos
-  view_count: 391
+  view_count: 394
 ---
 image: thumbnail.jpg
 

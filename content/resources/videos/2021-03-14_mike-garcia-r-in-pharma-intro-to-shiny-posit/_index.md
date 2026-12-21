@@ -107,8 +107,8 @@ external:  # updated automatically, do not edit
   duration: 4691
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.945912+00:00'
-  like_count: 273
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 276
   playlist: ''
   software:
   - flexdashboard
@@ -166,7 +166,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/eoeLn8SyDW8/maxresdefault.jpg
   title: 'Mike Garcia | R in Pharma: Intro to Shiny | Posit'
   url: https://www.youtube.com/watch?v=eoeLn8SyDW8
-  view_count: 15705
+  view_count: 15861
 ---
 image: thumbnail.jpg
 

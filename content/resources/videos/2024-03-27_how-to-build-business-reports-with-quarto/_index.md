@@ -22,8 +22,8 @@ external:  # updated automatically, do not edit
   duration: 1818
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:11.311692+00:00'
-  like_count: 196
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 198
   people:
   - Christophe Dervieux
   playlist: ''
@@ -35,7 +35,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Hl9TvhlzfV4/maxresdefault.jpg
   title: How to build business reports with Quarto
   url: https://www.youtube.com/watch?v=Hl9TvhlzfV4
-  view_count: 8476
+  view_count: 8627
 ---
 image: thumbnail.jpg
 

@@ -60,7 +60,7 @@ external:  # updated automatically, do not edit
   duration: 1130
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:18.222600+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 57
   playlist: ''
   software:
@@ -111,7 +111,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/O5lP6XcopdQ/maxresdefault.jpg
   title: Caitlin Hudon | Learning from eight years of data science mistakes | RStudio (2019)
   url: https://www.youtube.com/watch?v=O5lP6XcopdQ
-  view_count: 2170
+  view_count: 2175
 ---
 image: thumbnail.jpg
 

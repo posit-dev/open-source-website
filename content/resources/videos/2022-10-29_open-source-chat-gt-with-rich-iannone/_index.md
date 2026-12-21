@@ -68,7 +68,7 @@ external:  # updated automatically, do not edit
   duration: 3983
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.768502+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 60
   people:
   - Rich Iannone
@@ -127,7 +127,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/WfPEvRb92mg/maxresdefault.jpg
   title: Open Source Chat - {gt} with Rich Iannone
   url: https://www.youtube.com/watch?v=WfPEvRb92mg
-  view_count: 2530
+  view_count: 2531
 ---
 image: thumbnail.jpg
 

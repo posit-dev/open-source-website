@@ -18,13 +18,13 @@ external:  # updated automatically, do not edit
   duration: 1273
   has_captions: true
   language: en
-  last_updated: '2026-12-18T05:08:17.036864+00:00'
-  like_count: 4
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 8
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/GizZ2d0ZUC4/maxresdefault.jpg
   title: 'From chats to workflows to “agents”: Demystifying LLM jargon by example | Timothy Keyes'
   url: https://www.youtube.com/watch?v=GizZ2d0ZUC4
-  view_count: 230
+  view_count: 538
 ---
 

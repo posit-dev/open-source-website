@@ -115,7 +115,7 @@ external:  # updated automatically, do not edit
   duration: 4409
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:15.784531+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 122
   playlist: ''
   software:
@@ -126,7 +126,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/07j22d4B_hA/maxresdefault.jpg
   title: Capacity Planning for Microsoft Azure Data Centers | Using R & RStudio Connect
   url: https://www.youtube.com/watch?v=07j22d4B_hA
-  view_count: 5090
+  view_count: 5138
 ---
 image: thumbnail.jpg
 

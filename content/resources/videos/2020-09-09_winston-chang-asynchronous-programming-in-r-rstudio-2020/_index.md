@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 1199
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:18.221906+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 53
   people:
   - Winston Chang
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Vt6f3qMehXI/hqdefault.jpg
   title: Winston Chang | Asynchronous programming in R | RStudio (2020)
   url: https://www.youtube.com/watch?v=Vt6f3qMehXI
-  view_count: 1764
+  view_count: 1768
 ---
 image: thumbnail.jpg
 

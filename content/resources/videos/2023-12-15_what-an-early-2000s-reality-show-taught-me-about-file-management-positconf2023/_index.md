@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1122
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:11.685996+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 6
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/J3bxE4y8_Dg/maxresdefault.jpg
   title: What an Early 2000s Reality Show Taught Me about File Management - posit::conf(2023)
   url: https://www.youtube.com/watch?v=J3bxE4y8_Dg
-  view_count: 312
+  view_count: 314
 ---
 image: thumbnail.jpg
 

@@ -77,7 +77,7 @@ external:  # updated automatically, do not edit
   duration: 1207
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:17.359638+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Mine Çetinkaya-Rundel
@@ -137,7 +137,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/cgiKP7pZWKo/maxresdefault.jpg
   title: Mine Çetinkaya-Rundel  | Feedback at scale | RStudio
   url: https://www.youtube.com/watch?v=cgiKP7pZWKo
-  view_count: 1219
+  view_count: 1230
 ---
 image: thumbnail.jpg
 

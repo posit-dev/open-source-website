@@ -49,7 +49,7 @@ external:  # updated automatically, do not edit
   duration: 2327
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 3
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
@@ -58,7 +58,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ysTSmxB5piY/maxresdefault.jpg
   title: 'Hands-on Session: GenAI to Enhance Your Statistical Programming - Phil Bowsher & Cole Arendt'
   url: https://www.youtube.com/watch?v=ysTSmxB5piY
-  view_count: 751
+  view_count: 769
 ---
 image: thumbnail.jpg
 

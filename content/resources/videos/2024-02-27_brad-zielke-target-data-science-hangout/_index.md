@@ -62,14 +62,14 @@ external:  # updated automatically, do not edit
   duration: 3509
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:11.312117+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 10
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/LXFhfplgFAM/maxresdefault.jpg
   title: Brad Zielke @ Target | Data Science Hangout
   url: https://www.youtube.com/watch?v=LXFhfplgFAM
-  view_count: 549
+  view_count: 555
 ---
 image: thumbnail.jpg
 

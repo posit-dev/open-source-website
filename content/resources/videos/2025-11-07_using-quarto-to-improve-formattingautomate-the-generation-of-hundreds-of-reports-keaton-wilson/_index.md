@@ -52,8 +52,8 @@ external:  # updated automatically, do not edit
   duration: 1173
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.099418+00:00'
-  like_count: 15
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 16
   playlist: ''
   software:
   - quarto
@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/vHrI17AeYGs/maxresdefault.jpg
   title: Using Quarto to Improve Formatting/Automate the Generation of Hundreds of Reports (Keaton Wilson)
   url: https://www.youtube.com/watch?v=vHrI17AeYGs
-  view_count: 943
+  view_count: 1011
 ---
 image: thumbnail.jpg
 

@@ -183,7 +183,7 @@ external:  # updated automatically, do not edit
   duration: 2875
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Winston Chang
@@ -210,7 +210,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/tmHh89VTanw/maxresdefault.jpg
   title: 'R Shiny Tutorial: How to Build Interactive Data Dashboards in R'
   url: https://www.youtube.com/watch?v=tmHh89VTanw
-  view_count: 67821
+  view_count: 67940
 ---
 image: thumbnail.jpg
 

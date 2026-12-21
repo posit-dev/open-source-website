@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1209
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:11.685703+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 18
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/iFXslnnxqYk/maxresdefault.jpg
   title: Using R, Python, and Cloud Infrastructure to Battle Aquatic Invasive Species - posit::conf(2023)
   url: https://www.youtube.com/watch?v=iFXslnnxqYk
-  view_count: 557
+  view_count: 558
 ---
 image: thumbnail.jpg
 

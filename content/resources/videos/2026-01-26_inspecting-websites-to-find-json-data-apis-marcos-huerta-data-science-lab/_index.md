@@ -21,8 +21,8 @@ external:  # updated automatically, do not edit
   duration: 3286
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.250235+00:00'
-  like_count: 48
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 50
   playlist: ''
   software:
   - rvest
@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/LDHGENv1NP4/maxresdefault.jpg
   title: Inspecting websites to find JSON data APIs | Marcos Huerta | Data Science Lab
   url: https://www.youtube.com/watch?v=LDHGENv1NP4
-  view_count: 1222
+  view_count: 1378
 ---
 image: thumbnail.jpg
 

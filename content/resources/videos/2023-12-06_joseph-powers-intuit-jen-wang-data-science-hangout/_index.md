@@ -74,14 +74,14 @@ external:  # updated automatically, do not edit
   duration: 3538
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:12.485204+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 9
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/ydNohRebMcs/maxresdefault.jpg
   title: Joseph Powers @ Intuit & Jen Wang | Data Science Hangout
   url: https://www.youtube.com/watch?v=ydNohRebMcs
-  view_count: 356
+  view_count: 358
 ---
 image: thumbnail.jpg
 

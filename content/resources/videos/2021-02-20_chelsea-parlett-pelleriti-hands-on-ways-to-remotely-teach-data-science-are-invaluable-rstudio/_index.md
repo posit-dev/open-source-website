@@ -79,7 +79,7 @@ external:  # updated automatically, do not edit
   duration: 312
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.946490+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -133,7 +133,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/qaU2jXW2xcE/maxresdefault.jpg
   title: Chelsea Parlett-Pelleriti | Hands-on ways to remotely teach data science are invaluable | RStudio
   url: https://www.youtube.com/watch?v=qaU2jXW2xcE
-  view_count: 622
+  view_count: 625
 ---
 image: thumbnail.jpg
 

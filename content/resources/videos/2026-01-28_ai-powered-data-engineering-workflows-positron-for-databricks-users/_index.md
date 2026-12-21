@@ -114,8 +114,8 @@ external:  # updated automatically, do not edit
   duration: 2306
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:07.250174+00:00'
-  like_count: 19
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 21
   people:
   - James Blair
   playlist: ''
@@ -169,7 +169,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/UKX6lcgka-w/maxresdefault.jpg
   title: 'AI-Powered Data Engineering Workflows: Positron for Databricks Users'
   url: https://www.youtube.com/watch?v=UKX6lcgka-w
-  view_count: 964
+  view_count: 1065
 ---
 image: thumbnail.jpg
 

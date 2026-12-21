@@ -111,7 +111,7 @@ external:  # updated automatically, do not edit
   duration: 2884
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.946188+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -167,7 +167,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/0Ty4y3ZYA1M/maxresdefault.jpg
   title: 'Lou Bajuk & Sean Lopp | RStudio: A Single Home for R & Python| RStudio'
   url: https://www.youtube.com/watch?v=0Ty4y3ZYA1M
-  view_count: 4431
+  view_count: 4433
 ---
 image: thumbnail.jpg
 

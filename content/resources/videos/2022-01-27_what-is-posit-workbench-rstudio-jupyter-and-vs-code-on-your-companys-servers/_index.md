@@ -125,8 +125,8 @@ external:  # updated automatically, do not edit
   duration: 153
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 85
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 86
   playlist: ''
   software:
   - rstudio
@@ -147,7 +147,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/J-JJAjo_5Ew/maxresdefault.jpg
   title: What Is Posit Workbench? RStudio, Jupyter and VS Code on Your Company's Servers
   url: https://www.youtube.com/watch?v=J-JJAjo_5Ew
-  view_count: 10011
+  view_count: 10329
 ---
 image: thumbnail.jpg
 

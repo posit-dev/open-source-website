@@ -106,7 +106,7 @@ external:  # updated automatically, do not edit
   duration: 3184
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.946157+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Rich Iannone
@@ -167,7 +167,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/q1C3QxHHC-Y/maxresdefault.jpg
   title: Sean Lopp & Rich Iannone | Avoid Dashboard Fatigue | RStudio (2020)
   url: https://www.youtube.com/watch?v=q1C3QxHHC-Y
-  view_count: 4342
+  view_count: 4345
 ---
 image: thumbnail.jpg
 

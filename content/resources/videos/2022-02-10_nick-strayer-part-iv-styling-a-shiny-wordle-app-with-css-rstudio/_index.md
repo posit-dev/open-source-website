@@ -69,7 +69,7 @@ external:  # updated automatically, do not edit
   duration: 2483
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:15.784367+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Nick Strayer
@@ -129,7 +129,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/4_tX4IUDJZ0/maxresdefault.jpg
   title: 'Nick Strayer || Part IV: Styling a Shiny Wordle App with CSS || RStudio'
   url: https://www.youtube.com/watch?v=4_tX4IUDJZ0
-  view_count: 3197
+  view_count: 3204
 ---
 image: thumbnail.jpg
 

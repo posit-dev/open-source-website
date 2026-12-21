@@ -68,14 +68,14 @@ external:  # updated automatically, do not edit
   duration: 3546
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/qpaw2sHaR7Y/maxresdefault.jpg
   title: 'Rebecca Barter: Persistent learning, tool building, and ‘Will code even exist?’'
   url: https://www.youtube.com/watch?v=qpaw2sHaR7Y
-  view_count: 322
+  view_count: 340
 ---
 image: thumbnail.jpg
 

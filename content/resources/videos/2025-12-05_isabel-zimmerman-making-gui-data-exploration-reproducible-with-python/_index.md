@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   duration: 929
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:19.321028+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 6
   people:
   - Isabel Zimmerman
@@ -34,7 +34,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/i9duGIEA_so/maxresdefault.jpg
   title: Isabel Zimmerman - Making GUI Data Exploration Reproducible with Python
   url: https://www.youtube.com/watch?v=i9duGIEA_so
-  view_count: 129
+  view_count: 139
 ---
 image: thumbnail.jpg
 

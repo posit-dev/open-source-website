@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 1441
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 76
   people:
   - Nick Strayer
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/_-Z3WLkH_es/hqdefault.jpg
   title: 'Nick Strayer | Stochastic Block Models with R: Statistically rigorous clustering | RStudio (2020)'
   url: https://www.youtube.com/watch?v=_-Z3WLkH_es
-  view_count: 2937
+  view_count: 3032
 ---
 image: thumbnail.jpg
 

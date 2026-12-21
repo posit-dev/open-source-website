@@ -105,8 +105,8 @@ external:  # updated automatically, do not edit
   duration: 4145
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:15.366779+00:00'
-  like_count: 124
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 125
   playlist: ''
   software:
   - rstudio
@@ -114,7 +114,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/bcY1PyeJXx4/maxresdefault.jpg
   title: Intro to Functional Data Analysis - Part 2 | Matthew Malloure, Dow Chemical
   url: https://www.youtube.com/watch?v=bcY1PyeJXx4
-  view_count: 6395
+  view_count: 6520
 ---
 image: thumbnail.jpg
 

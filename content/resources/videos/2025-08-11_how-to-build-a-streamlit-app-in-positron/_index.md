@@ -111,7 +111,7 @@ external:  # updated automatically, do not edit
   duration: 1260
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.948843+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 87
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/VO2pBeX0g-U/maxresdefault.jpg
   title: How to Build a Streamlit App in Positron
   url: https://www.youtube.com/watch?v=VO2pBeX0g-U
-  view_count: 2940
+  view_count: 3007
 ---
 image: thumbnail.jpg
 

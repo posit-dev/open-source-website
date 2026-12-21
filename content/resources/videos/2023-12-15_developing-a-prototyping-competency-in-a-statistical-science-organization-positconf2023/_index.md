@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1241
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:11.685892+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 6
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/WsBQB08WxPc/maxresdefault.jpg
   title: Developing a Prototyping Competency in a Statistical Science Organization - posit::conf(2023)
   url: https://www.youtube.com/watch?v=WsBQB08WxPc
-  view_count: 432
+  view_count: 433
 ---
 image: thumbnail.jpg
 

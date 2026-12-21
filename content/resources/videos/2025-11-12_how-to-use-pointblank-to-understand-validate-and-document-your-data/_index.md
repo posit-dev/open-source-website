@@ -72,8 +72,8 @@ external:  # updated automatically, do not edit
   duration: 3350
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.321043+00:00'
-  like_count: 16
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 19
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
   - air
@@ -84,7 +84,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/s9hALMg3k2o/hqdefault.jpg
   title: How to use pointblank to understand, validate, and document your data
   url: https://www.youtube.com/watch?v=s9hALMg3k2o
-  view_count: 596
+  view_count: 680
 ---
 image: thumbnail.jpg
 

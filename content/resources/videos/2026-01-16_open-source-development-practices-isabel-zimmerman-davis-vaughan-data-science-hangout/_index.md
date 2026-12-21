@@ -25,8 +25,8 @@ external:  # updated automatically, do not edit
   duration: 3268
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.250403+00:00'
-  like_count: 11
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 12
   people:
   - Davis Vaughan
   - Isabel Zimmerman
@@ -41,7 +41,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/WgIxs9flpck/maxresdefault.jpg
   title: Open source development practices | Isabel Zimmerman & Davis Vaughan | Data Science Hangout
   url: https://www.youtube.com/watch?v=WgIxs9flpck
-  view_count: 497
+  view_count: 511
 ---
 image: thumbnail.jpg
 

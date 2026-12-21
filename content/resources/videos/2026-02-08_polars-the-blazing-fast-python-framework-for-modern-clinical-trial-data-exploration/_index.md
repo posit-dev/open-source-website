@@ -56,7 +56,7 @@ external:  # updated automatically, do not edit
   duration: 6654
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 3
   people:
   - Jeroen Janssens
@@ -69,7 +69,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/SQzJ9I4-uqc/maxresdefault.jpg
   title: 'Polars: The Blazing Fast Python Framework for Modern Clinical Trial Data Exploration'
   url: https://www.youtube.com/watch?v=SQzJ9I4-uqc
-  view_count: 287
+  view_count: 327
 ---
 image: thumbnail.jpg
 

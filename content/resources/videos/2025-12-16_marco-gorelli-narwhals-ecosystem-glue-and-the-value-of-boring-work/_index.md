@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3300
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 23
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/dotdfMcfw20/maxresdefault.jpg
   title: 'Marco Gorelli: Narwhals, ecosystem glue, and the value of boring work'
   url: https://www.youtube.com/watch?v=dotdfMcfw20
-  view_count: 714
+  view_count: 739
 ---
 image: thumbnail.jpg
 

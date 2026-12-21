@@ -36,8 +36,8 @@ external:  # updated automatically, do not edit
   duration: 5033
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:20.753625+00:00'
-  like_count: 169
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 170
   people:
   - Julia Silge
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -47,7 +47,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/sv5r7CVAVwo/maxresdefault.jpg
   title: 3 Reasons to Use Tidymodels with Julia Silge
   url: https://www.youtube.com/watch?v=sv5r7CVAVwo
-  view_count: 4983
+  view_count: 5077
 ---
 image: thumbnail.jpg
 

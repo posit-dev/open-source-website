@@ -60,14 +60,14 @@ title: Claus Wilke | Spruce up your ggplot2 visualizations with formatted text |
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 13
+  comment_count: 12
   date: '2020-09-23T07:00:01Z'
   definition: hd
   description: The ggtext package provides various functions to add formatted text to ggplot2 figures, both in the form of plot or axis labels and in the form of text labels or text boxes inside the plot panel. Text formatting can be achieved through a small subset of markdown, HTML, and CSS directives. Features currently supported include italics, bold, super- and sub-script, as well as changing font size, font family, and color. Basic support for adding images to formatted text is also available.
   duration: 1248
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 251
   playlist: ''
   software:
@@ -124,7 +124,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/6VTs7UaMyaw/hqdefault.jpg
   title: Claus Wilke | Spruce up your ggplot2 visualizations with formatted text | RStudio (2020)
   url: https://www.youtube.com/watch?v=6VTs7UaMyaw
-  view_count: 4983
+  view_count: 4997
 ---
 image: thumbnail.jpg
 

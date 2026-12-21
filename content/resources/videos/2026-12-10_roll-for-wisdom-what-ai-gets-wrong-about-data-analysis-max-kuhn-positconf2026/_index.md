@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 1173
   has_captions: true
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 51
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 57
   people:
   - Max Kuhn
   playlist: ''
@@ -31,6 +31,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/mQtkfm5Ba3g/maxresdefault.jpg
   title: 'Roll for Wisdom: What AI Gets Wrong About Data Analysis | Max Kuhn | posit::conf(2026)'
   url: https://www.youtube.com/watch?v=mQtkfm5Ba3g
-  view_count: 3389
+  view_count: 3717
 ---
 

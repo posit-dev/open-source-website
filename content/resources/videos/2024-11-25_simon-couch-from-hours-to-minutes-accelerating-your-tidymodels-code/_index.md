@@ -54,7 +54,7 @@ external:  # updated automatically, do not edit
   duration: 1095
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 12
   people:
   - Simon Couch
@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/pTMiDHFIiPQ/maxresdefault.jpg
   title: 'Simon Couch - From hours to minutes: Accelerating your tidymodels code'
   url: https://www.youtube.com/watch?v=pTMiDHFIiPQ
-  view_count: 277
+  view_count: 282
 ---
 image: thumbnail.jpg
 

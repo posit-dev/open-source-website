@@ -76,14 +76,14 @@ external:  # updated automatically, do not edit
   duration: 3543
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:11.685425+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 5
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/WLhSqPxd8uE/maxresdefault.jpg
   title: Sean Nguyen @ S2G Ventures | Data Science Hangout
   url: https://www.youtube.com/watch?v=WLhSqPxd8uE
-  view_count: 470
+  view_count: 475
 ---
 image: thumbnail.jpg
 

@@ -79,8 +79,8 @@ external:  # updated automatically, do not edit
   duration: 2779
   has_captions: false
   language: en-US
-  last_updated: '2026-09-18T13:58:21.308887+00:00'
-  like_count: 27
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 30
   people:
   - Julia Silge
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -88,7 +88,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/BvAWf9VbEac/maxresdefault.jpg
   title: From Physics PhD to MLOps builder - Julia Silge - The Data Scientist Show #087
   url: https://www.youtube.com/watch?v=BvAWf9VbEac
-  view_count: 714
+  view_count: 846
 ---
 image: thumbnail.jpg
 

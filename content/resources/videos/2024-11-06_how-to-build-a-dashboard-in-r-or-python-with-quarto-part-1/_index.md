@@ -160,8 +160,8 @@ external:  # updated automatically, do not edit
   duration: 1578
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 490
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 508
   playlist: ''
   software:
   - quarto
@@ -183,7 +183,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/HW7QbqI4fH0/maxresdefault.jpg
   title: How to Build a Dashboard in R or Python with Quarto, Part 1
   url: https://www.youtube.com/watch?v=HW7QbqI4fH0
-  view_count: 20250
+  view_count: 21431
 ---
 image: thumbnail.jpg
 

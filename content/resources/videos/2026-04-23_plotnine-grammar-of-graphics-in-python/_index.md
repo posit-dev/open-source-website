@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   duration: 28
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.853994+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 56
   playlist: ''
   software:
@@ -124,6 +124,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/LFyFXkWzAog/maxresdefault.jpg
   title: 'Plotnine: Grammar of Graphics in Python'
   url: https://www.youtube.com/watch?v=LFyFXkWzAog
-  view_count: 2257
+  view_count: 2338
 ---
 

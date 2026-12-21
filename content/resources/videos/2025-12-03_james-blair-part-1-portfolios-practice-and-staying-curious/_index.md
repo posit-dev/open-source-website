@@ -48,7 +48,7 @@ external:  # updated automatically, do not edit
   duration: 1858
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 12
   people:
   - James Blair
@@ -59,7 +59,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/paShnmg9N1U/maxresdefault.jpg
   title: 'James Blair: Part 1 — Portfolios, practice, and staying curious'
   url: https://www.youtube.com/watch?v=paShnmg9N1U
-  view_count: 313
+  view_count: 331
 ---
 image: thumbnail.jpg
 

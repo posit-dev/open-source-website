@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   duration: 965
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.448392+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   software:
@@ -43,7 +43,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/jLyudeHXjJc/maxresdefault.jpg
   title: Building Agentic AI applications with Positron and AWS Strands Agents (Greg Headley & Shun Mao, AWS)
   url: https://www.youtube.com/watch?v=jLyudeHXjJc
-  view_count: 207
+  view_count: 233
 ---
 image: thumbnail.jpg
 

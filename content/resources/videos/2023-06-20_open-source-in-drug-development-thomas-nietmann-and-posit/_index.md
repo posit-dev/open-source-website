@@ -58,7 +58,7 @@ title: Open Source in Drug Development | Thomas Nietmann and Posit
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 4
+  comment_count: 3
   date: '2023-06-20T22:09:13Z'
   definition: hd
   description: 'Thomas Neitmann, Associate Director at Denali Therapeutics, sat down with Posit to talk about open source in clinical trials, his work at Roche, the creation of admiral, career beginnings, and his future predictions for data science in the pharma space.
@@ -68,8 +68,8 @@ external:  # updated automatically, do not edit
   duration: 1134
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:12.906125+00:00'
-  like_count: 40
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 39
   playlist: ''
   tags:
   - rstudio
@@ -121,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/CPJn3Y-vI1A/maxresdefault.jpg
   title: Open Source in Drug Development | Thomas Nietmann and Posit
   url: https://www.youtube.com/watch?v=CPJn3Y-vI1A
-  view_count: 2276
+  view_count: 2283
 ---
 image: thumbnail.jpg
 

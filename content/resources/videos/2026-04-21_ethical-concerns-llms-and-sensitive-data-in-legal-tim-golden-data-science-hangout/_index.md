@@ -23,7 +23,7 @@ external:  # updated automatically, do not edit
   duration: 3261
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.854092+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 12
   people:
   - Hadley Wickham
@@ -37,6 +37,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ZRdomOFI4So/maxresdefault.jpg
   title: Ethical concerns, LLMs, and sensitive data in Legal | Tim Golden | Data Science Hangout
   url: https://www.youtube.com/watch?v=ZRdomOFI4So
-  view_count: 327
+  view_count: 334
 ---
 

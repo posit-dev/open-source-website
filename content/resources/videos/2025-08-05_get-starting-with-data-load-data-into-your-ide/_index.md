@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 54
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:08.948897+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 25
   playlist: ''
   software:
@@ -118,7 +118,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/jX1gfOOsuLE/maxresdefault.jpg
   title: Get starting with data - load data into your IDE
   url: https://www.youtube.com/watch?v=jX1gfOOsuLE
-  view_count: 1571
+  view_count: 1592
 ---
 image: thumbnail.jpg
 

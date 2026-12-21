@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   duration: 3355
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.946111+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -179,7 +179,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/RqGFMRQ3M-U/maxresdefault.jpg
   title: 'Roche & Novartis: Effective Visualizations for Data Driven Decisions || Posit (2020)'
   url: https://www.youtube.com/watch?v=RqGFMRQ3M-U
-  view_count: 6636
+  view_count: 6650
 ---
 image: thumbnail.jpg
 

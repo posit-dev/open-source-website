@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 1204
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.192930+00:00'
-  like_count: 11
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 12
   playlist: ''
   software:
   - shiny-r
@@ -30,7 +30,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/_AFa4DIGDJk/maxresdefault.jpg
   title: Mark Wang - Using GitHub Copilot in R Shiny Development
   url: https://www.youtube.com/watch?v=_AFa4DIGDJk
-  view_count: 599
+  view_count: 616
 ---
 image: thumbnail.jpg
 

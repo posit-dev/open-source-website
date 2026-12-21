@@ -68,7 +68,7 @@ external:  # updated automatically, do not edit
   duration: 6
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:11.310909+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 22
   playlist: ''
   tags:
@@ -119,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/bKlnJO5J17g/maxresdefault.jpg
   title: Most important thing a data scientist can do 💰
   url: https://www.youtube.com/watch?v=bKlnJO5J17g
-  view_count: 1278
+  view_count: 1279
 ---
 image: thumbnail.jpg
 

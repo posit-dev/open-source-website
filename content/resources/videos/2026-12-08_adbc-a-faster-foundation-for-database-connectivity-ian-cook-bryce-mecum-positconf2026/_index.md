@@ -20,7 +20,7 @@ external:  # updated automatically, do not edit
   duration: 1158
   has_captions: true
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 11
   playlist: ''
   software:
@@ -30,6 +30,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/8tQEtBmdQPY/maxresdefault.jpg
   title: 'ADBC: A Faster Foundation for Database Connectivity | Ian Cook & Bryce Mecum | posit::conf(2026)'
   url: https://www.youtube.com/watch?v=8tQEtBmdQPY
-  view_count: 456
+  view_count: 499
 ---
 

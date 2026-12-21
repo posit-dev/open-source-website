@@ -67,8 +67,8 @@ external:  # updated automatically, do not edit
   duration: 48
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.407236+00:00'
-  like_count: 145
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 174
   playlist: ''
   software:
   - ggplot2
@@ -124,6 +124,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/QQOupXp3eO8/maxresdefault.jpg
   title: What is the Grammar of Graphics?
   url: https://www.youtube.com/watch?v=QQOupXp3eO8
-  view_count: 2120
+  view_count: 2822
 ---
 

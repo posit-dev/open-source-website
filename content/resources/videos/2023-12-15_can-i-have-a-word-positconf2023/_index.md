@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 1030
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.484771+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 11
   people:
   - Rich Iannone
@@ -124,7 +124,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/5nhXSVNTWso/maxresdefault.jpg
   title: Can I Have a Word? - posit::conf(2023)
   url: https://www.youtube.com/watch?v=5nhXSVNTWso
-  view_count: 394
+  view_count: 396
 ---
 image: thumbnail.jpg
 

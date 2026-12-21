@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 1588
   has_captions: true
   language: en-GB
-  last_updated: '2026-09-18T13:58:19.006108+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 1
   people:
   - George Stagg
@@ -28,6 +28,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/drNz67Pa_-Q/maxresdefault.jpg
   title: 'Effective Agents: A Builder''s Guide to Working with AI — George Stagg | AI in Production 2026'
   url: https://www.youtube.com/watch?v=drNz67Pa_-Q
-  view_count: 84
+  view_count: 122
 ---
 

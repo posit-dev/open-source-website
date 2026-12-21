@@ -26,7 +26,7 @@ external:  # updated automatically, do not edit
   duration: 974
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.088170+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 15
   people:
   - James Blair
@@ -37,7 +37,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/mvjqYHCeRF8/maxresdefault.jpg
   title: 'James Blair | R, Python, and Tableau: A Love Triangle | RStudio (2022)'
   url: https://www.youtube.com/watch?v=mvjqYHCeRF8
-  view_count: 879
+  view_count: 889
 ---
 image: thumbnail.jpg
 

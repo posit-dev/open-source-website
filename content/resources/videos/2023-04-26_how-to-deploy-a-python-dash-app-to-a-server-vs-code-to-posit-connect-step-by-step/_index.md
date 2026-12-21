@@ -169,8 +169,8 @@ external:  # updated automatically, do not edit
   duration: 1670
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 153
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 152
   playlist: ''
   software:
   - quarto
@@ -193,7 +193,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/1KEX3gZTQnE/maxresdefault.jpg
   title: 'How to Deploy a Python Dash App to a Server: VS Code to Posit Connect, Step by Step'
   url: https://www.youtube.com/watch?v=1KEX3gZTQnE
-  view_count: 9834
+  view_count: 9949
 ---
 image: thumbnail.jpg
 

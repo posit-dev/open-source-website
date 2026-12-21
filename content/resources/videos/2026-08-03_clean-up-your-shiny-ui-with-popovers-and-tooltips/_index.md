@@ -65,8 +65,8 @@ external:  # updated automatically, do not edit
   duration: 32
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.406474+00:00'
-  like_count: 47
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 48
   playlist: ''
   software:
   - positron
@@ -120,6 +120,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/wcKpwiUVlrU/maxresdefault.jpg
   title: Clean up your Shiny UI with popovers and tooltips
   url: https://www.youtube.com/watch?v=wcKpwiUVlrU
-  view_count: 1300
+  view_count: 1419
 ---
 

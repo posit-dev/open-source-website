@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 3574
   has_captions: true
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 25
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 26
   playlist: ''
   software:
   - ggplot2
@@ -30,6 +30,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/OLnLiTqemKE/maxresdefault.jpg
   title: How to Be Clear When You Can’t Be Certain | Christine Zhang | posit::conf(2026)
   url: https://www.youtube.com/watch?v=OLnLiTqemKE
-  view_count: 2268
+  view_count: 2397
 ---
 

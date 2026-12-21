@@ -18,13 +18,13 @@ external:  # updated automatically, do not edit
   duration: 3373
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 48
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 49
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/IUl6ZfA3H7o/maxresdefault.jpg
   title: Awesome mapping in R & a new R package search tool | Daniel Chen & Kylie Ainslie | Data Science Lab
   url: https://www.youtube.com/watch?v=IUl6ZfA3H7o
-  view_count: 4671
+  view_count: 4834
 ---
 

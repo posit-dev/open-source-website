@@ -23,8 +23,8 @@ external:  # updated automatically, do not edit
   duration: 3532
   has_captions: true
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 18
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 19
   people:
   - Sara Altman
   - Simon Couch
@@ -37,6 +37,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/QhWhz2V1jaw/maxresdefault.jpg
   title: Correct, reproducible, and transparent data agents | Sara Altman & Simon Couch | posit::conf(2026)
   url: https://www.youtube.com/watch?v=QhWhz2V1jaw
-  view_count: 1958
+  view_count: 2206
 ---
 

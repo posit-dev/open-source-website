@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 436
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.945489+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 78
   people:
   - Carson Sievert
@@ -121,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ou-09NHcH5w/maxresdefault.jpg
   title: Using your dataset in Shiny Templates | Carson Sievert | Posit
   url: https://www.youtube.com/watch?v=ou-09NHcH5w
-  view_count: 7175
+  view_count: 7244
 ---
 image: thumbnail.jpg
 

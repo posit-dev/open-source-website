@@ -63,8 +63,8 @@ external:  # updated automatically, do not edit
   duration: 39
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:09.332365+00:00'
-  like_count: 42
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 41
   playlist: ''
   software:
   - great-tables
@@ -118,7 +118,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/MErvmw-LUDE/maxresdefault.jpg
   title: Build a Python table in under 1 minute using Great Tables
   url: https://www.youtube.com/watch?v=MErvmw-LUDE
-  view_count: 3168
+  view_count: 3365
 ---
 image: thumbnail.jpg
 

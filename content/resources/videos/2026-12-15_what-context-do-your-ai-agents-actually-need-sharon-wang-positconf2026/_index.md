@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 1138
   has_captions: true
   language: en
-  last_updated: '2026-12-18T05:08:17.036864+00:00'
-  like_count: 6
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 8
   playlist: ''
   software:
   - positron
@@ -28,6 +28,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/c6bGnfZYfII/maxresdefault.jpg
   title: What context do your AI agents actually need? | Sharon Wang | posit::conf(2026)
   url: https://www.youtube.com/watch?v=c6bGnfZYfII
-  view_count: 798
+  view_count: 876
 ---
 

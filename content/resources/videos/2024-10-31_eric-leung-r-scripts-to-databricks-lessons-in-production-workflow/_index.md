@@ -34,7 +34,7 @@ external:  # updated automatically, do not edit
   duration: 275
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.192033+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 10
   playlist: ''
   software:
@@ -44,7 +44,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/-WpON0JdWJM/maxresdefault.jpg
   title: 'Eric Leung - R Scripts to Databricks: Lessons in Production Workflow'
   url: https://www.youtube.com/watch?v=-WpON0JdWJM
-  view_count: 661
+  view_count: 748
 ---
 image: thumbnail.jpg
 

@@ -56,14 +56,14 @@ title: Eduardo Ariño de la Rubia | Value in Data Science Beyond Models in Produ
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 8
+  comment_count: 7
   date: '2021-01-03T08:00:12Z'
   definition: hd
   description: 'ML in production is one of the most obvious ways that data science organizations create value in business. However, these models are at the very end of a long story of how quantitative research changes and enhances organizations. In this talk I will discuss how I have found DS organization to be truly transformative outside of ML in the loop. Bio: Eduardo Ariño de la Rubia is a DS manager and educator. He loves R and RStudio. He has a Masters in Negotiation, Conflict Resolution and Peacebuilding, which is probably the most useful training he could have received.'
   duration: 1382
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:17.360118+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 89
   playlist: ''
   software:
@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/PiOuWggdD34/hqdefault.jpg
   title: Eduardo Ariño de la Rubia | Value in Data Science Beyond Models in Production | RStudio (2020)
   url: https://www.youtube.com/watch?v=PiOuWggdD34
-  view_count: 1790
+  view_count: 1811
 ---
 image: thumbnail.jpg
 

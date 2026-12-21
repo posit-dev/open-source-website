@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 3998
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.767970+00:00'
-  like_count: 439
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 441
   playlist: ''
   software:
   - quarto
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/xtSFXtDf4cM/maxresdefault.jpg
   title: Meetup | Deepsha Menghani, Microsoft | Create Your Data Science Portfolio with Quarto
   url: https://www.youtube.com/watch?v=xtSFXtDf4cM
-  view_count: 14946
+  view_count: 15084
 ---
 image: thumbnail.jpg
 

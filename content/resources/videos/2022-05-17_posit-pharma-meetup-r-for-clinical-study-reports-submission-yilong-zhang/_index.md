@@ -71,8 +71,8 @@ external:  # updated automatically, do not edit
   duration: 4112
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:15.367430+00:00'
-  like_count: 89
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 90
   playlist: ''
   software:
   - rstudio
@@ -80,7 +80,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/RBVqKi3FV30/maxresdefault.jpg
   title: 'Posit Pharma Meetup: R for Clinical Study Reports & Submission | Yilong Zhang'
   url: https://www.youtube.com/watch?v=RBVqKi3FV30
-  view_count: 3189
+  view_count: 3206
 ---
 image: thumbnail.jpg
 

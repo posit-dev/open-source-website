@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3605
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 21
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/r7sRsnOPmjA/maxresdefault.jpg
   title: Data Science Hangout | Marcos Huerta, CarMax | Translating Academia Experience to Data Science
   url: https://www.youtube.com/watch?v=r7sRsnOPmjA
-  view_count: 1205
+  view_count: 1209
 ---
 image: thumbnail.jpg
 

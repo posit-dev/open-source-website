@@ -62,7 +62,7 @@ external:  # updated automatically, do not edit
   duration: 107
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:12.906407+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 12
   playlist: ''
   tags:
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/72t0KqTS4OQ/maxresdefault.jpg
   title: Posit Connect | Provide Authenticated Access to Your Data Products
   url: https://www.youtube.com/watch?v=72t0KqTS4OQ
-  view_count: 1899
+  view_count: 1983
 ---
 image: thumbnail.jpg
 

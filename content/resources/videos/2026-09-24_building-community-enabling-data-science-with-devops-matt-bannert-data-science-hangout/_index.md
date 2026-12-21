@@ -62,13 +62,13 @@ external:  # updated automatically, do not edit
   duration: 3140
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 4
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/7B0G5LXqRjU/maxresdefault.jpg
   title: Building community & enabling data science with DevOps | Matt Bannert | Data Science Hangout
   url: https://www.youtube.com/watch?v=7B0G5LXqRjU
-  view_count: 1113
+  view_count: 1128
 ---
 

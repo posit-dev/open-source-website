@@ -118,8 +118,8 @@ external:  # updated automatically, do not edit
   duration: 2275
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:12.905738+00:00'
-  like_count: 784
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 790
   people:
   - Mine Çetinkaya-Rundel
   playlist: ''
@@ -175,7 +175,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/KsBBRHAgAhM/maxresdefault.jpg
   title: Teaching the tidyverse in 2023 | Mine Çetinkaya-Rundel
   url: https://www.youtube.com/watch?v=KsBBRHAgAhM
-  view_count: 22967
+  view_count: 23334
 ---
 image: thumbnail.jpg
 

@@ -57,15 +57,15 @@ title: All the tidyverse packages
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 2
+  comment_count: 3
   date: '2026-08-06T14:23:48Z'
   definition: hd
   description: "Which is your favorite? #rstudio #tidyverse #rstats \nMusic: Cocktail Gig by Blue Dot Sessions"
   duration: 24
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.406427+00:00'
-  like_count: 24
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 28
   playlist: ''
   software:
   - rstudio
@@ -118,6 +118,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/2Re2R2B6Mzw/maxresdefault.jpg
   title: All the tidyverse packages
   url: https://www.youtube.com/watch?v=2Re2R2B6Mzw
-  view_count: 827
+  view_count: 1119
 ---
 

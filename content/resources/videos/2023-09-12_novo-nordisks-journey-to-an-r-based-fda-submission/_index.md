@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 4385
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:12.905584+00:00'
-  like_count: 234
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 232
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/t33dS17QHuA/maxresdefault.jpg
   title: Novo Nordisk's Journey to an R based FDA Submission
   url: https://www.youtube.com/watch?v=t33dS17QHuA
-  view_count: 12189
+  view_count: 12278
 ---
 image: thumbnail.jpg
 

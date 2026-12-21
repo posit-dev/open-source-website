@@ -37,8 +37,8 @@ external:  # updated automatically, do not edit
   duration: 1232
   has_captions: true
   language: en-AU
-  last_updated: '2026-09-18T13:58:10.192071+00:00'
-  like_count: 94
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 103
   playlist: ''
   software:
   - quarto
@@ -46,7 +46,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/4zy9R26B8kk/maxresdefault.jpg
   title: Cynthia Huang - Quarto for Knowledge Management
   url: https://www.youtube.com/watch?v=4zy9R26B8kk
-  view_count: 3931
+  view_count: 4715
 ---
 image: thumbnail.jpg
 

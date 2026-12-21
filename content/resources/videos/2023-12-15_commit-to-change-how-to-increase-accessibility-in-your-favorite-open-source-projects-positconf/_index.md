@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 1125
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.092852+00:00'
-  like_count: 5
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 4
   playlist: ''
   tags:
   - rstudio

@@ -45,7 +45,7 @@ external:  # updated automatically, do not edit
   duration: 1454
   has_captions: false
   language: en
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
@@ -68,6 +68,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/sKcFj3Sdx7o/maxresdefault.jpg
   title: Richard Iannone-Communicating Data Quality_ Making the Invisible Visible (and Fun!) with Pointblank
   url: https://www.youtube.com/watch?v=sKcFj3Sdx7o
-  view_count: 59
+  view_count: 60
 ---
 

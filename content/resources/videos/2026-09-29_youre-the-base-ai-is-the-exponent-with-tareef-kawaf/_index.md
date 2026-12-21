@@ -54,13 +54,13 @@ external:  # updated automatically, do not edit
   duration: 4735
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 12
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/VIB7vYg5i3A/maxresdefault.jpg
   title: You're the Base, AI Is the Exponent — with Tareef Kawaf
   url: https://www.youtube.com/watch?v=VIB7vYg5i3A
-  view_count: 1417
+  view_count: 1467
 ---
 

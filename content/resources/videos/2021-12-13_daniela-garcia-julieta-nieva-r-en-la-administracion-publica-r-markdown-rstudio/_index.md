@@ -52,7 +52,7 @@ title: Daniela Garcia & Julieta Nieva | R en la Administración Pública & R M
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 1
+  comment_count: 3
   date: '2021-12-13T13:41:55Z'
   definition: hd
   description: 'R en la Administración Pública & informes de técnicas psicométricas con R Markdown | RStudio
@@ -99,8 +99,8 @@ external:  # updated automatically, do not edit
   duration: 3981
   has_captions: false
   language: es
-  last_updated: '2026-09-18T13:58:16.153695+00:00'
-  like_count: 36
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 37
   playlist: ''
   software:
   - rstudio
@@ -108,7 +108,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/vIiQJY5V__E/maxresdefault.jpg
   title: Daniela Garcia & Julieta Nieva | R en la Administración Pública & R Markdown | RStudio
   url: https://www.youtube.com/watch?v=vIiQJY5V__E
-  view_count: 751
+  view_count: 755
 ---
 image: thumbnail.jpg
 

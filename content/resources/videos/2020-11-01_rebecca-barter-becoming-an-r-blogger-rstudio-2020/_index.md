@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 310
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 37
   playlist: ''
   software:
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/fT1nLGDvaPA/hqdefault.jpg
   title: Rebecca Barter | Becoming an R blogger | RStudio (2020)
   url: https://www.youtube.com/watch?v=fT1nLGDvaPA
-  view_count: 916
+  view_count: 917
 ---
 image: thumbnail.jpg
 

@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1151
   has_captions: true
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 9
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/-hlFNDzrTgo/maxresdefault.jpg
   title: 'From Concept to Impact: Building and Launching Shiny Apps in the Workplace - posit::conf(2023)'
   url: https://www.youtube.com/watch?v=-hlFNDzrTgo
-  view_count: 447
+  view_count: 448
 ---
 image: thumbnail.jpg
 

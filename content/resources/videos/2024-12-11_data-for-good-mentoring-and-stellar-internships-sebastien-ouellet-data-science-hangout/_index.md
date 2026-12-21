@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   duration: 3573
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:09.332871+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 5
   playlist: ''
   software:
@@ -126,7 +126,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/bMa9m-an3J0/maxresdefault.jpg
   title: Data for good, mentoring, and stellar internships | Sebastien Ouellet | Data Science Hangout
   url: https://www.youtube.com/watch?v=bMa9m-an3J0
-  view_count: 311
+  view_count: 312
 ---
 image: thumbnail.jpg
 

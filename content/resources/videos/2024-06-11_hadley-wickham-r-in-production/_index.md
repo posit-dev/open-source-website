@@ -84,7 +84,7 @@ external:  # updated automatically, do not edit
   duration: 2479
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:21.308643+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 117
   people:
   - Hadley Wickham
@@ -101,7 +101,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/BQk2-3inViM/maxresdefault.jpg
   title: Hadley Wickham - R in Production
   url: https://www.youtube.com/watch?v=BQk2-3inViM
-  view_count: 4381
+  view_count: 4421
 ---
 image: thumbnail.jpg
 

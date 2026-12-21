@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3226
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.658973+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 14
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Eii2WFLp_fg/maxresdefault.jpg
   title: Integrating video & data in sports analytics | Arielle Dror | Data Science Hangout
   url: https://www.youtube.com/watch?v=Eii2WFLp_fg
-  view_count: 543
+  view_count: 573
 ---
 image: thumbnail.jpg
 

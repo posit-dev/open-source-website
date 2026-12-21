@@ -62,7 +62,7 @@ external:  # updated automatically, do not edit
   duration: 32
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.379495+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 10
   playlist: ''
   tags:
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/s6voPVKQGls/maxresdefault.jpg
   title: Running multiple R & Python sessions at once on Posit Workbench
   url: https://www.youtube.com/watch?v=s6voPVKQGls
-  view_count: 1340
+  view_count: 1383
 ---
 image: thumbnail.jpg
 

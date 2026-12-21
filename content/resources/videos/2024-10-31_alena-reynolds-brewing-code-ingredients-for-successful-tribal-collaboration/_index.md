@@ -38,7 +38,7 @@ external:  # updated automatically, do not edit
   duration: 1283
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670864+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   playlist: ''
   software:
@@ -48,7 +48,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/SUTucSJFfXw/maxresdefault.jpg
   title: 'Alena Reynolds - bRewing code: Ingredients for successful tribal collaboration'
   url: https://www.youtube.com/watch?v=SUTucSJFfXw
-  view_count: 155
+  view_count: 160
 ---
 image: thumbnail.jpg
 

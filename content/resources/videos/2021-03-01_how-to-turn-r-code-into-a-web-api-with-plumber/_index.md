@@ -163,7 +163,7 @@ external:  # updated automatically, do not edit
   duration: 3432
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Barret Schloerke
@@ -189,7 +189,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/J0Th2QRZ7Rk/maxresdefault.jpg
   title: How to Turn R Code into a Web API with Plumber
   url: https://www.youtube.com/watch?v=J0Th2QRZ7Rk
-  view_count: 18566
+  view_count: 18650
 ---
 image: thumbnail.jpg
 

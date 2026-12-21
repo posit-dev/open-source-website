@@ -58,8 +58,8 @@ external:  # updated automatically, do not edit
   duration: 1213
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.099438+00:00'
-  like_count: 12
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 13
   playlist: ''
   software:
   - positron
@@ -73,7 +73,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/1hfu1AvQkLw/maxresdefault.jpg
   title: 'AI Coding Assistants: Hype, Help, or Hindrance? (Rebecca Barter, Arine) | posit::conf(2025)'
   url: https://www.youtube.com/watch?v=1hfu1AvQkLw
-  view_count: 281
+  view_count: 322
 ---
 image: thumbnail.jpg
 

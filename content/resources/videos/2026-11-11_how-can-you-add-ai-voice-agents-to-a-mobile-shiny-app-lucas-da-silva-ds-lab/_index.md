@@ -25,8 +25,8 @@ external:  # updated automatically, do not edit
   duration: 3383
   has_captions: true
   language: en
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
-  like_count: 4
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 8
   playlist: ''
   software:
   - data-dict
@@ -40,6 +40,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/v5iDW7g0h5w/maxresdefault.jpg
   title: How can you add AI voice agents to a mobile Shiny app? | Lucas Da Silva | DS Lab
   url: https://www.youtube.com/watch?v=v5iDW7g0h5w
-  view_count: 512
+  view_count: 951
 ---
 

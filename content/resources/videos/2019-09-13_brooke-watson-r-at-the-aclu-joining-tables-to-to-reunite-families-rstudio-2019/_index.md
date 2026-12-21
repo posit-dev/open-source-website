@@ -61,7 +61,7 @@ external:  # updated automatically, do not edit
   duration: 1042
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:18.645881+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 34
   playlist: ''
   software:
@@ -114,7 +114,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/YXWW7uK6-Xg/maxresdefault.jpg
   title: Brooke Watson | R at the ACLU Joining tables to to reunite families | RStudio (2019)
   url: https://www.youtube.com/watch?v=YXWW7uK6-Xg
-  view_count: 822
+  view_count: 826
 ---
 image: thumbnail.jpg
 

@@ -51,7 +51,7 @@ external:  # updated automatically, do not edit
   duration: 3741
   has_captions: false
   language: en-US
-  last_updated: '2026-09-18T13:58:19.321257+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 133
   people:
   - Hadley Wickham
@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ctc2kx3LxG8/maxresdefault.jpg
   title: I wrote this talk with an LLM - Hadley Wickham (useR! 2025 Keynote 1)
   url: https://www.youtube.com/watch?v=ctc2kx3LxG8
-  view_count: 5117
+  view_count: 5210
 ---
 image: thumbnail.jpg
 

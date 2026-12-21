@@ -49,7 +49,7 @@ external:  # updated automatically, do not edit
   duration: 1175
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.441247+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 25
   playlist: ''
   software:
@@ -58,7 +58,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/s0ZU4FDstfY/maxresdefault.jpg
   title: Rachael Dempsey |  Everything I learned about community building, I learned growing up in a bar
   url: https://www.youtube.com/watch?v=s0ZU4FDstfY
-  view_count: 798
+  view_count: 832
 ---
 image: thumbnail.jpg
 

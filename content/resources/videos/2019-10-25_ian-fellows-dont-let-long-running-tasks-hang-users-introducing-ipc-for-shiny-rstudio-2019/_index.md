@@ -61,7 +61,7 @@ external:  # updated automatically, do not edit
   duration: 1091
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:18.222350+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 25
   playlist: ''
   software:
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/3mDqgAYH22s/maxresdefault.jpg
   title: 'Ian Fellows | Don’t let long running tasks hang users: introducing IPC for Shiny | RStudio (2019)'
   url: https://www.youtube.com/watch?v=3mDqgAYH22s
-  view_count: 721
+  view_count: 728
 ---
 image: thumbnail.jpg
 

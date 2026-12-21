@@ -104,8 +104,8 @@ external:  # updated automatically, do not edit
   duration: 575
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:09.332495+00:00'
-  like_count: 63
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 67
   people:
   - Isabella Velásquez
   playlist: ''
@@ -161,7 +161,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/uLGe9zuuNl0/maxresdefault.jpg
   title: Create Quarto dashboards with Python
   url: https://www.youtube.com/watch?v=uLGe9zuuNl0
-  view_count: 2334
+  view_count: 2466
 ---
 image: thumbnail.jpg
 

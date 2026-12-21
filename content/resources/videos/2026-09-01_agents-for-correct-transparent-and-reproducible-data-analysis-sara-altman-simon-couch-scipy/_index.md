@@ -26,8 +26,8 @@ external:  # updated automatically, do not edit
   duration: 1834
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:19.006047+00:00'
-  like_count: 1
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 4
   people:
   - Sara Altman
   - Simon Couch
@@ -36,6 +36,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/0wdCwpXuQIw/maxresdefault.jpg
   title: Agents for Correct, Transparent, and Reproducible Data Analysis - Sara Altman & Simon Couch | SciPy
   url: https://www.youtube.com/watch?v=0wdCwpXuQIw
-  view_count: 87
+  view_count: 182
 ---
 

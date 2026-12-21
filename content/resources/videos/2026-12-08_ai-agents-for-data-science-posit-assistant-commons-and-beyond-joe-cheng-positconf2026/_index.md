@@ -23,8 +23,8 @@ external:  # updated automatically, do not edit
   duration: 1224
   has_captions: true
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 19
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 21
   people:
   - Joe Cheng
   playlist: ''
@@ -37,6 +37,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/AXgak98jOvI/maxresdefault.jpg
   title: 'AI Agents for Data Science: Posit Assistant, Commons, and Beyond | Joe Cheng | posit::conf(2026)'
   url: https://www.youtube.com/watch?v=AXgak98jOvI
-  view_count: 1519
+  view_count: 1759
 ---
 

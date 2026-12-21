@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3608
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.379776+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 8
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/jzQLRr5iITY/maxresdefault.jpg
   title: Nick Pylypiw @ Cape Fear Collective | Building up trust with stakeholders | Data Science Hangout
   url: https://www.youtube.com/watch?v=jzQLRr5iITY
-  view_count: 469
+  view_count: 472
 ---
 image: thumbnail.jpg
 

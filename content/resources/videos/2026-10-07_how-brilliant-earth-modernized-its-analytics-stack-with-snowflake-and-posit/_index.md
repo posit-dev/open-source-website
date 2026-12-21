@@ -63,8 +63,8 @@ external:  # updated automatically, do not edit
   duration: 3215
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 7
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 8
   playlist: ''
   software:
   - positron
@@ -116,6 +116,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/tv2ZatASx9o/maxresdefault.jpg
   title: How Brilliant Earth Modernized Its Analytics Stack with Snowflake and Posit
   url: https://www.youtube.com/watch?v=tv2ZatASx9o
-  view_count: 1029
+  view_count: 1090
 ---
 

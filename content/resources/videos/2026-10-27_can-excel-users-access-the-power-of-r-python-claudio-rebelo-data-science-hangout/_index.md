@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 3268
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 17
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 18
   playlist: ''
   software:
   - plumber
@@ -28,6 +28,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/121uj18oafQ/maxresdefault.jpg
   title: Can Excel users access the power of R & Python? | Claudio Rebelo | Data Science Hangout
   url: https://www.youtube.com/watch?v=121uj18oafQ
-  view_count: 1270
+  view_count: 1323
 ---
 

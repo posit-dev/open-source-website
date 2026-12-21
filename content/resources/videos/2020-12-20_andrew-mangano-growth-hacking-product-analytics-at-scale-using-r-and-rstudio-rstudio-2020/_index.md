@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1366
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 32
   playlist: ''
   software:
@@ -121,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/_cqdGK1wsVY/hqdefault.jpg
   title: Andrew Mangano | Growth Hacking - Product Analytics at Scale using R and RStudio | RStudio (2020)
   url: https://www.youtube.com/watch?v=_cqdGK1wsVY
-  view_count: 990
+  view_count: 1007
 ---
 image: thumbnail.jpg
 

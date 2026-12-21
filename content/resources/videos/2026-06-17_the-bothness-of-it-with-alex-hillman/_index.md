@@ -54,13 +54,13 @@ external:  # updated automatically, do not edit
   duration: 4664
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 8
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/yNuYfVxdi7Y/maxresdefault.jpg
   title: The Bothness of It — with Alex Hillman
   url: https://www.youtube.com/watch?v=yNuYfVxdi7Y
-  view_count: 253
+  view_count: 293
 ---
 

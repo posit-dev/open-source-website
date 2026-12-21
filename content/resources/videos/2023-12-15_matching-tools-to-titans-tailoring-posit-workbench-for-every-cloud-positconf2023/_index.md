@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1080
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.484915+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 3
   people:
   - James Blair
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/DzA2gRk4g2o/maxresdefault.jpg
   title: 'Matching Tools to Titans: Tailoring Posit Workbench for Every Cloud - posit::conf(2023)'
   url: https://www.youtube.com/watch?v=DzA2gRk4g2o
-  view_count: 171
+  view_count: 178
 ---
 image: thumbnail.jpg
 

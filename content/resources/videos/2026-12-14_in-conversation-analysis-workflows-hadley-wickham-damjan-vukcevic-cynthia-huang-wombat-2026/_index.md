@@ -57,8 +57,8 @@ external:  # updated automatically, do not edit
   duration: 3049
   has_captions: false
   language: ''
-  last_updated: '2026-12-18T05:08:17.036864+00:00'
-  like_count: 0
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 1
   people:
   - Hadley Wickham
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -66,6 +66,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/3fQw3uFiaF8/maxresdefault.jpg
   title: 'In conversation: Analysis Workflows - Hadley Wickham, Damjan Vukcevic & Cynthia Huang @ WOMBAT 2026'
   url: https://www.youtube.com/watch?v=3fQw3uFiaF8
-  view_count: 15
+  view_count: 22
 ---
 

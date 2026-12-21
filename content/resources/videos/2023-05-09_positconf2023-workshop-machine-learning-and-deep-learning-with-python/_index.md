@@ -62,8 +62,8 @@ external:  # updated automatically, do not edit
   duration: 76
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.379263+00:00'
-  like_count: 4
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 5
   playlist: ''
   tags:
   - rstudio
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/VJfj3is1zQQ/maxresdefault.jpg
   title: 'posit::conf(2023) Workshop: Machine Learning and Deep Learning with Python'
   url: https://www.youtube.com/watch?v=VJfj3is1zQQ
-  view_count: 409
+  view_count: 412
 ---
 image: thumbnail.jpg
 

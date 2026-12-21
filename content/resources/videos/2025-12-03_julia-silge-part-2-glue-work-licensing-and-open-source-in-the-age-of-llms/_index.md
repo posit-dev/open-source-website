@@ -52,7 +52,7 @@ external:  # updated automatically, do not edit
   duration: 1817
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   people:
   - Julia Silge
@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/WibR9Sumle4/maxresdefault.jpg
   title: 'Julia Silge: Part 2 — Glue work, licensing, and open source in the age of LLMs'
   url: https://www.youtube.com/watch?v=WibR9Sumle4
-  view_count: 285
+  view_count: 297
 ---
 image: thumbnail.jpg
 

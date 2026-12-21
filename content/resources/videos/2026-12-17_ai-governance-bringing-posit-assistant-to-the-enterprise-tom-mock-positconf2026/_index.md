@@ -102,7 +102,7 @@ external:  # updated automatically, do not edit
   duration: 1129
   has_captions: true
   language: en
-  last_updated: '2026-12-18T05:08:17.036864+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -112,6 +112,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/u7rETf7M7IU/maxresdefault.jpg
   title: 'AI Governance: Bringing Posit Assistant to the enterprise | Tom Mock | posit::conf(2026)'
   url: https://www.youtube.com/watch?v=u7rETf7M7IU
-  view_count: 166
+  view_count: 306
 ---
 

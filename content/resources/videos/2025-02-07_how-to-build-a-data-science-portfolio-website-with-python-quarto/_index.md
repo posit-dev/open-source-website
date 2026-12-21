@@ -31,8 +31,8 @@ external:  # updated automatically, do not edit
   duration: 3128
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:09.332537+00:00'
-  like_count: 96
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 97
   playlist: ''
   software:
   - quarto
@@ -52,7 +52,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/TbegWSPETs0/maxresdefault.jpg
   title: How to Build a Data Science Portfolio Website with Python & Quarto!
   url: https://www.youtube.com/watch?v=TbegWSPETs0
-  view_count: 3752
+  view_count: 3994
 ---
 image: thumbnail.jpg
 

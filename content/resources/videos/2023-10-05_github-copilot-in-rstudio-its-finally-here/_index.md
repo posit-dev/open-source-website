@@ -22,8 +22,8 @@ external:  # updated automatically, do not edit
   duration: 3251
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:21.309276+00:00'
-  like_count: 288
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 289
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
   - chattr
@@ -34,7 +34,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/yVq-b5xHmac/maxresdefault.jpg
   title: GitHub Copilot in Rstudio, it's finally here!
   url: https://www.youtube.com/watch?v=yVq-b5xHmac
-  view_count: 16492
+  view_count: 16615
 ---
 image: thumbnail.jpg
 

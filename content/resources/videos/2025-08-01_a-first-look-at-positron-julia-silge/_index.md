@@ -49,7 +49,7 @@ external:  # updated automatically, do not edit
   duration: 1168
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:20.752178+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 142
   people:
   - Julia Silge
@@ -61,7 +61,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/aKSrptGegeo/maxresdefault.jpg
   title: A first look at Positron - Julia Silge
   url: https://www.youtube.com/watch?v=aKSrptGegeo
-  view_count: 4202
+  view_count: 4315
 ---
 image: thumbnail.jpg
 

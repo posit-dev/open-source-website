@@ -24,7 +24,7 @@ external:  # updated automatically, do not edit
   duration: 2367
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.005509+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -39,7 +39,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/tCE9LPOQ9vg/maxresdefault.jpg
   title: 'Extracting Data From the Web: Part 2 | RStudio Webinar - 2016'
   url: https://www.youtube.com/watch?v=tCE9LPOQ9vg
-  view_count: 815
+  view_count: 819
 ---
 image: thumbnail.jpg
 

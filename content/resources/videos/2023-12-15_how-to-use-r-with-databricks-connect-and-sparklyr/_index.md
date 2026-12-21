@@ -160,8 +160,8 @@ external:  # updated automatically, do not edit
   duration: 1017
   has_captions: true
   language: en-US
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 28
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 29
   people:
   - Edgar Ruiz
   playlist: ''
@@ -188,7 +188,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/n3Wf59MI1LI/maxresdefault.jpg
   title: How to Use R with Databricks Connect and sparklyr
   url: https://www.youtube.com/watch?v=n3Wf59MI1LI
-  view_count: 2450
+  view_count: 2527
 ---
 image: thumbnail.jpg
 

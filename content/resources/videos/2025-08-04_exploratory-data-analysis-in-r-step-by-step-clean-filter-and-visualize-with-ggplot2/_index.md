@@ -146,8 +146,8 @@ external:  # updated automatically, do not edit
   duration: 1191
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 454
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 466
   playlist: ''
   software:
   - air
@@ -172,7 +172,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ndq2Mm3Dju8/maxresdefault.jpg
   title: 'Exploratory Data Analysis in R, Step by Step: Clean, Filter and Visualize with ggplot2'
   url: https://www.youtube.com/watch?v=ndq2Mm3Dju8
-  view_count: 15845
+  view_count: 17350
 ---
 image: thumbnail.jpg
 

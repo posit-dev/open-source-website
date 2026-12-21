@@ -20,7 +20,7 @@ external:  # updated automatically, do not edit
   duration: 2652
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 12
   people:
   - James Blair
@@ -31,7 +31,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/9ou_OxL7PE0/maxresdefault.jpg
   title: 'James Blair: Part 2 — Solutions engineering, critical thinking, and staying human'
   url: https://www.youtube.com/watch?v=9ou_OxL7PE0
-  view_count: 320
+  view_count: 347
 ---
 image: thumbnail.jpg
 

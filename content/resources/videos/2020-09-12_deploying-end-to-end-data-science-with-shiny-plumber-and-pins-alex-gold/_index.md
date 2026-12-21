@@ -20,7 +20,7 @@ external:  # updated automatically, do not edit
   duration: 1269
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 123
   playlist: ''
   software:
@@ -30,7 +30,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/SwjlcYC_Iqw/hqdefault.jpg
   title: Deploying End-To-End Data Science with Shiny, Plumber, and Pins - Alex Gold
   url: https://www.youtube.com/watch?v=SwjlcYC_Iqw
-  view_count: 4853
+  view_count: 4863
 ---
 image: thumbnail.jpg
 

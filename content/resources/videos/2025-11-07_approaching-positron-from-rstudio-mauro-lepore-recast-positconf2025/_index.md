@@ -29,8 +29,8 @@ external:  # updated automatically, do not edit
   duration: 302
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.659334+00:00'
-  like_count: 37
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 39
   playlist: ''
   software:
   - positron
@@ -45,7 +45,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/X6PZ_RiZp44/hqdefault.jpg
   title: Approaching Positron from RStudio (Mauro Lepore, Recast) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=X6PZ_RiZp44
-  view_count: 2301
+  view_count: 2910
 ---
 image: thumbnail.jpg
 

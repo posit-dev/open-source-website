@@ -78,7 +78,7 @@ title: How do you create custom Revealjs themes in Quarto? | Emil Hvitfeldt | Da
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 0
+  comment_count: 1
   date: '2026-10-27T20:26:27Z'
   definition: hd
   description: 'Style presentation slides with SCSS — you don’t even have to write it by hand by using reusable Quarto templates and Positron’s Theme Tweaker extension!
@@ -146,8 +146,8 @@ external:  # updated automatically, do not edit
   duration: 3377
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 14
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 20
   people:
   - Emil Hvitfeldt
   - Isabella Velásquez
@@ -161,6 +161,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ONAl7iD9h68/maxresdefault.jpg
   title: How do you create custom Revealjs themes in Quarto? | Emil Hvitfeldt | Data Science Lab
   url: https://www.youtube.com/watch?v=ONAl7iD9h68
-  view_count: 1163
+  view_count: 1318
 ---
 

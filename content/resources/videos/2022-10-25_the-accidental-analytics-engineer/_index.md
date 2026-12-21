@@ -20,7 +20,7 @@ external:  # updated automatically, do not edit
   duration: 1666
   has_captions: false
   language: en-US
-  last_updated: '2026-09-18T13:58:21.309426+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 34
   people:
   - Michael Chow
@@ -35,7 +35,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/EYdb1x1cO9U/maxresdefault.jpg
   title: The accidental analytics engineer
   url: https://www.youtube.com/watch?v=EYdb1x1cO9U
-  view_count: 1592
+  view_count: 1623
 ---
 image: thumbnail.jpg
 

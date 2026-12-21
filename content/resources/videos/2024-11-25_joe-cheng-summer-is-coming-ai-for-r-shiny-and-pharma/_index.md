@@ -63,8 +63,8 @@ external:  # updated automatically, do not edit
   duration: 2890
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 37
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 38
   people:
   - Joe Cheng
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -77,7 +77,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/AfMa1CVUdXU/maxresdefault.jpg
   title: 'Joe Cheng - Summer is Coming: AI for R, Shiny, and Pharma'
   url: https://www.youtube.com/watch?v=AfMa1CVUdXU
-  view_count: 1175
+  view_count: 1182
 ---
 image: thumbnail.jpg
 

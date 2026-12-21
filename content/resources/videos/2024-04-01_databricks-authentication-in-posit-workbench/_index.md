@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   duration: 35
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:11.311505+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   playlist: ''
   software:
@@ -116,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/c2sllTm_waA/maxresdefault.jpg
   title: Databricks Authentication in Posit Workbench
   url: https://www.youtube.com/watch?v=c2sllTm_waA
-  view_count: 743
+  view_count: 788
 ---
 image: thumbnail.jpg
 

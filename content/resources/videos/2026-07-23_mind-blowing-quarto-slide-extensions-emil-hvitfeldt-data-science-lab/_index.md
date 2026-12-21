@@ -268,8 +268,8 @@ external:  # updated automatically, do not edit
   duration: 3362
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.407002+00:00'
-  like_count: 104
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 109
   people:
   - Emil Hvitfeldt
   playlist: ''
@@ -281,6 +281,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/vQbhFORULJc/maxresdefault.jpg
   title: Mind-Blowing Quarto Slide Extensions 💬 🖍️ 🤯 | Emil Hvitfeldt | Data Science Lab
   url: https://www.youtube.com/watch?v=vQbhFORULJc
-  view_count: 3831
+  view_count: 4448
 ---
 

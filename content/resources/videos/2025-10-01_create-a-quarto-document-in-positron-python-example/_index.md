@@ -82,8 +82,8 @@ external:  # updated automatically, do not edit
   duration: 756
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 121
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 131
   people:
   - Charlotte Wickham
   playlist: ''
@@ -95,7 +95,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/QU0N--y-skA/maxresdefault.jpg
   title: Create a Quarto Document in Positron (Python Example)
   url: https://www.youtube.com/watch?v=QU0N--y-skA
-  view_count: 6263
+  view_count: 7719
 ---
 image: thumbnail.jpg
 

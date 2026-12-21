@@ -250,7 +250,7 @@ external:  # updated automatically, do not edit
   duration: 3012
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:19.320941+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 12
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   tags:
@@ -262,7 +262,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/SMgUDZ9xkHM/maxresdefault.jpg
   title: How Open Source, Python and AI Are Shaping the Data Future with Wes McKinney
   url: https://www.youtube.com/watch?v=SMgUDZ9xkHM
-  view_count: 578
+  view_count: 594
 ---
 image: thumbnail.jpg
 

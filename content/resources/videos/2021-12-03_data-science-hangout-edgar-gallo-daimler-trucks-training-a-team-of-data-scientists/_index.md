@@ -88,14 +88,14 @@ external:  # updated automatically, do not edit
   duration: 3669
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:16.153908+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 13
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/SyFcCTcERqo/maxresdefault.jpg
   title: Data Science Hangout | Edgar Gallo, Daimler Trucks | Training a Team of Data Scientists
   url: https://www.youtube.com/watch?v=SyFcCTcERqo
-  view_count: 414
+  view_count: 416
 ---
 image: thumbnail.jpg
 

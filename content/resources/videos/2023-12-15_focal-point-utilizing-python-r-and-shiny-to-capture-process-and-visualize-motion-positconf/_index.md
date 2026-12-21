@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 903
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.093068+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/yBYBYDo-NlY/maxresdefault.jpg
   title: 'FOCAL Point: Utilizing Python, R, and Shiny to Capture, Process, and Visualize Motion - posit::conf'
   url: https://www.youtube.com/watch?v=yBYBYDo-NlY
-  view_count: 307
+  view_count: 312
 ---
 image: thumbnail.jpg
 

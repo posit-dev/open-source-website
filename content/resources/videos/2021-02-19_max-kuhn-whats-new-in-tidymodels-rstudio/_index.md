@@ -76,7 +76,7 @@ external:  # updated automatically, do not edit
   duration: 983
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:17.359651+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Max Kuhn
@@ -133,7 +133,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/qEeF-ErtUAU/maxresdefault.jpg
   title: Max Kuhn | What's new in tidymodels? | RStudio
   url: https://www.youtube.com/watch?v=qEeF-ErtUAU
-  view_count: 2909
+  view_count: 2920
 ---
 image: thumbnail.jpg
 

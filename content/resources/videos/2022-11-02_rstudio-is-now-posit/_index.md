@@ -63,8 +63,8 @@ external:  # updated automatically, do not edit
   duration: 78
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.768482+00:00'
-  like_count: 338
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 336
   playlist: ''
   software:
   - rstudio
@@ -116,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/0_UNtwEh7kY/maxresdefault.jpg
   title: RStudio is now Posit!
   url: https://www.youtube.com/watch?v=0_UNtwEh7kY
-  view_count: 13404
+  view_count: 13451
 ---
 image: thumbnail.jpg
 

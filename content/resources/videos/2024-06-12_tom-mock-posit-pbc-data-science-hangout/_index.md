@@ -23,7 +23,7 @@ external:  # updated automatically, do not edit
   duration: 3415
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.945053+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 14
   people:
   - RStudio Team
@@ -37,7 +37,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/XoE6ALSubRA/maxresdefault.jpg
   title: Tom Mock @ Posit PBC | Data Science Hangout
   url: https://www.youtube.com/watch?v=XoE6ALSubRA
-  view_count: 617
+  view_count: 621
 ---
 image: thumbnail.jpg
 

@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 1179
   has_captions: true
   language: en
-  last_updated: '2026-12-18T05:08:17.036864+00:00'
-  like_count: 7
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 8
   people:
   - Neal Richardson
   playlist: ''
@@ -28,6 +28,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/8FeioycK5bE/maxresdefault.jpg
   title: MCP, or not MCP | Neal Richardson | posit::conf(2026)
   url: https://www.youtube.com/watch?v=8FeioycK5bE
-  view_count: 574
+  view_count: 626
 ---
 

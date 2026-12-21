@@ -27,8 +27,8 @@ external:  # updated automatically, do not edit
   duration: 3243
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.249905+00:00'
-  like_count: 33
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 34
   people:
   - Edgar Ruiz
   - Simon Couch
@@ -45,6 +45,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ZNHNVWUMTJA/maxresdefault.jpg
   title: 'The mall package: using LLMs with data frames in R & Python | Edgar Ruiz | Data Science Lab'
   url: https://www.youtube.com/watch?v=ZNHNVWUMTJA
-  view_count: 1375
+  view_count: 1573
 ---
 

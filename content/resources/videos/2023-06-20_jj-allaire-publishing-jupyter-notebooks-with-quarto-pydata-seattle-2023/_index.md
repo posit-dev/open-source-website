@@ -33,8 +33,8 @@ external:  # updated automatically, do not edit
   duration: 2447
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:21.637917+00:00'
-  like_count: 32
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 31
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
   - quarto
@@ -56,7 +56,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/rGgqP0othsM/maxresdefault.jpg
   title: J.J. Allaire - Publishing Jupyter Notebooks with Quarto | PyData Seattle 2023
   url: https://www.youtube.com/watch?v=rGgqP0othsM
-  view_count: 1520
+  view_count: 1536
 ---
 image: thumbnail.jpg
 

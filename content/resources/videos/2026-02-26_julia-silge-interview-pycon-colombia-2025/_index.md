@@ -43,8 +43,8 @@ external:  # updated automatically, do not edit
   duration: 1699
   has_captions: false
   language: es-419
-  last_updated: '2026-09-18T13:58:19.320801+00:00'
-  like_count: 1
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 2
   people:
   - Julia Silge
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -52,6 +52,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/M3RfTD_p3LA/maxresdefault.jpg
   title: Julia Silge - Interview PyCon Colombia 2025
   url: https://www.youtube.com/watch?v=M3RfTD_p3LA
-  view_count: 54
+  view_count: 81
 ---
 

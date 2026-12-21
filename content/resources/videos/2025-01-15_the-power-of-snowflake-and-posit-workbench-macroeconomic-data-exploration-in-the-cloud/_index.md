@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 3646
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:09.332632+00:00'
-  like_count: 69
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 70
   playlist: ''
   software:
   - rstudio
@@ -30,7 +30,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/DKpqFqhmsC8/maxresdefault.jpg
   title: 'The Power of Snowflake and Posit Workbench: Macroeconomic Data Exploration in the Cloud'
   url: https://www.youtube.com/watch?v=DKpqFqhmsC8
-  view_count: 1788
+  view_count: 1821
 ---
 image: thumbnail.jpg
 

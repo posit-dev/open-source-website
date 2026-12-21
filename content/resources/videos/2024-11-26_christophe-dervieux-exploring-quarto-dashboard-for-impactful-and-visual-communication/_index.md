@@ -34,7 +34,7 @@ external:  # updated automatically, do not edit
   duration: 1782
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:20.753298+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 14
   people:
   - Christophe Dervieux
@@ -59,7 +59,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/7Bw-Dg_xAos/hqdefault.jpg
   title: Christophe Dervieux - Exploring Quarto Dashboard for impactful and visual communication
   url: https://www.youtube.com/watch?v=7Bw-Dg_xAos
-  view_count: 658
+  view_count: 661
 ---
 image: thumbnail.jpg
 

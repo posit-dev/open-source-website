@@ -68,7 +68,7 @@ external:  # updated automatically, do not edit
   duration: 119
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.378969+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   playlist: ''
   software:
@@ -126,7 +126,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/iYKOIEHh-SU/maxresdefault.jpg
   title: 'posit::conf(2023) Workshop: Fundamentals of Package Development'
   url: https://www.youtube.com/watch?v=iYKOIEHh-SU
-  view_count: 271
+  view_count: 275
 ---
 image: thumbnail.jpg
 

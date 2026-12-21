@@ -99,8 +99,8 @@ external:  # updated automatically, do not edit
   duration: 1951
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:21.309008+00:00'
-  like_count: 74
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 73
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
   - tidyverse
@@ -111,7 +111,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/9rOefO341sI/hqdefault.jpg
   title: The Future Roadmap for the Composable Data Stack
   url: https://www.youtube.com/watch?v=9rOefO341sI
-  view_count: 2623
+  view_count: 2637
 ---
 image: thumbnail.jpg
 

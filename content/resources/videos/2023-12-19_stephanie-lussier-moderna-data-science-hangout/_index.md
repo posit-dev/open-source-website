@@ -68,14 +68,14 @@ external:  # updated automatically, do not edit
   duration: 3423
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:11.685478+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 11
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/fQK9yB8L2oA/maxresdefault.jpg
   title: Stephanie Lussier @ Moderna | Data Science Hangout
   url: https://www.youtube.com/watch?v=fQK9yB8L2oA
-  view_count: 639
+  view_count: 644
 ---
 image: thumbnail.jpg
 

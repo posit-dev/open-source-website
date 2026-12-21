@@ -42,7 +42,7 @@ external:  # updated automatically, do not edit
   duration: 591
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Edgar Ruiz
@@ -57,7 +57,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/-Fjb8LZmTSI/maxresdefault.jpg
   title: Edgar Ruiz - GitHub Copilot in RStudio
   url: https://www.youtube.com/watch?v=-Fjb8LZmTSI
-  view_count: 234
+  view_count: 253
 ---
 image: thumbnail.jpg
 

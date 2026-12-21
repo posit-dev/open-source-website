@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   duration: 1036
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:15.783704+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Rich Iannone
@@ -126,7 +126,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/-c_PUee8Cu0/maxresdefault.jpg
   title: '{gt} Table Battles || Digital Publications || RStudio'
   url: https://www.youtube.com/watch?v=-c_PUee8Cu0
-  view_count: 3945
+  view_count: 3950
 ---
 image: thumbnail.jpg
 

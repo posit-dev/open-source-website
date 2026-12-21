@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   duration: 1276
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 84
   people:
   - Thomas Lin Pedersen
@@ -125,7 +125,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/uj7A3i2fi54/hqdefault.jpg
   title: Thomas Lin Pedersen | Extending your ability to extend ggplot2 | RStudio (2020)
   url: https://www.youtube.com/watch?v=uj7A3i2fi54
-  view_count: 3374
+  view_count: 3389
 ---
 image: thumbnail.jpg
 

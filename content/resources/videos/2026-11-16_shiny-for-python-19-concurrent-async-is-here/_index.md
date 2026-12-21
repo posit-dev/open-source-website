@@ -70,8 +70,8 @@ external:  # updated automatically, do not edit
   duration: 66
   has_captions: false
   language: en
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
-  like_count: 26
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 27
   playlist: ''
   software:
   - shiny-python
@@ -124,6 +124,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/n1ArrhWGjbE/maxresdefault.jpg
   title: 'Shiny for Python 1.9: Concurrent Async Is Here!'
   url: https://www.youtube.com/watch?v=n1ArrhWGjbE
-  view_count: 1067
+  view_count: 1107
 ---
 

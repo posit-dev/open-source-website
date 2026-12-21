@@ -67,8 +67,8 @@ external:  # updated automatically, do not edit
   duration: 253
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:16.539570+00:00'
-  like_count: 59
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 58
   people:
   - RStudio Team
   playlist: ''
@@ -125,7 +125,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/CYilc-rEgjg/maxresdefault.jpg
   title: Managing COVID vaccine distribution in West Virginia | RStudio
   url: https://www.youtube.com/watch?v=CYilc-rEgjg
-  view_count: 2415
+  view_count: 2420
 ---
 image: thumbnail.jpg
 

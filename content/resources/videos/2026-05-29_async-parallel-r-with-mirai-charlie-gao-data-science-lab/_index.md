@@ -231,7 +231,7 @@ external:  # updated automatically, do not edit
   duration: 3448
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.853183+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 50
   people:
   - Charlie Gao
@@ -247,6 +247,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Vf_jmY1tMWo/maxresdefault.jpg
   title: Async & Parallel R with {mirai} | Charlie Gao | Data Science Lab
   url: https://www.youtube.com/watch?v=Vf_jmY1tMWo
-  view_count: 1380
+  view_count: 1466
 ---
 

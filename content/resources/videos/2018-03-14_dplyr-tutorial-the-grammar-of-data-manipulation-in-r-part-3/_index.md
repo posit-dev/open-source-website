@@ -160,7 +160,7 @@ external:  # updated automatically, do not edit
   duration: 1174
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -186,7 +186,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Zc_ufg4uW4U/maxresdefault.jpg
   title: 'dplyr Tutorial: The Grammar of Data Manipulation in R (Part 3)'
   url: https://www.youtube.com/watch?v=Zc_ufg4uW4U
-  view_count: 58906
+  view_count: 59211
 ---
 image: thumbnail.jpg
 

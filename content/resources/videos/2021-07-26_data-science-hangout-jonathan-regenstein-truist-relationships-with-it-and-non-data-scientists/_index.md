@@ -63,8 +63,8 @@ external:  # updated automatically, do not edit
   duration: 4155
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:16.539380+00:00'
-  like_count: 21
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 22
   playlist: ''
   software:
   - rstudio
@@ -116,7 +116,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/pNTENrov020/maxresdefault.jpg
   title: Data Science Hangout | Jonathan Regenstein, Truist | Relationships with IT and Non-Data Scientists
   url: https://www.youtube.com/watch?v=pNTENrov020
-  view_count: 1061
+  view_count: 1200
 ---
 image: thumbnail.jpg
 

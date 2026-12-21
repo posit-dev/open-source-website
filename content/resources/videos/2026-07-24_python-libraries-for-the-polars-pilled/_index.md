@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 35
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.406640+00:00'
-  like_count: 76
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 75
   playlist: ''
   software:
   - positron
@@ -118,6 +118,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/4yCE3e9m9UY/maxresdefault.jpg
   title: Python libraries for the Polars-pilled
   url: https://www.youtube.com/watch?v=4yCE3e9m9UY
-  view_count: 2276
+  view_count: 2398
 ---
 

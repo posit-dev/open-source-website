@@ -38,8 +38,8 @@ external:  # updated automatically, do not edit
   duration: 3502
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.192272+00:00'
-  like_count: 52
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 53
   playlist: ''
   software:
   - quarto
@@ -48,7 +48,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/rPeOdc8jTSE/maxresdefault.jpg
   title: Melissa van Bussel - Practical Tips for Using Generative AI in Data Science Workflows
   url: https://www.youtube.com/watch?v=rPeOdc8jTSE
-  view_count: 2660
+  view_count: 2704
 ---
 image: thumbnail.jpg
 

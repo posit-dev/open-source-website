@@ -60,8 +60,8 @@ external:  # updated automatically, do not edit
   duration: 4128
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 21
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 20
   people:
   - Hadley Wickham
   - Michael Chow
@@ -70,6 +70,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/VrERkCt0-4U/maxresdefault.jpg
   title: 'Deeply Unsexy: SQL''s Redemption Arc — with Tristan Handy'
   url: https://www.youtube.com/watch?v=VrERkCt0-4U
-  view_count: 816
+  view_count: 824
 ---
 

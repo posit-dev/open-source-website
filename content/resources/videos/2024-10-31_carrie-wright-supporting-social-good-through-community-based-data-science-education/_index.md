@@ -32,14 +32,14 @@ external:  # updated automatically, do not edit
   duration: 1252
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.630787+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/OT1Y2NkTsEI/maxresdefault.jpg
   title: Carrie Wright - Supporting Social Good Through Community-Based Data Science Education
   url: https://www.youtube.com/watch?v=OT1Y2NkTsEI
-  view_count: 161
+  view_count: 172
 ---
 image: thumbnail.jpg
 

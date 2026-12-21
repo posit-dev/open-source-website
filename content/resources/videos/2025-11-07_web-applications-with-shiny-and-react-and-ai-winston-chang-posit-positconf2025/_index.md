@@ -61,8 +61,8 @@ external:  # updated automatically, do not edit
   duration: 1175
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.099546+00:00'
-  like_count: 27
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 31
   people:
   - Winston Chang
   playlist: ''
@@ -78,7 +78,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Kh8xDym8sTg/maxresdefault.jpg
   title: Web applications with Shiny and React and AI (Winston Chang, Posit) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=Kh8xDym8sTg
-  view_count: 805
+  view_count: 1052
 ---
 image: thumbnail.jpg
 

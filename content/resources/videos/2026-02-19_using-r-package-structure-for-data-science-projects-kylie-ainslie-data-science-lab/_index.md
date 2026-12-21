@@ -24,8 +24,8 @@ external:  # updated automatically, do not edit
   duration: 3324
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.250028+00:00'
-  like_count: 44
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 46
   people:
   - Edgar Ruiz
   playlist: ''
@@ -39,7 +39,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/w1YmNcW19oI/maxresdefault.jpg
   title: Using R package structure for data science projects | Kylie Ainslie | Data Science Lab
   url: https://www.youtube.com/watch?v=w1YmNcW19oI
-  view_count: 1780
+  view_count: 2004
 ---
 image: thumbnail.jpg
 

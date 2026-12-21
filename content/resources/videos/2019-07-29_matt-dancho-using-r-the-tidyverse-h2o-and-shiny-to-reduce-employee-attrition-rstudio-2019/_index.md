@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 1220
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 118
   playlist: ''
   software:
@@ -119,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/9VztG5c1bwk/maxresdefault.jpg
   title: Matt Dancho | Using R, the Tidyverse, H2O, and Shiny to reduce employee attrition | RStudio (2019)
   url: https://www.youtube.com/watch?v=9VztG5c1bwk
-  view_count: 5619
+  view_count: 5627
 ---
 image: thumbnail.jpg
 

@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3607
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:16.154306+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 63
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Ctxf0LjlB08/maxresdefault.jpg
   title: Taylor Rodgers - PKGlobal || Manufacturing Meetup (Democratizing an ML model ) || Posit
   url: https://www.youtube.com/watch?v=Ctxf0LjlB08
-  view_count: 1698
+  view_count: 1699
 ---
 image: thumbnail.jpg
 

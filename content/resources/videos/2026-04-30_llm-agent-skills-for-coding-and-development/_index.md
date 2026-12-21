@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 38
   has_captions: false
   language: en-US
-  last_updated: '2026-09-18T13:58:06.853766+00:00'
-  like_count: 158
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 159
   playlist: ''
   software:
   - positron
@@ -118,6 +118,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/6RixTTaaY4w/maxresdefault.jpg
   title: LLM agent skills for coding and development
   url: https://www.youtube.com/watch?v=6RixTTaaY4w
-  view_count: 4412
+  view_count: 4488
 ---
 

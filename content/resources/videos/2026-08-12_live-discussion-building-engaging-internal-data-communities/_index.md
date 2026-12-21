@@ -36,13 +36,13 @@ external:  # updated automatically, do not edit
   duration: 3503
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.406367+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/F0c-65hpx3s/maxresdefault.jpg
   title: 'Live discussion: Building Engaging Internal Data Communities'
   url: https://www.youtube.com/watch?v=F0c-65hpx3s
-  view_count: 241
+  view_count: 267
 ---
 

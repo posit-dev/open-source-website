@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 827
   has_captions: true
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   software:
@@ -28,6 +28,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/DuyXLYlZGbQ/maxresdefault.jpg
   title: Building the Future of Data Science & AI with Posit + AWS | Jagjit Dhaliwal | posit::conf(2026)
   url: https://www.youtube.com/watch?v=DuyXLYlZGbQ
-  view_count: 855
+  view_count: 891
 ---
 

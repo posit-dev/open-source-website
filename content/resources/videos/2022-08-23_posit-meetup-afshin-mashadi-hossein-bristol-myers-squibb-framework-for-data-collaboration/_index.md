@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 4764
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:15.366766+00:00'
-  like_count: 62
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 61
   playlist: ''
   software:
   - rstudio
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/pbNhZ-FgjE8/maxresdefault.jpg
   title: Posit Meetup | Afshin Mashadi-Hossein, Bristol Myers Squibb | Framework for Data Collaboration
   url: https://www.youtube.com/watch?v=pbNhZ-FgjE8
-  view_count: 1989
+  view_count: 1991
 ---
 image: thumbnail.jpg
 

@@ -50,8 +50,8 @@ external:  # updated automatically, do not edit
   duration: 1110
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.659666+00:00'
-  like_count: 8
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 9
   playlist: ''
   software:
   - dplyr
@@ -69,7 +69,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/frxq6fz1JbM/maxresdefault.jpg
   title: Building Multilingual Data Science Teams (Michael Thomas, Ketchbrook Analytics) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=frxq6fz1JbM
-  view_count: 277
+  view_count: 285
 ---
 image: thumbnail.jpg
 

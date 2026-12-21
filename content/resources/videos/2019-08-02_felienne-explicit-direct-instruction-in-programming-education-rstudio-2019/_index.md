@@ -62,7 +62,7 @@ external:  # updated automatically, do not edit
   duration: 3370
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 34
   playlist: ''
   software:
@@ -115,7 +115,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/CgR5mSAGxtA/maxresdefault.jpg
   title: Felienne | Explicit Direct Instruction in Programming Education | RStudio (2019)
   url: https://www.youtube.com/watch?v=CgR5mSAGxtA
-  view_count: 1317
+  view_count: 1346
 ---
 image: thumbnail.jpg
 

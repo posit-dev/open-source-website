@@ -29,7 +29,7 @@ external:  # updated automatically, do not edit
   duration: 305
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.659216+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 5
   playlist: ''
   software:
@@ -45,7 +45,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/LYqYZd4IaJk/maxresdefault.jpg
   title: It's all fun and games til your analysis code is finished (Alex Rossell Hayes) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=LYqYZd4IaJk
-  view_count: 296
+  view_count: 306
 ---
 image: thumbnail.jpg
 

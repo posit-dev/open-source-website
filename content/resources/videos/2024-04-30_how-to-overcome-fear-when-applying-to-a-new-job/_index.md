@@ -62,8 +62,8 @@ external:  # updated automatically, do not edit
   duration: 25
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.945459+00:00'
-  like_count: 24
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 28
   playlist: ''
   tags:
   - rstudio
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/NC9pzRRxwO4/maxresdefault.jpg
   title: How to overcome fear when applying to a new job
   url: https://www.youtube.com/watch?v=NC9pzRRxwO4
-  view_count: 1391
+  view_count: 1610
 ---
 image: thumbnail.jpg
 

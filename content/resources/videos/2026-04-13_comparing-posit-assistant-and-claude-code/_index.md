@@ -21,8 +21,8 @@ external:  # updated automatically, do not edit
   duration: 1319
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.854203+00:00'
-  like_count: 164
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 174
   people:
   - Sara Altman
   - Simon Couch
@@ -33,6 +33,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/7GI6-4J0AXA/maxresdefault.jpg
   title: Comparing Posit Assistant and Claude Code
   url: https://www.youtube.com/watch?v=7GI6-4J0AXA
-  view_count: 7558
+  view_count: 9236
 ---
 

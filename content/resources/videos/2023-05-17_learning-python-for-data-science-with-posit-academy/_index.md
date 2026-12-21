@@ -36,14 +36,14 @@ external:  # updated automatically, do not edit
   duration: 3690
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:12.906384+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 163
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/IpUhSZPqTaE/maxresdefault.jpg
   title: Learning Python for Data Science with Posit Academy
   url: https://www.youtube.com/watch?v=IpUhSZPqTaE
-  view_count: 5404
+  view_count: 5406
 ---
 image: thumbnail.jpg
 

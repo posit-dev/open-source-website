@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   duration: 167
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.379457+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 32
   playlist: ''
   software:
@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/xj1TwjG0rwc/maxresdefault.jpg
   title: Deploying a Shiny for Python application with Posit Connect
   url: https://www.youtube.com/watch?v=xj1TwjG0rwc
-  view_count: 3831
+  view_count: 3924
 ---
 image: thumbnail.jpg
 

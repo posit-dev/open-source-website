@@ -66,8 +66,8 @@ external:  # updated automatically, do not edit
   duration: 48
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.853939+00:00'
-  like_count: 109
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 108
   playlist: ''
   software:
   - positron
@@ -122,6 +122,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/a0akCrRsKY0/maxresdefault.jpg
   title: What are the lifecycle badges on tidyverse packages?
   url: https://www.youtube.com/watch?v=a0akCrRsKY0
-  view_count: 3138
+  view_count: 3175
 ---
 

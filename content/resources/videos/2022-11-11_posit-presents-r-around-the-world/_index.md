@@ -62,7 +62,7 @@ external:  # updated automatically, do not edit
   duration: 144
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:13.768413+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 88
   playlist: ''
   tags:
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/IkbpZZsm87U/maxresdefault.jpg
   title: 'Posit Presents: R Around the World'
   url: https://www.youtube.com/watch?v=IkbpZZsm87U
-  view_count: 2140
+  view_count: 2144
 ---
 image: thumbnail.jpg
 

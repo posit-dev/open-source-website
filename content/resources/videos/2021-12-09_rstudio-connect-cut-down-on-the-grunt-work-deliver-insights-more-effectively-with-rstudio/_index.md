@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3762
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:16.153757+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 130
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/6nz_N_xA3I8/maxresdefault.jpg
   title: RStudio Connect | Cut down on the grunt work. Deliver insights more effectively with RStudio
   url: https://www.youtube.com/watch?v=6nz_N_xA3I8
-  view_count: 4005
+  view_count: 4011
 ---
 image: thumbnail.jpg
 

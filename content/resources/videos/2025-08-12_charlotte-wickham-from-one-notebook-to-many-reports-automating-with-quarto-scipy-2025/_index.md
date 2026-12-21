@@ -32,8 +32,8 @@ external:  # updated automatically, do not edit
   duration: 1814
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:19.320719+00:00'
-  like_count: 7
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 8
   people:
   - Charlotte Wickham
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -43,6 +43,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ZERDZ5JtP50/maxresdefault.jpg
   title: 'Charlotte Wickham - From One Notebook to Many Reports: Automating with Quarto | SciPy 2025'
   url: https://www.youtube.com/watch?v=ZERDZ5JtP50
-  view_count: 271
+  view_count: 280
 ---
 

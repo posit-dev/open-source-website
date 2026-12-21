@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1351
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 86
   playlist: ''
   software:
@@ -122,7 +122,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/SE6TnUV4nC4/hqdefault.jpg
   title: Colin Fay | Production-grade Shiny Apps with golem | RStudio (2020)
   url: https://www.youtube.com/watch?v=SE6TnUV4nC4
-  view_count: 5254
+  view_count: 5305
 ---
 image: thumbnail.jpg
 

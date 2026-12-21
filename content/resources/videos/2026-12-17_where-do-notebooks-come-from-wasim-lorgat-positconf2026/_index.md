@@ -22,8 +22,8 @@ external:  # updated automatically, do not edit
   duration: 1174
   has_captions: true
   language: en
-  last_updated: '2026-12-18T05:08:17.036864+00:00'
-  like_count: 4
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 6
   people:
   - Wasim Lorgat
   playlist: ''
@@ -35,6 +35,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/uJ89B7SyXU0/maxresdefault.jpg
   title: Where Do Notebooks Come From? | Wasim Lorgat | posit::conf(2026)
   url: https://www.youtube.com/watch?v=uJ89B7SyXU0
-  view_count: 203
+  view_count: 393
 ---
 

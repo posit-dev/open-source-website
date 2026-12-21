@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 1362
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 124
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 123
   playlist: ''
   software:
   - rstudio
@@ -119,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/FRF0c0Wls3E/hqdefault.jpg
   title: 'Henrik Bengtsson | Future: Simple Async, Parallel & Distributed Processing in R | RStudio (2020)'
   url: https://www.youtube.com/watch?v=FRF0c0Wls3E
-  view_count: 2855
+  view_count: 2859
 ---
 image: thumbnail.jpg
 

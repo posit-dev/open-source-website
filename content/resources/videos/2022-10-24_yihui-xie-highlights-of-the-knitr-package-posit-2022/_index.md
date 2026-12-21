@@ -26,7 +26,7 @@ external:  # updated automatically, do not edit
   duration: 1178
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.768812+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 42
   playlist: ''
   software:
@@ -36,7 +36,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/QZ9mAzrNN3I/maxresdefault.jpg
   title: Yihui Xie | Highlights of the Knitr Package | Posit (2022)
   url: https://www.youtube.com/watch?v=QZ9mAzrNN3I
-  view_count: 1447
+  view_count: 1468
 ---
 image: thumbnail.jpg
 

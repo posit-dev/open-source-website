@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1334
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.092984+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 18
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/s0vRrQtchfM/maxresdefault.jpg
   title: 'Motley Crews: Collaborating with Quarto - posit::conf(2023)'
   url: https://www.youtube.com/watch?v=s0vRrQtchfM
-  view_count: 871
+  view_count: 884
 ---
 image: thumbnail.jpg
 

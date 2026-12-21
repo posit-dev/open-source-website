@@ -74,7 +74,7 @@ title: 'Building Posit Assistant: An AI Agent for Data Science and Analysis'
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 7
+  comment_count: 8
   date: '2026-04-24T19:31:43Z'
   definition: hd
   description: 'How do you build an AI agent specifically for the complex, iterative nature of data science and analysis? The Test Set podcast host Michael Chow talks to four Posit engineers about how they built Posit Assistant and what they learned in the process.
@@ -95,8 +95,8 @@ external:  # updated automatically, do not edit
   duration: 504
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.853968+00:00'
-  like_count: 107
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 116
   people:
   - George Stagg
   - Michael Chow
@@ -152,6 +152,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/A2samrgWZyo/maxresdefault.jpg
   title: 'Building Posit Assistant: An AI Agent for Data Science and Analysis'
   url: https://www.youtube.com/watch?v=A2samrgWZyo
-  view_count: 3479
+  view_count: 4118
 ---
 

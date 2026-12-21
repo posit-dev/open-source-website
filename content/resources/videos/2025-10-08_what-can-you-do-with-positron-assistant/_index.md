@@ -100,8 +100,8 @@ external:  # updated automatically, do not edit
   duration: 79
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:08.448453+00:00'
-  like_count: 34
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 36
   playlist: ''
   software:
   - positron
@@ -153,7 +153,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/X_eqwFFH4jI/hqdefault.jpg
   title: What can you do with Positron Assistant?
   url: https://www.youtube.com/watch?v=X_eqwFFH4jI
-  view_count: 2464
+  view_count: 2731
 ---
 image: thumbnail.jpg
 

@@ -78,7 +78,7 @@ title: Real-World Python Dashboard Project w/ Quarto! (Airbnb Review Analysis)
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 2
+  comment_count: 4
   date: '2024-12-20T20:27:43Z'
   definition: hd
   description: 'In this video we use real-world Airbnb data to put together a dashboard with Quarto & Python. We start with the basics of layout and simple components and then progress to more advanced topics such as integrating Shiny within your Quarto doc.
@@ -127,7 +127,7 @@ external:  # updated automatically, do not edit
   duration: 3148
   has_captions: false
   language: en-US
-  last_updated: '2026-09-18T13:58:09.332793+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 103
   playlist: ''
   software:
@@ -160,7 +160,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/gCLCn4TVlWo/maxresdefault.jpg
   title: Real-World Python Dashboard Project w/ Quarto! (Airbnb Review Analysis)
   url: https://www.youtube.com/watch?v=gCLCn4TVlWo
-  view_count: 3442
+  view_count: 3647
 ---
 image: thumbnail.jpg
 

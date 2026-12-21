@@ -62,13 +62,13 @@ external:  # updated automatically, do not edit
   duration: 3192
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 10
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/nvCX3_fv_T0/maxresdefault.jpg
   title: Epidemiology using real world data | Cori Campbell | Data Science Hangout
   url: https://www.youtube.com/watch?v=nvCX3_fv_T0
-  view_count: 1061
+  view_count: 1081
 ---
 

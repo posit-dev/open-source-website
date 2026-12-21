@@ -31,7 +31,7 @@ title: The Code Doesn't Lie — with Mike Bostock
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 0
+  comment_count: 1
   date: '2026-06-09T17:18:37Z'
   definition: hd
   description: 'Mike Bostock made D3 when the browser was still a joke. He built bl.ocks when people needed somewhere to share their work. Now he''s building Observable — reactive notebooks with an AI that actually looks at what it made. In this episode: the three-GIF bar chart that launched 25 years of viz, why open source needs both intrinsic and extrinsic motivation, and why an agent that can''t see its own output is likely to be confidently wrong.
@@ -58,13 +58,13 @@ external:  # updated automatically, do not edit
   duration: 4161
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 21
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 24
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/9Y4o6GDDUyM/maxresdefault.jpg
   title: The Code Doesn't Lie — with Mike Bostock
   url: https://www.youtube.com/watch?v=9Y4o6GDDUyM
-  view_count: 635
+  view_count: 760
 ---
 

@@ -61,7 +61,7 @@ external:  # updated automatically, do not edit
   duration: 932
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 20
   playlist: ''
   software:
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/jym_cT0Pi5A/maxresdefault.jpg
   title: Jeffrey Arnold | Solving R for data science | RStudio (2019)
   url: https://www.youtube.com/watch?v=jym_cT0Pi5A
-  view_count: 1166
+  view_count: 1173
 ---
 image: thumbnail.jpg
 

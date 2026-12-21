@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   duration: 3332
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.448449+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   software:
@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/j5XymOoMjMo/maxresdefault.jpg
   title: Supporting 100 Data Scientists with a Small Team | Mike Thomson | Data Science Hangout
   url: https://www.youtube.com/watch?v=j5XymOoMjMo
-  view_count: 246
+  view_count: 247
 ---
 image: thumbnail.jpg
 

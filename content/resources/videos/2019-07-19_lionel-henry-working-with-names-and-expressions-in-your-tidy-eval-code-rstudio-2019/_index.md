@@ -66,8 +66,8 @@ external:  # updated automatically, do not edit
   duration: 971
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 87
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 86
   people:
   - Lionel Henry
   playlist: ''
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/2-gknoyjL3A/maxresdefault.jpg
   title: Lionel Henry | Working with names and expressions in your tidy eval code | RStudio (2019)
   url: https://www.youtube.com/watch?v=2-gknoyjL3A
-  view_count: 3285
+  view_count: 3290
 ---
 image: thumbnail.jpg
 

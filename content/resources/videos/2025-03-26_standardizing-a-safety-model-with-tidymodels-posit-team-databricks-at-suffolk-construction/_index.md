@@ -95,7 +95,7 @@ external:  # updated automatically, do not edit
   duration: 1764
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 29
   playlist: ''
   software:
@@ -108,7 +108,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/yavHEWpgrCQ/maxresdefault.jpg
   title: Standardizing a safety model with tidymodels, Posit Team & Databricks at Suffolk Construction
   url: https://www.youtube.com/watch?v=yavHEWpgrCQ
-  view_count: 1218
+  view_count: 1222
 ---
 image: thumbnail.jpg
 

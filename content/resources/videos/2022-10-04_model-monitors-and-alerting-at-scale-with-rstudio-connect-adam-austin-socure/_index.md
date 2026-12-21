@@ -24,7 +24,7 @@ external:  # updated automatically, do not edit
   duration: 4883
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:14.441363+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 40
   playlist: ''
   software:
@@ -38,7 +38,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/25TDT3cFigU/maxresdefault.jpg
   title: Model Monitors and Alerting at Scale with RStudio Connect | Adam Austin, Socure
   url: https://www.youtube.com/watch?v=25TDT3cFigU
-  view_count: 3169
+  view_count: 3171
 ---
 image: thumbnail.jpg
 

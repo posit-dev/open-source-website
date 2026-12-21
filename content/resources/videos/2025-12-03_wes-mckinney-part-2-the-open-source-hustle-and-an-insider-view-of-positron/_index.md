@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   duration: 1594
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   software:
@@ -72,7 +72,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/jhCDGc5YlOw/maxresdefault.jpg
   title: 'Wes McKinney: Part 2 — The open source hustle and an insider view of Positron'
   url: https://www.youtube.com/watch?v=jhCDGc5YlOw
-  view_count: 244
+  view_count: 284
 ---
 image: thumbnail.jpg
 

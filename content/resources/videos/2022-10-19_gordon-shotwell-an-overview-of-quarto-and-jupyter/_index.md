@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   duration: 853
   has_captions: false
   language: en-CA
-  last_updated: '2026-09-18T13:58:21.309248+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
@@ -47,7 +47,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Qdq62tslDA8/maxresdefault.jpg
   title: Gordon Shotwell - An overview of Quarto, and Jupyter
   url: https://www.youtube.com/watch?v=Qdq62tslDA8
-  view_count: 817
+  view_count: 829
 ---
 image: thumbnail.jpg
 

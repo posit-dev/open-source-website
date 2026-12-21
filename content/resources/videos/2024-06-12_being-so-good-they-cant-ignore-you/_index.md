@@ -62,7 +62,7 @@ external:  # updated automatically, do not edit
   duration: 30
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.945017+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 31
   playlist: ''
   tags:
@@ -113,7 +113,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/djoAVyrRBdw/maxresdefault.jpg
   title: Being SO good they can't ignore you
   url: https://www.youtube.com/watch?v=djoAVyrRBdw
-  view_count: 1513
+  view_count: 1538
 ---
 image: thumbnail.jpg
 

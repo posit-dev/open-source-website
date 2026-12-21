@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 3069
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.948881+00:00'
-  like_count: 21
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 22
   playlist: ''
   software:
   - tidymodels
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/K7K6yMjinVI/maxresdefault.jpg
   title: Data Science in the Energy Industry | Frank Hull | Data Science Hangout
   url: https://www.youtube.com/watch?v=K7K6yMjinVI
-  view_count: 690
+  view_count: 693
 ---
 image: thumbnail.jpg
 

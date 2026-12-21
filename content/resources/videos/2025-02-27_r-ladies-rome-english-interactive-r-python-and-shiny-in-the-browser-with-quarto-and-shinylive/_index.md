@@ -97,7 +97,7 @@ external:  # updated automatically, do not edit
   duration: 4142
   has_captions: false
   language: en-US
-  last_updated: '2026-09-18T13:58:20.752669+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 29
   people:
   - Isabella Velásquez
@@ -125,7 +125,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/59DSo_jjTpI/maxresdefault.jpg
   title: R-Ladies Rome (English) - Interactive R, Python, and Shiny in the Browser with Quarto and Shinylive
   url: https://www.youtube.com/watch?v=59DSo_jjTpI
-  view_count: 1067
+  view_count: 1103
 ---
 image: thumbnail.jpg
 

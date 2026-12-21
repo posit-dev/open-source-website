@@ -215,8 +215,8 @@ external:  # updated automatically, do not edit
   duration: 3323
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:06.853152+00:00'
-  like_count: 27
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 28
   playlist: ''
   software:
   - btw
@@ -226,6 +226,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/LY01TUlp_pw/maxresdefault.jpg
   title: Should your shiny app be an R package? | Martin Frigaard | Data Science Hangout
   url: https://www.youtube.com/watch?v=LY01TUlp_pw
-  view_count: 834
+  view_count: 871
 ---
 

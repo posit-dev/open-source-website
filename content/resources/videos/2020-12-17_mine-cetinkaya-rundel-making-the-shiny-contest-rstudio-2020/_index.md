@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 1251
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 17
   people:
   - Mine Çetinkaya-Rundel
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Tx90IBAmd-s/hqdefault.jpg
   title: Mine Çetinkaya-Rundel | Making the Shiny Contest | RStudio (2020)
   url: https://www.youtube.com/watch?v=Tx90IBAmd-s
-  view_count: 813
+  view_count: 818
 ---
 image: thumbnail.jpg
 

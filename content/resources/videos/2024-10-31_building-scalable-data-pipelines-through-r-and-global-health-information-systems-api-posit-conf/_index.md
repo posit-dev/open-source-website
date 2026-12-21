@@ -32,14 +32,14 @@ external:  # updated automatically, do not edit
   duration: 1188
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.192129+00:00'
-  like_count: 5
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 6
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/AAtauBhZvHg/maxresdefault.jpg
   title: Building scalable data pipelines through R and global health information systems' API - posit conf
   url: https://www.youtube.com/watch?v=AAtauBhZvHg
-  view_count: 381
+  view_count: 388
 ---
 image: thumbnail.jpg
 

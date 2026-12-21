@@ -72,7 +72,7 @@ title: 'New Positron Updates: Import Data, uv, Inline Quarto, Julia'
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 2
+  comment_count: 4
   date: '2026-11-09T14:23:33Z'
   definition: hd
   description: 'The Positron IDE has had some huge updates! Here are four major new features:
@@ -94,8 +94,8 @@ external:  # updated automatically, do not edit
   duration: 121
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 20
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 22
   playlist: ''
   software:
   - positron
@@ -148,6 +148,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/sKxoUEG5yxc/maxresdefault.jpg
   title: 'New Positron Updates: Import Data, uv, Inline Quarto, Julia'
   url: https://www.youtube.com/watch?v=sKxoUEG5yxc
-  view_count: 1094
+  view_count: 1449
 ---
 

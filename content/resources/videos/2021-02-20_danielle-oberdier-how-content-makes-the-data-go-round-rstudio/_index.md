@@ -63,7 +63,7 @@ external:  # updated automatically, do not edit
   duration: 304
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.946414+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/psYq87xx9Js/maxresdefault.jpg
   title: Danielle Oberdier | How Content Makes the Data Go 'Round | RStudio
   url: https://www.youtube.com/watch?v=psYq87xx9Js
-  view_count: 181
+  view_count: 182
 ---
 image: thumbnail.jpg
 

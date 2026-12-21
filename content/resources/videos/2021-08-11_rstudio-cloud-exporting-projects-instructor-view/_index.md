@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 55
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.539241+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 9
   people:
   - RStudio Team
@@ -119,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/4jm8q74gRnc/maxresdefault.jpg
   title: RStudio Cloud | Exporting Projects | Instructor View
   url: https://www.youtube.com/watch?v=4jm8q74gRnc
-  view_count: 2347
+  view_count: 2388
 ---
 image: thumbnail.jpg
 

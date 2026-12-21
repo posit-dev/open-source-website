@@ -67,7 +67,7 @@ external:  # updated automatically, do not edit
   duration: 1359
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:18.222645+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 100
   people:
   - Max Kuhn
@@ -125,7 +125,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ZFTjroC8bTg/maxresdefault.jpg
   title: Max Kuhn | parsnip A tidy model interface | RStudio (2019)
   url: https://www.youtube.com/watch?v=ZFTjroC8bTg
-  view_count: 4800
+  view_count: 4813
 ---
 image: thumbnail.jpg
 

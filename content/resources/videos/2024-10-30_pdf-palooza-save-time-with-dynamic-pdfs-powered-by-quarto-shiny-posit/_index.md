@@ -62,8 +62,8 @@ external:  # updated automatically, do not edit
   duration: 1904
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 77
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 76
   playlist: ''
   software:
   - quarto
@@ -72,7 +72,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/dCoHNIPQzJE/maxresdefault.jpg
   title: PDF Palooza 🎉 Save time with dynamic PDFs powered by Quarto, Shiny & Posit
   url: https://www.youtube.com/watch?v=dCoHNIPQzJE
-  view_count: 3073
+  view_count: 3124
 ---
 image: thumbnail.jpg
 

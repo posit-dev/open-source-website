@@ -20,7 +20,7 @@ title: 'quickr: Translate R to Fortran for Improved Performance - Tomaz Kalinows
 
 external:  # updated automatically, do not edit
   channel: useR! Conference
-  comment_count: 0
+  comment_count: 1
   date: '2025-10-28T22:05:51Z'
   definition: hd
   description: 'This talk introduces ''quickr'', an R package designed to make numerical R code faster by translating R functions to Fortran. While R code offers great flexibility, it often comes at the expense of performance, especially for computationally intensive tasks. To achieve better speed, users typically need to rewrite performance-critical code in compiled languages like C or Fortran, which adds complexity and creates maintenance overhead.
@@ -36,14 +36,14 @@ external:  # updated automatically, do not edit
   duration: 872
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.321069+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 16
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   tags: []
   thumbnail: https://i.ytimg.com/vi/JELG5jktC5E/maxresdefault.jpg
   title: 'quickr: Translate R to Fortran for Improved Performance - Tomaz Kalinowski'
   url: https://www.youtube.com/watch?v=JELG5jktC5E
-  view_count: 195
+  view_count: 219
 ---
 image: thumbnail.jpg
 

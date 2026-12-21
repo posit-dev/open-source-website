@@ -67,8 +67,8 @@ external:  # updated automatically, do not edit
   duration: 1144
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.093034+00:00'
-  like_count: 24
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 23
   people:
   - Garrick Aden-Buie
   playlist: ''
@@ -125,7 +125,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/tq5Uwbexk3k/maxresdefault.jpg
   title: 'epoxy: Super Glue for Data-driven Reports and Shiny Apps - posit::conf(2023)'
   url: https://www.youtube.com/watch?v=tq5Uwbexk3k
-  view_count: 659
+  view_count: 662
 ---
 image: thumbnail.jpg
 

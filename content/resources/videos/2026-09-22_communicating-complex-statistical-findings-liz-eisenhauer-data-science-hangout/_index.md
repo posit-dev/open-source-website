@@ -62,13 +62,13 @@ external:  # updated automatically, do not edit
   duration: 3332
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 7
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 8
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/twr5qGV_t54/maxresdefault.jpg
   title: Communicating complex statistical findings | Liz Eisenhauer | Data Science Hangout
   url: https://www.youtube.com/watch?v=twr5qGV_t54
-  view_count: 1293
+  view_count: 1315
 ---
 

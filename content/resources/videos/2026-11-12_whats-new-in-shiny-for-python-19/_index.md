@@ -70,7 +70,7 @@ external:  # updated automatically, do not edit
   duration: 60
   has_captions: false
   language: en
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 13
   playlist: ''
   software:
@@ -124,6 +124,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/QKGpnrY5uK0/maxresdefault.jpg
   title: What's new in Shiny for Python 1.9?
   url: https://www.youtube.com/watch?v=QKGpnrY5uK0
-  view_count: 469
+  view_count: 484
 ---
 

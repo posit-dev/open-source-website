@@ -25,7 +25,7 @@ external:  # updated automatically, do not edit
   duration: 942
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.087926+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 6
   playlist: ''
   software:
@@ -34,7 +34,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/PJUHRI30HBs/maxresdefault.jpg
   title: Jim Kloet | Garbage Data, And What To Do About Them | RStudio (2022)
   url: https://www.youtube.com/watch?v=PJUHRI30HBs
-  view_count: 302
+  view_count: 305
 ---
 image: thumbnail.jpg
 

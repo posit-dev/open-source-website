@@ -127,8 +127,8 @@ external:  # updated automatically, do not edit
   duration: 1689
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 160
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 169
   playlist: ''
   software:
   - rstudio
@@ -150,7 +150,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/-fzwm4ZhVQQ/maxresdefault.jpg
   title: 'Posit Cloud Tutorial: How to Get Started with R and RStudio in Your Browser'
   url: https://www.youtube.com/watch?v=-fzwm4ZhVQQ
-  view_count: 13642
+  view_count: 14839
 ---
 image: thumbnail.jpg
 

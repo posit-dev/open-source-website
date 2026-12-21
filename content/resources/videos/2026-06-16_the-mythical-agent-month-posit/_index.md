@@ -63,14 +63,14 @@ external:  # updated automatically, do not edit
   duration: 2274
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.006122+00:00'
-  like_count: 10
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 31
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   tags:
   - AI
   thumbnail: https://i.ytimg.com/vi/YQrsuZgPJ8g/maxresdefault.jpg
   title: The Mythical Agent-Month | Posit
   url: https://www.youtube.com/watch?v=YQrsuZgPJ8g
-  view_count: 231
+  view_count: 724
 ---
 

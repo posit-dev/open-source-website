@@ -210,8 +210,8 @@ external:  # updated automatically, do not edit
   duration: 3320
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 90
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 92
   playlist: ''
   software:
   - quarto
@@ -236,7 +236,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/O4AFJT4A858/maxresdefault.jpg
   title: 'How to Deploy a Shiny App in 2026: Hosting Options Compared'
   url: https://www.youtube.com/watch?v=O4AFJT4A858
-  view_count: 3359
+  view_count: 4070
 ---
 image: thumbnail.jpg
 

@@ -63,8 +63,8 @@ external:  # updated automatically, do not edit
   duration: 1868
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:21.308596+00:00'
-  like_count: 29
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 28
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
   - dplyr
@@ -76,7 +76,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/YPnNNgv_t0A/hqdefault.jpg
   title: Ask Hadley Anything
   url: https://www.youtube.com/watch?v=YPnNNgv_t0A
-  view_count: 829
+  view_count: 835
 ---
 image: thumbnail.jpg
 

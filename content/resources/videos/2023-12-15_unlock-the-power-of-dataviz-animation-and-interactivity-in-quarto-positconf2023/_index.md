@@ -67,8 +67,8 @@ external:  # updated automatically, do not edit
   duration: 818
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.484798+00:00'
-  like_count: 138
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 140
   playlist: ''
   software:
   - crosstalk
@@ -124,7 +124,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/AbuK2F57NEs/maxresdefault.jpg
   title: Unlock the Power of DataViz Animation and Interactivity in Quarto - posit::conf(2023)
   url: https://www.youtube.com/watch?v=AbuK2F57NEs
-  view_count: 3783
+  view_count: 3852
 ---
 image: thumbnail.jpg
 

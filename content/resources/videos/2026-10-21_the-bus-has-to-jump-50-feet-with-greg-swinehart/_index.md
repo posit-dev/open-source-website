@@ -38,7 +38,7 @@ title: The Bus Has to Jump 50 Feet — with Greg Swinehart
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 0
+  comment_count: 1
   date: '2026-10-21T17:07:51Z'
   definition: hd
   description: 'When Greg Swinehart mocked up the first rstudio.org, JJ Allaire and Joe Cheng sent it back for looking too much like a “real software company.” He''s been at it ever since, from hex stickers to Shiny''s new look. He and Michael Chow get into the "JJ Allaire patented heat index," why the best design would have no words on it, and the four-person crew with a broken laptop that redesigned every Safeway. Plus, Michael''s rstudio::conf pecan pie heist.
@@ -65,8 +65,8 @@ external:  # updated automatically, do not edit
   duration: 3309
   has_captions: false
   language: ''
-  last_updated: '2026-12-03T09:21:40.886335+00:00'
-  like_count: 1
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 2
   people:
   - Greg Swinehart
   - Hadley Wickham
@@ -81,6 +81,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/grxvyhB7o70/maxresdefault.jpg
   title: The Bus Has to Jump 50 Feet — with Greg Swinehart
   url: https://www.youtube.com/watch?v=grxvyhB7o70
-  view_count: 823
+  view_count: 951
 ---
 

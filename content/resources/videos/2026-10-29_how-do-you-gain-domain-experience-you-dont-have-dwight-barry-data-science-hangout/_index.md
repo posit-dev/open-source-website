@@ -68,13 +68,13 @@ external:  # updated automatically, do not edit
   duration: 3180
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 19
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 22
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/ZLiePhKtqJU/maxresdefault.jpg
   title: How do you gain domain experience you don't have? | Dwight Barry | Data Science Hangout
   url: https://www.youtube.com/watch?v=ZLiePhKtqJU
-  view_count: 1419
+  view_count: 1514
 ---
 

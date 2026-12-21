@@ -24,14 +24,14 @@ external:  # updated automatically, do not edit
   duration: 894
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:14.088212+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/rpYqqUlbpIw/maxresdefault.jpg
   title: Ellis Hughes | Packages and Process | Posit (2022)
   url: https://www.youtube.com/watch?v=rpYqqUlbpIw
-  view_count: 223
+  view_count: 224
 ---
 image: thumbnail.jpg
 

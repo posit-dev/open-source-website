@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 3654
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:15.366614+00:00'
-  like_count: 77
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 78
   playlist: ''
   software:
   - rstudio
@@ -30,7 +30,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/1sPSvt3wmxs/maxresdefault.jpg
   title: 'RStudio Sports Analytics Meetup: NFL Big Data Bowl 2022 Winners discuss the Math behind the Path'
   url: https://www.youtube.com/watch?v=1sPSvt3wmxs
-  view_count: 1953
+  view_count: 1982
 ---
 image: thumbnail.jpg
 

@@ -74,8 +74,8 @@ external:  # updated automatically, do not edit
   duration: 428
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.448419+00:00'
-  like_count: 100
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 111
   playlist: ''
   software:
   - positron
@@ -84,7 +84,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Dw04bDgUTmg/maxresdefault.jpg
   title: Your First Python Project in Positron
   url: https://www.youtube.com/watch?v=Dw04bDgUTmg
-  view_count: 4936
+  view_count: 6200
 ---
 image: thumbnail.jpg
 

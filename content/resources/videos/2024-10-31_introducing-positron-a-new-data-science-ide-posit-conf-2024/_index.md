@@ -26,8 +26,8 @@ external:  # updated automatically, do not edit
   duration: 4678
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.630947+00:00'
-  like_count: 410
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 409
   people:
   - Davis Vaughan
   - Isabel Zimmerman
@@ -43,7 +43,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/8uRcB34Hhsw/maxresdefault.jpg
   title: Introducing Positron, a new data science IDE - posit conf 2024
   url: https://www.youtube.com/watch?v=8uRcB34Hhsw
-  view_count: 29650
+  view_count: 31584
 ---
 image: thumbnail.jpg
 

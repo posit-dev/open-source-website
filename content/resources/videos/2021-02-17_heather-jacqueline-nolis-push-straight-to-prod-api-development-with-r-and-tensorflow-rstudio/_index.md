@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 1295
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 17
   playlist: ''
   software:
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/RndK5em1dHo/maxresdefault.jpg
   title: 'Heather & Jacqueline Nolis | Push straight to prod: API development with R and Tensorflow | RStudio'
   url: https://www.youtube.com/watch?v=RndK5em1dHo
-  view_count: 514
+  view_count: 527
 ---
 image: thumbnail.jpg
 

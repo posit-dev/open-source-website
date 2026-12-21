@@ -129,8 +129,8 @@ external:  # updated automatically, do not edit
   duration: 3648
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:15.783932+00:00'
-  like_count: 96
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 95
   playlist: ''
   software:
   - rstudio
@@ -138,7 +138,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/nA9fVOCD8yM/maxresdefault.jpg
   title: Santiago Rodriguez | Intro to functional data analysis | RStudio Meetup
   url: https://www.youtube.com/watch?v=nA9fVOCD8yM
-  view_count: 13574
+  view_count: 13602
 ---
 image: thumbnail.jpg
 

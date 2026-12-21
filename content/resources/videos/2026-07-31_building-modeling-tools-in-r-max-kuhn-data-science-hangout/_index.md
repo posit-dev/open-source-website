@@ -25,8 +25,8 @@ external:  # updated automatically, do not edit
   duration: 3218
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.406519+00:00'
-  like_count: 51
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 56
   people:
   - Emil Hvitfeldt
   - Julia Silge
@@ -41,6 +41,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/IfbCsnvnARk/maxresdefault.jpg
   title: Building Modeling Tools in R | Max Kuhn | Data Science Hangout
   url: https://www.youtube.com/watch?v=IfbCsnvnARk
-  view_count: 1181
+  view_count: 1288
 ---
 

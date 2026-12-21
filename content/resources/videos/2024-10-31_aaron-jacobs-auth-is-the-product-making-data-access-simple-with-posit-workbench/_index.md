@@ -25,7 +25,7 @@ external:  # updated automatically, do not edit
   duration: 1293
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.630966+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 1
   playlist: ''
   software:
@@ -34,7 +34,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/A1Mg4culzZs/maxresdefault.jpg
   title: Aaron Jacobs - Auth is the product, making data access simple with Posit Workbench
   url: https://www.youtube.com/watch?v=A1Mg4culzZs
-  view_count: 334
+  view_count: 336
 ---
 image: thumbnail.jpg
 

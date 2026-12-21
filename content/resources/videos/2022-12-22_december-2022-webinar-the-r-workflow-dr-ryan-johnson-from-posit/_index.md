@@ -57,7 +57,7 @@ external:  # updated automatically, do not edit
   duration: 2973
   has_captions: false
   language: en-GB
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 13
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
@@ -68,7 +68,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/zyLT7akvc8s/hqdefault.jpg
   title: 'December 2022 Webinar: The R Workflow – Dr Ryan Johnson from Posit'
   url: https://www.youtube.com/watch?v=zyLT7akvc8s
-  view_count: 374
+  view_count: 376
 ---
 image: thumbnail.jpg
 

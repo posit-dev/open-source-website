@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 89
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.005933+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/USv-Da6-cQY/maxresdefault.jpg
   title: 5 Reasons To Go Pro HD 3
   url: https://www.youtube.com/watch?v=USv-Da6-cQY
-  view_count: 368
+  view_count: 369
 ---
 image: thumbnail.jpg
 

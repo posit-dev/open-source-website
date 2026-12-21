@@ -63,7 +63,7 @@ title: Pint Sized Presentations from Posit People | posit::conf(2026)
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 5
+  comment_count: 6
   date: '2026-12-03T14:00:03Z'
   definition: hd
   description: 'Lightning talks from the Posit team close out posit::conf(2026), covering file naming conventions, the btw R package for AI agents, SQL in the Positron IDE, publishing Quarto slides to GitHub, data connection security, the Hephaestus rendering engine and more. The session ends with closing remarks and the announcement of posit::conf(2027) in Seattle, September 13 to 15, 2027.
@@ -108,8 +108,8 @@ external:  # updated automatically, do not edit
   duration: 3808
   has_captions: true
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 24
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 25
   people:
   - Emil Hvitfeldt
   - Garrick Aden-Buie
@@ -131,6 +131,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/RaGVJf44_oo/maxresdefault.jpg
   title: Pint Sized Presentations from Posit People | posit::conf(2026)
   url: https://www.youtube.com/watch?v=RaGVJf44_oo
-  view_count: 2334
+  view_count: 2544
 ---
 

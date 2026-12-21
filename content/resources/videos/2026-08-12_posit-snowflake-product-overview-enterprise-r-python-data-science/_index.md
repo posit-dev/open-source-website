@@ -118,8 +118,8 @@ external:  # updated automatically, do not edit
   duration: 155
   has_captions: false
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 8
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 9
   playlist: ''
   software:
   - dplyr
@@ -157,6 +157,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/kls7M1jFgU4/maxresdefault.jpg
   title: Posit + Snowflake Product Overview | Enterprise R & Python Data Science
   url: https://www.youtube.com/watch?v=kls7M1jFgU4
-  view_count: 455
+  view_count: 532
 ---
 

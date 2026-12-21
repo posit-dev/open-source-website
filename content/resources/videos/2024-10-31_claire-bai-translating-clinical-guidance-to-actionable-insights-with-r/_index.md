@@ -34,7 +34,7 @@ external:  # updated automatically, do not edit
   duration: 298
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670737+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 3
   playlist: ''
   software:
@@ -44,7 +44,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/rQ8drf18MzA/maxresdefault.jpg
   title: Claire Bai - Translating clinical guidance to actionable insights with R
   url: https://www.youtube.com/watch?v=rQ8drf18MzA
-  view_count: 261
+  view_count: 273
 ---
 image: thumbnail.jpg
 

@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 48
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:08.448438+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 27
   playlist: ''
   software:
@@ -118,7 +118,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/WQBI2W82Rlo/maxresdefault.jpg
   title: Top AI Powered Coding Assistants
   url: https://www.youtube.com/watch?v=WQBI2W82Rlo
-  view_count: 1577
+  view_count: 1608
 ---
 image: thumbnail.jpg
 

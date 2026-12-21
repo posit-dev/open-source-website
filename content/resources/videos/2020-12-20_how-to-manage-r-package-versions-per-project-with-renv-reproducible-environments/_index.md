@@ -148,7 +148,7 @@ external:  # updated automatically, do not edit
   duration: 1250
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 251
   people:
   - Kevin Ushey
@@ -174,7 +174,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/yjlEbIDevOs/hqdefault.jpg
   title: 'How to Manage R Package Versions per Project with renv: Reproducible Environments'
   url: https://www.youtube.com/watch?v=yjlEbIDevOs
-  view_count: 9098
+  view_count: 9157
 ---
 image: thumbnail.jpg
 

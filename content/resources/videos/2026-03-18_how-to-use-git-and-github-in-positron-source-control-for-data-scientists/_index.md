@@ -187,8 +187,8 @@ external:  # updated automatically, do not edit
   duration: 3269
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 41
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 51
   playlist: ''
   software:
   - positron
@@ -210,6 +210,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/JTv4IbFzI7M/maxresdefault.jpg
   title: 'How to Use Git and GitHub in Positron: Source Control for Data Scientists'
   url: https://www.youtube.com/watch?v=JTv4IbFzI7M
-  view_count: 1823
+  view_count: 2387
 ---
 

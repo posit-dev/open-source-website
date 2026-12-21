@@ -91,7 +91,7 @@ external:  # updated automatically, do not edit
   duration: 767
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:17.359506+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -145,7 +145,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/A3vW1l0Juxo/maxresdefault.jpg
   title: Shirbi Ish-Shalom | Using R to Up Your Experimentation Game | RStudio
   url: https://www.youtube.com/watch?v=A3vW1l0Juxo
-  view_count: 760
+  view_count: 766
 ---
 image: thumbnail.jpg
 

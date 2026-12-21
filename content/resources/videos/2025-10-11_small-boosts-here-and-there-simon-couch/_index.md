@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 859
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.321160+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 2
   people:
   - Simon Couch
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/QG1I3vfR6UA/maxresdefault.jpg
   title: Small boosts here and there - Simon Couch
   url: https://www.youtube.com/watch?v=QG1I3vfR6UA
-  view_count: 143
+  view_count: 145
 ---
 image: thumbnail.jpg
 

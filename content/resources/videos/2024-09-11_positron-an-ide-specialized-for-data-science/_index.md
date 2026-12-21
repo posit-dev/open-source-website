@@ -46,7 +46,7 @@ external:  # updated automatically, do not edit
   duration: 613
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:20.752566+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 42
   people:
   - Julia Silge
@@ -78,7 +78,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/KDvdY6k7wFA/maxresdefault.jpg
   title: 'Positron: An IDE Specialized For Data Science'
   url: https://www.youtube.com/watch?v=KDvdY6k7wFA
-  view_count: 1162
+  view_count: 1177
 ---
 image: thumbnail.jpg
 

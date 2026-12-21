@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 328
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:11.686025+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 76
   people:
   - Davis Vaughan
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/K_7UJA2syLk/maxresdefault.jpg
   title: dplyr 1.1.0 Features You Can't Live Without - posit::conf(2023)
   url: https://www.youtube.com/watch?v=K_7UJA2syLk
-  view_count: 1821
+  view_count: 1828
 ---
 image: thumbnail.jpg
 

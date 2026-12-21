@@ -93,7 +93,7 @@ external:  # updated automatically, do not edit
   duration: 314
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.946385+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -147,7 +147,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/-6b_v0easXk/maxresdefault.jpg
   title: Marie Vendettuoli | Lessons learned developing a library of validated packages | RStudio
   url: https://www.youtube.com/watch?v=-6b_v0easXk
-  view_count: 144
+  view_count: 146
 ---
 image: thumbnail.jpg
 

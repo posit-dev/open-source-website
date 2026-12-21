@@ -77,7 +77,7 @@ external:  # updated automatically, do not edit
   duration: 3233
   has_captions: false
   language: ''
-  last_updated: '2026-12-03T09:21:40.886335+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 20
   playlist: ''
   software:
@@ -90,6 +90,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/xvuns5Ek8f8/maxresdefault.jpg
   title: 'R in Institutional Research and Advancement: How Harvard, Georgetown, and UPenn Build with Posit'
   url: https://www.youtube.com/watch?v=xvuns5Ek8f8
-  view_count: 1629
+  view_count: 1659
 ---
 

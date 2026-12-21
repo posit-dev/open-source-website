@@ -172,7 +172,7 @@ external:  # updated automatically, do not edit
   duration: 4259
   has_captions: false
   language: en-US
-  last_updated: '2026-09-18T13:58:21.308553+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 19
   people:
   - Michael Chow
@@ -197,7 +197,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/B38EGlWJyfY/maxresdefault.jpg
   title: 'Build Captivating Display Tables in Python With Great Tables | Real Python Podcast #214'
   url: https://www.youtube.com/watch?v=B38EGlWJyfY
-  view_count: 1591
+  view_count: 1601
 ---
 image: thumbnail.jpg
 

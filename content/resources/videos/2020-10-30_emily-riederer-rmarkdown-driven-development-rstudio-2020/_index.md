@@ -66,7 +66,7 @@ external:  # updated automatically, do not edit
   duration: 1347
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:18.221695+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 54
   playlist: ''
   software:
@@ -123,7 +123,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/B6YO5nW46SU/hqdefault.jpg
   title: Emily Riederer | RMarkdown Driven Development | RStudio (2020)
   url: https://www.youtube.com/watch?v=B6YO5nW46SU
-  view_count: 1929
+  view_count: 1936
 ---
 image: thumbnail.jpg
 

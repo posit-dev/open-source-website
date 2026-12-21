@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   duration: 1796
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:12.905665+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 33
   playlist: ''
   software:
@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/t8A-ysXinpE/maxresdefault.jpg
   title: How to keep data up-to-date with 6 pins workflows (aka avoid data-final.csv & data-final-final.csv)
   url: https://www.youtube.com/watch?v=t8A-ysXinpE
-  view_count: 2640
+  view_count: 2651
 ---
 image: thumbnail.jpg
 

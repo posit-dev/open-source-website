@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 944
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:11.311215+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 134
   people:
   - Carson Sievert
@@ -121,7 +121,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/zQJiMRStYE8/maxresdefault.jpg
   title: Introducing Shiny for Python Templates | Carson Sievert | Posit
   url: https://www.youtube.com/watch?v=zQJiMRStYE8
-  view_count: 6753
+  view_count: 6796
 ---
 image: thumbnail.jpg
 

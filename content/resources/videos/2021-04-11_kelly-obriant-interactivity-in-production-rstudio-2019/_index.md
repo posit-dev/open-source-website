@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 2331
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:16.539646+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 23
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/dQAyASaH-Jo/maxresdefault.jpg
   title: Kelly O'Briant | Interactivity in Production | RStudio (2019)
   url: https://www.youtube.com/watch?v=dQAyASaH-Jo
-  view_count: 787
+  view_count: 788
 ---
 image: thumbnail.jpg
 

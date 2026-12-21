@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3353
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.250381+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 36
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/HtKgIrOnJc8/maxresdefault.jpg
   title: Teaching out loud and becoming StatQuest | Josh Starmer | Data Science Hangout
   url: https://www.youtube.com/watch?v=HtKgIrOnJc8
-  view_count: 850
+  view_count: 931
 ---
 image: thumbnail.jpg
 

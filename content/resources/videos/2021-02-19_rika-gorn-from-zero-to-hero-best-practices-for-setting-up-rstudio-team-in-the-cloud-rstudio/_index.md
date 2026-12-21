@@ -81,7 +81,7 @@ external:  # updated automatically, do not edit
   duration: 1054
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:17.359571+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - RStudio Team
@@ -138,7 +138,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/b6dpDQ7uQjE/maxresdefault.jpg
   title: 'Rika Gorn | From Zero to Hero: Best practices for setting up Rstudio Team in the Cloud | RStudio'
   url: https://www.youtube.com/watch?v=b6dpDQ7uQjE
-  view_count: 344
+  view_count: 355
 ---
 image: thumbnail.jpg
 

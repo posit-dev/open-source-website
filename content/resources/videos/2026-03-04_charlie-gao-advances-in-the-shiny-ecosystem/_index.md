@@ -20,7 +20,7 @@ external:  # updated automatically, do not edit
   duration: 1285
   has_captions: true
   language: en-GB
-  last_updated: '2026-09-18T13:58:19.320789+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 9
   people:
   - Charlie Gao
@@ -31,7 +31,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/vxai8TKd3Fk/maxresdefault.jpg
   title: 'Charlie Gao: Advances in the Shiny Ecosystem'
   url: https://www.youtube.com/watch?v=vxai8TKd3Fk
-  view_count: 214
+  view_count: 228
 ---
 image: thumbnail.jpg
 

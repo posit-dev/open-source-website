@@ -64,8 +64,8 @@ external:  # updated automatically, do not edit
   duration: 3161
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:08.949706+00:00'
-  like_count: 138
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 139
   people:
   - Michael Chow
   playlist: ''
@@ -119,7 +119,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/QM7DbsY-nc4/maxresdefault.jpg
   title: 'Great Tables 1: Structure, Format, and Style'
   url: https://www.youtube.com/watch?v=QM7DbsY-nc4
-  view_count: 4482
+  view_count: 4675
 ---
 image: thumbnail.jpg
 

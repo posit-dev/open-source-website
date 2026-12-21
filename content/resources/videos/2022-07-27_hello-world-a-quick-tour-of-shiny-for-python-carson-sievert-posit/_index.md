@@ -92,7 +92,7 @@ external:  # updated automatically, do not edit
   duration: 544
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:15.366927+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Carson Sievert
@@ -152,7 +152,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/R0vu3zSdvgM/maxresdefault.jpg
   title: Hello, World! A Quick Tour of Shiny for Python || Carson Sievert || Posit
   url: https://www.youtube.com/watch?v=R0vu3zSdvgM
-  view_count: 6760
+  view_count: 6806
 ---
 image: thumbnail.jpg
 

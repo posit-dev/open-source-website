@@ -27,7 +27,7 @@ external:  # updated automatically, do not edit
   duration: 799
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.005835+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   tags:
@@ -45,7 +45,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/w0SL8EbLW88/maxresdefault.jpg
   title: Tareef Kawaf | Posit useR! 2017 Presentation, Brussels
   url: https://www.youtube.com/watch?v=w0SL8EbLW88
-  view_count: 980
+  view_count: 981
 ---
 image: thumbnail.jpg
 

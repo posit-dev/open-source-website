@@ -25,7 +25,7 @@ external:  # updated automatically, do not edit
   duration: 187
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:18.646082+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   people:
   - Mine Çetinkaya-Rundel
@@ -41,7 +41,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/x5jnTIjZ2Kc/maxresdefault.jpg
   title: Tidyverse Train-the-Trainer Certification Workshop - rstudio::conf(2019L)
   url: https://www.youtube.com/watch?v=x5jnTIjZ2Kc
-  view_count: 1030
+  view_count: 1031
 ---
 image: thumbnail.jpg
 

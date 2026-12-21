@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1216
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:11.685496+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 86
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ncDEqHxMWnE/maxresdefault.jpg
   title: 'From Journalist to Coder: Creating a Web Publication with Quarto - posit::conf(2023)'
   url: https://www.youtube.com/watch?v=ncDEqHxMWnE
-  view_count: 3910
+  view_count: 3948
 ---
 image: thumbnail.jpg
 

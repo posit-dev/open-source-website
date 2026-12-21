@@ -26,7 +26,7 @@ external:  # updated automatically, do not edit
   duration: 3353
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 23
   people:
   - Karan Gathani
@@ -43,6 +43,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/uKmvW9KSIdk/maxresdefault.jpg
   title: How well do LLMs build Shiny apps? How do we test that? | Karan Gathani | Data Science Lab
   url: https://www.youtube.com/watch?v=uKmvW9KSIdk
-  view_count: 2466
+  view_count: 2525
 ---
 

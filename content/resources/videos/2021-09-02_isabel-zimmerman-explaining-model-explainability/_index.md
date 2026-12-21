@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 2232
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:20.753057+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 6
   people:
   - Isabel Zimmerman
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/kUJuAuS_ais/hqdefault.jpg
   title: Isabel Zimmerman – Explaining model explainability
   url: https://www.youtube.com/watch?v=kUJuAuS_ais
-  view_count: 288
+  view_count: 290
 ---
 image: thumbnail.jpg
 

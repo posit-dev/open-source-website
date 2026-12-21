@@ -48,8 +48,8 @@ external:  # updated automatically, do not edit
   duration: 8482
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.320617+00:00'
-  like_count: 51
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 57
   people:
   - Sara Altman
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -61,6 +61,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/kQVDlcK_tVU/maxresdefault.jpg
   title: LLMs for Data Analysis in R
   url: https://www.youtube.com/watch?v=kQVDlcK_tVU
-  view_count: 1754
+  view_count: 2381
 ---
 

@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 277
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670544+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 16
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/wlPwTzpKOHQ/maxresdefault.jpg
   title: 'Albert Rapp - Breaking data identities: Making a case for language-agnosticity'
   url: https://www.youtube.com/watch?v=wlPwTzpKOHQ
-  view_count: 313
+  view_count: 317
 ---
 image: thumbnail.jpg
 

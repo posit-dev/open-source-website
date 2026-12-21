@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 2059
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:12.905635+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 11
   people:
   - Isabel Zimmerman
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/8hc9ck1ZNLE/maxresdefault.jpg
   title: 'Live Q&A: August 30th at 11:30 ET | Pins Workflow Demo Q&A Session'
   url: https://www.youtube.com/watch?v=8hc9ck1ZNLE
-  view_count: 589
+  view_count: 590
 ---
 image: thumbnail.jpg
 

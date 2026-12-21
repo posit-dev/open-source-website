@@ -58,8 +58,8 @@ external:  # updated automatically, do not edit
   duration: 1201
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:07.659393+00:00'
-  like_count: 15
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 16
   people:
   - Michael Chow
   playlist: ''
@@ -73,7 +73,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/ML8z8xkqIA0/maxresdefault.jpg
   title: The Curse of Documentation (Michael Chow, Posit) | posit::conf(2025)
   url: https://www.youtube.com/watch?v=ML8z8xkqIA0
-  view_count: 624
+  view_count: 648
 ---
 image: thumbnail.jpg
 

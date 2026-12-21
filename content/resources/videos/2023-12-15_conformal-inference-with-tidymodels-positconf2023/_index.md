@@ -69,8 +69,8 @@ external:  # updated automatically, do not edit
   duration: 1303
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.485026+00:00'
-  like_count: 85
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 86
   people:
   - Max Kuhn
   playlist: ''
@@ -129,7 +129,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/vJ4BYJSg734/maxresdefault.jpg
   title: Conformal Inference with Tidymodels - posit::conf(2023)
   url: https://www.youtube.com/watch?v=vJ4BYJSg734
-  view_count: 2442
+  view_count: 2501
 ---
 image: thumbnail.jpg
 

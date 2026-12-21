@@ -70,7 +70,7 @@ external:  # updated automatically, do not edit
   duration: 81
   has_captions: false
   language: en
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 5
   playlist: ''
   software:
@@ -124,6 +124,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/qgAJcatrTxk/maxresdefault.jpg
   title: Sidebar landmarks for improved accessibility in Shiny for Python 1.9
   url: https://www.youtube.com/watch?v=qgAJcatrTxk
-  view_count: 431
+  view_count: 455
 ---
 

@@ -34,8 +34,8 @@ external:  # updated automatically, do not edit
   duration: 3560
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:21.637844+00:00'
-  like_count: 66
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 67
   people:
   - Hadley Wickham
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -59,7 +59,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/Zid-0-aSEGY/maxresdefault.jpg
   title: 'Keynote: Hadley Wickham - Embracing multi-lingual data science | PyData Global 2022'
   url: https://www.youtube.com/watch?v=Zid-0-aSEGY
-  view_count: 2755
+  view_count: 2790
 ---
 image: thumbnail.jpg
 

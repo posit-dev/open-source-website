@@ -73,7 +73,7 @@ external:  # updated automatically, do not edit
   duration: 18
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:06.407204+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 18
   playlist: ''
   software:
@@ -126,6 +126,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/sFWNgiSStqM/maxresdefault.jpg
   title: Ever felt personally victimized by not knowing an acronym?
   url: https://www.youtube.com/watch?v=sFWNgiSStqM
-  view_count: 1686
+  view_count: 1716
 ---
 

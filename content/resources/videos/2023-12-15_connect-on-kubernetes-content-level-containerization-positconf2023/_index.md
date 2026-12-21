@@ -64,7 +64,7 @@ external:  # updated automatically, do not edit
   duration: 1115
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:12.093457+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 3
   playlist: ''
   tags:
@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/DN29WEXEF-8/maxresdefault.jpg
   title: 'Connect on Kubernetes: Content-level Containerization - posit::conf(2023)'
   url: https://www.youtube.com/watch?v=DN29WEXEF-8
-  view_count: 301
+  view_count: 314
 ---
 image: thumbnail.jpg
 

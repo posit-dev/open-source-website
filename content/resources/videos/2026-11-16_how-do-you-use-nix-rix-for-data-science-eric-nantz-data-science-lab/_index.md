@@ -142,7 +142,7 @@ title: How do you use Nix & rix for data science? | Eric Nantz | Data Science La
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 2
+  comment_count: 3
   date: '2026-11-16T16:00:09Z'
   definition: hd
   description: 'You can use the {rix} R package as a bridge to Nix, allowing you to define a safe, sandboxed environment using familiar R syntax rather than mastering Nix’s complex DSL (domain-specific language)!
@@ -275,7 +275,7 @@ external:  # updated automatically, do not edit
   duration: 3541
   has_captions: true
   language: en
-  last_updated: '2026-12-02T05:12:47.704049+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 20
   people:
   - Isabella Velásquez
@@ -289,6 +289,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/YXSSgnhnJ1M/maxresdefault.jpg
   title: How do you use Nix & rix for data science? | Eric Nantz | Data Science Lab
   url: https://www.youtube.com/watch?v=YXSSgnhnJ1M
-  view_count: 1990
+  view_count: 2091
 ---
 

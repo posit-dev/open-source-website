@@ -62,13 +62,13 @@ external:  # updated automatically, do not edit
   duration: 5263
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 22
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/wxHz9nTFIY8/maxresdefault.jpg
   title: Your VP Is Doing a Rogue Analysis in Cursor Right Now — with Nell Thomas
   url: https://www.youtube.com/watch?v=wxHz9nTFIY8
-  view_count: 1004
+  view_count: 1095
 ---
 

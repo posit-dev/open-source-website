@@ -23,7 +23,7 @@ external:  # updated automatically, do not edit
   duration: 10442
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:21.308746+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 15
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
@@ -36,7 +36,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/YNTozV6kxSE/maxresdefault.jpg
   title: R-Ladies Gaborone & R-Ladies RTP (English) - Personal R Administration
   url: https://www.youtube.com/watch?v=YNTozV6kxSE
-  view_count: 462
+  view_count: 470
 ---
 image: thumbnail.jpg
 

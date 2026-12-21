@@ -36,14 +36,14 @@ external:  # updated automatically, do not edit
   duration: 264
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:09.670721+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 28
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/q4vmmlUEoQg/maxresdefault.jpg
   title: Luis D. Verde Arregoitia - Why’d you load that package for?
   url: https://www.youtube.com/watch?v=q4vmmlUEoQg
-  view_count: 570
+  view_count: 583
 ---
 image: thumbnail.jpg
 

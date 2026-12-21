@@ -79,7 +79,7 @@ external:  # updated automatically, do not edit
   duration: 1149
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:17.360006+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -133,7 +133,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/CjNOSrfQiAY/maxresdefault.jpg
   title: 'JD Long | Empathy in action: Building community of practice for analytics in a global corp | RStudio'
   url: https://www.youtube.com/watch?v=CjNOSrfQiAY
-  view_count: 406
+  view_count: 413
 ---
 image: thumbnail.jpg
 

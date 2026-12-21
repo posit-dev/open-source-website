@@ -82,14 +82,14 @@ external:  # updated automatically, do not edit
   duration: 3340
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:12.485700+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 7
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/QY2Kf4h58oE/maxresdefault.jpg
   title: Biogen Data Jam Team | Data Science Hangout
   url: https://www.youtube.com/watch?v=QY2Kf4h58oE
-  view_count: 368
+  view_count: 374
 ---
 image: thumbnail.jpg
 

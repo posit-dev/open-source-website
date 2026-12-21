@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 128
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 5
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 4
   playlist: ''
   software:
   - odbc
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/eHWtBne0Rb8/maxresdefault.jpg
   title: Connecting to ODBC sources - SQL Server from the Linux Command Line
   url: https://www.youtube.com/watch?v=eHWtBne0Rb8
-  view_count: 510
+  view_count: 694
 ---
 image: thumbnail.jpg
 

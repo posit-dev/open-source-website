@@ -36,14 +36,14 @@ external:  # updated automatically, do not edit
   duration: 4233
   has_captions: false
   language: en-GB
-  last_updated: '2026-09-18T13:58:21.309314+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 11
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   tags: []
   thumbnail: https://i.ytimg.com/vi/VFtO54DF4_c/maxresdefault.jpg
   title: 'October 2023 Webinar: Package Management in R Studio'
   url: https://www.youtube.com/watch?v=VFtO54DF4_c
-  view_count: 442
+  view_count: 445
 ---
 image: thumbnail.jpg
 

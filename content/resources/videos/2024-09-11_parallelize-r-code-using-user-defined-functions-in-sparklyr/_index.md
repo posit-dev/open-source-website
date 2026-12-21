@@ -124,8 +124,8 @@ external:  # updated automatically, do not edit
   duration: 509
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:10.631455+00:00'
-  like_count: 48
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 47
   playlist: ''
   software:
   - rstudio
@@ -178,7 +178,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/rz5j4bhHYIg/hqdefault.jpg
   title: Parallelize R code using user-defined functions in sparklyr
   url: https://www.youtube.com/watch?v=rz5j4bhHYIg
-  view_count: 1524
+  view_count: 1548
 ---
 image: thumbnail.jpg
 

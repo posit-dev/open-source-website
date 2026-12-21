@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 1754
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:12.905535+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 39
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/ppfYco3Dhkc/maxresdefault.jpg
   title: 'Posit Cloud Essentials | Ep 3: Speed up your data workflows with Project Templates'
   url: https://www.youtube.com/watch?v=ppfYco3Dhkc
-  view_count: 1387
+  view_count: 1397
 ---
 image: thumbnail.jpg
 

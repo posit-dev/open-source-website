@@ -60,7 +60,7 @@ external:  # updated automatically, do not edit
   duration: 1096
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 16
   playlist: ''
   software:
@@ -112,7 +112,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/tQ40oIiN-EQ/maxresdefault.jpg
   title: Darby Hadley | RStudio Job Launcher Changing where we run R stuff | RStudio (2019)
   url: https://www.youtube.com/watch?v=tQ40oIiN-EQ
-  view_count: 1504
+  view_count: 1505
 ---
 image: thumbnail.jpg
 

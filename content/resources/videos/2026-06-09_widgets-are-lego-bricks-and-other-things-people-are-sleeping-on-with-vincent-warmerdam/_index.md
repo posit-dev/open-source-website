@@ -58,13 +58,13 @@ external:  # updated automatically, do not edit
   duration: 4768
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 20
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/lBjBmk9ptEQ/maxresdefault.jpg
   title: Widgets Are Lego Bricks (and Other Things People Are Sleeping On) — with Vincent Warmerdam
   url: https://www.youtube.com/watch?v=lBjBmk9ptEQ
-  view_count: 295
+  view_count: 349
 ---
 

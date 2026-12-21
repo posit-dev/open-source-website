@@ -35,7 +35,7 @@ external:  # updated automatically, do not edit
   duration: 1079
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.768659+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 76
   people:
   - Hannah Frick
@@ -49,7 +49,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/E5XG1c7tNW0/maxresdefault.jpg
   title: Hannah Frick | Censored - Survival Analysis in Tidymodels | Posit (2022)
   url: https://www.youtube.com/watch?v=E5XG1c7tNW0
-  view_count: 2390
+  view_count: 2405
 ---
 image: thumbnail.jpg
 

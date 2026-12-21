@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 3730
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:09.670227+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 89
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/xDrt6txplek/maxresdefault.jpg
   title: 'GSK''s R Journey: From Pilot Projects to Enterprise Adoption | Hosted by Posit'
   url: https://www.youtube.com/watch?v=xDrt6txplek
-  view_count: 3434
+  view_count: 3502
 ---
 image: thumbnail.jpg
 

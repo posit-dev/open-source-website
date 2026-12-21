@@ -67,8 +67,8 @@ external:  # updated automatically, do not edit
   duration: 1076
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:11.685955+00:00'
-  like_count: 24
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 25
   people:
   - Isabel Zimmerman
   playlist: ''
@@ -125,7 +125,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/FS_-fbtwwCs/maxresdefault.jpg
   title: Thanks, I Made It with Quartodoc - posit::conf(2023)
   url: https://www.youtube.com/watch?v=FS_-fbtwwCs
-  view_count: 1048
+  view_count: 1064
 ---
 image: thumbnail.jpg
 

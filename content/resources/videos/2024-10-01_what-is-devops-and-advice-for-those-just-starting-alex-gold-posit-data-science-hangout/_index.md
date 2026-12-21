@@ -19,7 +19,7 @@ external:  # updated automatically, do not edit
   duration: 3552
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.631221+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 12
   playlist: ''
   software:
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/9Nqfyv9Qyr4/maxresdefault.jpg
   title: What is DevOps? And advice for those just starting! | Alex Gold @ Posit | Data Science Hangout
   url: https://www.youtube.com/watch?v=9Nqfyv9Qyr4
-  view_count: 470
+  view_count: 471
 ---
 image: thumbnail.jpg
 

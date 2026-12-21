@@ -18,14 +18,14 @@ external:  # updated automatically, do not edit
   duration: 1018
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.192522+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 12
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/krZnsY3Rf_U/maxresdefault.jpg
   title: 'Laura Gast - Uniquely Human: Data Storytelling in the Age of AI'
   url: https://www.youtube.com/watch?v=krZnsY3Rf_U
-  view_count: 464
+  view_count: 503
 ---
 image: thumbnail.jpg
 

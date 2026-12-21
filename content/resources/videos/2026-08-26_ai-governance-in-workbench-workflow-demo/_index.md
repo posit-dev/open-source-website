@@ -80,8 +80,8 @@ external:  # updated automatically, do not edit
   duration: 1483
   has_captions: false
   language: en
-  last_updated: '2026-12-15T05:11:19.430734+00:00'
-  like_count: 8
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 10
   playlist: ''
   tags:
   - rstudio
@@ -131,6 +131,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/i4DcsVHQQOY/maxresdefault.jpg
   title: 'AI Governance in Workbench: Workflow Demo'
   url: https://www.youtube.com/watch?v=i4DcsVHQQOY
-  view_count: 1383
+  view_count: 3571
 ---
 

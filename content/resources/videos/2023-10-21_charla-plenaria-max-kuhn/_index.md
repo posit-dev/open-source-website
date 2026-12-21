@@ -20,7 +20,7 @@ external:  # updated automatically, do not edit
   duration: 4896
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:20.752997+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 19
   people:
   - Max Kuhn
@@ -31,7 +31,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/weqWXjGvYp4/maxresdefault.jpg
   title: 'Charla Plenaria: Max Kuhn'
   url: https://www.youtube.com/watch?v=weqWXjGvYp4
-  view_count: 325
+  view_count: 326
 ---
 image: thumbnail.jpg
 

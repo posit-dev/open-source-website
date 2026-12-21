@@ -91,8 +91,8 @@ external:  # updated automatically, do not edit
   duration: 251
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:10.631122+00:00'
-  like_count: 129
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 130
   people:
   - Winston Chang
   playlist: ''
@@ -147,7 +147,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/fJNKdwdVQ8Q/maxresdefault.jpg
   title: 'Shiny Assistant: Prototype and build Shiny applications with the help of AI | Winston Chang | Posit'
   url: https://www.youtube.com/watch?v=fJNKdwdVQ8Q
-  view_count: 2862
+  view_count: 2935
 ---
 image: thumbnail.jpg
 

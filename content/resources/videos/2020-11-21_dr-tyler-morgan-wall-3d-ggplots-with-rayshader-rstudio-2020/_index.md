@@ -63,8 +63,8 @@ external:  # updated automatically, do not edit
   duration: 1385
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 385
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 384
   playlist: ''
   software:
   - rstudio
@@ -117,7 +117,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/G6Y3-_GKtcs/hqdefault.jpg
   title: Dr. Tyler Morgan-Wall | 3D ggplots with rayshader | RStudio (2020)
   url: https://www.youtube.com/watch?v=G6Y3-_GKtcs
-  view_count: 7643
+  view_count: 7660
 ---
 image: thumbnail.jpg
 

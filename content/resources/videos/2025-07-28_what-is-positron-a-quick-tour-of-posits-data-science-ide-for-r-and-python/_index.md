@@ -62,7 +62,7 @@ title: What Is Positron? A Quick Tour of Posit's Data Science IDE for R and Pyth
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 50
+  comment_count: 53
   date: '2025-07-28T13:28:57Z'
   definition: hd
   description: 'Positron is Posit''s data science IDE for R and Python. It is built on VS Code and informed by Posit''s work on RStudio, so the layout will feel familiar, and it adds a Data Explorer, an interpreter picker that switches between R and Python in one session, and Positron Assistant for generating and debugging code. Download it at https://positron.posit.co.
@@ -115,8 +115,8 @@ external:  # updated automatically, do not edit
   duration: 381
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 363
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 392
   playlist: ''
   software:
   - positron
@@ -138,7 +138,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/4Ir_HX4riHw/maxresdefault.jpg
   title: What Is Positron? A Quick Tour of Posit's Data Science IDE for R and Python
   url: https://www.youtube.com/watch?v=4Ir_HX4riHw
-  view_count: 22112
+  view_count: 26344
 ---
 image: thumbnail.jpg
 

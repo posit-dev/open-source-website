@@ -18,13 +18,13 @@ external:  # updated automatically, do not edit
   duration: 1182
   has_captions: true
   language: en
-  last_updated: '2026-12-18T05:08:17.036864+00:00'
-  like_count: 10
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 13
   playlist: ''
   tags: []
   thumbnail: https://i.ytimg.com/vi/aDjHwSGZKOE/maxresdefault.jpg
   title: 'Friends till the End(-to-end): Moving R and Python Projects into Pipelines | Cory Adkins'
   url: https://www.youtube.com/watch?v=aDjHwSGZKOE
-  view_count: 222
+  view_count: 455
 ---
 

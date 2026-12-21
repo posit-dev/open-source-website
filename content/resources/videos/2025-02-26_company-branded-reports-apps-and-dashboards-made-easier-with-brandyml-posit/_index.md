@@ -127,7 +127,7 @@ external:  # updated automatically, do not edit
   duration: 1480
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 92
   playlist: ''
   software:
@@ -140,7 +140,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/U48y0_yzEPY/maxresdefault.jpg
   title: Company-branded reports, apps, and dashboards made easier with brand.yml & Posit
   url: https://www.youtube.com/watch?v=U48y0_yzEPY
-  view_count: 3211
+  view_count: 3231
 ---
 image: thumbnail.jpg
 

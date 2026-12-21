@@ -65,7 +65,7 @@ external:  # updated automatically, do not edit
   duration: 1139
   has_captions: true
   language: en-US
-  last_updated: '2026-09-18T13:58:11.685566+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 26
   playlist: ''
   software:
@@ -120,7 +120,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/vt52O519Btc/maxresdefault.jpg
   title: 'The Power of Prototyping in R Shiny: Saving Millions by Building the Right Tool - posit::conf(2023)'
   url: https://www.youtube.com/watch?v=vt52O519Btc
-  view_count: 1147
+  view_count: 1150
 ---
 image: thumbnail.jpg
 

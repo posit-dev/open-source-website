@@ -24,7 +24,7 @@ external:  # updated automatically, do not edit
   duration: 735
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:19.005592+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -39,7 +39,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/8Q5jZveQOkA/maxresdefault.jpg
   title: Connect Production | RStudio Webinar - 2017
   url: https://www.youtube.com/watch?v=8Q5jZveQOkA
-  view_count: 260
+  view_count: 264
 ---
 image: thumbnail.jpg
 

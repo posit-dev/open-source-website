@@ -19,8 +19,8 @@ external:  # updated automatically, do not edit
   duration: 3519
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:16.153785+00:00'
-  like_count: 162
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 163
   playlist: ''
   software:
   - rstudio
@@ -28,7 +28,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/qvFeaPRgOns/maxresdefault.jpg
   title: Priyanka Gagneja | Exploratory Data Analysis | RStudio
   url: https://www.youtube.com/watch?v=qvFeaPRgOns
-  view_count: 5296
+  view_count: 5319
 ---
 image: thumbnail.jpg
 

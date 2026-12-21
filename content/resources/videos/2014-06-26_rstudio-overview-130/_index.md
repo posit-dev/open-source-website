@@ -21,7 +21,7 @@ external:  # updated automatically, do not edit
   duration: 91
   has_captions: false
   language: ''
-  last_updated: '2026-09-18T13:58:19.006024+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -32,7 +32,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/n3uue28FD0w/maxresdefault.jpg
   title: RStudio Overview - 1:30
   url: https://www.youtube.com/watch?v=n3uue28FD0w
-  view_count: 3819
+  view_count: 3887
 ---
 image: thumbnail.jpg
 

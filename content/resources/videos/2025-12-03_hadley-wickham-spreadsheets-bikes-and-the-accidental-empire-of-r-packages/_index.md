@@ -65,8 +65,8 @@ external:  # updated automatically, do not edit
   duration: 1709
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 68
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 75
   people:
   - Hadley Wickham
   playlist: ''
@@ -77,7 +77,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/KxRnZTl2HVY/maxresdefault.jpg
   title: 'Hadley Wickham: Spreadsheets, bikes, and the accidental empire of R packages'
   url: https://www.youtube.com/watch?v=KxRnZTl2HVY
-  view_count: 2288
+  view_count: 2868
 ---
 image: thumbnail.jpg
 

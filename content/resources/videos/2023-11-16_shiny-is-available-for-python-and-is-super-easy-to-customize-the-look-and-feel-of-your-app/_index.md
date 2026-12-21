@@ -20,8 +20,8 @@ external:  # updated automatically, do not edit
   duration: 25
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:12.485567+00:00'
-  like_count: 65
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 66
   playlist: ''
   software:
   - shiny-python
@@ -30,7 +30,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/FRIzx6iKZFg/maxresdefault.jpg
   title: Shiny is available for Python and is super easy to customize the look and feel of your app😍
   url: https://www.youtube.com/watch?v=FRIzx6iKZFg
-  view_count: 3162
+  view_count: 3303
 ---
 image: thumbnail.jpg
 

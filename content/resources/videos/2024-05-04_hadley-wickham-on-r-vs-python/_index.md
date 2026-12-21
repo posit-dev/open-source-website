@@ -51,8 +51,8 @@ external:  # updated automatically, do not edit
   duration: 295
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:20.753201+00:00'
-  like_count: 129
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 132
   people:
   - Hadley Wickham
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
@@ -88,7 +88,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/mVzDPxKagxk/maxresdefault.jpg
   title: Hadley Wickham on R vs Python
   url: https://www.youtube.com/watch?v=mVzDPxKagxk
-  view_count: 6227
+  view_count: 6580
 ---
 image: thumbnail.jpg
 

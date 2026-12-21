@@ -88,7 +88,7 @@ external:  # updated automatically, do not edit
   duration: 1160
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:17.359937+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 0
   playlist: ''
   software:
@@ -146,7 +146,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/WR41ViiEz_o/maxresdefault.jpg
   title: Ahmadou Dicko | Humanitarian Data Science with R | RStudio
   url: https://www.youtube.com/watch?v=WR41ViiEz_o
-  view_count: 701
+  view_count: 706
 ---
 image: thumbnail.jpg
 

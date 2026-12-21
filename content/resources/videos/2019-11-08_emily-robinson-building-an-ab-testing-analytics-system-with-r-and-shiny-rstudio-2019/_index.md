@@ -61,7 +61,7 @@ external:  # updated automatically, do not edit
   duration: 1108
   has_captions: false
   language: ''
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 84
   playlist: ''
   software:
@@ -114,7 +114,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/qjoc8LMZQFY/maxresdefault.jpg
   title: Emily Robinson | Building an AB testing analytics system with R and Shiny | RStudio (2019)
   url: https://www.youtube.com/watch?v=qjoc8LMZQFY
-  view_count: 3337
+  view_count: 3354
 ---
 image: thumbnail.jpg
 

@@ -19,7 +19,7 @@ title: Isabel Zimmerman | Demystifying MLOps | Posit (2022)
 
 external:  # updated automatically, do not edit
   channel: Posit PBC
-  comment_count: 4
+  comment_count: 3
   date: '2022-10-24T17:13:00Z'
   definition: hd
   description: 'Data scientists have an intuition of what goes into training a machine learning model, but building an MLOps strategy to deploy that model can sound daunting for data science teams. Model services are not one-size-fits-all, so it is imperative to know a range of tools available. One option, Vetiver, is a framework for R and Python created to make model deployment feel like a natural extension of a data scientist’s skill set.
@@ -32,8 +32,8 @@ external:  # updated automatically, do not edit
   duration: 1111
   has_captions: true
   language: en
-  last_updated: '2026-09-18T13:58:13.768695+00:00'
-  like_count: 58
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 57
   people:
   - Isabel Zimmerman
   playlist: ''
@@ -43,7 +43,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/hzrFU5-_9-E/maxresdefault.jpg
   title: Isabel Zimmerman | Demystifying MLOps | Posit (2022)
   url: https://www.youtube.com/watch?v=hzrFU5-_9-E
-  view_count: 1930
+  view_count: 1935
 ---
 image: thumbnail.jpg
 

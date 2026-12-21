@@ -53,7 +53,7 @@ external:  # updated automatically, do not edit
   duration: 392
   has_captions: false
   language: en
-  last_updated: '2026-09-18T13:58:21.308608+00:00'
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
   like_count: 1
   playlist: PL9HYL-VRX0oRAlRLRnRa9YyAAeWuGRati
   software:
@@ -62,7 +62,7 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/mrNCLO9UmTw/maxresdefault.jpg
   title: Daniel Chen - Hello Community
   url: https://www.youtube.com/watch?v=mrNCLO9UmTw
-  view_count: 140
+  view_count: 142
 ---
 image: thumbnail.jpg
 

@@ -25,8 +25,8 @@ external:  # updated automatically, do not edit
   duration: 3270
   has_captions: true
   language: en
-  last_updated: '2026-11-12T12:18:01.684986+00:00'
-  like_count: 33
+  last_updated: '2026-12-21T05:08:53.797436+00:00'
+  like_count: 35
   people:
   - Emil Hvitfeldt
   playlist: ''
@@ -41,6 +41,6 @@ external:  # updated automatically, do not edit
   thumbnail: https://i.ytimg.com/vi/eYhSbSsBHTs/maxresdefault.jpg
   title: How do you create custom geoms in ggplot2? | Gina Reynolds | Data Science Lab
   url: https://www.youtube.com/watch?v=eYhSbSsBHTs
-  view_count: 2013
+  view_count: 2185
 ---
 
