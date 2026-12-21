@@ -35,20 +35,16 @@ Posit Security published two advisories for these issues:
 
 Neither issue lets an attacker supply their own code or write files. A security researcher reported the first issue to Posit through coordinated disclosure.
 
-## What changed
+## What you need to do
 
-The preview server and its control services now:
+Upgrade to Quarto 1.11.10, or to the 1.12 pre-release 1.12.4 if you use the pre-releases. For most people this is all: you don't have to change your documents or your settings.
 
-- accept stop and re-render requests only from local callers that are not a web browser,
-- require a per-session token for the live reload connection,
-- serve files only from inside the previewed directory,
-- skip renders triggered by resources that pages from other origins load from the preview.
+Two cases need a look:
 
-The Python Shiny preview service listens again on `127.0.0.1`, on the port it reports, and it answers only control requests. This also fixes IDE re-render and stop requests for Python Shiny documents, which had stopped working.
+- If you use RStudio 2022.07 or earlier, re-render on save no longer works with `quarto preview`. Preview and stop still work. Current RStudio, Positron and the Quarto VS Code extension are not affected.
+- If you start a preview with `--host` set beyond `localhost`, the preview is still unauthenticated, so anyone who can reach it can control it. The `--host` help now says so.
 
-One behavior changes. RStudio 2022.07 and earlier send re-render requests that the preview server no longer accepts, so re-render on save no longer works in those versions. Preview and stop still work. Current RStudio, Positron and the Quarto VS Code extension are not affected.
-
-A preview started with `--host` beyond `localhost` is still unauthenticated, so anyone who can reach it can control it. The `--host` help now says so.
+If you preview Shiny for Python documents from an IDE, the control service is again reachable only from your own machine. IDE re-render and stop requests for these documents had stopped working, and they work again.
 
 ## Until you can upgrade
 
@@ -56,7 +52,9 @@ A preview started with `--host` beyond `localhost` is still unauthenticated, so 
 - Do not start a preview with `--host 0.0.0.0` unless other machines need to reach it.
 - For Shiny documents previewed from an IDE, block inbound connections to port 8000 with your host firewall, and do not preview them on untrusted networks.
 
-## Other fixes
+## Other changes in 1.11.10
+
+Quarto 1.11.10 also includes two changes backported from Quarto 1.12. They are not related to the security issues above.
 
 - `quarto install tinytex` and `quarto update tinytex` no longer fail with `403 - Forbidden` when many machines share an IP address, such as CI runners or corporate networks ([#15388](https://github.com/quarto-dev/quarto-cli/pull/15388)).
 - The macOS installer now refuses macOS older than 12. On macOS 12 and 13, Quarto still installs and runs, and `quarto` warns that Sass compilation needs macOS 14 ([#15486](https://github.com/quarto-dev/quarto-cli/issues/15486)).
