@@ -10,7 +10,7 @@ description: "Italy's national Python conference for professionals, researchers,
 people:
   - Alessandro Molina
 software:
-- orbital
+- orbital-python
 languages:
 - Python
 ---
