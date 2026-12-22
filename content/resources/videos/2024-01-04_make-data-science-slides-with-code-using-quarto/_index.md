@@ -118,5 +118,4 @@ external:  # updated automatically, do not edit
   url: https://www.youtube.com/watch?v=2FieaERARDI
   view_count: 5635
 ---
-image: thumbnail.jpg
 

@@ -39,5 +39,4 @@ external:  # updated automatically, do not edit
   url: https://www.youtube.com/watch?v=Egrsl-vhack
   view_count: 401
 ---
-image: thumbnail.jpg
 
