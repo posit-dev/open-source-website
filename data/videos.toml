@@ -68981,3 +68981,403 @@ has_captions = false
 definition = "hd"
 publish = true
 last_updated = "2026-12-21T05:08:53.797436+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=gPQrykjh58U"
+title = "Three Agents, Two Mistakes, or Designing for LLM-Assisted Data Analysis | Sam Clark"
+slug = "2026-12-21_three-agents-two-mistakes-or-designing-for-llm-assisted-data-analysis-sam-clark"
+date = "2026-12-21T14:01:43Z"
+description = "Three Agents, Two Mistakes, or Designing for LLM-Assisted Data Analysis\n\n💬 Speaker(s): Sam Clark, Posit\n\n📝 Abstract:\n\nWe've built three data science agents at Posit over the last eighteen months, each one a correction of the last. Positron Assistant was focused just on writing code itself, and so was too rigid to keep up with the iterative work of data science. Databot lacked the depth needed for start-to-finish workflows because it was an expert in one thing, exploratory data analysis. Posit Assistant is what we built once we understood what we needed both: a fast, flexible coding agent that is also an expert in data science. This talk is about the design decisions in between each iteration, and why the harness around a model matters more than the model inside it. Each mistake taught us part of why: every data science feature we added to a generic coding agent made that agent harder to change, and an agent's autonomy is only as good as what it has access to. The demos are in Positron; the principles aren't.\n\nTimestamps:\n\n0:00 Introduction\n0:28 What a harness is\n2:55 Positron Assistant\n:20 Databot\n8:56 Posit Assistant\n12:19 How Posit Assistant was built\n13:51 Conclusion\n14:47 Q&A\n\nposit::conf(2026)\nKeywords: #Positron #PositronAssistant #Databot #Copilot #GitHub #Quarto #Python #LLM\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: What Posit learned building three data science agents in eighteen months: Positron Assistant, Databot and Posit Assistant. Sam Clark (Posit) explains why the first two fell short, how Posit Assistant combines a flexible coding agent with data science expertise, and why the harness around an LLM matters more than the model inside it. The demos are in Positron; the design principles apply to any AI agent."
+duration = 956
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 423
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/gPQrykjh58U/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=2dmh2dYQ-vc"
+title = "For the community, by the community: The 10-year journey of R Weekly | Eric Nantz"
+slug = "2026-12-21_for-the-community-by-the-community-the-10-year-journey-of-r-weekly-eric-nantz"
+date = "2026-12-21T14:00:39Z"
+description = "For the community, by the community: The 10-year journey of R Weekly powered by open-source\n\n💬 Speaker(s): Eric Nantz, Eli Lilly\n\n📝 Abstract:\n\nFor a decade, R Weekly has highlighted the innovations, creativity, and novel resources tailored to the R language across data science. Built and sustained by a small, volunteer curator team, the project demonstrates how open-source values—transparency, collaboration, and shared ownership—can power a lasting community initiative. This talk explores how R Weekly evolved, the workflows and infrastructure that keep it running, and the lessons learned from ten years of amplifying innovation. This talk will demonstrate how community-driven curation can strengthen ecosystems and inspire sustainable open-source contributions.\n\nTimestamps:\n\n0:00 Introduction\n0:36 What R Weekly is\n1:12 How R Weekly is built\n2:05 R Weekly Highlights podcast\n2:42 Contributions over the years\n3:55 Contributing to R Weekly\n\nposit::conf(2026)\n\nKeywords: #Rstats\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: The ten-year story of R Weekly, the volunteer-run newsletter that curates R programming news, R programming blogs and new R packages every week. Eric Nantz (Eli Lilly) explains how R Weekly is built and curated with open-source tools, how the R Weekly Highlights podcast started, and what ten years of community curation teach about running a sustainable open source project. Ends with how you can contribute to R Weekly yourself."
+duration = 289
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 167
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/2dmh2dYQ-vc/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=8eJdfCRZW-E"
+title = "How I Automated My Job, Cashed Out and Developed 6-Pack Abs Using AI! | Nate Mockler"
+slug = "2026-12-21_how-i-automated-my-job-cashed-out-and-developed-6-pack-abs-using-ai-nate-mockler"
+date = "2026-12-21T14:00:37Z"
+description = "How I Automated My Job, Cashed Out and Developed 6-Pack Abs Using AI!\n\n💬 Speaker(s): Nate Mockler, Biogen\n\n📝 Abstract:\n\nIt's hard to balance the skepticism that comes from the assault of social media-based AI hype with the fear of missing out and becoming obsolete. Am I falling behind? Can AI do all my coding better than I can? Who is this Lang and why do I keep hearing about their chain? We've all been in meetings where management wants to see ROI from AI investments, and we've all had to navigate vendors promising the world and coming up short. In this talk, I will give some actionable insights for navigating the fast-paced space, some pitfalls that I've experienced and how to extract true value from the perspective of an average data scientist at a pharmaceutical company just trying to level up his kid's college fund.\n\nTimestamps:\n\n0:00 Introduction\n0:31 Last year and the Gartner Hype Cycle\n2:53 Stairway to AI proficiency\n3:06 Getting better with the terminal\n4:23 Using premade skills\n7:33 Making a custom skill\n9:47 Choosing tasks for a first agent\n13:17 Q&A\n\n📁 Materials: https://github.com/Nate884/PositPresentation2026 \n\nposit::conf(2026)\n\nKeywords: #Rstats #Shiny \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n Description for search: A practical, hype-free guide to getting real value from AI as a working data scientist in pharma. Nate Mockler (Biogen) shows how to get comfortable in the terminal, use premade AI skills, build your own custom skill, and choose good first tasks for an AI agent, plus pitfalls he hit along the way."
+duration = 938
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 443
+like_count = 4
+comment_count = 1
+thumbnail = "https://i.ytimg.com/vi/8eJdfCRZW-E/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=iKbzqYUEzMg"
+title = "From, \"Can you Just Make Us a Dashboard\" to Enterprise Systems in R | Aaron Bogan"
+slug = "2026-12-21_from-can-you-just-make-us-a-dashboard-to-enterprise-systems-in-r-aaron-bogan"
+date = "2026-12-21T14:00:37Z"
+description = "From, \"Can you Just Make Us a Dashboard?\" to Enterprise Systems in R'\n\n💬 Speaker(s): Aaron Bogan, Mayo Clinic\n\n📝 Abstract:\n\nOver the past five years, Mayo Clinic’s Data Visualization Lab has grown from three statisticians building simple dashboards in R into an enterprise team delivering production Shiny systems that support real clinical and operational decision-making. This talk shares lessons learned from scaling open-source tools in a highly regulated healthcare environment, where data are siloed, workflows are complex, and trust matters. I’ll discuss how we moved from ad-hoc dashboards to governed, maintainable applications using R, Shiny, REDCap, and Posit Connect, and what it took organizationally to make the shift succeed. Attendees will leave with concrete patterns for building credibility and responsibly scaling R-based systems in high-stakes settings.\n\nTimestamps:\n\n0:00 Introduction\n1:39 Clinical trial dashboards in R and Shiny\n4:03 Data centralization and post-launch responsibility\n6:03 Trauma registry project\n8:39 Conditional logic in reports\n10:56 A meeting about trust concerns\n12:34 Responding and recovering trust\n17:03 Q&A\n\nposit::conf(2026)\n\nKeywords: #Rstats #Shiny #PositConnect\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: How Mayo Clinic's Data Visualization Lab grew from three statisticians building R dashboards into an enterprise team running governed Shiny systems with R, REDCap and Posit Connect. Aaron Bogan shows how to scale open-source tools in regulated healthcare and how the team built  stakeholder trust."
+duration = 1231
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 333
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/iKbzqYUEzMg/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=jidZyqZo3HY"
+title = "Package Your Judgment, Keep Your Intent | Mirian Lima | posit::conf(2026)"
+slug = "2026-12-21_package-your-judgment-keep-your-intent-mirian-lima-positconf2026"
+date = "2026-12-21T14:00:37Z"
+description = "Package Your Judgment, Keep Your Intent\n\n💬 Speaker(s): Mirian Lima, UN Office of the Special Adviser on Africa (OSAA)\n\n📝 Abstract: \n\nJudgment is the capacity; your creative process is its observable trace. Every conversation with your agent is exactly that — a trace. You're already sharing your expertise, every day, with an audience of one. The alternative: package your judgment, keep your intent. This talk shows what that means in practice. At the UN we packaged our methodological judgment as a portable kit: a Python package, an MCP server, and a skill set that turns a generic coding agent into an opinionated pair-analyst for self-service analytics. You'll leave with a simple framework for what to package and what to keep, a structural answer to 'won't this replace me?' (it doesn't), and two public-good reasons to share your judgment.\"\n\nTimestamps:\n\n0:00 Introduction\n2:21 Self-service analytics and split architecture\n4:44 Layers of the OSA Metrics package\n6:10 Data discovery demo\n7:55 Semantic model and charts\n9:15 Saving session.json\n10:13 Reasons to package knowledge\n16:21 Q&A\n\nposit::conf(2026)\n\nKeywords: #MCP #Python #Claude\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: How do you package analytical judgment so a general coding agent works like an expert analyst? Mirian Lima (UN Office of the Special Adviser on Africa) shows how the team combined a Python package, an MCP server and agent skills for self-service analytics, with a semantic model and a live data discovery demo. You will leave with a simple framework for what to hand to an agent and what to keep for yourself."
+duration = 1040
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 196
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/jidZyqZo3HY/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=AioAAR0IRSc"
+title = "Organization-Wide Posit Tooling on Amazon SageMaker | James Blair + Subodh Kumar | posit::conf(2026)"
+slug = "2026-12-21_organization-wide-posit-tooling-on-amazon-sagemaker-james-blair-subodh-kumar-positconf2026"
+date = "2026-12-21T14:00:32Z"
+description = "Positron for Everyone: Organization-Wide Posit Tooling on Amazon SageMaker \n\n💬 Speaker(s): James Blair + Subodh Kumar, Posit + AWS\n\n📝 Abstract: \n\nUnlock the full potential of your analytics team by deploying Positron as a managed, organization-wide environment within Amazon SageMaker Studio. This joint session with Posit and AWS explores how to provide analysts with a browser-based, scalable IDE equipped with R, Python, and Quarto, all while maintaining seamless AWS integration. We will detail the analyst experience, including built-in AI assistance via Bedrock-powered Posit Assistant, and provide technical insights for platform teams on managing deployments, licensing, and security at scale. Eliminate local environment friction and empower your organization with a unified, cloud-native workspace. \n\nTimestamps: \n\n0:00 Introduction \n1:10 Quarto knowledge base and keyword search \n6:37 RAG and chatbot architecture \n8:26 Chatbot features \n10:02 Demo \n15:40 Hybrid versus basic search results \n17:36 Future work \n18:36 Key takeaways \n\nposit::conf(2026) \n\nKeywords: #Quarto #Positron #AWS #LLM #Rstats #Python #GitHub #OpenAI \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Run Positron as a managed, browser-based IDE for R, Python and Quarto inside Amazon SageMaker Studio. James Blair (Posit) and Subodh Kumar (AWS) show what the analyst experience looks like, how AI assistance works with Bedrock-powered Posit Assistant, and how platform teams handle deployment, licensing and security at scale."
+duration = 986
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 123
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/AioAAR0IRSc/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=RjSeOqiZQlo"
+title = "Beyond Packages: Governing the AI Toolchain with Posit Package Manager | Joe Roberts"
+slug = "2026-12-21_beyond-packages-governing-the-ai-toolchain-with-posit-package-manager-joe-roberts"
+date = "2026-12-21T14:00:32Z"
+description = "Beyond Packages: Governing the AI Toolchain with Posit Package Manager\n\n💬 Speaker(s): Joe Roberts, Posit\n\n📝 Abstract: \n\nPosit Package Manager started as a way to govern R and Python packages — mirroring, curating, and controlling what makes it into your environments. That job hasn't gone away, but it's no longer the whole story. As AI agents become part of everyday data science work, teams need the same governance discipline applied to a new set of artifacts: VS Code extensions, AI plugins, and the growing ecosystem of tools that agents use to get work done. In this talk, we'll look at how Package Manager is expanding to meet that need. We'll start with a practical overview of AI plugins — what they are, what capabilities they expose, and why curating them matters as much as curating packages. From there, we'll show how PPM acts as a private marketplace for these plugins, and how Posit Assistant and other AI agents can connect to that marketplace directly. Finally, we'll get hands-on with PPM's MCP server, showing how it makes agent-to-PPM integration straightforward, and how AI plugins themselves can define MCP servers hosted on Posit Connect and elsewhere — turning your governed package repository into a governed tool repository. You'll leave with a clear picture of where package management is headed as AI agents join the data science workflow, and concrete ideas for how to keep that expansion safe, curated, and useful.\n\nTimestamps:\n\n0:00 Introduction\n1:01 What a plugin is\n2:36 Skills\n3:15 Hooks\n4:21 MCP servers\n5:03 Sub agents\n6:40 Governance at each layer\n9:39 Vulnerability scanning preview\n\nposit::conf(2026) \n\nKeywords: #MCP #PositPackageManager #Python #Rstats #PositConnect\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Posit Package Manager now governs more than R and Python packages. Joe Roberts (Posit) explains what AI plugins, skills, hooks and MCP servers are, how Package Manager works as a private marketplace for them, and how Posit Assistant connects to its MCP server. A clear look at software package manager governance as AI agents join the data science workflow."
+duration = 833
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 91
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/RjSeOqiZQlo/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=vnpVMZjSEIk"
+title = "Hello, robot: Introducing humans to LLM’s | Kristin Bott | posit::conf(2026)"
+slug = "2026-12-21_hello-robot-introducing-humans-to-llms-kristin-bott-positconf2026"
+date = "2026-12-21T14:00:31Z"
+description = "Hello, robot: Introducing humans to LLM’s\n\n💬 Speaker(s): Kristin Bott, Posit\n\n📝 Abstract: \n\nYou know that AI can be transformative when used correctly, but how do you train your team – or organization – to be effective AI users? Last year we tackled this problem through a course that built foundational LLM skills for staff at Posit. By focusing on learner curiosity, personal experience and experimentation, we helped teams across the organization develop relevant skills with AI tools. In this talk, I'll share some details of our approach, lessons we learned, and ideas on how to scale this type of learning within an organization; I will also debut a publicly-accessible version of the course.\n\nTimestamps:\n\n0:00 Introduction\n0:21 Britney and Claude skills\n4:07 LLM hackathons at Posit\n5:25 Designing the Intro to AI course\n8:56 Mini lesson: words in, words out\n11:30 Where LLMs fail\n14:00 Mental models and counting letters\n15:55 Closing and course materials\n17:47 Q&A \n\n📁 Materials: curriculum: https://github.com/posit-dev/ai-intro slides: https://github.com/RhoBott/posit-conf-2026 \n\nposit::conf(2026) \n\nKeywords: #LLM #Claude \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How do you teach a whole organization to use LLMs well? Kristin Bott shares how Posit built an introductory AI course for staff across the company, built around curiosity and experimentation. Learn the mental models that help people see where LLMs work and where they fail, how to scale AI training, and how to access the public version of the course."
+duration = 1150
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 125
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/vnpVMZjSEIk/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=vn7TT_Imf0o"
+title = "AI Governance in Posit Team: getting better results from agentic helpers | Elliot Murphy"
+slug = "2026-12-21_ai-governance-in-posit-team-getting-better-results-from-agentic-helpers-elliot-murphy"
+date = "2026-12-21T14:00:26Z"
+description = "AI Governance in Posit Team: getting better results from agentic helpers\n\n💬 Speaker(s): Elliot Murphy, Posit\n\n📝 Abstract:\n\nAI agents like Posit Assistant, pi, Claude Code, and Codex are here to stay. Ensuring the results you deliver are trustworthy when agents do some of the work can be daunting. In this talk, we’ll explore how Governance done well is not bureaucracy but is empowering for the individual as well as the organization, offer some useful definitions of Risk and Compliance, and take a tour through emerging governance capabilities including open source desktop agentic tools, Posit.AI Pass Zero Data Retention access to curated models, and upcoming Posit Team features for putting supervision and guardrails around your agents.\n\nTimestamps:\n\n0:00 Introduction\n0:53 What is governance\n2:40 Governance examples: harm reduction and fraud\n4:59 Compliance\n6:05 Risk\n9:05 Managing agent risk with hooks and tools\n12:02 Governance features in Posit Team\n17:04 Q&A\n\n📁 Materials: https://github.com/user-attachments/files/32475769/Elliot.Murphy.Posit-Conf2026-AI.governance.zip\n\nposit::conf(2026)\n\nKeywords: #Claude #LLM\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: What does AI governance mean for data science teams using agents like Posit Assistant, Claude Code and Codex? Elliot Murphy (Posit) gives practical definitions of governance, risk and compliance, explains how to manage agent risk with hooks and tools, and previews the AI governance tools coming to Posit Team, including Zero Data Retention access to curated models through Posit AI."
+duration = 1076
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 71
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/vn7TT_Imf0o/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=DqLB6ae6lSo"
+title = "Shiny design: Where humans and AI disagree | Karan Gathani | posit::conf(2026)"
+slug = "2026-12-21_shiny-design-where-humans-and-ai-disagree-karan-gathani-positconf2026"
+date = "2026-12-21T14:00:25Z"
+description = "Shiny design: Where humans and AI disagree\n\n💬 Speaker(s): Karan Gathani, Posit\n\n📝 Abstract:\n\nAI can generate Shiny dashboards, grade visual quality from screenshots, and tweak their own code. But do they actually like the same designs people do? We pitted automated visual scores against blind human rankings across dashboards built by different models, frameworks, and prompts. I'll share where machine taste matches human judgment, where it completely falls off, and what these gaps tell us about visual design. Finally, we'll look at how human input can spot the flaws in automated scoring so we can build far better AI evaluators.\n\nTimestamps:\n\n0:00 Introduction\n0:17 Jewel beetle story\n2:44 Agent skills and Shiny skills\n4:23 Experiment design and AI judge\n8:21 Human and AI rankings compared\n11:07 Calibrating the AI judge\n13:43 Do skills help\n16:24 Q&A\n\n📁 Materials:\n\n- GitHub Repo: https://github.com/karangattu/shinygen\n- Slides link: https://canva.link/64jrxv5w33a9dts \n\nposit::conf(2026)\n\nKeywords: #Shiny #Python\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Can AI judge Shiny dashboard design as well as people? Karan Gathani from Posit compares AI visual scores with blind human rankings of Shiny apps built by different models, frameworks and prompts. See where AI design judgment matches people, where it fails, whether agent skills improve AI-built Shiny apps, and how human input can make AI evaluators better."
+duration = 1067
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 129
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/DqLB6ae6lSo/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=OrWzaoLqyys"
+title = "Life after R4DS: How to take your R skills to the next level | Kelly Bodwin | posit::conf(2026)"
+slug = "2026-12-21_life-after-r4ds-how-to-take-your-r-skills-to-the-next-level-kelly-bodwin-positconf2026"
+date = "2026-12-21T14:00:22Z"
+description = "Life after R4DS: How to take your R skills to the next level\n\n💬 Speaker(s): Kelly Bodwin, California Polytechnic State University\n\n📝 Abstract:\n\nPicture this: You've taken that difficult first step into learning R, and you've worked your way through a course, workshop, or online textbook like \"R for Data Science\".  Your foundation is sold - but now what?\n\nThis talk will give you the resources you need to take your R skills to the next level.  First, I will discuss the three ABCs of pathways forward to Intermediate R: Analysis of complex data, Building professional deliverables, and Coding/programming.\n\nThen, I will share a new public course site designed for both classroom use and for self-guided learners. The course takes a \"learn by doing\" approach, with modular tracks structured around project that is completed progressively through hands-on exercises.\n\nTimestamps:\n\n0:00 Introduction\n0:41 What is intermediate R\n4:50 Three pathways: data, programming, communication\n6:34 The ABCs of the course\n8:51 Practice exercises and puzzles\n11:53 Projects and the data anchor\n16:20 AI policy and course materials\n18:06 Q&A\n\n\n📁 Materials: Slides: https://kbodwin.github.io/Talks-and-Presentations/Posit_2026/Intermediate_R.html#/title-slide https://atheobold.github.io/advanced-R-website/ \n\nposit::conf(2026)\n\nKeywords: #Rstats #Shiny #tidymodels\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Finished R for Data Science and wondering what is next? Kelly Bodwin from Cal Poly lays out three paths to intermediate R programming: analysis of complex data, building professional deliverables, and coding. She also introduces a free, project-based course site with practice exercises and puzzles for classrooms and self-guided learners who want to learn the R language beyond the basics."
+duration = 1215
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 163
+like_count = 8
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/OrWzaoLqyys/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=8KwL9vzC6gw"
+title = "Great Docs: Beautiful Documentation Sites for Python Packages | Rich Iannone | posit::conf(2026)"
+slug = "2026-12-21_great-docs-beautiful-documentation-sites-for-python-packages-rich-iannone-positconf2026"
+date = "2026-12-21T14:00:17Z"
+description = "Great Docs: Beautiful Documentation Sites for Python Packages\n\n💬 Speaker(s): Rich Iannone, Posit\n\n📝 Abstract:\n\nDocumentation is one of the most impactful things you can do for your Python package (and one of the most tedious to set up). Between manually cataloging your API, wrestling with configuration, and keeping everything in sync as your code evolves, many projects ship with incomplete docs (or none).\n\nGreat Docs eliminates this friction. A single command auto-discovers your package's public API and generates a complete, professionally styled documentation site. It also auto-generates llms.txt files, creates license and citation pages, and gives you a polished landing page, organized API reference, and User Guide section.\n\nIn this talk, I'll introduce Great Docs, walk through its workflow, and demo sites I've built for several Python projects. \n\nTimestamps:\n\n0:00 Introduction\n0:56 Overview of Great Docs\n2:50 Package information on the home page\n3:26 Authoring features and Quarto code cells\n4:33 Agent skills and llms.txt\n\nposit::conf(2026)\n\nKeywords: #Python #Quarto #LLM \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Build a complete documentation site for a Python package from a single command with Great Docs. Rich Iannone (Posit) shows how it discovers your public API, supports Quarto code cells, and generates llms.txt files and agent skills so AI tools can read your docs."
+duration = 347
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 116
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/8KwL9vzC6gw/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=SgrrpsQZsfY"
+title = "Influence with Quarto: Designing Reports That Drive Decisions | Paula Lopez Casado"
+slug = "2026-12-21_influence-with-quarto-designing-reports-that-drive-decisions-paula-lopez-casado"
+date = "2026-12-21T14:00:16Z"
+description = "Influence with Quarto: Designing Reports That Drive Decisions\n\n💬 Speaker(s): Paula Lopez Casado, Ex-Apple\n\n📝 Abstract: \n\nMost people using Quarto already know how to render documents. This talk focuses on what comes next: elevating Quarto reports through design, layout, and narrative. Using a realistic example report, I’ll show how styling, visual hierarchy, and thoughtful structure can transform a technically correct analysis into a compelling story for decision-makers. The goal isn’t more code, but better communication: using the right data storytelling, CSS, and ggplot to create reports that feel intentional, polished, and impactful. Attendees will leave with concrete ideas to push their own Quarto reports beyond defaults.\n\nTimestamps:\n\n0:00 Introduction\n0:14 Live experiment with two report versions\n2:41 Step one: have a story\n5:27 Step two: shape insights (say it, show it, so what)\n8:26 Step three: design for attention\n13:07 Key takeaways 13:42 Q&A\n\nposit::conf(2026)\n\nKeywords: #quarto\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: How do you turn a technically correct Quarto report into one that drives decisions? Through a live experiment with two versions of the same report, Paula Lopez Casado covers data storytelling, shaping insights, visual hierarchy, CSS styling and ggplot2 charts that push Quarto reports beyond the defaults."
+duration = 1010
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 212
+like_count = 3
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/SgrrpsQZsfY/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=lnVl6J8hXzk"
+title = "AI Agents Deserve R | James Wade | posit::conf(2026)"
+slug = "2026-12-21_ai-agents-deserve-r-james-wade-positconf2026"
+date = "2026-12-21T14:00:16Z"
+description = "AI Agents Deserve R\n\n💬 Speaker(s): James Wade, Dow\n\n📝 Abstract: \n\nR users have deep domain knowledge and finely-tuned workflows. You should not have to abandon them to use AI. The R ecosystem already has incredible building blocks: ellmer, shinychat, ragnar, and more. This talk will cover some new entrants that such as deputy, dsprrr, and shinymcp that grow the stack. Built on ellmer, deputy adds agentic workflows. This includes agents that plan, use tools, and solve multi-step tasks. dsprrr lets you program, not prompt, your LLM pipelines. Compose modules and let data-driven optimization tune for you. With coding agents making it easier than ever to port innovations across languages, R's AI story has never been stronger. Stay in an ecosystem you love and bring agents with you. \n\nTimestamps:\n\n0:00 Introduction\n0:21 Staying in the R ecosystem\n2:40 RIL feed reader project\n6:41 shinychat\n10:22 ellmer and deputy\n12:12 dsprrr\n14:29 How the packages fit together\n16:23 Closing \n\nposit::conf(2026)\n\nKeywords: #Rstats #ellmer #shinychat #Python #Shiny #LLM\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: You do not have to leave R to build AI agents. James Wade from Dow shows how the R AI stack fits together: ellmer for LLM connections, shinychat for chat interfaces in Shiny, deputy for agentic workflows where agents plan and use tools, and dsprrr for programming LLM pipelines instead of hand-writing prompts. Ideal for R users who want to add LLMs and AI agents to the workflows they already have."
+duration = 1044
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 150
+like_count = 3
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/lnVl6J8hXzk/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=a9gMucC9wF8"
+title = "The modern tool builder: CLIs, agents, and PEP 723 | Jeroen Janssens | posit::conf(2026)"
+slug = "2026-12-21_the-modern-tool-builder-clis-agents-and-pep-723-jeroen-janssens-positconf2026"
+date = "2026-12-21T14:00:12Z"
+description = "The modern tool builder: CLIs, agents, and PEP 723\n\n💬 Speaker(s): Jeroen Janssens, Posit\n\n📝 Abstract: \n\nBeing able to write R or Python scripts is an incredibly useful skill, allowing you to automate nearly any task imaginable. However, with a bit of extra effort, those brittle scripts can be transformed into robust, reusable tools. In particular, tools that you can run from the command line or that can be run by coding agents. Future-you will thank you for making the extra effort. \n\nIn this talk, we will explore why you should graduate from writing scripts to building tools, particularly command-line interfaces (CLIs). \n\nCLIs have been around for over 50 years. Thanks to the rise of coding agents, being able to understand and use the command line is now more important than ever. I'd say there are three reasons for this. First, coding agents rely on CLI tools such as find, grep, and git (and maybe yours!). Second, some coding agents, such as Claude Code, are themselves CLI tools that you can incorporate into your scripts. Third, agents are actually really good at helping you to build your own tools, so if you use them there's really no excuse anymore.\n\nTimestamps:\n\n0:00 Introduction\n0:55 Scripts versus tools\n2:35 Agents and the command line\n5:13 Building the Peek tool\n5:32 Unix philosophy for agents\n7:19 Steps from script to tool\n8:54 PEP 723 and ir\n12:15 Polishing the interface with an agent\n13:55 Choosing R, Python, or other languages\n16:58 Q&A\n\nposit::conf(2026)\n\nKeywords: #Rstats #Python #Claude\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n Description for search: Turn R and Python scripts into command-line tools, and let AI coding agents make it easier. Jeroen Janssens (Posit) explains why agents rely on CLI tools, how to use PEP 723 inline dependencies, and how to polish a CLI's interface with an agent's help."
+duration = 1119
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 98
+like_count = 3
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/a9gMucC9wF8/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=MyLthvogWhU"
+title = "From Tribal Knowledge to Trusted AI in Pharma | Tanya Cashorali | posit::conf(2026)"
+slug = "2026-12-21_from-tribal-knowledge-to-trusted-ai-in-pharma-tanya-cashorali-positconf2026"
+date = "2026-12-21T14:00:10Z"
+description = "From Tribal Knowledge to Trusted AI in Pharma\n\n💬 Speaker(s): Tanya Cashorali, TCB Analytics\n\n📝 Abstract: \n\nThis talk showcases how to build a defensible competitive intelligence platform for pharma by turning LLM outputs into governed, auditable, reusable insights. The pipeline runs natively in Snowflake and is exposed through REST APIs, making it language agnostic so R, Python, or any client can connect. We cover LLM classification, domain entity extraction, semantic caching with embeddings, knowledge graph execution, and source-aware retrieval from PubMed and ClinicalTrials.gov. A Shiny app on Posit Team demonstrates how governed apps sit cleanly on shared services while remaining flexible and scalable.\n\nTimestamps:\n\n0:00 Introduction\n1:18 Pharma sales agent project\n2:29 Talking to the sales team\n6:21 Building blocks and business flags\n10:02 Semantic layer in Snowflake\n11:22 Release and user feedback\n14:07 Human in the loop and trust\n15:30 Closing: the hot dog question\n\nposit::conf(2026)\n\nKeywords: #Shiny #Snowflake #LLM #Rstats #Python \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Build a trusted, auditable AI competitive intelligence platform for pharma. Tanya Cashorali (TCB Analytics) shows how LLM classification, entity extraction, a semantic layer and source-aware retrieval run in Snowflake, and how a Shiny app on Posit Team keeps a human in the loop."
+duration = 1024
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 47
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/MyLthvogWhU/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=O_e5zjmKoRg"
+title = "Quarto + Accessibility + You | Charlotte Wickham | posit::conf(2026)"
+slug = "2026-12-21_quarto-accessibility-you-charlotte-wickham-positconf2026"
+date = "2026-12-21T14:00:06Z"
+description = "Quarto + Accessibility + You\n\n💬 Speaker(s): Charlotte Wickham, Posit\n\n📝 Abstract: \n\nNew accessibility requirements from your organization might feel like a barrier between you and the tools you rely on. The irony? Accessibility is about removing barriers between your work and the people who need it. Fortunately, the landscape for Quarto users is rapidly improving.\n\nIn this talk, I'll share what's new in Quarto and related tools that make producing accessible documents easier than ever. You'll learn what you need to know as a Quarto user to ensure your work reaches everyone who needs it. \n\nTimestamps:\n\n0:00 Introduction\n0:29 A student dissertation and accessibility legislation\n3:06 What accessible means: WCAG\n3:52 Keyboard navigation and skip links\n6:29 Auditing quarto.org with automated checks\n10:18 Author fixes: alt text and color contrast\n13:40 Checks that cannot be automated\n16:40 Q&A\n\n📁 Materials: https://charlottewickham-quarto-accessibility-you.share.connect.posit.cloud/#/title-slide\n\nposit::conf(2026)\n\nKeywords: #Quarto \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: What do Quarto users need to know to publish accessible documents? Charlotte Wickham (Posit) explains what WCAG means for Quarto output, how to fix alt text, color contrast and keyboard navigation, and which accessibility checks can be automated and which still need a person."
+duration = 1047
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 108
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/O_e5zjmKoRg/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=T6tYiZFjnuI"
+title = "Building Posit Connect for Two Very Different AI Organizations | Kelly O’Briant & Matt Leary"
+slug = "2026-12-21_building-posit-connect-for-two-very-different-ai-organizations-kelly-obriant-matt-leary"
+date = "2026-12-21T14:00:06Z"
+description = "Building Posit Connect for Two Very Different AI Organizations\n\n💬 Speaker(s): Kelly O’Briant & Matt Leary, Posit\n\n📝 Abstract: \nAs product managers of Posit Connect, we get to talk to a lot of different kinds of organizations about how they’re using AI.\n\nSome have AI everywhere. Every department has its own assistants. There are dozens of chat applications, hundreds of prototypes, and new tools appearing faster than anyone can keep track of. Success has created a lot of questions: Who owns these applications? Which models are they using? What data can they access? Who is monitoring them?\n\nOthers are still struggling to get started. People want to build AI-powered tools, but security, IT, and legal can't agree on how to move forward. The most ambitious employees find consumer AI tools on their own, while the most cautious wait for solutions or decisions that may never arrive.\n\nThese organizations look completely different. What they need, however, is remarkably similar. \n\nIn this talk, I'll show how we're building Posit Connect to support both of these organizations. The details differ, but the destination is the same: a platform where anyone can publish useful AI-powered work, regardless of language or framework, while giving administrators the visibility and control they need to make AI sustainable across the organization.\n\nTimestamps:\n\n0:00 Introduction\n0:58 What could go wrong if AI adoption succeeds\n3:12 Review enforcement in Connect\n4:22 Case against global review policies\n7:44 Nine context questions for published content\n9:24 Two ways to control distribution\n11:29 Custom policies and roles\n15:02 Closing thoughts\n\nposit::conf(2026) \n\nKeywords: #PositConnect \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: How Posit Connect helps organizations govern AI apps, whether AI is already everywhere or the company is just getting started. Kelly O'Briant and Matt Leary, product managers for Posit Connect, cover the context questions to ask about published AI content, review enforcement, distribution controls, and custom policies and roles."
+duration = 1024
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 50
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/T6tYiZFjnuI/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=HCClJdFoRaA"
+title = "Quarto Hub: Collaboratively edit, create, and share documents | Carlos Scheidegger"
+slug = "2026-12-21_quarto-hub-collaboratively-edit-create-and-share-documents-carlos-scheidegger"
+date = "2026-12-21T14:00:05Z"
+description = "Quarto Hub: Collaboratively edit, create, and share documents\n\n💬 Speaker(s): Carlos Scheidegger, Posit \n\n📝 Abstract: \n\nQuarto Hub is a new open-source and hosted platform from Posit. In Quarto Hub, you can create, edit, comment on, and publish your Quarto projects (single documents, presentations, websites) collaboratively. In this talk, we will give an overview of how it works, and how Quarto Hub interacts with existing code-first practices and text-based workflows. We will show how the architecture of Quarto Hub allows a variety of use cases, including (if time permits) integration with RStudio, Positron, and Posit AI. \n\n(And yes, this is me playing both guitar parts in this, cf Hadley house rules) \n Timestamps: 0:00 Introduction 0:21 Quarto Hub demo 2:27 What Quarto Hub is 4:04 Rust, Wasm, and source locations 7:39 AutoMerge and collaboration 12:41 Current limitations 14:03 Comments, history, and speed 18:31 Q&amp;A \n\nposit::conf(2026) \n\nKeywords: #Quarto #Positron #RStudio #MCP \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Quarto Hub is a new open-source and hosted platform for creating, editing, commenting on and publishing Quarto documents, presentations and websites together. Carlos Scheidegger (Posit) gives a live demo, shows how real-time collaboration works with code-first and text-based workflows, and covers the current limitations."
+duration = 1268
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 134
+like_count = 3
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/HCClJdFoRaA/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=k8pna0BlHGU"
+title = "Teach Once, Use Often: Building AI Skills for Data Analysis | Tyson Barrett | posit::conf(2026)"
+slug = "2026-12-21_teach-once-use-often-building-ai-skills-for-data-analysis-tyson-barrett-positconf2026"
+date = "2026-12-21T14:00:00Z"
+description = "Teach Once, Use Often: Building AI Skills for Data Analysis\n\n💬 Speaker(s): Tyson Barrett, Utah State University\n\n📝 Abstract: \n\nAI tools are increasingly part of the modern analyst's workflow—but generic prompting only gets you so far. Skills are structured prompts that teach an AI how to operate within a specific analytical context. In this talk, I'll walk through what skills are and why they matter, how to build one from scratch, and where to find community skills across Posit and other repositories. Along the way, I'll argue that developing a skill isn't just about configuring an AI—it's a valuable exercise in clarifying your own priorities, best practices, and standards for success. Rather than removing the analyst from the process, it can put them front and center. This talk will focus on the analyst and how they can use these tools to improve their work.\n\nTimestamps:\n\n0:00 Introduction\n0:40 Story about a nail in a fort\n4:06 Concerns about using AI\n5:10 Delegating, collaborating and owning\n9:26 CLAUDE.md and AGENTS.md\n12:32 Skills\n16:35 Posit Assistant\n18:27 Q&A\n\nposit::conf(2026) \n\nKeywords: #Rstats #Quarto \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How to build AI skills for data analysis. Tyson Barrett (Utah State University) explains the difference between CLAUDE.md, AGENTS.md and skills, how to write a skill from scratch, where to find community skills, and how to use them with Posit Assistant. A practical guide for analysts who want better results from AI without giving up their own standards."
+duration = 1160
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 172
+like_count = 4
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/k8pna0BlHGU/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-22T05:08:52.475701+00:00"
