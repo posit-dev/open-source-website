@@ -115,7 +115,10 @@
   {{ end }}
 {{ end }}
 
-{{/* Image — process at 640px (1x) and 1280px (2x) wide for JS rendering */}}
+{{/* Image — process at 640px (1x) and 1280px (2x) wide for JS rendering.
+     JS card template uses aspect-[40/21] with object-cover, so we apply the
+     same height-based resize as responsive_image_container.html grande breakpoint
+     for sources that are wider than 40/21 — reusing those exact cache entries. */}}
 {{ $imageData := dict }}
 {{ $img_result := partial "get-image.html" (dict "page" $page "fallback" true) }}
 {{ $image := $img_result.image }}
@@ -124,21 +127,34 @@
   {{ if or (eq $image.MediaType.SubType "svg") (eq $image.MediaType.SubType "gif") }}
     {{ $imageData = dict "src" $image.RelPermalink "alt" $imageAlt "width" 0 "height" 0 }}
   {{ else if eq (getenv "HUGO_PROCESS_IMAGES") "true" }}
-    {{/* 1x: 640px — clamp to source */}}
+    {{/* 1x target: 640px wide; 2x target: 1280px wide — clamp to source */}}
     {{ $w := 640 }}
     {{ if gt $w $image.Width }}
       {{ $w = $image.Width }}
     {{ end }}
-    {{/* Two-step resize matches responsive_image_container.html grande 1x cache entries */}}
-    {{ $resized := $image.Resize (printf "%dx" $w) }}
-    {{ $processed := $resized.Process "webp" }}
-    {{/* 2x: 1280px — matches grande 2x cache entries (Resize "1280x" → Process "webp"),
-         so Hugo reuses existing files and adds no new _hu_ files */}}
     {{ $w2x := 1280 }}
     {{ if gt $w2x $image.Width }}
       {{ $w2x = $image.Width }}
     {{ end }}
-    {{ $resized2x := $image.Resize (printf "%dx" $w2x) }}
+
+    {{/* Build resize specs — height-based for cover box (aspect-[40/21]) when
+         source is wider than the box (matches responsive_image_container.html
+         grande breakpoint, so no extra _hu_ files are generated). */}}
+    {{ $spec := printf "%dx" $w }}
+    {{ $spec2x := printf "%dx" $w2x }}
+    {{ if gt (mul $image.Width 21) (mul $image.Height 40) }}
+      {{/* Source is wider than 40/21 box — resize by height to cover it */}}
+      {{ $h := div (mul $w 21) 40 }}
+      {{ $h2x := div (mul $w2x 21) 40 }}
+      {{ if gt $h $image.Height }}{{ $h = $image.Height }}{{ end }}
+      {{ if gt $h2x $image.Height }}{{ $h2x = $image.Height }}{{ end }}
+      {{ $spec = printf "x%d" $h }}
+      {{ $spec2x = printf "x%d" $h2x }}
+    {{ end }}
+
+    {{ $resized := $image.Resize $spec }}
+    {{ $processed := $resized.Process "webp" }}
+    {{ $resized2x := $image.Resize $spec2x }}
     {{ $processed2x := $resized2x.Process "webp" }}
     {{ $imageData = dict "src" $processed.RelPermalink "src2x" $processed2x.RelPermalink "alt" $imageAlt "width" $processed.Width "height" $processed.Height }}
   {{ else }}
