@@ -17,7 +17,7 @@ external:  # updated automatically, do not edit
   id: 3q8gw39dxocfa
   image_url: https://everpath-course-content.s3.amazonaws.com/instructor/dfepv3avie8n-posit-academy/courses/1anfw8kwxauai/promo-image.1791470980.svg
   kind: course
-  modified_at: '2026-12-15T21:18:31.376234Z'
+  modified_at: '2026-12-22T17:29:41.666034Z'
   order: 12
   slug: control-access-to-your-content-on-connect
   title: Control access to your content on Connect
