@@ -58367,11 +58367,11 @@ view_count = 547
 like_count = 9
 comment_count = 0
 thumbnail = "https://i.ytimg.com/vi/rrAGYiXBuWQ/maxresdefault.jpg"
-language = ""
+language = "en"
 has_captions = false
 definition = "hd"
 publish = true
-last_updated = "2026-12-21T05:08:53.797436+00:00"
+last_updated = "2026-12-26T05:07:37.427651+00:00"
 
 [[videos]]
 url = "https://www.youtube.com/watch?v=w4tTF6QB4ZU"
@@ -69381,3 +69381,688 @@ has_captions = true
 definition = "hd"
 publish = true
 last_updated = "2026-12-22T05:08:52.475701+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=9ay5pcpNz8w"
+title = "ORCA: a collaboratively-built AI-powered Shiny app on Posit Team | Keaton Wilson & Michael Thomas"
+slug = "2026-12-23_orca-a-collaboratively-built-ai-powered-shiny-app-on-posit-team-keaton-wilson-michael-thomas"
+date = "2026-12-23T14:00:39Z"
+description = "ORCA: a collaboratively-built AI-powered Shiny app built on Posit Team\n\n💬 Speaker(s): Keaton Wilson & Michael Thomas, KS&R and Ketchbrook Analytics\n\n📝 Abstract:\n\nORCA is KS&amp;R’s internal Shiny application for AI-assisted coding of open-ended survey responses. Designed in concert with Ketchbrook Analytics, ORCA combines an intuitive front-end for job submission, response review, and code editing with a modular backend built on the Posit ecosystem. The system integrates a {golem}-based Shiny app, a plumber API for asynchronous processing, pins for versioned metadata, and scheduled batch workflows for logging and delivery. This talk showcases how thoughtful UI/UX design and Posit-based infrastructure work together to operationalize AI in a transparent, reproducible research environment.\n\nTimestamps:\n\n0:00 Introduction\n0:34 Challenges of collaboration\n2:49 Dividing front end and back end work\n4:52 Open-end survey response coding\n6:20 Overview of the Orca app\n8:51 Tip 1: Design together before coding\n13:18 Tip 2: Parallel development with GitHub\n15:34 Tip 3: Separation of concerns\n19:15 Q&A\n\nposit::conf(2026) \n\nKeywords: #Shiny #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: ORCA is an AI-powered R Shiny app that codes open-ended survey responses. Keaton Wilson (KS&amp;R) and Michael Thomas (Ketchbrook Analytics) show how they built it and the full Posit Team setup behind it: a {golem} Shiny app front end, an R plumber API for asynchronous AI jobs, pins for versioned metadata and scheduled workflows. They close with three tips for building a production Shiny app as a team with GitHub."
+duration = 1257
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 589
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/9ay5pcpNz8w/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=0lTxObDioLk"
+title = "From ABC to AI: Applying Language Acquisition to R and Technical Mastery | Tiger Tang"
+slug = "2026-12-23_from-abc-to-ai-applying-language-acquisition-to-r-and-technical-mastery-tiger-tang"
+date = "2026-12-23T14:00:38Z"
+description = "From ABC to AI: Applying Language Acquisition to R and Technical Mastery\n\n💬 Speaker(s): Tiger Tang, CARFAX\n\n📝 Abstract:\n\nThe world’s most spoken language isn’t Python. It is English. As a second language learner who struggled before later teaching English and authoring a book on R, I discovered that learning both followed a surprisingly similar path: imitate, internalize, transfer. In the age of AI, when models can generate code instantly, how should we use AI if mastery is the goal? This talk explores how AI can play a different role at each stage: providing patterns to imitate, creating practice that makes us think, and generating new challenges that require us to transfer what we know. By connecting language acquisition, R, and AI-assisted learning, this talk offers a practical framework for building technical mastery.\n\nTimestamps:\n\n0:00 Introduction\n1:00 Learning English through shadowing\n4:45 Imitate, internalize, transfer\n5:18 Applying the stages to learning R\n6:42 Imitation with AI: Docker example\n8:34 Internalization with AI\n10:30 Transfer with AI\n15:17 Q&A\n\n📁 Materials: https://tigertang.org/posit_2026/\n\nposit::conf(2026) \n\nKeywords: #Rstats #Docker #Shiny #Python \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: The three stages of learning a second language, imitate, internalize and transfer, also apply to learning R programming. Tiger Tang (CARFAX) shows how to use AI differently at each stage, with examples from Docker to Shiny, so AI helps you build real technical mastery instead of skipping the learning."
+duration = 1191
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 503
+like_count = 5
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/0lTxObDioLk/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=_4Ozo40VJkw"
+title = "Between Code and Conclusions: An Evaluation Layer for LLM-Generated Analysis | Nicky Bell"
+slug = "2026-12-23_between-code-and-conclusions-an-evaluation-layer-for-llm-generated-analysis-nicky-bell"
+date = "2026-12-23T14:00:38Z"
+description = "Between Code and Conclusions: An Evaluation Layer for LLM-Generated Analysis\n\n💬 Speaker(s): Nicky Bell, Powered Analysis\n\n📝 Abstract: \n\nLLMs quickly analyze data, but they routinely violate statistical assumptions, ignore missing data patterns, and misinterpret what variables actually measure. In this talk, I'll show how Circuit, an evaluation layer for LLM-generated data analysis, catches these mistakes before they reach users. We built an API and semantic layer that sits between code execution and output, using R as a first-class language to detect both statistical errors (assumption violations, selection bias, ignored uncertainty) and ontological errors (misunderstanding what data means). You'll see real examples of failures Circuit prevents, learn how the architecture works, and leave with patterns for building guardrails into your own AI-assisted workflows.\n\nTimestamps:\n\n0:00 Introduction\n0:44 Story about a ROI analysis for the CEO\n5:06 Introducing Circuit\n5:52 Demo with a bike sharing prompt\n6:53 The seven reviewers\n8:10 Review verdict and findings\n12:44 Trying the beta version\n13:37 Q&A\n\nposit::conf(2026)\n\nKeywords: #LLM #Rstats\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Meet Circuit, an evaluation layer that checks LLM-generated data analysis before results reach users. Nicky Bell (Powered Analysis) gives a live demo, walks through the seven reviewers that catch statistical errors like violated assumptions and selection bias, and shares patterns for building AI guardrails into your own R and Python analysis."
+duration = 904
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 315
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/_4Ozo40VJkw/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=6WXJiozlzS4"
+title = "Quack to the Future: Building Traceable Data Lakehouses with DuckLake in R | Travis Gerke"
+slug = "2026-12-23_quack-to-the-future-building-traceable-data-lakehouses-with-ducklake-in-r-travis-gerke"
+date = "2026-12-23T14:00:37Z"
+description = "Quack to the Future: Building Traceable Data Lakehouses with DuckLake in R\n\n💬 Speaker(s): Travis Gerke, PCCTC\n\n📝 Abstract: \n\nModern data pipelines need more than clean outputs: they need a paper trail. This talk introduces two R packages to help you build a lakehouse stack using DuckLake for transactional storage and dplyneage for column-level lineage tracking. We'll walk through a medallion architecture (bronze → silver → gold) built with dplyr familiar workflows, where every table write is versioned with author and commit message. You'll see how to visualize lineage flows across pipeline layers, time-travel back to earlier table versions, and audit exactly how your data changed and why, all without leaving R. \n\nTimestamps:\n\n0:00 Introduction\n0:26 Versioning problem with data folders\n2:10 DuckLake and lakehouse basics\n5:21 Attaching a DuckLake in R\n6:10 Medallion pipeline example\n9:55 Snapshots and time travel\n13:46 Column-level lineage with deeplineage\n18:13 Q&A\n\nposit::conf(2026)\n\nKeywords: #Rstats #DuckDB #dplyr \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Build a traceable data lakehouse in R with DuckLake and familiar dplyr code. Travis Gerke (PCCTC) shows how to attach a DuckLake, build a bronze, silver and gold medallion pipeline, version every table write with an author and message, time-travel to earlier versions, and track column-level lineage."
+duration = 1198
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 810
+like_count = 9
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/6WXJiozlzS4/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=v2tUNUSLKAQ"
+title = "Yes And...AI in Your IDE | Allissa Dillman & Padmashri Saravanan | posit::conf(2026)"
+slug = "2026-12-23_yes-andai-in-your-ide-allissa-dillman-padmashri-saravanan-positconf2026"
+date = "2026-12-23T14:00:37Z"
+description = "Yes And...AI in Your IDE\n\n💬 Speaker(s): Allissa Dillman & Padmashri Saravanan, Montgomery College / BioData Sage LLC\n\n📝 Abstract: \n\nLarge language models are now embedded in our IDEs, shaping how we code. Research suggests assistants don’t respond “neutrally”: how you ask and even cues about who is asking can shift what the model says. In this session, we’ll explore what that looks like with Posit’s AI tools that draw on IDE context. We’ll run simple “paired prompts”: same problem, different asker then compare their agreement, and whether the assistant challenges assumptions or amplifies them. This talk is about using LLMs while involving the user, and bringing in the decision-making before the result. Bring curiosity, your critical thinking, and a healthy suspicion of anything that agrees with you a little too easily.\n\nTimestamps:\n\n0:00 Introduction\n1:14 LLM agreement and framing\n3:59 Posit Assistant and user assumptions\n5:08 Persona comparison with squirrel data\n9:05 Custom skills and user-led pauses\n11:46 Decision points in Posit Assistant\n14:27 Limitations and takeaway\n\n📁 Materials: https://github.com/BioDataSage/yesand\n\nposit::conf(2026)\n\nKeywords: #LLM \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Do AI coding assistants in your IDE just agree with you? Using paired prompts in Posit Assistant on the same data, Allissa Dillman (Montgomery College) and Padmashri Saravanan (BioData Sage) show how the way you ask, and who seems to be asking, changes an LLM's answer. Learn how to keep decisions with the user and use custom skills to add review pauses."
+duration = 980
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 276
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/v2tUNUSLKAQ/maxresdefault.jpg"
+language = "en"
+has_captions = false
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=MBTZMHCl5Wk"
+title = "Flipping the Switch | Ben Arancibia | posit::conf(2026)"
+slug = "2026-12-23_flipping-the-switch-ben-arancibia-positconf2026"
+date = "2026-12-23T14:00:36Z"
+description = "Flipping the Switch\n\n💬 Speaker(s): Ben Arancibia, GSK\n\n📝 Abstract:\n\nOpen source adoption is widely discussed, yet few enterprises complete a full digital transformation using only open source tools and languages. GSK R&amp;D flipped the switch, moving 3,000+ colleagues from proprietary stacks to open source. This session explains how we built a leadership-ready cost, risk, and productivity model; secured executive sponsorship; and planned the migration in waves without disrupting research delivery. We will cover governance, training, internal champions, and metrics that kept teams productive, plus what we would do differently. Attendees will learn how to take small organizations and experiments to full enterprise digital transformation so they can make the case to their own leaders.\n\nTimestamps:\n\n0:00 Introduction\n1:51 Context: open source commitments at GSK\n2:53 The STAR program and early feedback\n5:16 Individual: Starburst support team\n7:30 Team: tiger teams and open source groups\n10:05 Enterprise: risk and budget\n14:33 Not everyone stays\n16:01 Q&A\n\nposit::conf(2026)\n\nKeywords: #rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How do you move an entire R&amp;D organization to open source? Ben Arancibia shares how GSK moved more than 3,000 colleagues from proprietary tools to R and open source. Learn how they built the cost, risk and productivity case for leadership, ran the migration in waves, supported people with tiger teams and internal champions, and what they would do differently. Essential viewing for pharma and life sciences data leaders."
+duration = 1074
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 208
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/MBTZMHCl5Wk/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=GkkDkRRRrHA"
+title = "Running a software department in times of agents | Wojciech Gajewski | posit::conf(2026)"
+slug = "2026-12-23_running-a-software-department-in-times-of-agents-wojciech-gajewski-positconf2026"
+date = "2026-12-23T14:00:31Z"
+description = "Running a software department in times of agents\n\n💬 Speaker(s): Wojciech Gajewski, Appsilon\n\n📝 Abstract: \n\nThis abstract might be written by some LLM tool. The majority of the work we used to do is different right now. The challenges my team faces in February might be quite different in September.\n\nI'm the Head of Delivery at Appsilon, which means that I take care of a team including Delivery Managers, R and Python devs across dozens of projects. My daily work is heavily affected by the AI revolution: I react to the expectations that \"vibe-coding\" will do the job, handle recruitment fraud attempts, and oversee building complex-packages-specialized AI agents. \n\nThe audience will have the opportunity to hear my experiences on how AI works on scale, from the front-line perspective of a company for which leveraging AI properly is an existential challenge.\n\nTimestamps:\n\n0:00 Introduction\n1:57 AI as a challenge for a software company\n2:59 Vibe coding and production-ready solutions\n5:01 Hiring and candidate fraud\n8:04 Agents and the Metaphors platform\n11:31 Checklist for implementing agents\n13:17 Patterns across the stories\n16:16 Q&A\n\nposit::conf(2026) \n\nKeywords: #LLM #Python #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How AI agents have changed running an R and Python software team. Wojciech Gajewski, Head of Delivery at Appsilon, covers vibe coding expectations, candidate fraud in hiring and building specialized AI agents, plus a checklist for implementing agents in your own team."
+duration = 1097
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 178
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/GkkDkRRRrHA/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=dYnHbyyZq4A"
+title = "Inbox Insights with ellmer and Posit Connect | Tino Ntentes | posit::conf(2026)"
+slug = "2026-12-23_inbox-insights-with-ellmer-and-posit-connect-tino-ntentes-positconf2026"
+date = "2026-12-23T14:00:30Z"
+description = "Inbox Insights with ellmer and Posit Connect\n\n💬 Speaker(s): Tino Ntentes, Posit\n\n📝 Abstract:\n\nA demonstration of how to build a reliable workflow for automated metric reporting using AI agents when you don't have access to a formal context management system. The talk details a system designed to prevent AI analysis errors by providing the agent with a context archive, including data dictionaries, business logic through prewritten 'house recipe' functions, and an MCP Console* for safe, unsupervised code execution. Included is a walkthrough of the complete lifecycle: generating an automated report via R Markdown, utilizing a feedback app to correct AI interpretations of data, and providing stakeholders with a Shiny-based chat application for deeper investigation. The entire workflow is orchestrated and scheduled using Posit Connect to ensure consistent delivery of business-critical insights.\n\n*The package mcp-repl as mentioned in the talk has been renamed to MCP Console and the documentation can be found here: https://posit-dev.github.io/mcp-console/ along with Posit’s blog post introducing the package here: https://opensource.posit.co/blog/2026-12-04_announcing-mcp-console/\n\nCompanion repo available here: https://github.com/ntentes/inbox-insights\n\nTimestamps:\n\n0:00 Introduction\n0:33 Goal of an agent-written metrics report\n2:33 Providing context to the agent\n3:16 Companion repo and house recipes\n4:40 MCP Console and token budget\n7:36 Reviewing a report with the cohort example\n11:47 Feedback app for corrections\n14:08 Chat app for follow-up questions\n16:12 Scheduling and access on Posit Connect\n\nposit::conf(2026) \n\nKeywords: #PositConnect #Rstats #ellmer #MCP #Shiny \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: A reliable workflow for AI-written metric reports. Tino Ntentes (Posit) shows how the agent gets a context archive with data dictionaries and prewritten house recipes and runs code safely through an MCP Console, with the whole process running on Posit Connect with R Markdown reports, a feedback app and a Shiny chat app for stakeholders."
+duration = 1150
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 222
+like_count = 7
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/dYnHbyyZq4A/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=Vc08hSAxqgo"
+title = "When English Is Second, R Comes First | Hamid Shafiezadeh | posit::conf(2026)"
+slug = "2026-12-23_when-english-is-second-r-comes-first-hamid-shafiezadeh-positconf2026"
+date = "2026-12-23T14:00:29Z"
+description = "When English Is Second, R Comes First\n\n💬 Speaker(s): Hamid Shafiezadeh, FNBO (First National Bank of Omaha)\n\n📝 Abstract:\n\nEnglish is my second language, and for years that meant hesitation in professional settings. I often had strong ideas but not always the words. In R, I found fluency. Through tools like ggplot2, Shiny, and Quarto, I discovered a language of precision where data visualization and interactive workflows communicate ideas clearly. This talk explores how the R ecosystem becomes more than a toolkit — it becomes a platform for confidence, community, and expression, showing how code can serve as a powerful medium for communication, not just computation.\n\nTimestamps:\n\n0:00 Introduction\n2:56 Visualization and interaction\n8:19 Reproducibility and trust\n11:27 Community\n15:35 Closing\n17:44 Q&A\n\nposit::conf(2026)\n\nKeywords: #Rstats #Shiny #Quarto #ggplot2 \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How R, ggplot2, Shiny and Quarto became a clear way to communicate at work when English is a second language. Hamid Shafiezadeh (First National Bank of Omaha) shares his story, how data visualization, interactivity and reproducibility build trust, and how the R community builds confidence."
+duration = 1142
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 151
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/Vc08hSAxqgo/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=9g0Px8FOzrw"
+title = "Building Confidence, Not Bugs: Internal Packages for Empowered Data Teams | Kelly Pisane"
+slug = "2026-12-23_building-confidence-not-bugs-internal-packages-for-empowered-data-teams-kelly-pisane"
+date = "2026-12-23T14:00:28Z"
+description = "Building Confidence, Not Bugs: Internal Packages for Empowered Data Teams\n\n💬 Speaker(s): Kelly Pisane, Booking.com\n\n📝 Abstract: \n\nThis talk details how I moved the team's core business logic from scattered scripts into a robust, version-controlled internal package to prevent recurrence. I will cover the transition from copy-paste to package maintenance and testing, and the importance of demystifying tool-building for non-engineers. I will cover: - Identifying when code needs a function, and when a function needs a package. - Strategies for consistently hard-coding domain knowledge (e.g., categorizations, identifiers, offsets). - Reduced onboarding time and increased confidence for junior team members—a major cultural win. You will receive a roadmap for building their first internal package and the confidence to treat analysis code as the software product it is. \n\nTimestamps:\n\n0:00 Introduction\n0:45 Critical metric drop and logic drift\n2:32 Objections to building internal packages\n4:29 Technical resilience from engineering practices\n7:27 Codifying domain knowledge\n10:29 Framework for when to build a package\n15:17 Lessons on tooling and safety nets\n17:41 Q&A\n\nposit::conf(2026)\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: When does code need a function, and when does a function need an R package? Kelly Pisane (Booking.com) explains how her team moved core business logic out of scattered scripts and into a tested internal R package, how to codify domain knowledge consistently, and how an internal package helps junior analysts onboard faster."
+duration = 1149
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 163
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/9g0Px8FOzrw/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=CxKvqLoUAgQ"
+title = "The Tableau Plateau: From Dashboards to AI-Ready Data Products | blake abbenante | posit::conf(2026)"
+slug = "2026-12-23_the-tableau-plateau-from-dashboards-to-ai-ready-data-products-blake-abbenante-positconf2026"
+date = "2026-12-23T14:00:28Z"
+description = "The Tableau Plateau: From Dashboards to AI-Ready Data Products\n\n💬 Speaker(s): blake abbenante, suffolk construction\n\n📝 Abstract:\n\nAt Suffolk, we hit a “Tableau plateau.” Our team had split into two tribes: point-and-click dashboard builders and code-first data scientists. BI tools felt faster - but capped our technical ceiling. By standardizing on Shiny, using Git-backed deployment for Posit Connect, and leveraging AI coding agents like Positron Assistant, we flipped the equation. With Shiny modules and brand.yml providing guardrails for developers and agents, we standardized structure, styling, and patterns. Code not only surpassed point-and-click tools in speed - it produced extensible products built for ML and AI integration. This shift unified our team and transformed dashboards from reporting artifacts into AI-ready data products.\n\nTimestamps:\n\n0:00 Introduction\n3:53 The metric question and the vehicle question\n5:13 Kitchen sink and sprawl in dashboards\n7:04 Blended data product team and process\n8:13 Self-serve analytics and coding agents\n11:13 Spec-driven development and agent skills\n13:13 What the team builds beyond dashboards\n17:13 Q&A\n\nposit::conf(2026)\n\nKeywords: #Shiny #Positron #PositConnect #PositronAssistant #Git\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How one team broke through the \"Tableau plateau\" by standardizing on R Shiny apps, Git-backed deployment on Posit Connect and AI coding agents like Positron Assistant. Blake Abbenante (Suffolk Construction) shows how Shiny modules, brand.yml and spec-driven development with agent skills turned dashboards into AI-ready data products."
+duration = 1149
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 154
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/CxKvqLoUAgQ/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=Fj-CXU6O7jw"
+title = "The Design of Everyday R Functions | Jon Harmon | posit::conf(2026)"
+slug = "2026-12-23_the-design-of-everyday-r-functions-jon-harmon-positconf2026"
+date = "2026-12-23T14:00:28Z"
+description = "The Design of Everyday R Functions\n\n💬 Speaker(s): Jon Harmon, Atorus Research\n\n📝 Abstract:\n\nYou might think \"design\" only applies to physical objects or visual interfaces like Shiny apps. But as Don Norman noted in The Design of Everyday Things, \"all artificial things are designed.\" If users struggle with your code, it's a design flaw, not human error. Fortunately, good design isn't just for designers.\n\nIn this talk, I'll show you how to make your R functions easier to use. You'll learn how to better signify what a function does, how to be forgiving when users are a bit sloppy, and how to clearly explain what to do when your code can't fix a problem for them. I'll also equip you to teach AI agents to follow these principles, making your R functions easier to use even if you're the only user.\n\nTimestamps:\n\n0:00 Introduction\n1:07 The Design of Everyday Things\n4:30 Make functionality obvious\n8:28 Forgive close enough input\n10:19 Help users fix mistakes\n13:06 Error message formatting\n14:38 Things to remember\n15:19 Q&A\n\n📁 Materials: https://stbl.wrangle.zone/slides/everyday.html#/title-slide\n\nposit::conf(2026)\n\nKeywords: #Rstats #Shiny \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: What can The Design of Everyday Things teach us about R functions? Jon Harmon (Atorus Research) shows how to make what a function does obvious, accept close-enough input, write error messages that help users fix problems, and teach AI agents to follow the same design principles in your R packages."
+duration = 1044
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 628
+like_count = 14
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/Fj-CXU6O7jw/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=GqSNPbQtVQY"
+title = "Open Source Routing Analysis at Scale | Gabriel Morrison & Aaron R. Williams | posit::conf(2026)"
+slug = "2026-12-23_open-source-routing-analysis-at-scale-gabriel-morrison-aaron-r-williams-positconf2026"
+date = "2026-12-23T14:00:24Z"
+description = "Open Source Routing Analysis at Scale\n\n💬 Speaker(s): Gabriel Morrison & Aaron R. Williams, The Urban Institute \n\n📝 Abstract:\n\nRouting analysis is critical for understanding access to government services. My colleagues and I researched how access to Social Security Administration offices might change if some offices were to close, which the federal government proposed last year. However, nationwide routing analysis presents challenges: Google Maps API is prohibitively expensive, and open source OSRM's online server is for demonstration only. In this talk, we'll share how we used R, bash, and Docker to deploy a local OSRM server for nationwide routing analysis, present our findings on office closures, and explain how we're leveraging this infrastructure to enable future research on service accessibility.\n\nTimestamps:\n\n0:00 Introduction\n2:11 Proposed Social Security field office closures\n3:08 What is routing analysis\n4:42 Challenge 1: number of origin points\n8:21 Challenge 2: routing with OSRM\n12:43 Challenge 3: telling the story\n18:33 Q&A\n\nposit::conf(2026)\n\nKeywords: #Rstats #Docker \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Nationwide routing analysis on proposed Social Security office closures, without expensive map APIs. Gabriel Morrison and Aaron R. Williams (Urban Institute) show how R, bash and Docker run a local OSRM routing server, and how they turned the results into a clear story about access to services."
+duration = 1267
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 107
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/GqSNPbQtVQY/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=pjQeUTvKcio"
+title = "The NASA Earthdata Cloud Cookbook: A Quarto Collaboration Story | Andy Teucher | posit::conf(2026)"
+slug = "2026-12-23_the-nasa-earthdata-cloud-cookbook-a-quarto-collaboration-story-andy-teucher-positconf2026"
+date = "2026-12-23T14:00:24Z"
+description = "The NASA Earthdata Cloud Cookbook: A Quarto Collaboration Story\n\n💬 Speaker(s): Andy Teucher, Openscapes\n\n📝 Abstract:\n\nA shared problem can help unite people to work together for a common solution, which they can then adapt to address further needs. NASA Earthdata staff manage over 100 petabytes of data and create tutorials to help scientists access these data with code. Since 2021, Quarto has helped NASA Openscapes mentors solve a shared problem by being a place to unite and build tutorials together, creating a “Cookbook” of Python and R tutorials with less redundancy – and help establish open source practices across a government agency. We'll share how over 5 years of Cookbook collaboration and governance have shaped these mentors' workflows, letting them focus on what matters: helping scientists work with NASA Earthdata efficiently. \n\nTimestamps:\n\n0:00 Introduction\n0:45 NASA Earth science data and the cloud\n3:03 Openscapes and NASA mentors\n5:46 Structure of the Earthdata Cloud Cookbook\n9:05 Why Quarto suits the cookbook\n12:29 Collaborative coworking sessions\n14:28 Quarto and open practices at NASA\n17:00 Q&A\n\n📁 Materials:\n\n- https://andyteucher.ca/nasa-cookbook-posit-conf-2026/#/title-slide\n- repo: https://github.com/ateucher/nasa-cookbook-posit-conf-2026 \n\nposit::conf(2026) \n\nKeywords: #Quarto #Python #Jupyter #Rstats #GitHub #GitHubActions \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How NASA Earthdata mentors use Quarto to build the Earthdata Cloud Cookbook, a shared set of Python and R tutorials for working with NASA data in the cloud. Andy Teucher (Openscapes) shows how they structure a multi-author Quarto site, run coworking sessions and spread open practices across a government agency."
+duration = 1123
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 153
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/pjQeUTvKcio/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=IX2gAgYnfrw"
+title = "Quarto Wiki Chatbot | Aliza Samad & Sofia Lendahl | posit::conf(2026)"
+slug = "2026-12-23_quarto-wiki-chatbot-aliza-samad-sofia-lendahl-positconf2026"
+date = "2026-12-23T14:00:22Z"
+description = "Quarto Wiki Chatbot \n\n💬 Speaker(s): Aliza Samad & Sofia Lendahl, NASA\n\n📝 Abstract:\n\nAfter a year of compiling onboarding, technical, and other documentation into a centralized Quarto Wiki, NASA’s People Analytics team still struggled to quickly search for needed information. We developed an integrated chatbot, which surfaces and cites relevant content to answer user questions - processing QMD files into a vector database, developing a Python RAG pipeline, and embedding an R Shiny chat window into the Quarto site’s interface. To reduce latency and long-term LLM costs, DuckDB caches and scores prior query-response pairs for selective reuse. The system can be deployed on Posit Connect or run locally, illustrating a reproducible workflow for interactive, AI-assisted documentation. Presented by: Aliza Samad and Sofia Lendahl. \n\nTimestamps:\n\n0:00 Introduction\n0:39 Posit and AWS partnership overview\n2:54 Amazon SageMaker architecture\n6:48 Positron on SageMaker\n8:32 Steps to plug Positron into SageMaker Studio\n11:25 Compute costs\n12:51 Stakeholder impact\n14:14 Demo\n15:55 Resources\n\nposit::conf(2026)\n\nKeywords: #Positron #AWS #Quarto #Python #Rstats #Shiny #PositConnect #LLM \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Add a chatbot to a Quarto wiki that answers questions and cites its sources. Aliza Samad and Sofia Lendahl from NASA's People Analytics team show how they turned .qmd files into a vector database, built a Python RAG pipeline, embedded an R Shiny chat window in the Quarto site and used DuckDB to cut LLM cost and latency."
+duration = 1205
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 169
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/IX2gAgYnfrw/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=pxPkYHBnz8c"
+title = "Building a Custom Version of GeoGuessr in R | Jay Westreich | posit::conf(2026)"
+slug = "2026-12-23_building-a-custom-version-of-geoguessr-in-r-jay-westreich-positconf2026"
+date = "2026-12-23T14:00:22Z"
+description = "Building a Custom Version of GeoGuessr in R\n\n💬 Speaker(s): Jay Westreich\n\n📝 Abstract: \n\nThis is about using R creatively for non-traditional tasks, with an example of building a custom version of the game GeoGuessr in R. Attendees at this session will learn not only about the tools to build this, but how to innovatively solve problems in R. The process starts by taking a non-technical idea: a version of GeoGuessr just for New York City. Then breaking it down into smaller parts that R can handle: developing a Shiny dashboard frontend for players to interact with, encoding gameplay into data structures in Google Sheets for easy access for players, and building a backend to collect and process data from APIs. Attendees can play the live game with locations from the host city, Houston, to see R powering real-time gameplay. \n\nTimestamps:\n\n0:00 Introduction\n0:17 What GeoGuessr is\n2:07 Breaking down the problem\n2:53 Back end: random locations and images\n5:54 Front end: Shiny app and maps\n7:54 Live events\n8:52 Takeaways\n\n10:29 Q&A\n\nposit::conf(2026) \n\nKeywords: #Rstats #Shiny \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Build a GeoGuessr-style location game for New York City in R. Jay Westreich shows how to break a creative idea into R-sized pieces, generate random locations and images from APIs, store gameplay in Google Sheets and run live events with a Shiny app front end and maps."
+duration = 796
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 154
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/pxPkYHBnz8c/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=UDHNZYEHVBM"
+title = "Prepare locally, run remotely: Easily scale Tidymodels on Databricks with sparklyr | Edgar Ruiz"
+slug = "2026-12-23_prepare-locally-run-remotely-easily-scale-tidymodels-on-databricks-with-sparklyr-edgar-ruiz"
+date = "2026-12-23T14:00:21Z"
+description = "Prepare locally, run remotely: Easily scale Tidymodels on Databricks with sparklyr\n\n💬 Speaker(s): Edgar Ruiz, Posit\n\n📝 Abstract:\n\nHistorically, accelerating large grid searches meant moving to expensive grid computing or complex \"do-it-yourself\" Spark clusters. Even with the infrastructure, it usually required changing R code significantly to make it work. These barriers make it hard for a practitioner to justify the cost of money and effort in their daily work.\n\nToday, Databricks has made high-performance Spark clusters easy to manage. In this session, we demonstrate how to off-load tuning jobs from a local R session to Databricks. Using the exact same Tidymodels objects, sparklyr automatically performs model evaluation in a parallel and distributed manner. Practitioners can now easily accelerate large grid searches at scale without refactoring.\n\nposit::conf(2026)\n\nKeywords: #Databricks #tidymodels #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Scale tidymodels hyperparameter tuning on Databricks with sparklyr. Edgar Ruiz (Posit) shows how to prepare locally and run remotely: send large grid searches from your R session to a Spark cluster using the same tidymodels objects, with model evaluation running in parallel and no code refactoring."
+duration = 1125
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 91
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/UDHNZYEHVBM/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=nGHa8MvyL_o"
+title = "Never Block, Never Copy: mirai + mori from Shiny to the Cluster | Charlie Gao | posit::conf(2026)"
+slug = "2026-12-23_never-block-never-copy-mirai-mori-from-shiny-to-the-cluster-charlie-gao-positconf2026"
+date = "2026-12-23T14:00:20Z"
+description = "Never Block, Never Copy: mirai + mori from Shiny to the Cluster\n\n💬 Speaker(s): Charlie Gao, Posit\n\n📝 Abstract: \n\nMost parallel R is batch-and-wait: send off your tasks, wait for the slowest — and you're locked out while it runs. In a Shiny app, every user freezes. There's a quieter cost: eight workers each need their own copy of your data, so a 200 MB data frame becomes 1.6 GB to serialize, move, and hold in RAM. Your laptop habits die at deployment.\n\nThis talk shows you how to fix both problems with two CRAN packages, mirai and mori, building a production-ready memory model for event-loop applications. mirai keeps the event loop moving: it processes results as they arrive instead of blocking, and it's first-class in Shiny. When many users show up at once, mirai can put a hard cap on how much data waits in the queue. When that limit is reached, it hands back control to your app rather than freezing every session. mori, on the other hand, removes the pressure at source: put a dataset into shared memory once and every worker maps the same pages, so 200 MB per worker collapses to a 200-byte reference, with no changes to your downstream code.\n\nThe same app runs anywhere you have compute. A new HTTP launcher makes the cloud, Kubernetes, and Posit Workbench as easy to reach as your own servers over SSH or an HPC cluster through its scheduler, and moving between them takes a single line of configuration. \n\nScale further. Scale safely. Never block, never copy — from your Shiny app to your cluster. \n\nTimestamps:\n\n0:00 Introduction\n1:27 Shiny, event loops and async with mirai\n4:01 Scaling safely with dispatcher\n7:31 Bounded queue and trimirai\n9:27 Shared memory with mori\n11:47 Deploy everywhere and launchers\n15:28 Q&A\n\n📁 Materials: https://github.com/shikokuchuo/posit2026\n\nposit::conf(2026) \n\nKeywords: #Shiny #mirai #Rstats #Kubernetes #PositWorkbench \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Make Shiny apps responsive and scalable with the mirai and mori R packages. Charlie Gao (Posit) shows how mirai runs non-blocking async tasks in Shiny with a bounded queue, how mori shares one dataset across workers in memory instead of copying it, and how the same app runs on clusters, Kubernetes and Posit Workbench with one line of configuration."
+duration = 1117
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 174
+like_count = 4
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/nGHa8MvyL_o/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=axcFhyYBHR8"
+title = "Enterprise Data Science, Minus the Overhead: Posit Team Native App on Snowflake | Chetan Thapar"
+slug = "2026-12-23_enterprise-data-science-minus-the-overhead-posit-team-native-app-on-snowflake-chetan-thapar"
+date = "2026-12-23T14:00:19Z"
+description = "Enterprise Data Science, Minus the Overhead: Posit Team Native App on Snowflake\n\n💬 Speaker(s): Chetan Thapar, Posit\n\n📝 Abstract: \n\nIf you're a data scientist at an enterprise running Posit's pro products, the odds are you aren't on a recent version. The products keep improving; the environment you actually work in updates once a year, if that. If you're the platform admin, you know why. Every upgrade is a project: infrastructure, coordination, downtime, security review. And standing the platform up in the first place was a bigger project still - infra, software, role provisioning - before a single data scientist ran their first analysis. The Posit Team Native App runs Workbench, Connect, and Package Manager natively inside your own Snowflake account. Access is instant: install from the Marketplace, start a self-service trial, and be working in minutes. Ops headaches go away: it's a fully managed service, upgrades arrive automatically and typically monthly, roles are inherited from Snowflake rather than provisioned twice, and your data never leaves your perimeter. And productivity compounds: your data scientists get the latest releases without the platform overhead; all three are wired to work together out of the box; and Posit Assistant runs on Cortex-hosted LLMs with semantic model awareness, no configuration required. Instant access, no ops headache, accelerated productivity. This session is what we've delivered against each of these recently, where we still have work to do, and what's coming next: a private preview program for teams whose Workbench usage has outgrown a single node, and an early look at R MLOps on Snowflake.\n\nTimestamps:\n\n0:00 Introduction\n0:37 Posit and Snowflake options\n1:41 Promise 1: instant access\n3:19 Promise 2: no ops headache\n5:24 Scale and horizontal scalability preview\n7:07 Promise 3: accelerated productivity\n8:11 Demo: Posit Assistant and Connect\n11:19 Posit and R model deployment on Snowflake\n\nposit::conf(2026)\n\nKeywords: #Snowflake #Python #Rstats #LLM \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Run Posit Workbench, Posit Connect and Package Manager inside your own Snowflake account with the Posit Team Native App. Chetan Thapar (Posit) shows how Snowflake native apps simplify install from the Marketplace, automatic upgrades, Snowflake roles and data residency, plus Posit Assistant on Cortex-hosted LLMs and a preview of R model deployment on Snowflake."
+duration = 785
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 71
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/axcFhyYBHR8/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=mGe6Sghf3Q4"
+title = "LLM-Powered Data Workflows: Structuring Inputs and Accelerating Insight | Yasha Kaushal"
+slug = "2026-12-23_llm-powered-data-workflows-structuring-inputs-and-accelerating-insight-yasha-kaushal"
+date = "2026-12-23T14:00:19Z"
+description = "LLM-Powered Data Workflows: Structuring Inputs and Accelerating Insight\n\n💬 Speaker(s): Yasha Kaushal, CCS Fundraising\n\n📝 Abstract:\n\nAs organizations scale, the bottleneck is rarely data availability — it’s operationalizing that data reliably. Automation demands structure, yet real-world inputs are inconsistent, and even clean datasets require time-consuming interpretation before decisions can be made. This session presents two production LLM-powered systems: one that semantically standardizes unpredictable raw datasets for downstream automation, and another that transforms structured survey data into executive-ready narratives and interactive insights. Together, they illustrate how LLMs can enable scalable, decision-ready data workflows across the lifecycle.\n\nTimestamps:\n\n0:00 Introduction\n1:34 Messy data in an archdiocese example\n5:37 Merging files with Claude Code\n8:26 Scaling and manual alternatives\n9:55 Combining LLMs, rules and human review\n12:38 Interface walkthrough\n17:01 Reproducibility and auditability\n18:59 Results and wrap-up\n\nposit::conf(2026)\n\nKeywords: #LLM\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Two production LLM-powered data workflows: one that standardizes messy, unpredictable raw datasets for automation, and one that turns structured survey data into executive-ready narratives and interactive insights. Yasha Kaushal (CCS Fundraising) shows how to combine LLMs, rules and human review while keeping results reproducible and auditable."
+duration = 1208
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 92
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/mGe6Sghf3Q4/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=dmZezb4E_IY"
+title = "High Quality R/Shiny Apps at Scale: Lessons from DaVinci’s Modular Framework | Isabel Glauss"
+slug = "2026-12-23_high-quality-rshiny-apps-at-scale-lessons-from-davincis-modular-framework-isabel-glauss"
+date = "2026-12-23T14:00:18Z"
+description = "High Quality R/Shiny Apps at Scale: Lessons from DaVinci’s Modular Framework\n\n💬 Speaker(s): Isabel Glauss, Boehringer Ingelheim, Biostatistics & Data Sciences\n\n📝 Abstract:\n\nScaling R/Shiny apps is hard: code gets duplicated, UX becomes inconsistent, and validation is expensive. With DaVinci, a Shiny framework for exploring clinical trial data, we address these issues through a modular approach. DaVinci provides reusable, qualified modules that follow shared standards for structure, interfaces, testing, and performance. This talk shows why modularity works at scale, how it speeds up delivery and improves quality, and how module developers, app creators, and app users work together to build robust apps. Attendees will learn practical patterns to improve consistency, maintainability, and validation effort – applicable to any team building many Shiny apps, not only in pharma.\n\nTimestamps:\n\n0:00 Introduction\n0:31 Scaling problem with standalone Shiny apps\n4:38 DaVinci modular framework\n6:15 Benefits of the framework\n9:24 Learnings: reuse potential\n10:57 Learnings: standardized interfaces\n13:03 Learnings: adoption and open source\n15:17 Q&A\n\nposit::conf(2026)\n\nKeywords: #Shiny #Rstats\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Build high-quality R Shiny apps at scale for exploring clinical trial data with the DaVinci modular framework. Isabel Glauss (Boehringer Ingelheim) explains why reusable, qualified Shiny modules with standard interfaces cut duplication and validation effort, and how module developers, app creators and users work together."
+duration = 1000
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 114
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/dmZezb4E_IY/maxresdefault.jpg"
+language = "en"
+has_captions = false
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=zXwD4a_Pxfg"
+title = "It Worked Great Until I Left | Ben Haffly | posit::conf(2026)"
+slug = "2026-12-23_it-worked-great-until-i-left-ben-haffly-positconf2026"
+date = "2026-12-23T14:00:17Z"
+description = "It Worked Great Until I Left\n\n💬 Speaker(s): Ben Haffly, Seattle City Light\n\n📝 Abstract:\n\nRecently I completed a project that I was really proud of. It worked great, and stakeholders were happy. Then I went on paternity leave, and the process I had built proved to be too complex to be handed off: everything broke. The underlying data wouldn't populate and the report wouldn't run. It took me returning to work to get everything back up and running.\n\nThis is a cautionary tale of how I let complexity creep in, how defaulting to familiar tools made my system harder to maintain, and how stepping back allowed me to identify the right tool for the job and simplify things. It is a reminder to build for the future maintainer and to always listen to the voice in your head that says \"there has to be an easier way to do this.\"\n\nTimestamps:\n\n0:00 Introduction\n0:26 Work at Seattle City Light\n1:17 The reporting pipeline and what broke\n4:07 Three lessons learned\n4:52 Controlling complexity: merge_asof and DuckDB\n9:59 Development journal\n12:49 Reading code is not owning code\n15:16 Closing\n16:57 Q&A\n \nposit::conf(2026)\n\nKeywords: #Python #pandas #SQL \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: What happens when a reporting pipeline breaks while its builder is on paternity leave? Ben Haffly (Seattle City Light) shares how complexity crept into a pipeline he was proud of, how he simplified the Python and pandas pipeline with merge_asof and DuckDB, and why a development journal helps the next maintainer."
+duration = 1129
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 173
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/zXwD4a_Pxfg/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=O4yzbTzpXJI"
+title = "Fake it Til' You Make It: Mocking Reality So Your Tests Can Run | Meghan Harris | posit::conf(2026)"
+slug = "2026-12-23_fake-it-til-you-make-it-mocking-reality-so-your-tests-can-run-meghan-harris-positconf2026"
+date = "2026-12-23T14:00:16Z"
+description = "Fake it Til' You Make It: Mocking Reality So Your Tests Can Run\n\n💬 Speaker(s): Meghan Harris, Memorial Sloan Kettering\n\n📝 Abstract: \n\nAs data scientists mature in their work, many move from analysis scripts to larger codebases and packages, bringing unit testing into the workflow. For some, a handful of basic tests is enough. For others, as code grows more complex, familiar testing patterns may start to break. \n\nWe’ll explore testing in isolation as a practical way to handle more challenging programming scenarios. We’ll cover the core ideas behind mocking and controlling your code’s environment while focusing on when, where, how, and why these techniques help in real projects. The talk is intended for anyone already comfortable with unit testing who wants to explore strategies for isolating behavior, reducing test fragility, and expanding test coverage for complex systems. \n\nTimestamps:\n\n0:00 Introduction\n1:54 What is mocking\n3:49 Mocking example in R\n7:32 Mocking example in Python with Pointblank\n11:35 Revisiting the R example\n13:39 Alternative: withr\n14:48 Ways mocking went wrong \n18:40 Q&A\n\nposit::conf(2026)\n\nKeywords: #Rstats #Python \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How to use mocking in unit tests for R and Python. Meghan Harris (Memorial Sloan Kettering) explains what mocking is, when it helps, how it works in an R example and in a Python example with pointblank, alternatives like withr, and the ways mocking can go wrong. For anyone already writing unit tests who needs to test complex code."
+duration = 1181
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 111
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/O4yzbTzpXJI/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=WaISaMciSmw"
+title = "Teaching Bilingual AI-Enabled Data Science (Positron, Quarto) | Derrick Cogburn | posit::conf(2026)"
+slug = "2026-12-23_teaching-bilingual-ai-enabled-data-science-positron-quarto-derrick-cogburn-positconf2026"
+date = "2026-12-23T14:00:14Z"
+description = "From Programming Alone to Programming and Prompting: Teaching Bilingual AI-Enabled Data Science with Positron and Quarto\n\n\n💬 Speaker(s): Derrick Cogburn, American University\n\n📝 Abstract: \n\nMost courses teach R or Python. I teach both—in the same Quarto documents, using Positron. Students start with parallel tracks (bag-of-words, NLP in both languages), then shift mid-semester to integrated workflows: R for preprocessing, Python for transformers. But I've moved beyond programming alone. Prompt engineering starts week two. GitHub Copilot and Positron Assistant are available from day one, with prompting exercises in every lab. These bilingual, AI-augmented skills are essential. One surprise: students with no prior programming experience end up more bilingual than those who arrive knowing one language. No home base to retreat to. I'll share what's working, what's not, and how Positron and Quarto make this practical. \n\nTimestamps:\n\n0:00 Introduction\n3:55 Disability rights dashboard and NotebookLM\n8:38 Why students still learn to code\n11:26 Course structure with Positron and Quarto\n12:22 Teaching prompting\n15:00 AI assistants for students\n16:27 Q&A\n\nposit::conf(2026)\n\nKeywords: #Positron #Python #Quarto #Rstats #GitHub #LLM #Copilot #PositronAssistant \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How do you teach R and Python side by side in the same Quarto documents? Derrick Cogburn (American University) shows how he structures a bilingual data science course in the Positron IDE, from NLP in both languages to R for preprocessing and Python for transformers, and how prompting with GitHub Copilot and Positron Assistant is taught from week two. A useful model for teaching data science with Python and R in the AI era."
+duration = 1198
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 113
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/WaISaMciSmw/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=iLBpRRBMyt4"
+title = "Agentic AI Tutoring: Instant Feedback, Robust Evals with blendtutor | Michael Mullarkey"
+slug = "2026-12-23_agentic-ai-tutoring-instant-feedback-robust-evals-with-blendtutor-michael-mullarkey"
+date = "2026-12-23T14:00:12Z"
+description = "Agentic AI Tutoring: Instant Feedback, Robust Evals with blendtutor\n\n💬 Speaker(s): Michael Mullarkey, Teamworks\n\n📝 Abstract:\n\nWhat if every open source data science resource included practice coding problems with immediate feedback? I made blendtutor and blendtutor-py so educators can hand-craft coding lessons installed as an R package or Python module. Learners then get immediate agentic AI-powered feedback on their code. And we don’t have to just hope the LLMs provide useful pointers. These packages give scaffolding to create custom LLM evals for every lesson. No matter the learning goal, educators can create lessons where LLMs steer learners in a helpful direction. The best version of these packages involves co-evolution with the community. I’m excited to figure out together how this active learning can support other open source resources.\n\nTimestamps:\n\n0:00 Introduction\n1:01 Learning with Swirl and LearnR\n3:29 Limits of deterministic feedback\n6:02 Introducing blendtutor\n7:33 Installing and creating lessons\n11:03 Evals\n13:02 Static site and Quarto extension\n15:27 Repo skill and closing asks\n17:17 Q&A\n\n📁 Materials:\n\n- blendtutor repo: https://github.com/mcmullarkey/blendtutor\n- data dash (newsletter/blog): https://buttondown.com/datadash \n\nposit::conf(2026)\n\nKeywords: #LLM #Rstats #Python #Quarto \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Build R and Python coding lessons with instant AI-powered feedback using blendtutor and blendtutor-py. Michael Mullarkey (Teamworks) shows how to create lessons as an R package or Python module, write evals that keep LLM feedback useful, and publish lessons with a Quarto extension."
+duration = 1149
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 81
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/iLBpRRBMyt4/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=hvaoPJTullg"
+title = "Can I offer you a nice IDE in this trying time? | Luis D. Verde Arregoitia | posit::conf(2026)"
+slug = "2026-12-23_can-i-offer-you-a-nice-ide-in-this-trying-time-luis-d-verde-arregoitia-positconf2026"
+date = "2026-12-23T14:00:11Z"
+description = "Can I offer you a nice IDE in this trying time?\n\n💬 Speaker(s): Luis D. Verde Arregoitia, Instituto de Ecología AC INECOL\n\n📝 Abstract:\n \nAdopting new tools means overcoming a learning curve, motivated by familiarity with added benefits or by new and worthwhile capabilities. This happens with IDE use in research and education, where RStudio can be synonymous with R itself. Since Positron's release as a multilingual data science IDE, experienced users quickly saw its potential, but many others remained hesitant. Missing RStudio features caused resistance, while capabilities like multiple R installations, fast exploration of large datasets, and spreadsheet extensions drove wider adoption. This talk highlights how incremental, user-centered improvements can lower the barriers to entry. Switching IDEs depends not just on novel features, but on addressing unspoken frustrations.\n\nTimestamps:\n\n0:00 Introduction\n0:29 Comfort and awareness when choosing tools\n2:13 RStudio and the release of Positron\n4:38 User archetypes: newcomers\n6:41 Python programmers and polyglot data scientists\n7:46 Experienced R programmers\n10:32 Awareness of Positron\n12:29 R language and the IDE\n16:34 Q&A\n\nposit::conf(2026)\n\nKeywords: #Rstats #Positron #RStudio #Python \nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Thinking about switching from RStudio to Positron? Luis D. Verde Arregoitia (INECOL) looks at why many R users hesitate to change IDEs and which Positron features are driving adoption, from multiple R installations to fast data exploration. A useful comparison for newcomers, Python users and experienced R programmers choosing an IDE for R."
+duration = 1100
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 396
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/hvaoPJTullg/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=IorJLj4hSGo"
+title = "Clinical data harmonization with LLMs | Leslie Emery | posit::conf(2026)"
+slug = "2026-12-23_clinical-data-harmonization-with-llms-leslie-emery-positconf2026"
+date = "2026-12-23T14:00:07Z"
+description = "Clinical data harmonization with LLMs\n\n💬 Speaker(s): Leslie Emery, Bristol Myers Squibb\n\n📝 Abstract:\n\nClinical trial data formats differ across studies and over time, even within an organization. After years of wristing bespoke R code to harmonize data for cross-study analysis, my team is developing LLM-assisted automation. First, we use an LLM to develop a data model for the output, describing a format and content that accommodates all input studies. Then an LLM evaluates each study’s data files and documentation to determine how to wrangle each input file to fit the data model. The LLM generates yaml configuration files for programmatically transforming each study into an interoperable format for combined analysis. Our LLM prompts, data model, configuration files, and pipeline code are all version controlled and reproducible.\n\nTimestamps:\n\n0:00 Introduction\n0:46 Data harmonization across trials\n3:14 Workflow overview\n4:30 Data model and config files\n9:02 Findings from the pilot project\n11:05 Pipeline code\n13:00 Next steps\n17:21 Q&A\n\nposit::conf(2026)\n\nKeywords: #LLM #Rstats\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: LLMs can help harmonize clinical trial data across studies. Leslie Emery (Bristol Myers Squibb) shows how an LLM drafts a shared data model, evaluates each study's files and generates YAML configs for an R pipeline, with prompts, configs and code all version controlled and reproducible."
+duration = 1139
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 89
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/IorJLj4hSGo/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=aIGCm1werhQ"
+title = "Combining Agentic Python Applications with R Workflows Using Posit Connect | Luis Wirth"
+slug = "2026-12-23_combining-agentic-python-applications-with-r-workflows-using-posit-connect-luis-wirth"
+date = "2026-12-23T14:00:06Z"
+description = "Combining Agentic Python Applications with R Workflows Using Posit Connect\n\n💬 Speaker(s): Luis Wirth, HMS Analytical Software\n\n📝 Abstract: \n\nCompanies rely on R for their analytical workflows, while Python now supports agentic LLM-based systems, motivating architectures that combine both ecosystems.  This talk presents a system where a Python application acts as a frontend and an agentic orchestrator and delegates code execution to an R backend. Both applications are deployed on Posit Connect via an automatic git deployment workflow. The apps communicate via API calls, allowing the agent to trigger R-based tasks such as data wrangling, plotting, and statistical calculations. Using a real system with demo data, we focus on presenting architecture and deployment patterns and discuss benefits and tradeoffs compared to all-Python or all-R designs.\n\nTimestamps:\n\n0:00 Introduction\n1:45 Demo: EDA assistant in the AI Hub\n5:55 Why Python and R\n6:49 Limits of the subprocess approach\n8:21 R backend behind a plumber API\n10:04 Deploying on Posit Connect\n14:19 Logging and admin dashboard\n17:46 Best practices \n\nposit::conf(2026)\n\nKeywords: #Rstats #Python #PositConnect #LLM \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n Description for search: A Python AI agent app that delegates data wrangling, plotting and statistics to an R backend through an R plumber API, with both apps deployed on Posit Connect via Git. Luis Wirth (HMS Analytical Software) walks through the deployment pattern, logging and admin dashboards, and the tradeoffs versus all-Python or all-R designs."
+duration = 1154
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 99
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/aIGCm1werhQ/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=SzgWksao03c"
+title = "Principles for Effective Interactive Visualizations | Ryan Yen & Dylan Wootton | posit::conf(2026)"
+slug = "2026-12-23_principles-for-effective-interactive-visualizations-ryan-yen-dylan-wootton-positconf2026"
+date = "2026-12-23T14:00:04Z"
+description = "Principles for Effective Interactive Visualizations\n\n💬 Speaker(s): Ryan Yen &amp; Dylan Wootton, MIT \n\n📝 Abstract:\n\nMany interactive visualizations start from what libraries make easy like allowing hovering, brushing, and zooming rather than what analysis actually needs. The result is dashboards that look interactive but rarely change how people think about their data. This talk presents principles for designing meaningful interaction: how to identify which dimensions reward interactivity, how affordance design shapes user behavior, and how interactive composition can deepen exploration. We ground these ideas in live notebook examples and introduce vibewidget, an open-source Python library built on anywidget, that uses natural language to rapidly prototype interactive visualizations, making it practical to test and refine interaction ideas in real time.\n\nTimestamps:\n\n0:00 Introduction\n0:46 What makes a visualization effective\n3:27 Parts of an interactive visualization\n3:56 Data: interactions as SQL queries\n7:13 Changing the visual\n9:56 Inputs\n13:50 Three principles\n14:49 VibeWidget and the interaction zoo\n\nposit::conf(2026)\n\nKeywords: #Python #SQL\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Principles for interactive data visualizations that actually change how people think about their data. Ryan Yen and Dylan Wootton (MIT) explain which dimensions deserve interactivity, how to treat interactions as SQL queries, and how vibewidget, an open-source Python library built on anywidget, prototypes interactive charts from natural language."
+duration = 1251
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 133
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/SzgWksao03c/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=IVJys_aeX3A"
+title = "Say Yes to the Request - From Helping One to Empowering Many | Becca Krouse | posit::conf(2026)"
+slug = "2026-12-23_say-yes-to-the-request-from-helping-one-to-empowering-many-becca-krouse-positconf2026"
+date = "2026-12-23T14:00:02Z"
+description = "Say Yes to the Request - From Helping One to Empowering Many\n\n💬 Speaker(s): Becca Krouse, GSK \n\n📝 Abstract:\n\nR adoption surged when we embraced one rule: say yes to every question and turn each insight into something that lasts. To hit GSK’s 50% R-by-2026 goal, STARburst—a small team of R experts—opened a helpdesk focused on high-touch support. Each interaction followed a deliberate user journey: we met people where they were, unblocked the immediate task, then used that same moment to teach reusable habits for open-source ways of working. In parallel, we logged every learning and gap, turning recurring issues into R and Quarto assets: daily blogs and FAQs first, then example libraries, hardened guidance, and improved R packages. Attendees will see how bite-sized, one-to-one help compounds into organization-wide R capability for the long haul.\n\nTimestamps:\n\n0:00 Introduction\n0:16 Sub-two-hour marathon analogy\n2:03 GSK open source goals\n5:12 Starburst help desk\n8:01 Daily blog and tools gap\n12:19 Workflows beyond coding support\n15:00 Lessons from the marathon\n16:54 Q&A\n\nposit::conf(2026)\n\nKeywords: #Rstats #Quarto\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: How GSK's STARburst help desk drove R adoption toward the company's 50% R-by-2026 goal by saying yes to every question. Becca Krouse shows how one-to-one R support turned into daily blogs, FAQs, example libraries, Quarto assets and improved R packages that built organization-wide R capability in a pharma company."
+duration = 1192
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 101
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/IVJys_aeX3A/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=pY9WIei61Ig"
+title = "Beyond Bootstrap: Building Custom Shiny UI Packages with AI | Barret Schloerke | posit::conf(2026)"
+slug = "2026-12-23_beyond-bootstrap-building-custom-shiny-ui-packages-with-ai-barret-schloerke-positconf2026"
+date = "2026-12-23T14:00:02Z"
+description = "Beyond Bootstrap: Building Custom Shiny UI Packages with AI\n\n💬 Speaker(s): Barret Schloerke, Posit\n\n📝 Abstract: \n\nShiny developers have long been limited to Bootstrap and a handful of pre-built UI frameworks. But what if you could use Material UI, Ant Design, or any modern react.js web framework you love?\n\nThis talk demonstrates how AI can generate production-ready R packages that wrap your favorite UI frameworks for Shiny. We'll walk through using AI to translate JavaScript components into R bindings, handle dependencies, and create idiomatic interfaces—no JavaScript expertise required.\n\nYou'll see live examples, learn effective prompting patterns, and discover how to maintain AI-generated packages. Whether you want Material Design or Web Components, AI makes it possible to bring any UI framework into your Shiny apps.\n\nTimestamps:\n\n0:00 Introduction\n1:32 Custom UI written as strings\n2:34 React components\n7:06 Why React\n9:11 Shiny React\n10:19 Old Faithful with Shiny React\n17:07 Testing\n19:38 Q&A\n\n 📁 Materials:\n\n- Repo: https://github.com/schloerke/presentation-2026-09-15-posit-conf-shinyreact\n- Slides: https://schloerke.com/presentation-2026-09-15-posit-conf-shinyreact/\n\nposit::conf(2026)\n\nKeywords: #Shiny #Rstats #Bootstrap #Python #bslib\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Go beyond Bootstrap and use AI to wrap React UI frameworks like Material UI or Ant Design as R packages for Shiny, with no JavaScript expertise needed. Barret Schloerke (Posit) shows how shiny-react works, effective prompting patterns, and how to test and maintain AI-generated Shiny UI packages."
+duration = 1228
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 121
+like_count = 0
+comment_count = 1
+thumbnail = "https://i.ytimg.com/vi/pY9WIei61Ig/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=AWdF-uWn1Kk"
+title = "Lasso a Plot to Filter and Draw 2D Molecules in Python"
+slug = "2026-12-22_lasso-a-plot-to-filter-and-draw-2d-molecules-in-python"
+date = "2026-12-22T22:00:10Z"
+description = "Lasso a scatter plot to filter 253 molecules down to 31 and draw each structure in Python. It links Plotly, mols2grid, and RDKit in the shinywidgets gallery.\n\n#python #cheminformatics #chemistry #dataviz #shinywidgets"
+duration = 48
+channel = "Posit PBC"
+playlist = ""
+tags = [
+    "rstudio",
+    "data science",
+    "machine learning",
+    "python",
+    "stats",
+    "tidyverse",
+    "data visualization",
+    "data viz",
+    "ggplot",
+    "technology",
+    "coding",
+    "connect",
+    "server pro",
+    "shiny",
+    "rmarkdown",
+    "package manager",
+    "CRAN",
+    "interoperability",
+    "serious data science",
+    "dplyr",
+    "forcats",
+    "ggplot2",
+    "tibble",
+    "readr",
+    "stringr",
+    "tidyr",
+    "purrr",
+    "github",
+    "data wrangling",
+    "tidy data",
+    "odbc",
+    "rayshader",
+    "plumber",
+    "blogdown",
+    "gt",
+    "lazy evaluation",
+    "tidymodels",
+    "statistics",
+    "debugging",
+    "programming education",
+    "rstats",
+    "open source",
+    "OSS",
+    "reticulate",
+]
+view_count = 318
+like_count = 6
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/AWdF-uWn1Kk/maxresdefault.jpg"
+language = "en"
+has_captions = false
+definition = "hd"
+publish = true
+last_updated = "2026-12-26T05:07:37.427651+00:00"
