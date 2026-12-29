@@ -9,10 +9,15 @@
   (avoids regenerating all images on the first build). WebP-only output: no JPG
   or PNG copies are produced or linked.
 
-  The "short" breakpoint serves 2×$wShort for both 1x and 2x displays: tiny
-  screens don't need separate DPI variants, and 2×short always equals a width
-  already produced by the tall or grande breakpoint, so no extra files are
-  generated. The "tall" and "grande" breakpoints serve $w for 1x and 2×$w for 2x.
+  Breakpoint sizing strategy:
+  - short: 1x = 2×$wShort, 2x = 2×$wTall  (2x reuses tall's 2x file — no extra)
+  - tall:  1x = $wTall,    2x = 2×$wTall
+  - grande:1x = $wGrande,  2x = 2×$wGrande
+
+  When aspectW/aspectH are provided (cover boxes with a fixed CSS aspect ratio),
+  images whose source is wider than the box are resized by height instead of width
+  so the generated image fully covers both dimensions without upscaling. The same
+  three unique resize sizes are produced (no extra files).
 
   Parameters:
   - image:   Hugo resource object (required)
@@ -23,6 +28,10 @@
              (optional, default 160; callers typically pass 40–160)
   - tall:    1x pixel width for @tall–@grande        (optional, default 320)
   - grande:  1x pixel width for @grande+             (optional, default 640)
+  - aspectW: Numerator of the CSS box aspect ratio (optional, e.g. 40 for 40/21)
+  - aspectH: Denominator of the CSS box aspect ratio (optional, e.g. 21 for 40/21)
+             When both are set, the generated images cover the aspect-ratio box in
+             both dimensions. Leave unset for object-contain images.
 */}}
 {{ $image := .image }}
 {{ $alt := .alt }}
@@ -31,19 +40,33 @@
 {{ $wShort  := default 160 .short }}
 {{ $wTall   := default 320 .tall }}
 {{ $wGrande := default 640 .grande }}
+{{ $aspectW := default 0 .aspectW }}
+{{ $aspectH := default 0 .aspectH }}
 
 {{ if $image }}
   {{ if $caption }}<figure>{{ end }}
   {{ if or (eq $image.MediaType.SubType "svg") (eq $image.MediaType.SubType "gif") }}
     <img src="{{ $image.RelPermalink }}" alt="{{ $alt }}" class="{{ $class }}" loading="lazy">
   {{ else if eq (getenv "HUGO_PROCESS_IMAGES") "true" }}
-    {{/* Build a slice of (breakpoint-name, visibility-classes, 1x-width, 2x-width) tuples.
-         short serves 2×$wShort for both 1x and 2x (a single file; already generated
-         by tall/grande breakpoints so no extra files). tall/grande use $w / 2×$w. */}}
-    {{ $sourceWidth := $image.Width }}
+    {{ $sourceWidth  := $image.Width }}
+    {{ $sourceHeight := $image.Height }}
 
+    {{/* Determine whether source is wider than the box aspect ratio.
+         When true, resize by height so both dimensions cover the CSS box.
+         Comparison avoids floating-point: sourceW * aspectH > sourceH * aspectW */}}
+    {{ $sourceIsWider := false }}
+    {{ if and $aspectW $aspectH }}
+      {{ if gt (mul $sourceWidth $aspectH) (mul $sourceHeight $aspectW) }}
+        {{ $sourceIsWider = true }}
+      {{ end }}
+    {{ end }}
+
+    {{/* Breakpoint table.
+         short 2x uses 2×$wTall so it covers a DPR=2 display at the full short
+         breakpoint width — and that file is already produced by the tall row,
+         so no extra image is generated. */}}
     {{ $breakpoints := slice
-      (dict "name" "short"  "vis" "hidden @max-tall:block"         "w1" (mul $wShort 2) "w2" (mul $wShort 2))
+      (dict "name" "short"  "vis" "hidden @max-tall:block"         "w1" (mul $wShort 2) "w2" (mul $wTall 2))
       (dict "name" "tall"   "vis" "hidden @tall:@max-grande:block" "w1" $wTall          "w2" (mul $wTall 2))
       (dict "name" "grande" "vis" "hidden @grande:block"           "w1" $wGrande        "w2" (mul $wGrande 2))
     }}
@@ -60,9 +83,26 @@
         {{ $w2x = $sourceWidth }}
       {{ end }}
 
+      {{/* Build resize spec.
+           For cover boxes whose source is wider than the box, resize by height so
+           the result spans both dimensions; for all other cases keep the existing
+           width-based spec.  Height is derived from the (clamped) width target so
+           the same three file sizes are produced as before. */}}
+      {{ $spec1x := printf "%dx" $w1x }}
+      {{ $spec2x := printf "%dx" $w2x }}
+      {{ if $sourceIsWider }}
+        {{ $h1x := div (mul $w1x $aspectH) $aspectW }}
+        {{ $h2x := div (mul $w2x $aspectH) $aspectW }}
+        {{/* Clamp heights to source height — never upscale */}}
+        {{ if gt $h1x $sourceHeight }}{{ $h1x = $sourceHeight }}{{ end }}
+        {{ if gt $h2x $sourceHeight }}{{ $h2x = $sourceHeight }}{{ end }}
+        {{ $spec1x = printf "x%d" $h1x }}
+        {{ $spec2x = printf "x%d" $h2x }}
+      {{ end }}
+
       {{/* Two-step resize — matches cache entries from prior builds (Resize "Nx" then Process "webp"). */}}
-      {{ $resized1x := $image.Resize (printf "%dx" $w1x) }}
-      {{ $resized2x := $image.Resize (printf "%dx" $w2x) }}
+      {{ $resized1x := $image.Resize $spec1x }}
+      {{ $resized2x := $image.Resize $spec2x }}
       {{ $img1x := $resized1x.Process "webp" }}
       {{ $img2x := $resized2x.Process "webp" }}
 

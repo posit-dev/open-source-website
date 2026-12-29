@@ -167,6 +167,40 @@
 {{ $image_url_full := $img_result.url_full }}
 
 {{/* ============================================================
+     ASPECT RATIO — for object-cover card/tile/hero boxes
+     Used by responsive_image_container.html to pick height-based resize
+     when the source is wider than the CSS display box.
+     ============================================================ */}}
+{{/* Card box is always aspect-[40/21] for all content types */}}
+{{ $cardAspectW := 0 }}
+{{ $cardAspectH := 0 }}
+{{ if strings.Contains ($card_settings.image_class | default "") "object-cover" }}
+  {{ $cardAspectW = 40 }}
+  {{ $cardAspectH = 21 }}
+{{ end }}
+
+{{/* Tile box worst-case: aspect-square (1:1) at @nip+ */}}
+{{ $tileAspectW := 0 }}
+{{ $tileAspectH := 0 }}
+{{ if strings.Contains ($card_settings.image_class | default "") "object-cover" }}
+  {{ $tileAspectW = 1 }}
+  {{ $tileAspectH = 1 }}
+{{ end }}
+
+{{/* Hero banner aspect: derive from hero_image_container_class in items.yaml */}}
+{{ $heroAspectW := 0 }}
+{{ $heroAspectH := 0 }}
+{{ with $card_settings.hero_image_container_class }}
+  {{ if strings.Contains . "aspect-[40/21]" }}
+    {{ $heroAspectW = 40 }}
+    {{ $heroAspectH = 21 }}
+  {{ else if strings.Contains . "aspect-[16/9]" }}
+    {{ $heroAspectW = 16 }}
+    {{ $heroAspectH = 9 }}
+  {{ end }}
+{{ end }}
+
+{{/* ============================================================
      STARS (software only)
      ============================================================ */}}
 {{ $stars := "" }}
@@ -365,6 +399,8 @@
           "short"  80
           "tall"   160
           "grande" 160
+          "aspectW" $tileAspectW
+          "aspectH" $tileAspectH
         ) }}
       {{ else if $image_url }}
         <img src="{{ $image_url }}" alt="{{ $image_alt }}" class="mx-auto h-full {{ $card_settings.image_class }}" loading="lazy" width="320" height="180" />
@@ -456,6 +492,8 @@
         "short"  40
         "tall"   40
         "grande" 40
+        "aspectW" $cardAspectW
+        "aspectH" $cardAspectH
       ) }}
     {{ else if $image_url }}
       <img src="{{ $image_url }}" alt="{{ $image_alt }}" class="mx-auto h-full {{ $card_settings.image_class }}" loading="lazy" width="320" height="180" />
@@ -539,6 +577,8 @@
         "short"  640
         "tall"   960
         "grande" 1280
+        "aspectW" $heroAspectW
+        "aspectH" $heroAspectH
       ) }}
     {{ end }}
   </div>
@@ -954,6 +994,8 @@
                 "short"  160
                 "tall"   320
                 "grande" 640
+                "aspectW" $cardAspectW
+                "aspectH" $cardAspectH
               ) }}
             </div>
           {{ end }}
@@ -966,6 +1008,8 @@
           "short"  160
           "tall"   320
           "grande" 640
+          "aspectW" $cardAspectW
+          "aspectH" $cardAspectH
         ) }}
       {{ else if $image_url }}
         {{/* Video: 1x = mqdefault (320×180), 2x = full-size thumbnail */}}
