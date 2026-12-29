@@ -123,15 +123,15 @@ The team has also shared several blog posts packed with tips and tricks for gett
 Be sure to catch the presentations featured below, including Teun van den Brand's session on ggsql and Rich Iannone's presentation on Great Docs:
 
 {{< insert-items format="card" hide-badge=true >}}
-- resources/videos/2026-06-30_duckcon-7-ggsql-a-grammar-of-graphics-for-sql-teun-van-den-brand/
-- resources/videos/2026-07-06_great-docs-the-future-of-documentation-the-python-exchange-june-2026/
+- resources/videos/2026-06-30_duckcon-7-ggsql-a-grammar-of-graphics-for-sql-teun-van-den-brand
+- resources/videos/2026-07-06_great-docs-the-future-of-documentation-the-python-exchange-june-2026
 {{< /insert-items>}}
 
 Additionally, we have some fantastic recordings from the [Data Science Lab](https://pos.it/dslab). Watch the Lab Managers share their expertise while live coding:
 
 {{< insert-items format="card" hide-badge=true >}}
-- resources/videos/2026-07-24_how-to-make-a-data-visualization-in-r-a-live-tidytuesday-workflow/
-- resources/videos/2026-07-23_mind-blowing-quarto-slide-extensions-emil-hvitfeldt-data-science-lab/
+- resources/videos/2026-07-24_how-to-make-a-data-visualization-in-r-a-live-tidytuesday-workflow
+- resources/videos/2026-07-23_mind-blowing-quarto-slide-extensions-emil-hvitfeldt-data-science-lab
 {{< /insert-items>}}
 
 We hope you learn a lot from these resources!

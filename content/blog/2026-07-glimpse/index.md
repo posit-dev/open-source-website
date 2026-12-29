@@ -159,7 +159,7 @@ Watch the recordings from some of these events:
 
 {{< insert-items format="card" hide-badge=true cols=2 >}}
 - resources/videos/2026-06-15_neal-richardson-mcp-or-not-mcp-pydata-london-26
-- resources/videos/2026-06-26_agents-for-correct-transparent-and-reproducible-data-analysis-simon-couch-sara-altman/
+- resources/videos/2026-06-26_agents-for-correct-transparent-and-reproducible-data-analysis-simon-couch-sara-altman
 {{< /insert-items>}}
 
 ## Showcases from the community

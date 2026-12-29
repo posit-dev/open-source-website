@@ -650,6 +650,9 @@ def process_video(
     else:
         old_text = index_file.read_text(encoding="utf-8")
         old_frontmatter, _, remaining_content = parse_frontmatter(old_text)
+        # Strip a stray "image: thumbnail.jpg" body line that was accidentally
+        # written alongside the frontmatter field in a past edit.
+        remaining_content = re.sub(r"^image: thumbnail\.jpg\n?", "", remaining_content)
 
     frontmatter = build_frontmatter(video, old_frontmatter, people_names, software_titles, tag_counts)
     new_text = render_index(frontmatter, remaining_content)

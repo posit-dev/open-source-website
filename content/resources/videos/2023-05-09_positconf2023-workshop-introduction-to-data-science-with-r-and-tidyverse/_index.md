@@ -126,5 +126,4 @@ external:  # updated automatically, do not edit
   url: https://www.youtube.com/watch?v=Dastzmp-r1E
   view_count: 684
 ---
-image: thumbnail.jpg
 

@@ -88,10 +88,24 @@
   {{- if and (not $image) $fallback -}}
     {{- $parent := $page.Parent -}}
     {{- with $parent -}}
-      {{- with .Params.image -}}
-        {{- $image = $parent.Resources.Get . -}}
-        {{- if $image -}}
-          {{- $alt = index $parent.Params "image-alt" | default $parent.Title -}}
+      {{- /* If the parent is a video page, return its YouTube URLs rather than
+             loading the local thumbnail. This handles taxonomy term pages
+             (e.g. from an event's resources: list) that share a URL with the
+             real video content page but carry no front-matter params of their
+             own. */ -}}
+      {{- $parent_is_video := and (eq .Params.resource_type "video") (not (not .Params.external.url)) -}}
+      {{- if $parent_is_video -}}
+        {{- $ytURL := .Params.external.url -}}
+        {{- $ytID := replaceRE `^.+[?&]v=([^&]+).*$` "$1" $ytURL -}}
+        {{- $url = printf "https://i.ytimg.com/vi/%s/mqdefault.jpg" $ytID -}}
+        {{- $url_full = .Params.external.thumbnail | default $url -}}
+        {{- $alt = index .Params "image-alt" | default .Title -}}
+      {{- else -}}
+        {{- with .Params.image -}}
+          {{- $image = $parent.Resources.Get . -}}
+          {{- if $image -}}
+            {{- $alt = index $parent.Params "image-alt" | default $parent.Title -}}
+          {{- end -}}
         {{- end -}}
       {{- end -}}
     {{- end -}}

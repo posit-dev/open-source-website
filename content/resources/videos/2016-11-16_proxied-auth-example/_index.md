@@ -35,5 +35,4 @@ external:  # updated automatically, do not edit
   url: https://www.youtube.com/watch?v=GsW-RYCnADU
   view_count: 5283
 ---
-image: thumbnail.jpg
 

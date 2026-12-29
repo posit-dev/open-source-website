@@ -48,5 +48,4 @@ external:  # updated automatically, do not edit
   url: https://www.youtube.com/watch?v=8174mk6SGcU
   view_count: 449
 ---
-image: thumbnail.jpg
 
