@@ -28,8 +28,8 @@ external:  # updated automatically, do not edit
     The gt Package: Past, Present, and Future'
   duration: 2214
   has_captions: false
-  language: en
-  last_updated: '2026-12-27T05:07:46.027397+00:00'
+  language: ''
+  last_updated: '2026-12-29T05:12:15.760757+00:00'
   like_count: 7
   people:
   - Rich Iannone
