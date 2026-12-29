@@ -58367,11 +58367,11 @@ view_count = 547
 like_count = 9
 comment_count = 0
 thumbnail = "https://i.ytimg.com/vi/rrAGYiXBuWQ/maxresdefault.jpg"
-language = "en"
+language = ""
 has_captions = false
 definition = "hd"
 publish = true
-last_updated = "2026-12-27T05:07:46.027397+00:00"
+last_updated = "2026-12-29T05:12:15.760757+00:00"
 
 [[videos]]
 url = "https://www.youtube.com/watch?v=w4tTF6QB4ZU"
@@ -59346,11 +59346,11 @@ view_count = 453
 like_count = 7
 comment_count = 1
 thumbnail = "https://i.ytimg.com/vi/LwP21KMV3MA/maxresdefault.jpg"
-language = "en"
+language = ""
 has_captions = false
 definition = "hd"
 publish = true
-last_updated = "2026-12-27T05:07:46.027397+00:00"
+last_updated = "2026-12-29T05:12:15.760757+00:00"
 
 [[videos]]
 url = "https://www.youtube.com/watch?v=mVzDPxKagxk"
@@ -70066,3 +70066,88 @@ has_captions = false
 definition = "hd"
 publish = true
 last_updated = "2026-12-27T05:07:46.027397+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=4n8tLRtnj_E"
+title = "Live Clustering Across 3,000 US Counties in Python"
+slug = "2026-12-28_live-clustering-across-3000-us-counties-in-python"
+date = "2026-12-28T12:00:12Z"
+description = "Click any US county to find its five closest matches, or regroup 3,000 counties live. This Plotly and scikit-learn app is in the shinywidgets gallery.\n\n#python #datascience #machinelearning #maps #shinywidgets"
+duration = 54
+channel = "Posit PBC"
+playlist = ""
+tags = [
+    "rstudio",
+    "data science",
+    "machine learning",
+    "python",
+    "stats",
+    "tidyverse",
+    "data visualization",
+    "data viz",
+    "ggplot",
+    "technology",
+    "coding",
+    "connect",
+    "server pro",
+    "shiny",
+    "rmarkdown",
+    "package manager",
+    "CRAN",
+    "interoperability",
+    "serious data science",
+    "dplyr",
+    "forcats",
+    "ggplot2",
+    "tibble",
+    "readr",
+    "stringr",
+    "tidyr",
+    "purrr",
+    "github",
+    "data wrangling",
+    "tidy data",
+    "odbc",
+    "rayshader",
+    "plumber",
+    "blogdown",
+    "gt",
+    "lazy evaluation",
+    "tidymodels",
+    "statistics",
+    "debugging",
+    "programming education",
+    "rstats",
+    "open source",
+    "OSS",
+    "reticulate",
+]
+view_count = 151
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/4n8tLRtnj_E/maxresdefault.jpg"
+language = "en"
+has_captions = false
+definition = "hd"
+publish = true
+last_updated = "2026-12-29T05:12:15.760757+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=IhVZWVDX9kU"
+title = "How do you do object detection on satellite imagery in Python? | Derek Sollberger | Data Science Lab"
+slug = "2026-12-27_how-do-you-do-object-detection-on-satellite-imagery-in-python-derek-sollberger-data-science-lab"
+date = "2026-12-27T15:27:14Z"
+description = "You can detect objects like baseball diamonds, bridges, storage tanks, and ships in satellite imagery by searching STAC catalogs for satellite data, tiling the images, fine-tuning a ResNet neural network, and running the trained model in Python with the geoai package.\n\nIn this Posit Data Science Lab session, Derek Sollberger, who teaches data science at Princeton University, walks through a side project built from Qiusheng Wu's book \"GeoAI with Python.\" Isabella Velasquez hosts, with Kristen Bott from Posit's education team.\n\nThe Data Science Lab is a live weekly call. Register at pos.it/dslab! Discord invites go out each week on lives calls. We'd love to have you! It's is an open, messy space for learning and asking questions. Think of it like pair coding with a friend or two. Learn something new, and share what you know to help others grow.\n\nOriginally recorded on November 10, 2026.\n\nTimestamps:\n\n0:00 Welcome and how the Data Science Lab works\n4:47 Meet Derek Sollberger\n6:04 What is geospatial AI?\n7:19 The project: Geo AI with Python\n9:30 Isolated Conda environments \n2:36 Working in a Positron notebook\n16:17 Searching satellite data with STAC catalogs\n18:53 Bounding boxes\n22:23 Satellite bands and raster bricks\n26:06 Building footprints (vector data) from Overture\n29:59 Tiling images for a neural network\n32:14 Sending computation to Modal\n41:39 Object detection with a 10-class model\n43:57 Running inference\n44:41 Using a model from Hugging Face\n49:01 Geospatial AI for good: forecasting and disaster response\n49:45 Live demo: detecting objects in Vancouver, BC\n54:50 Next week: Quarto manuscripts\n\nResources:\n\n- Derek's website: https://dsollbergerquarto.netlify.app/\n- Derek’s blog post: https://dsollbergerquarto.netlify.app/posts/geoai_intro/geoai_intro\n- 30 Day Map Challenge: https://30daymapchallenge.com/\n- Qiusheng Wu: https://gishub.org/\n- Qiusheng Wu's YouTube channel: https://www.youtube.com/@giswqs\n- GeoAI with Python book (free online): https://book.opengeoai.org/\n- Another good geo website with good courses: https://spatialthoughts.com/\n- geocomp: https://r.geocompx.org/\n- Coordinates: https://opengeocode.com/\n- Modal: https://modal.com/docs/guide\n- Tuple: https://www.w3schools.com/python/python_tuples.asp\n- uv: https://docs.astral.sh/uv/ \n- Hugging Face: https://huggingface.co/\n- resnet-50: https://huggingface.co/microsoft/resnet-50 \n- Actual model Derek accessed in his code, which is a newer version of resnet-50: “fasterrcnn_resnet50_fpn_v2”\n- Blog post: https://dsollbergerquarto.netlify.app/posts/geoai_intro/geoai_intro\n\nTools covered: Python, Conda, Positron, leafmap, geoai, PyTorch, TorchVision, STAC, Overture, Modal, uv, ResNet, Hugging Face, Quarto, Discord\n\nLearn more about Posit's open source tools: https://opensource.posit.co/"
+duration = 3325
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 937
+like_count = 10
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/IhVZWVDX9kU/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2026-12-29T05:12:15.760757+00:00"

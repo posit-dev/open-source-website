@@ -72,8 +72,8 @@ external:  # updated automatically, do not edit
     Workshop recorded as part of the 2024 R/Pharma Workshop Series'
   duration: 6045
   has_captions: false
-  language: en
-  last_updated: '2026-12-27T05:07:46.027397+00:00'
+  language: ''
+  last_updated: '2026-12-29T05:12:15.760757+00:00'
   like_count: 9
   people:
   - Michael Chow
