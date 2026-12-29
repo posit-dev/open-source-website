@@ -18,7 +18,7 @@ external:  # updated automatically, do not edit
   id: 1iqf2y4yllgpo
   image_url: https://everpath-course-content.s3.amazonaws.com/instructor/dfepv3avie8n-posit-academy/courses/3f78j44eedwi5/promo-image.1791469743.svg
   kind: course
-  modified_at: '2026-12-15T21:17:38.915321Z'
+  modified_at: '2026-12-28T16:35:41.359464Z'
   order: 34
   slug: collaborate-with-ai-on-an-r-analysis
   software:
