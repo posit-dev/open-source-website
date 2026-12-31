@@ -542,6 +542,14 @@
       ) }}
     {{ end }}
   </div>
+  {{ if eq $hero_media.type "image" }}
+    {{ with $page.Params.photo }}
+      {{ $url := .url }}
+      {{ with .author }}
+        <p class="text-xs text-gray-500 mt-2 px-6">Photo by {{ with $url }}<a href="{{ . }}" class="underline">{{ $page.Params.photo.author }}</a>{{ else }}{{ . }}{{ end }}</p>
+      {{ end }}
+    {{ end }}
+  {{ end }}
   {{ end }}
 
   <div class="flex flex-col gap-y-4 {{ with $card_settings.hero_content_class }}{{ . }}{{ else }}p-6{{ end }}">
