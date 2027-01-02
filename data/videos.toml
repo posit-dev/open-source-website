@@ -70151,3 +70151,753 @@ has_captions = true
 definition = "hd"
 publish = true
 last_updated = "2026-12-29T05:12:15.760757+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=31z7lVBey8s"
+title = "Lasso 10,000 Loans on a Chart and Chat With Your Selection"
+slug = "2027-01-01_lasso-10000-loans-on-a-chart-and-chat-with-your-selection"
+date = "2027-01-01T22:00:11Z"
+description = "Lasso a rate band across 10,000 loans and ask chat to summarize only your selection. This Plotly and querychat app lives in the shinywidgets gallery.\n\n#python #datascience #fintech #ai #shinywidgets"
+duration = 51
+channel = "Posit PBC"
+playlist = ""
+tags = [
+    "rstudio",
+    "data science",
+    "machine learning",
+    "python",
+    "stats",
+    "tidyverse",
+    "data visualization",
+    "data viz",
+    "ggplot",
+    "technology",
+    "coding",
+    "connect",
+    "server pro",
+    "shiny",
+    "rmarkdown",
+    "package manager",
+    "CRAN",
+    "interoperability",
+    "serious data science",
+    "dplyr",
+    "forcats",
+    "ggplot2",
+    "tibble",
+    "readr",
+    "stringr",
+    "tidyr",
+    "purrr",
+    "github",
+    "data wrangling",
+    "tidy data",
+    "odbc",
+    "rayshader",
+    "plumber",
+    "blogdown",
+    "gt",
+    "lazy evaluation",
+    "tidymodels",
+    "statistics",
+    "debugging",
+    "programming education",
+    "rstats",
+    "open source",
+    "OSS",
+    "reticulate",
+]
+view_count = 39
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/31z7lVBey8s/maxresdefault.jpg"
+language = "en"
+has_captions = false
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=UCDM1bzZTic"
+title = "Interactive Dependency Graph of the Python Standard Library"
+slug = "2026-12-30_interactive-dependency-graph-of-the-python-standard-library"
+date = "2026-12-30T22:00:25Z"
+description = "Click any Python standard library module to see its imports and dependents. Try this ipysigma graph in the shinywidgets gallery.\n\n#python #programming #coding #softwareengineering #shinywidgets"
+duration = 45
+channel = "Posit PBC"
+playlist = ""
+tags = [
+    "rstudio",
+    "data science",
+    "machine learning",
+    "python",
+    "stats",
+    "tidyverse",
+    "data visualization",
+    "data viz",
+    "ggplot",
+    "technology",
+    "coding",
+    "connect",
+    "server pro",
+    "shiny",
+    "rmarkdown",
+    "package manager",
+    "CRAN",
+    "interoperability",
+    "serious data science",
+    "dplyr",
+    "forcats",
+    "ggplot2",
+    "tibble",
+    "readr",
+    "stringr",
+    "tidyr",
+    "purrr",
+    "github",
+    "data wrangling",
+    "tidy data",
+    "odbc",
+    "rayshader",
+    "plumber",
+    "blogdown",
+    "gt",
+    "lazy evaluation",
+    "tidymodels",
+    "statistics",
+    "debugging",
+    "programming education",
+    "rstats",
+    "open source",
+    "OSS",
+    "reticulate",
+]
+view_count = 395
+like_count = 3
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/UCDM1bzZTic/maxresdefault.jpg"
+language = "en"
+has_captions = false
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=hjR5sYS3NnM"
+title = "A Shiny App for Generating Appraisal Reports | Michael Morales | posit::conf(2026)"
+slug = "2026-12-30_a-shiny-app-for-generating-appraisal-reports-michael-morales-positconf2026"
+date = "2026-12-30T14:50:23Z"
+description = "A Shiny App for Generating Appraisal Reports\n\n💬 Speaker(s): Michael Morales, INTUS\n\n📝 Abstract:\n\nWhere I work, one of the teams used to write property appraisal reports in a spreadsheet. Each one had to do the edition, formatting, calculations, pictures, in a file saved locally in their computers. We wanted to design an app that helped them to create the report, to just enter the parameters and pictures, and let the program do the formatting, the calculations, download the report, and saving the information into the cloud facilitating the data extraction. And this is how we came out with PAO, which can be translated as Platform for appraisals Online, an app written in R via shinyapps, that uses officeR, flextable, bslib, etc, connects to AWS’ S3 and RDS, to save pictures and data into databases, facilitating their daily work.\n\n0:00 Intro: planning a bike ride and planning a project\n0:32 The problem: property appraisal reports written in spreadsheets\n1:24 What bike rides and software projects have in common\n2:22 Step 1: Understanding how the current process works\n3:24 Step 2: Data and storage with AWS RDS and S3\n4:18 Designing the UI with mockups made with users\n4:41 Tools: shiny, bslib, tidyverse, janitor, officer, flextable, pdftools, magick\n5:31 Defining project milestones\n6:15 Milestone: image previews from file inputs or S3\n7:11 Milestone: custom CSS for bslib sidebar sub-menus (with help from Claude)\n7:56 Final testing and deploying the app\n8:49 Pain points\n9:01 Pain point 1: loading saved reports overwhelmed user networks\n9:35 Pain point 2: outputs for hidden sections with suspendWhenHidden = FALSE\n10:08 Pain point 3: shrinking large property images\n10:38 Pain point 4: winning over users used to spreadsheets\n11:14 Demo: the app in action\n13:07 Wrap-up: your Shiny app can handle big projects\n\nposit::conf(2026)\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How one team replaced spreadsheet property appraisal reports with PAO, an R Shiny app. Michael Morales (INTUS) shows how the app generates formatted Word reports with officer and flextable, styles the interface with bslib, and saves pictures and data to AWS S3 and RDS for easy reporting."
+duration = 843
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 660
+like_count = 6
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/hjR5sYS3NnM/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=f2Pgk1G5tHo"
+title = "Finding Common Language between Data Scientists and Non Data Scientists | Michael Hausinger"
+slug = "2026-12-29_finding-common-language-between-data-scientists-and-non-data-scientists-michael-hausinger"
+date = "2026-12-29T14:00:39Z"
+description = "Finding Common Language between Data Scientists and Non Data Scientists\n\n💬 Speaker(s): Michael Hausinger, Dow\n\n📝 Abstract:\n\nData scientists need to communicate effectively with stakeholders who do not have a programming background but do have detailed technical knowledge in an area where the data scientist is not an expert. Finding the right shared language helps minimize wasted work, especially early in a project. For example: cooking recipes can serve as an analogous data set understood by synthesis chemists and data scientists working on chemical reaction data. Use of a common language reduces the amount of brainpower spent interpreting terminology and allows everyone to focus on design goals – data visualizations, search interfaces, data sources, etc. This talk will provide advice for finding a shared language topic and examples of how they can be used.\n\nTimestamps:\n\n0:00 Introduction\n0:53 Metaphors as translation\n2:06 Recipes compared to chemistry data\n2:37 Details the shared language surfaces\n4:02 Shared language\n\nposit::conf(2026)\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: How can data scientists find a common language with subject matter experts who know their field deeply but do not code? Using cooking recipes as an analogy for chemical reaction data, Michael Hausinger (Dow) explains how a shared reference point speeds up early project decisions about data visualizations, search interfaces and data sources, and how to pick a good shared-language topic for your own projects."
+duration = 277
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 581
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/f2Pgk1G5tHo/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=z8UoT5VoZHI"
+title = "Interdependent Filters in Shiny Made Simple | Josh Livingston | posit::conf(2026)"
+slug = "2026-12-29_interdependent-filters-in-shiny-made-simple-josh-livingston-positconf2026"
+date = "2026-12-29T14:00:38Z"
+description = "Interdependent Filters in Shiny Made Simple\n\n💬 Speaker(s): Josh Livingston\n\n📝 Abstract:\n\nDeveloping interdependent filters in Shiny has always been tedious, requiring  developers to rewrite custom ui and server logic for each new app. The new R  package shinyfilters exists to eliminate this boilerplate. shinyfilters lets  anyone create interdependent filters directly from data.frames. I am excited to  show attendees how shinyfilters uses S7 to simplify interdependent filter logic,  how to replace repetitive ui and server code with simple function calls, and  how to extend shinyfilters for their own use cases.\n\nTimestamps:\n\n0:00 Introduction\n1:09 The shinyfilters package\n2:28 Customizing shinyfilters\n5:21 Next speaker: metaphors in data science education\n9:35 Metaphor and the recipes package\n\n📁 Materials: https://shinyfilters-conf2026.netlify.app/#/title-slide\n\nposit::conf(2026)\n\nKeywords: #Shiny #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n Description for search: Meet shinyfilters, a new R package that creates interdependent Shiny filters directly from a data frame. Josh Livingston shows how to replace repetitive Shiny UI and server code with simple function calls, how the package uses S7, and how to customize it for your own Shiny apps."
+duration = 632
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 499
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/z8UoT5VoZHI/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=QTHsr2Gfm_E"
+title = "Trust in the Cloud: Secure Deployments and Effortless AI Access | Alex Chisholm | posit::conf(2026)"
+slug = "2026-12-29_trust-in-the-cloud-secure-deployments-and-effortless-ai-access-alex-chisholm-positconf2026"
+date = "2026-12-29T14:00:37Z"
+description = "Trust in the Cloud: Secure Deployments and Effortless AI Access\n\n💬 Speaker(s): Alex Chisholm, Posit\n\n📝 Abstract: \n\nData science professionals and their teams face growing governance questions. What's been deployed, where the data lives, and which models have seen it. At the same time, they - and the system admins watching over it all - want the ease and speed that cloud deployments promise. Too often, speed and governance get treated as opposing goals, but they don't have to be. In this talk, we'll show how Connect Cloud and a Posit AI subscription are built to deliver both. Connect Cloud, now through its first SOC 2 Type 1 audit, lets you publish from RStudio, Positron, GitHub, or the command line, with scheduling and custom domains that empower everyone without the infrastructure overhead. A Posit AI subscription powers Posit Assistant and Next Edit Suggestions with a curated set of validated models, plus Zero Data Retention coverage and full control over your data so that speed and trust don't have to be a tradeoff. Not every organization can operate entirely in the cloud for every use case. But for the teams who can, we want to offer the easiest, safest choice possible.\n\nTimestamps:\n\n0:00 Introduction\n1:47 History from shinyapps.io to Connect Cloud\n3:36 Connect Cloud: more powerful and flexible\n5:39 Security features and compliance\n8:03 Posit AI Pass\n11:03 Wrap-up\n11:25 Q&A\n\nposit::conf(2026)\n\nKeywords: #RStudio #GitHub #Snowflake #Positron \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Fast cloud deployment without giving up governance. Alex Chisholm (Posit) shows how Posit Connect Cloud and a Posit AI subscription work together: how to publish from RStudio, Positron, GitHub or the command line, how Connect Cloud security and its SOC 2 Type 1 audit work, and how Posit Assistant uses validated models with Zero Data Retention."
+duration = 963
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 220
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/QTHsr2Gfm_E/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=XSBr7Js_TR4"
+title = "Finding Care Fast: An R Shiny App for Infectious Disease Exposure Response | Imari Genias"
+slug = "2026-12-29_finding-care-fast-an-r-shiny-app-for-infectious-disease-exposure-response-imari-genias"
+date = "2026-12-29T14:00:36Z"
+description = "Finding Care Fast: An R Shiny App for Infectious Disease Exposure Response\n\n💬 Speaker(s): Imari Genias, DeKalb Public Health\n\n📝 Abstract:\n\nLocal public health agencies must rapidly coordinate testing and vaccination for people who have been exposed to infectious diseases. At DeKalb Public Health, epidemiologists previously relied on manual Google Maps searches to identify the closest of four health centers for each patient. To address this complicated and time-consuming process, I developed an R Shiny app that ranks centers by driving distance using ZIP code centroids to preserve privacy. I utilized the openrouteserve API to calculate the distances and used the leaflet package to create interactive maps. The app supports single and batch address workflows, reduces coordination time, and demonstrates how open-source tools can have real-world impact in public health.\n\nTimestamps:\n\n0:00 Introduction\n0:33 Measles exposure response and clinic selection\n1:34 Shiny app demo\n3:13 Impact\n4:10 Q&A\n\nposit::conf(2026)\n\nKeywords: #Shiny #Rstats #leaflet \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: A Shiny app in R that finds the nearest health center for people exposed to measles. Imari Genias (DeKalb Public Health) shows how the app ranks clinics by driving distance with the openrouteservice API, protects privacy with ZIP code centroids, maps results with leaflet, and supports single and batch address workflows."
+duration = 806
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 284
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/XSBr7Js_TR4/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=5wckGVW3Kxs"
+title = "Practical Workflows for Data Scientists with Busy Brains | Morgana Kinlan | posit::conf(2026)"
+slug = "2026-12-29_practical-workflows-for-data-scientists-with-busy-brains-morgana-kinlan-positconf2026"
+date = "2026-12-29T14:00:32Z"
+description = "Staying Organized Across Machines: Practical Workflows for Data Scientists with Busy Brains\n\n💬 Speaker(s): Morgana Kinlan\n\n📝 Abstract:\n\nData science work can be chaotic even on a good day — and when you’re juggling multiple clients, multiple machines, and an ADHD brain, organization becomes mission‑critical. In this talk, I’ll share a cognitive‑friendly workflow built around Obsidian, Git, and reproducible R and Python projects that helps me stay focused and consistent across contexts. I’ll walk through how I manage cross‑machine notes, secure client information, integrate Obsidian tasks with Outlook calendars, and use Templater and backlinks to keep fast, messy notes connected to long‑term structure.Attendees will leave with lightweight, copy‑ready templates and habits they can use to stay organized — even when balancing complex projects, clients, and busy brains.\n\nTimestamps:\n\n0:00 Introduction\n1:17 New job and organization challenges\n4:28 Calendars app\n5:48 Obsidian and plugins\n8:13 Obsidian vaults and sync\n11:28 Reminders app\n12:16 my templates package in Positron\n14:32 Cognitive practices and a day in the life\n\n📁 Materials: https://github.com/mkinlan/Staying-Organized-Across-Machines\n\nposit::conf(2026)\n\nKeywords: #GitHub #Positron #Python #Git #Rstats\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: A practical organization system for data scientists juggling multiple clients, multiple machines and an ADHD brain. Morgana Kinlan shows how she uses Obsidian vaults and plugins, Git, calendar and reminder apps, and a templates package in Positron to keep notes, tasks and reproducible R and Python projects in sync across machines. Comes with copy-ready templates and habits."
+duration = 1216
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 1302
+like_count = 12
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/5wckGVW3Kxs/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=raBPI7sybz0"
+title = "Cairn: From notebooks to logbooks | Eric Thompson | posit::conf(2026)"
+slug = "2026-12-29_cairn-from-notebooks-to-logbooks-eric-thompson-positconf2026"
+date = "2026-12-29T14:00:32Z"
+description = "Cairn: From notebooks to logbooks\n\n💬 Speaker(s): Eric Thompson, JUUL Labs\n\n📝 Abstract:\n\nNotebooks let you rewrite history. Logbooks don't. In logbook-mode analysis, history is a first-class citizen: cells, commentary, and AI exchanges are only ever appended so that the document becomes a chronological record of every step performed in a data analysis. I'll show why notebook software doesn't fully accommodate this style, and introduce Cairn, my attempt at supporting it properly: a Neovim plugin for stacking your analysis one stone at a time.\n\nTimestamps:\n\n0:00 Introduction\n1:17 Problems with notebooks\n3:00 Append-only, reproducible logbooks\n6:53 Why work this way\n10:02 Cairn tool\n11:12 Demo: append-only and threads\n14:49 Striking cells and SQL snapshots\n18:57 Q&A\n\nposit::conf(2026)\n\nKeywords: #SQL #RStudio #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Meet Cairn, a Neovim plugin for logbook-style data analysis. In a logbook, code cells, commentary and AI exchanges are only ever appended, so the document keeps a full, reproducible history of the analysis. Eric Thompson (JUUL Labs) demos threads, struck cells and SQL snapshots."
+duration = 1189
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 521
+like_count = 3
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/raBPI7sybz0/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=MO4EITa0St8"
+title = "Nowcasting Pertussis Case Counts in Washington State | Allie Warren | posit::conf(2026)"
+slug = "2026-12-29_nowcasting-pertussis-case-counts-in-washington-state-allie-warren-positconf2026"
+date = "2026-12-29T14:00:31Z"
+description = "Nowcasting Pertussis Case Counts in Washington State\n\n💬 Speaker(s): Allie Warren, Washington State Department of Health\n\n📝 Abstract:\n\nPertussis is a highly contagious respiratory infection, but pertussis surveillance can lag by weeks due to delays between symptom onset and reporting and the need for case investigations, limiting timely outbreak response. Nowcasting—forecasting the present from incomplete data—addresses this gap by estimating the final case count for a given onset date.  At the Washington State Department of Health, we implemented a process to track the pertussis reporting delays and used the epinowcast R package to model current pertussis case counts. Nowcasting reduced the timeframe from 9 weeks for complete data to 2 weeks for reliable estimates, improving real-time awareness of pertussis trends, which allows for earlier interventions during outbreaks.\n\nTimestamps:\n\n0:00 Introduction\n1:10 Pertussis in Washington State\n3:36 Pertussis reporting delays\n4:56 Capturing data delay snapshots\n5:56 Nowcasting and the multiplier model\n8:01 baselinenowcast package\n10:33 epinowcast package\n13:59 Communicating with the pertussis team\n\n📁 Materials: https://github.com/DOH-PXL1303/DOH-ConferencePosters/tree/main/2026_Posit_Conference\n\nposit::conf(2026)\n\nKeywords: #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Nowcasting in R cut the wait for reliable pertussis case counts from 9 weeks to 2. Allie Warren (Washington State Department of Health) shows how to track reporting delays with data snapshots, model current cases with the epinowcast and baselinenowcast R packages, and communicate estimates to public health teams."
+duration = 1017
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 166
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/MO4EITa0St8/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=Usc95_g1r7s"
+title = "Debugging is a Nightmare: Meaningful Metaphors for Data Science Education | James Clawson"
+slug = "2026-12-29_debugging-is-a-nightmare-meaningful-metaphors-for-data-science-education-james-clawson"
+date = "2026-12-29T14:00:31Z"
+description = "Debugging Is a Nightmare: Meaningful Metaphors for Data Science Education\n\nSpeaker: James Clawson\n\nA data scientist and mentor for Posit Academy discusses the utility of metaphors in teaching complex data science concepts. Drawing from their background as an English professor, the speaker explains how metaphors act as a \"moving truck\" to transport learners from the familiar to the unknown. They demonstrate this by applying a nightmare metaphor to the debugging process, linking actions like keeping a dream journal to copying code to a fresh file and lucid dreaming to stepping through functions. Finally, the speaker outlines key principles for effective educational metaphors, such as meeting learners where they are and using familiar source concepts, citing the R recipes package as a successful real-world implementation.\n\nDescription for search: Debugging is a nightmare, and this talk uses that metaphor to teach practical debugging habits for R and data science. James Clawson (Grant Witness) covers dream journaling for minimal reproducible examples, lucid dreaming for stepping through code, and magic apples for capturing state, and shows where teaching metaphors help learners and where they break down. Useful for anyone teaching R programming or mentoring new data scientists."
+duration = 303
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 166
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/Usc95_g1r7s/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=bT2dT27lo3Q"
+title = "Less to decide, more to reuse: the block in blockr | Nicolas Bennett | posit::conf(2026)"
+slug = "2026-12-29_less-to-decide-more-to-reuse-the-block-in-blockr-nicolas-bennett-positconf2026"
+date = "2026-12-29T14:00:31Z"
+description = "Less to decide, more to reuse: the block in blockr\n\n💬 Speaker(s): Nicolas Bennett, cynkra GmbH\n\n📝 Abstract:\n\nWe present blockr, a framework for interactively building data workflows, developed in collaboration with Bristol-Myers Squibb. Implemented as a modular set of R packages, blockr suits applications from interactive dashboards to static reports. The break-down into well-defined steps, along with AI assistance, provides a natural, no-code interface to complex problems. A block is a deliberately restricted unit of computation, and this is what lets the same blocks be reused across very different applications. We show what it takes to write a block. We then look at a production app built almost entirely from general-purpose blocks, with domain-specific ones only where the problem demands them, and an AI assistant to assemble them.\n\nTimestamps:\n\n0:00 Introduction\n0:06 Play-Doh and LEGO analogy\n1:04 Shiny apps and reuse\n1:54 The block abstraction in blockr\n2:53 Extensions and patient profile block\n3:50 Writing a custom block\n\nposit::conf(2026)\n\nKeywords: #Rstats\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Meet blockr, a set of R packages built with Bristol-Myers Squibb for building data workflows from reusable blocks. Nicolas Bennett (cynkra) shows how blocks power no-code dashboards and reports with AI assistance, a production app built mostly from general-purpose blocks, and how to write your own custom block."
+duration = 297
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 240
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/bT2dT27lo3Q/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=NT223nXBunc"
+title = "CancerTrialsBR: Improving Cancer Trial Access in Brazil | Felippe Lazar Neto | posit::conf(2026)"
+slug = "2026-12-29_cancertrialsbr-improving-cancer-trial-access-in-brazil-felippe-lazar-neto-positconf2026"
+date = "2026-12-29T14:00:29Z"
+description = "CancerTrialsBR: Improving Access to Cancer Clinical Trials in Brazil with R, Shiny and Large Language Models\n\n💬 Speaker(s): Felippe Lazar Neto, Brazilian Society of Clinical Oncology (SBOC) \n\n📝 Abstract:\n\nA lack of timely, accessible information is a major barrier to cancer trial recruitment. We present CancerTrialsBR, a Shiny app. that combines R, Google Maps, and LLM to improve access to trial information in Brazil. A daily R pipeline retrieves data from ClinicalTrials.gov, uses LLM to generate Portuguese summaries and descriptors, and standardize facilities with Google Maps. This enriched database can be accessed through a Shiny app., and users interact to suggest status alterations which are validated before integration. This project has partnered with the Brazilian Society of Clinical Oncology since Nov. 2025 and had 4,030 visits from 220 Brazilian cities. User feedback resulted in 34/57 updated status incorporated in the database. \n\nTimestamps:\n\n0:00 Introduction\n0:38 The Clinical Research Brazil WhatsApp group\n2:44 Finding trial data on clinicaltrials.gov\n4:12 Standardizing site names with Google Maps\n6:25 Building the Shiny app interface\n12:39 Quarto sites for cancer centers\n14:55 Usage and engagement results\n17:05 Q&A\n\nposit::conf(2026) \n\nKeywords: #Shiny #Rstats #LLM #Quarto #bslib \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: CancerTrialsBR is an R Shiny app that helps patients and doctors in Brazil find cancer clinical trials. Felippe Lazar Neto (Brazilian Society of Clinical Oncology) shows how a daily R pipeline pulls ClinicalTrials.gov data, uses LLMs to write Portuguese summaries, standardizes sites with Google Maps, and collects user updates through the Shiny app."
+duration = 1121
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 117
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/NT223nXBunc/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=0Ciip-XrGt0"
+title = "{rtemplate} for High‐Throughput Biomarker Analytics | Nick Giangreco & Erica Chio"
+slug = "2026-12-29_rtemplate-for-highthroughput-biomarker-analytics-nick-giangreco-erica-chio"
+date = "2026-12-29T14:00:28Z"
+description = "Delivering Automations at Scale: {rtemplate} for High‐Throughput Biomarker Analytics\n\n💬 Speaker(s): Nick Giangreco & Erica Chio, Regeneron Pharmaceuticals\n\n📝 Abstract:\n\nSupporting hundreds of biomarker focused clinical and exploratory studies requires fast, standardized, and reproducible early stage analyses in the biopharma industry. After exploring approaches and needs of analysts and scientists, our team converged on {rtemplate} - an R based automation framework that easily delivers structured data via {arrow}, an orchestrated analysis pipeline via {targets}, consistent figure standards via {ggplot2}, and Quarto powered {shiny} viewers. With by AI assisted feature development, {rtemplate} enables teams to meet tight timelines while shifting analyst time toward the deep, high impact scientific work that matches the reality of clinical and exploratory biomarker workloads. Developed in collaboration with Peter Ehmann, previously with Regeneron, now with Merck &amp; Co., Inc.\n\nTimestamps:\n\n0:00 Introduction\n0:35 Team challenges and day-to-day work\n3:25 Building a foundation with AWS and Posit tools\n5:07 The rtemplate package\n7:49 Helper functions for analysts\n8:57 How the package changed the team's work\n11:12 Q&A\n\nposit::conf(2026)\n\nKeywords: #targets #Arrow #Shiny #Rstats #Quarto #ggplot2 \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Automate early-stage biomarker analytics at scale in R. Nick Giangreco and Erica Chio (Regeneron) show how {rtemplate} uses arrow, targets, ggplot2 and Quarto-powered Shiny viewers to give analysts a standard, reproducible pipeline, and how helper functions free scientists for deeper work."
+duration = 1018
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 151
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/0Ciip-XrGt0/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=0cEndkbhhEM"
+title = "Designing Reproducible Learning Ecosystems with R and Quarto | Christian Martinez"
+slug = "2026-12-29_designing-reproducible-learning-ecosystems-with-r-and-quarto-christian-martinez"
+date = "2026-12-29T14:00:28Z"
+description = "Designing Reproducible Learning Ecosystems with R and Quarto\n\n💬 Speaker(s): Christian Martinez, Brooklyn College, City University of New York (CUNY)\n\n📝 Abstract:\n\nReproducibility in data science is often taught as a final requirement rather than as a workflow that evolves over time. This talk presents a reproducible learning ecosystem built with R and Quarto that moves learners from one-off assignments to durable, public work—and ultimately into contributors. Learners iteratively refactor their analyses into portfolio books, contribute to a shared research volume built on real civic data, and engage with open tooling that lowers barriers to authentic analysis. The session focuses on design decisions, lessons learned, and practical patterns for teaching reproducibility through iteration, ownership, and real-world data. \n\nTimestamps:\n0:00 Introduction\n0:17 Teaching at Brooklyn College\n1:51 Traditional assignment pipeline\n3:16 Personal portfolios with Quarto\n8:28 Public scholarship and student gallery\n12:09 New York City Open Data package\n14:47 What changed for students\n17:08 Q&A\n\nposit::conf(2026)\n\nKeywords: #Quarto #Rstats #RStudio \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Teach reproducible data science with R and Quarto using real-world data. Christian Martinez (Brooklyn College, CUNY) shows how students turn one-off assignments into Quarto portfolio books, contribute to a shared research volume built on NYC open data, and publish public work. A practical model for educators teaching R, Quarto and reproducibility."
+duration = 1375
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 228
+like_count = 9
+comment_count = 2
+thumbnail = "https://i.ytimg.com/vi/0cEndkbhhEM/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=nB7_GxeK_Vg"
+title = "Repotting and propagating my Shiny houseplant | Libby McKenna | posit::conf(2026)"
+slug = "2026-12-29_repotting-and-propagating-my-shiny-houseplant-libby-mckenna-positconf2026"
+date = "2026-12-29T14:00:27Z"
+description = "Repotting and propagating my Shiny houseplant\n\n💬 Speaker(s): Libby McKenna, Brown and Caldwell\n\n📝 Abstract:\n\nMy Shiny app started out as a single seed: one app.R. Its quick growth became restricted by its tiny pot as features tangled together. So, I repotted my app.R file into 11 modules to organize my UI and server logic. My Shiny plant kept growing, but with better structure. To share my thriving plant with friends and clients, I learned how to propagate cuttings to create new, similar apps by turning it into a package. This let me reuse the core code across apps, while making pieces customizable. To update calculations or aesthetics, I now update the package code once, rather than editing 10 different apps. This talk will walk through the app growth cycle, what triggers each step, and how to repot and propagate without killing your Shiny plant.\n\nTimestamps:\n0:00 Introduction\n3:10 Organizing code into modules\n4:42 Namespacing\n6:48 Communication between modules\n8:24 Copying apps for clients\n9:45 Turning a Shiny app into a package\n12:40 Summary\n13:16 Q&A\n\nposit::conf(2026)\n\nKeywords: #Shiny \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Grow a Shiny app without breaking it. Libby McKenna (Brown and Caldwell) shows how to split a single app.R into Shiny modules with namespacing, pass data between modules, and turn the app into an R package so you can reuse it across clients and update calculations in one place."
+duration = 923
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 98
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/nB7_GxeK_Vg/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=8UeKvG4N4e4"
+title = "Bridging the Gap: Custom Catalogs to Connect End Users with Data Products | Malosree Maitra"
+slug = "2026-12-29_bridging-the-gap-custom-catalogs-to-connect-end-users-with-data-products-malosree-maitra"
+date = "2026-12-29T14:00:26Z"
+description = "Bridging the Gap: Custom Catalogs to Connect End Users with Data Products\n\n💬 Speaker(s): Malosree Maitra, Canadian Institutes of Health Research\n\n📝 Abstract:\n\nFor data scientists today, creating stellar apps and reports is not enough without proper dissemination to the end users. Our team has created dozens of Shiny apps and Quarto reports which can be useful to the wider organization. Now, to bridge the gap between our users and data products, we have developed an interactive catalog with Quarto Dashboard, the connectapi R package, and a content tags hierarchy on Connect. We aim to help end-users explore our offerings and quickly find the tools they can most benefit from. My talk will demonstrate how any data analytics team can easily build their own custom catalog to better communicate with their end users.\n\nTimestamps:\n\n0:00 Introduction\n1:16 Idea for a data product catalog\n2:23 Restaurant menu analogy\n4:09 Benefits of building a catalog\n5:50 Grouping products into categories\n7:19 How the catalog was built\n9:17 Customizing the catalog\n10:28 Time and effort\n11:51 Q&A\n\n📁 Materials: Posit 2026 Malosree Maitra.pptx: https://github.com/user-attachments/files/33260452/Posit.2026.Malosree.Maitra.pptx \n\nposit::conf(2026)\n\nKeywords: #Quarto #Shiny #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n Description for search: Help people find the data products your team publishes with a searchable catalog of Shiny apps and Quarto reports. Malosree Maitra (Canadian Institutes of Health Research) shows how a Quarto Dashboard, the connectapi R package and content tags on Posit Connect work together, and how to customize the catalog."
+duration = 796
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 116
+like_count = 0
+comment_count = 1
+thumbnail = "https://i.ytimg.com/vi/8UeKvG4N4e4/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=kPj9EWcgGFc"
+title = "Crying, Caching, and Compiling: The Five Stages of R Optimization | Sierra Johnson"
+slug = "2026-12-29_crying-caching-and-compiling-the-five-stages-of-r-optimization-sierra-johnson"
+date = "2026-12-29T14:00:26Z"
+description = "Crying, Caching, and Compiling: The Five Stages of R Optimization\n\n💬 Speaker(s): Sierra Johnson, Brown and Caldwell\n\n📝 Abstract: \n\nIs slow code giving you grief? Try working through the five stages:\n\n1. Denial: My code WORKS. My tests are PASSING. Fine, I’ll try profiling.\n2. Anger: dplyr::mutate() is that slow?!\n3. Bargaining (aka caching): If I just store more in memory, then I don’t have to deal with compute time.\n4. Depression: R is an interpreted language. Sometimes those are just slow. emo::ji(“sad”)\n5. Acceptance: I’ll rewrite one critical function in Rust. Hope I don’t have to edit it later.\n\nThis presentation will guide non-programmers through speeding up their R code ranging from simple programming principles to incorporating Rust. Using examples from optimizing our tidywater package, you’ll learn to make code faster without sacrificing readability (too much).\n\nTimestamps:\n\n0:00 Introduction\n1:24 Get code working and write tests first\n2:38 Profiling and flame graphs\n6:49 Changes that sped up the code\n11:33 Next options after the obvious fixes\n13:28 Rust in an R package\n15:27 Knowing when to stop optimizing\n18:00 Q&A\n\nposit::conf(2026)\n\nKeywords: #Rstats #dplyr #GitHub\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: The five stages of R optimization, using the tidywater package as the example. Sierra Johnson (Brown and Caldwell) shows how to write tests first, profile code with flame graphs, speed up dplyr code, use caching, rewrite a critical function in Rust inside an R package, and know when to stop optimizing."
+duration = 1114
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 298
+like_count = 5
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/kPj9EWcgGFc/maxresdefault.jpg"
+language = "en"
+has_captions = false
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=chZDW1L87Ww"
+title = "SELECT instance FROM cloud WHERE workload = ? ORDER BY cost_efficiency | Gergely Daroczi"
+slug = "2026-12-29_select-instance-from-cloud-where-workload-order-by-cost_efficiency-gergely-daroczi"
+date = "2026-12-29T14:00:17Z"
+description = "SELECT instance FROM cloud WHERE workload = ? ORDER BY cost_efficiency\n\n💬 Speaker(s): Gergely Daroczi, Spare Cores\n\n📝 Abstract:\n\nSelecting the right cloud instance for DS/ML/AI workloads is still mostly guesswork. Pricing and hardware specs exist, but fragmented across providers and hard to compare, especially when real workload performance matters.\n\nWe introduce Spare Cores Navigator, an open dataset covering thousands of cloud instance types across vendors with standardized performance and cost-efficiency metrics. We show how instance choice becomes a simple data task in R or Python: filter by workload, hardware, compliance, or budget, then rank candidates by price-performance to identify the most efficient option for your workload.\n\nTimestamps:\n\n0:00 Introduction to SpareCores\n1:07 SQL query on the server database\n2:18 Query for LLM inference servers\n3:10 Accessing the data\n3:41 Closing\n\nposit::conf(2026)\n\nKeywords: #Python #Rstats #llm \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Choosing a cloud server for data science, machine learning or LLM inference can be a simple query in R or Python. Gergely Daroczi (Spare Cores) introduces Spare Cores Navigator, an open dataset covering thousands of cloud instance types with standardized performance and cost-efficiency metrics: filter by workload, hardware or budget, then rank by price-performance."
+duration = 289
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 142
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/chZDW1L87Ww/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=PuTpai_vGXg"
+title = "First Impressions Matter: Styling Data Products That People Actually Want to Use | Shelby Level"
+slug = "2026-12-29_first-impressions-matter-styling-data-products-that-people-actually-want-to-use-shelby-level"
+date = "2026-12-29T14:00:16Z"
+description = "First Impressions Matter: Styling Data Products That People Actually Want to Use\n\n💬 Speaker(s): Shelby Level, Ohio Colleges of Medicine Government Resource Center\n\n📝 Abstract:\n\nProfessional styling isn't a luxury for data products—it determines whether users engage with our insights or click away. But for data scientists already managing complex code, mastering CSS to achieve polished results can feel overwhelming. This talk demonstrates how Bootswatch and brand.yml help you create professionally styled HTML-based products without CSS expertise. You'll learn to leverage ready-made themes with pick-and-choose YAML-based customization, taking your data products from functional-but-forgettable to professional and memorable tools people trust and rely on. Whether building internal dashboards or public-facing applications, you'll leave with practical examples and techniques to implement immediately.\n\nTimestamps:\n\n0:00 Introduction\n2:17 Research on how people judge trust\n5:11 Choices for color and typography\n8:16 Bootstrap and Bootswatch themes\n10:17 Reusing styles with brand.yml\n14:16 DistroWatch example revisited\n16:06 Q&A\n\n📁 Materials: https://shelbylevel.org/talks/styling-data-projects/\n\nposit::conf(2026)\n\nKeywords: #Bootstrap #Quarto \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Style HTML reports, dashboards and apps professionally without learning CSS. Shelby Level (Ohio Colleges of Medicine Government Resource Center) explains why styling decides whether people trust a data product, how to apply Bootstrap and Bootswatch themes, and how to reuse brand colors and fonts across Quarto documents and Shiny apps with brand.yml. Includes a before-and-after example you can copy."
+duration = 1134
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 371
+like_count = 7
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/PuTpai_vGXg/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=W50iLDPyi9Q"
+title = "One Report, Many Audiences: Role‐Based Views in Posit Connect | Inger Bergom | posit::conf(2026)"
+slug = "2026-12-29_one-report-many-audiences-rolebased-views-in-posit-connect-inger-bergom-positconf2026"
+date = "2026-12-29T14:00:16Z"
+description = "One Report, Many Audiences: Role‐Based Views in Posit Connect\n\n💬 Speaker(s): Inger Bergom, Harvard University\n\n📝 Abstract:\n\nHarvard University’s decentralized structure creates diverse data needs across its many schools. Our central institutional research office uses Posit Connect to share data and reports, but not every person should see the same content. To address this, we published a Shiny app on Posit Connect that detects the logged‑in user and dynamically tailors what they see. This means that a single report can securely serve many audiences. This talk will walk through how the pieces fit together and offer a model for organizations seeking scalable, user‑aware reporting.\n\nTimestamps:\n\n0:00 Introduction\n3:43 The previous PDF and SharePoint workflow\n5:25 Session groups in Shiny\n7:27 Grouper, Posit Connect and Shiny\n9:50 Example report\n11:05 Code walkthrough\n13:52 Benefits of a single report\n16:24 Q&A\n\nposit::conf(2026)\n\nKeywords: #PositConnect #Shiny #Quarto \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: One Shiny app on Posit Connect can serve many audiences. Inger Bergom (Harvard University) shows an app that detects the logged-in user and shows each person only the data they should see, replacing a PDF and SharePoint workflow. Includes a code walkthrough of session groups in Shiny on Posit Connect."
+duration = 1118
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 92
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/W50iLDPyi9Q/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=AeeWvGzTOFY"
+title = "Beyond Prediction: A Causal Framework Using R | Kimberley Isabel Orozco Cornejo | posit::conf(2026)"
+slug = "2026-12-29_beyond-prediction-a-causal-framework-using-r-kimberley-isabel-orozco-cornejo-positconf2026"
+date = "2026-12-29T14:00:14Z"
+description = "Beyond Prediction: A Causal Framework using R for solving real world problems\n\n💬 Speaker(s): Kimberley Isabel Orozco Cornejo, ixpantia\n\n📝 Abstract: \n\nStandard machine learning excels at prediction, but often fails to answer strategic questions like: \"What caused this?\" or \"What if we intervened?\". Stakeholders need causal answers, not just correlations. In \"Beyond Prediction, A Causal Framework using R for solving real world problems\" we'll tackle a churn scenario where predictive models give wrong advice due to Simpson's Paradox. I will demonstrate how to build a reproducible causal framework in R. Using dagitty to map assumptions and other R packages to orchestrate data simulation, attendees will learn to build an in silico laboratory. People will leave knowing how to disentangle true effects from spurious correlations to drive reliable decision-making using R. \n\nTimestamps:\n\n0:00 Introduction\n1:05 Churn example and simulated data\n2:26 Predictive model with tidymodels\n4:44 Predictive versus interventional questions\n6:32 Mapping assumptions with a DAG\n11:32 DAG-guided model and G computation\n14:13 Testing assumptions\n15:10 Four takeaways \n\n📁 Materials: https://github.com/isa229/causal-decision-framework \n\nposit::conf(2026) \n\nKeywords: #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Go beyond prediction with causal inference in R. Using a churn example where Simpson's Paradox leads predictive models to the wrong advice, Kimberley Orozco Cornejo (ixpantia) maps assumptions with a DAG in dagitty, uses G-computation and tests assumptions with simulated data."
+duration = 1048
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 366
+like_count = 14
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/AeeWvGzTOFY/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=VyoIpvS3zuU"
+title = "Scaling an R Pipeline for Environmental Data and ED Visits | Neil Rosenbaum | posit::conf(2026)"
+slug = "2026-12-29_scaling-an-r-pipeline-for-environmental-data-and-ed-visits-neil-rosenbaum-positconf2026"
+date = "2026-12-29T14:00:12Z"
+description = "Environmental Stressors and Healthcare: Lessons from Scaling a Posit/R Pipeline That Connects Environmental Data to Emergency Department Visits\n\n💬 Speaker(s): Neil Rosenbaum, Houston Methodist Hospital\n\n📝 Abstract:\n\nEmergency departments see the downstream effects of environmental stress like heat, humidity, and poor air quality, but the data describing those exposures lives outside the hospital in public feeds the health system doesn't own. At Houston Methodist, what began as a single-hospital pilot connecting emergency department visits to environmental data from EPA and NOAA has grown into an R pipeline running across 19 facilities. Scaling it up is where the real work showed up, and almost all of it was in the outside data: sources that publish on their own schedule and format, and that were never built to match hospital records. This talk shares the lessons from that scale-up, centered on what it takes to work reliably with data you don't control. Attendees will leave with practical strategies for bringing external environmental data into a clinical dataset.\n\nTimestamps:\n\n0:00 Introduction\n2:28 Pilot project at one hospital\n3:43 Scaling to 19 hospitals\n6:07 Lesson 1: Beginning with the end\n9:25 Lesson 2: Automating the human stuff\n12:44 Lesson 3: Missing the forest for the trees\n16:43 Lesson 4: Planning for resilience\n19:50 Q&A\n\nposit::conf(2026)\n\nKeywords: #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Four lessons from scaling an R pipeline that links EPA and NOAA environmental data, like heat and air quality, to emergency department visits across 19 hospitals. Neil Rosenbaum (Houston Methodist) explains how to work reliably with external data you do not control, automate the manual steps and plan for resilience."
+duration = 1650
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 106
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/VyoIpvS3zuU/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=rFQC9ePSWXw"
+title = "Making the Impossible Possible: A Software-First Stack for Resource-Constrained Research | Ran Li"
+slug = "2026-12-29_making-the-impossible-possible-a-software-first-stack-for-resource-constrained-research-ran-li"
+date = "2026-12-29T14:00:11Z"
+description = "Making the Impossible Possible: A Software-First Stack for Resource-Constrained Research\n\n💬 Speaker(s): Ran Li, Drexel University\n\n📝 Abstract: \n\nAt Drexel's Urban Health Collaborative, we study how climate change affects health across US and Latin American cities — complex work run by a small team with no enterprise budget. I'll share how Posit's code-first products took us from ad hoc data management to a software-first organization. Starting from RStudio, Quarto turned pipelines into reproducible notebooks and Positron opened the door to Python tools like dbt-DuckDB. That let us adopt analytics engineering, GitHub-driven development, and Notion for non-technical collaboration — shipping model-ready data fast. This code-first stack is ready for what's next: agentic AI. Attendees leave with a playbook for a lightweight data stack resource-constrained teams can adopt incrementally.\n\nTimestamps:\n\n0:00 Introduction\n0:29 Project background and data team\n3:40 Levels of data complexity\n6:28 Composable approach\n7:55 GitHub for code versions\n9:21 Quarto notebooks for data cleaning\n10:46 dbt and DuckDB for data warehouse\n15:41 Q&A\n\nposit::conf(2026)\n\nKeywords: #GitHub #Quarto #Python #DuckDB #Positron #RStudio #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How a small research team with no enterprise budget built a code-first data stack. Ran Li (Drexel University's Urban Health Collaborative) shows how RStudio, Quarto notebooks for data cleaning, Positron, dbt and DuckDB for a data warehouse, and GitHub-driven development combine into a lightweight stack that resource-constrained teams can adopt step by step."
+duration = 1069
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 110
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/rFQC9ePSWXw/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=sQ_0EYUcXIw"
+title = "How Shiny changed data analysis at the Metabolism Center | Morten Dall | posit::conf(2026)"
+slug = "2026-12-29_how-shiny-changed-data-analysis-at-the-metabolism-center-morten-dall-positconf2026"
+date = "2026-12-29T14:00:10Z"
+description = "How Shiny changed data analysis at the Metabolism Center\n\n💬 Speaker(s): Morten Dall, University of Copenhagen\n\n📝 Abstract:\n\nScientists in metabolic research increasingly rely on technologies measuring thousands of targets simultaneously, but many are still limited to analyses in spreadsheets. Shiny transformed how the center works with data: an ecosystem of apps now gives researchers tools that once required coding, enabling faster exploration and richer insights. Data can be easily visualized with datasets from other researchers, allowing analysis in a broader context. Junior researchers are building new apps, sharing their analysis pipelines with the world. I will share some of our success stories, and highlight the packages we use to make apps fast, interactive, and intuitive.\n\nTimestamps:\n\n0:00 Introduction\n0:15 Metabolic research and data challenges\n4:15 Cold exposure gene expression app\n10:02 MRI data upload app\n12:11 Other Shiny apps at the center\n13:46 Data sharing for journal publication\n15:44 Q&A\n\nposit::conf(2026)\n\nKeywords: #Shiny\n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: How R Shiny apps moved metabolism researchers off spreadsheets. Morten Dall (University of Copenhagen) shares real Shiny app examples for gene expression and MRI data, how non-coders explore large research datasets on their own, and how the center shares data and analysis alongside journal publications. A strong case study for anyone building Shiny apps for scientists."
+duration = 1151
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 80
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/sQ_0EYUcXIw/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=xHmfWChgpZo"
+title = "Lowering Cesarean Rates - Using Quarto to Create Scalable Performance Reports | Rebecca Wardrop"
+slug = "2026-12-29_lowering-cesarean-rates-using-quarto-to-create-scalable-performance-reports-rebecca-wardrop"
+date = "2026-12-29T14:00:10Z"
+description = "Lowering Cesarean Rates - Using Quarto to Create Scalable Performance Reports\n\n💬 Speaker(s): Rebecca Wardrop, Michigan Medicine\n\n📝 Abstract: \n\nCesarean births can be lifesaving, but overuse carries health risks and financial costs. At the Obstetrics Initiative, we partner with 65+ Michigan hospitals to reduce unnecessary cesareans and improve maternal care. As Analytics Manager, I lead the development of performance reports built on near real-time EHR data to monitor trends, identify opportunities, and guide targeted support. We rely on Quarto to power scalable reporting pipelines and custom, one-off analyses. In this talk, I’ll share practical tips for using Quarto to build impactful analytics tools your stakeholders will actually use—and value.\n\nTimestamps:\n\n0:00 Introduction\n0:27 Obstetrics Initiative background\n2:05 Data collection and the registry\n3:41 Quarto and R for reports\n4:20 Interpretable reports with gt and ggplot2\n6:58 Standardized templates and internal package\n8:46 Rendering to HTML then PDF\n10:14 Scaling with parameters and child Quartos \n\nposit::conf(2026)\n\nKeywords: #Quarto #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Quarto and R power performance reports for 65+ Michigan hospitals working to lower cesarean rates. Rebecca Wardrop (Michigan Medicine's Obstetrics Initiative) shows how gt tables and ggplot2 make reports readable, how standard templates and an internal R package keep them consistent, and how parameters and child documents scale reporting."
+duration = 835
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 98
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/xHmfWChgpZo/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=SlZCDPCT2lQ"
+title = "Public Policy in the Age of Demographic Uncertainty | Aditya Gadkari | posit::conf(2026)"
+slug = "2026-12-29_public-policy-in-the-age-of-demographic-uncertainty-aditya-gadkari-positconf2026"
+date = "2026-12-29T14:00:08Z"
+description = "Public Policy in the Age of Demographic Uncertainty\n\n💬 Speaker(s): Aditya Gadkari, ECOnorthwest\n\n📝 Abstract: \n\nThis talk showcases a dashboard that creates demographic projections for regions across the United State of America to help drive impactful policies aimed at creating better human outcomes. The tool leverages the power of spatial statistics in R, Shiny, and the Apache Arrow ecosystem to efficiently provide regionally specific insights.\n\nForecasts and projections are always challenging, however federal policy uncertainty and an ongoing erosion to data quality are impeding our ability to plan for the future. This talk discusses the headwinds to demographic data creation and dissemination at the federal level and the implications this could have for local jurisdictions to provide key services to their communities.\n\nTimestamps:\n\n0:00 Introduction\n0:10 US demographic trends\n3:05 Why local context matters\n8:09 Shiny dashboard for projections\n9:26 Hamilton Perry projection method\n12:25 Apache Arrow and sf back end\n16:05 Census data challenges\n18:22 Q&A\n\nposit::conf(2026)\n\nKeywords: #Rstats #Shiny \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: See a Shiny dashboard in R that projects population for regions across the United States. Aditya Gadkari (ECOnorthwest) covers the Hamilton-Perry projection method, spatial statistics with sf, fast data access with Apache Arrow, and how weaker federal and Census data is making local planning harder. A practical example of a dashboard in R built for public policy work."
+duration = 1259
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 108
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/SlZCDPCT2lQ/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=jXfI-ueu2DA"
+title = "Outgrowing Spreadsheets: Research Data Collection with Shiny and Posit Connect | Kelsey Chalmers"
+slug = "2026-12-29_outgrowing-spreadsheets-research-data-collection-with-shiny-and-posit-connect-kelsey-chalmers"
+date = "2026-12-29T14:00:05Z"
+description = "Outgrowing Spreadsheets: Rebuilding Research Data Collection with Shiny and Posit Connect\n\n💬 Speaker(s): Kelsey Chalmers, The Lown Institute\n\n📝 Abstract: \n\nI’ll share how our nonprofit research team transformed a fragile, spreadsheet-based data collection process into a sustainable system using Shiny and Posit Connect. We publish a data set on 2,500 hospital financial assistance programs and how they collect medical debt from patients. Our team collected this data using Google Forms and sheets. It technically worked, but it was fragile, slow, and completely dependent on one person (me). When we finally got Posit Connect, we rebuilt the system based on three principles: structured data entry, automated validation, and recorded updates. This talk shares the before-and-after architecture and practical lessons for teams ready to outgrow spreadsheets and design sustainable workflows.\n\nTimestamps:\n\n0:00 Introduction\n0:53 Hospital financial assistance project\n3:05 Limits of the spreadsheet process\n4:14 Keeping what researchers were used to\n6:11 What the team wanted to change\n7:35 New tools and SQL tables\n9:14 Designing the Shiny app\n13:13 Researcher feedback and advice\n\nposit::conf(2026)\n\nKeywords: #PositConnect #Shiny \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: How a nonprofit research team replaced a fragile Google Sheets process with a Shiny data entry app on Posit Connect. Kelsey Chalmers (Lown Institute) shows how they moved to SQL tables, added structured data entry and automated validation, and designed a tool researchers actually adopted."
+duration = 908
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 95
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/jXfI-ueu2DA/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=EIFKJiT8Fu0"
+title = "Template → Package → App: Meeting Users Where They're At | Jadey Ryan & Tanya Shapiro"
+slug = "2026-12-29_template-package-app-meeting-users-where-theyre-at-jadey-ryan-tanya-shapiro"
+date = "2026-12-29T14:00:04Z"
+description = "Template → Package → App: Meeting Users Where They're At\n\n💬 Speaker(s): Jadey Ryan & Tanya Shapiro, Washington State Dept. of Agriculture; IndieVisual\n\n📝 Abstract:\n\nWe built a reporting workflow to help farmers turn complex soil health data into useful management decisions. What started as a Quarto template for one specific project became the {soils} R package for other coders, and eventually Dirt Data Reports, a Shiny app for people who don't code. This talk is about what we learned while lowering barriers at each step. Building for the user means choosing the right level of flexibility, abstraction, and complexity for the people you're trying to reach. The goal isn't to create one perfect tool; it's to meet users where they're at.\n\nTimestamps:\n\n0:00 Introduction\n0:26 Chocolate chip cookie origin story\n4:10 Parameterized Quarto template\n5:47 soils R package\n9:48 Shiny app for farm advisors\n13:32 User feedback and retrospective\n16:39 Layers and their audiences\n19:13 Q&A\n\n📁 Materials:\n\n- GitHub Repo: https://github.com/jadeynryan/posit-conf-2026/\n- Slide Deck: https://jadeynryan.github.io/posit-conf-2026/#/title\n- {soils}: R Package: https://wa-department-of-agriculture.github.io/soils/\n- Dirt Data Reports: Shiny App: https://wsda.shinyapps.io/dirt-data-reports/\n- Jadey's posit::conf(2023) talk on parameterized Quarto templates: https://jadeyryan.com/talks/2023-09-25_posit_parameterized-quarto/\n\nposit::conf(2026) \n\nKeywords: #Quarto #Rstats #Shiny \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: How do you get soil health insights to people who don't code? This talk follows a parameterized Quarto report on one laptop as it became the {soils} R package and then Dirt Data Reports, a Shiny app that lets farm advisors create reports without writing code. Jadey Ryan (Washington State Department of Agriculture) and Tanya Shapiro (IndieVisual) explain how to build the right layer for each audience, and why fixes made in the app should go back into the package and template."
+duration = 1330
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 127
+like_count = 2
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/EIFKJiT8Fu0/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=z40ArbpIxCg"
+title = "Building an open source program at Dow | Anatoliy Sokolov | posit::conf(2026)"
+slug = "2026-12-29_building-an-open-source-program-at-dow-anatoliy-sokolov-positconf2026"
+date = "2026-12-29T14:00:04Z"
+description = "From internal scripts to public portfolios: building an open source program at Dow\n\n💬 Speaker(s): Anatoliy Sokolov, Dow Chemical\n\n📝 Abstract:\n\nDow's Citizen Data Science community is putting R and Python into the hands of chemical researchers across the company. As these data science workflows matured, we saw an opportunity: share our general-purpose tools with the broader community through an open source release program. This talk walks through how we built that program -- the policy, the legal review process, the release checklist -- and piloted it with six R packages for statistical analysis and experimental design. Attendees will leave with a practical playbook for standing up an open source release program at organizations where one doesn't yet exist.\n\nTimestamps:\n\n0:00 Introduction\n1:56 Citizen Data Science program\n6:24 Change management advice\n7:40 Using an interactive website for stakeholders\n10:08 Release checklists\n12:10 License compliance and ScanCode Toolkit\n15:42 Final process and conclusions\n17:47 Q&A\n\nposit::conf(2026)\n\nKeywords: #Rstats #Python #claude \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: How do you publish internal R and Python tools as open source? Anatoliy Sokolov shows how Dow built an open source release program, starting with six R packages for statistical analysis and design of experiments. Learn how they handled change management, legal review, release checklists and license compliance with ScanCode Toolkit. A practical playbook for any company that wants to publish an R package or Python library as open source."
+duration = 1181
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 127
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/z40ArbpIxCg/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=EimkFQ8knuQ"
+title = "Shift-left for more accessibility | Björn Fisseler | posit::conf(2026)"
+slug = "2026-12-29_shift-left-for-more-accessibility-bjorn-fisseler-positconf2026"
+date = "2026-12-29T14:00:02Z"
+description = "Shift-left for more accessibility\n\n💬 Speaker(s): Björn Fisseler, FernUniversität in Hagen\n\n📝 Abstract:\n\nQuarto lets authors produce reports, slides, and dashboards from plain-text source files, but these outputs aren’t accessible by default. This talk presents practical workflows, tools, and design guidelines to build accessible Quarto content from the start. I cover the POUR principles, semantic document structure, accessible tables and figures, alt-text strategies for plots, and comparisons of R packages and AI-assisted approaches for generating descriptions. Attendees will leave with a checklist, examples, and methods for manual and automated accessibility testing to integrate into reproducible workflows.\n\nTimestamps:\n\n0:00 Introduction\n1:56 Ability and access\n3:23 Why accessibility is added late\n5:08 The POUR principles\n6:41 Document structure and link text\n9:22 Images, alt text and color\n12:01 Generating alt text with ellmer\n13:18 Accessible tables with gt 15:11 One Quarto source, many formats\n\n📁 Materials: https://2026positconf.bfisseler.de/#/title-slide\n\nposit::conf(2026)\n\nKeywords: #Quarto #rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: Build accessible Quarto reports, slides and dashboards from the start instead of fixing them later. Björn Fisseler (FernUniversität in Hagen) covers the POUR principles, semantic document structure, accessible tables and figures, alt text for plots including AI-assisted options, and manual and automated accessibility testing."
+duration = 1147
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 79
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/EimkFQ8knuQ/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=73cr063KsQs"
+title = "When the data doesn’t fit the question | Kelli Goggans | posit::conf(2026)"
+slug = "2026-12-29_when-the-data-doesnt-fit-the-question-kelli-goggans-positconf2026"
+date = "2026-12-29T14:00:01Z"
+description = "When the data doesn’t fit the question\n\n💬 Speaker(s): Kelli Goggans, National Institutes of Health\n\n📝 Abstract:\n\nAs the largest public funder of biomedical research worldwide, the National Institutes of Health has a responsibility to track the impact of its funding. An important metric for impact is research publications; however, publication databases are used across the scientific community without consideration of their integrity. These publication databases were often created prior to the development of fair data practices; therefore assessment of their current data integrity is critical. I assessed the data integrity of these databases using R and the tidyverse. I developed techniques for defining limitations, identifying standards, and refining analysis to ensure these databases are reviewed with integrity and used to their fullest potential.\n\nTimestamps:\n\n0:00 Introduction\n0:48 CDs and emulation analogy\n2:29 NIH publication databases problem\n4:08 Define your limits\n7:48 Identify your standards\n10:39 Refine your analyses\n13:50 Summary\n15:46 Q&A\n\nposit::conf(2026)\n\nKeywords: #tidyverse #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management\n\nDescription for search: How do you assess data integrity in R when the data does not fit the question? Using NIH publication databases as the example, Kelli Goggans (National Institutes of Health) explains how to define a dataset's limits, identify standards and refine your statistical analysis with the tidyverse to match data quality."
+duration = 990
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 171
+like_count = 0
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/73cr063KsQs/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
+
+[[videos]]
+url = "https://www.youtube.com/watch?v=dnzHurLKzcg"
+title = "Tidymodels & Lasso-Regularized Text Models for Clinical Imaging in R | Kaitlyn Housel"
+slug = "2026-12-29_tidymodels-lasso-regularized-text-models-for-clinical-imaging-in-r-kaitlyn-housel"
+date = "2026-12-29T14:00:00Z"
+description = "Interpretable NLP for Clinical Imaging: Using tidymodels and Lasso-Regularized Text Models to Classify Pleural Effusion Impressions in R\n\n💬 Speaker(s): Kaitlyn Housel, University of Pennsylvania \n\n📝 Abstract:\n\nClinical imaging reports contain critical diagnostic information, but their free-text format limits large-scale analysis. This talk presents an interpretable NLP pipeline built in R using tidymodels and lasso-regularized logistic regression to classify radiology impressions for pleural effusion. To improve clinical usefulness, I developed complementary functions that extract structured signals for effusion size and loculations, reducing ambiguity and strengthening model performance. The workflow emphasizes reproducibility and auditability, combining sparse text features with domain feature engineering. Attendees will learn a practical approach for modeling clinical text and strategies for augmenting statistical models with rule-based logic.\n\nTimestamps:\n\n0:00 Introduction\n0:49 Identifying pleural effusion from radiology reports\n2:27 Comparing regular expressions, LLMs, and lasso\n4:15 Training with a tidymodels workflow\n5:48 Model results and key terms\n6:28 Adding size and laterality with regular expressions\n8:20 Reusing the classifier in other studies\n10:30 Modeling lessons\n\nposit::conf(2026)\n\nKeywords: #tidymodels #Rstats \n\nSubscribe to posit::conf updates: https://posit.co/about/subscription-management \n\nDescription for search: Build an interpretable NLP model in R that classifies pleural effusion in radiology reports. Kaitlyn Housel (University of Pennsylvania) compares regular expressions, LLMs and lasso-regularized logistic regression, trains the text classifier with a tidymodels workflow, and adds rule-based features for size and laterality. A practical guide to statistical programming with R on clinical text."
+duration = 728
+channel = "Posit PBC"
+playlist = ""
+tags = []
+view_count = 137
+like_count = 1
+comment_count = 0
+thumbnail = "https://i.ytimg.com/vi/dnzHurLKzcg/maxresdefault.jpg"
+language = "en"
+has_captions = true
+definition = "hd"
+publish = true
+last_updated = "2027-01-02T05:07:46.907998+00:00"
